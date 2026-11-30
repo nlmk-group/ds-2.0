@@ -126,6 +126,7 @@ for (const axis of ['columns', 'rows']) {
   test(`Проекция ${axis} остаётся под курсором на прокрученной странице документации`, async ({ page }, info) => {
     await page.goto('/iframe.html?id=table-stories--docs&viewMode=docs');
     const story = page.locator(`#story--table-stories--draggable-${axis}-table-indicator-r-dnd-inner`);
+    await story.scrollIntoViewIfNeeded();
     const rows = axis === 'rows';
     const items = story.locator(rows ? 'tbody tr' : 'thead th');
     const source = items.nth(1);
@@ -133,18 +134,33 @@ for (const axis of ['columns', 'rows']) {
     const grip = (item: Locator) => (rows ? item.getByRole('button').first() : item);
     const sourceGrip = grip(source);
     const targetGrip = grip(target);
+    await sourceGrip.waitFor({ state: 'visible' });
     await expect(sourceGrip).toHaveAttribute('draggable', 'true');
+    // Other lazy tables above the drag example change its page coordinates when they mount.
+    await expect(page.locator('#storybook-docs [data-sb-skeleton="table"]')).toHaveCount(0, { timeout: 30000 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const before = await items.allTextContents();
 
     // Grab the second item and drop before the first. The insertion edge is visible even on a narrow screen.
     // Use the same point on both grips so the projected item should align with the target.
+    await targetGrip.evaluate(element =>
+      window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top - window.innerHeight / 2)
+    );
     const position = { x: 12, y: 12 };
     await sourceGrip.hover({ position });
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const start = await bounds(sourceGrip);
+    const sourceBounds = await bounds(source);
+    await page.mouse.move(start.x + position.x, start.y + position.y);
     await page.mouse.down();
-    await sourceGrip.hover({ position: { ...position, x: position.x + 8 } });
-    await targetGrip.hover({ position: { ...position, x: position.x + 2 } });
-    await targetGrip.hover({ position });
+    await page.mouse.move(start.x + 20, start.y + 12, { steps: 4 });
+    await targetGrip.hover({ position: { x: 16, y: 12 } });
+    const end = await bounds(targetGrip);
+    const x = end.x + position.x;
+    const y = end.y + position.y;
+    await page.mouse.move(x, y);
     const preview = page.locator('[data-drag-preview]');
     await expect(preview).toHaveCount(1);
     await expect(preview).toBeInViewport();
@@ -152,8 +168,9 @@ for (const axis of ['columns', 'rows']) {
     await expect
       .poll(async () => {
         const box = await bounds(preview);
-        const destination = await bounds(target);
-        return Math.max(Math.abs(box.y - destination.y), Math.abs(box.x - destination.x));
+        const grabX = start.x + position.x - sourceBounds.x;
+        const grabY = start.y + position.y - sourceBounds.y;
+        return Math.max(Math.abs(box.y + grabY - y), Math.abs(box.x + grabX - x));
       })
       .toBeLessThan(5);
     const path = info.outputPath(`docs-${axis}.png`);

@@ -604,8 +604,7 @@ test('Accordion меняет направление во время раскры
 });
 
 test('Код из справочника назначается партии перетаскиванием, кликом и с клавиатуры', async ({ page }) => {
-  await page.goto('/iframe.html?id=table-stories--docs&viewMode=docs');
-  await page.getByText('Назначение кода дефекта партии', { exact: true }).first().scrollIntoViewIfNeeded();
+  await page.goto('/iframe.html?id=table-stories--cross-table-cell-transfer&viewMode=story');
   const source = page.getByRole('table', { name: 'Справочник кодов дефектов' });
   const journal = page.getByRole('table', { name: 'Журнал ОТК' });
   const first = journal.getByRole('row').nth(1);

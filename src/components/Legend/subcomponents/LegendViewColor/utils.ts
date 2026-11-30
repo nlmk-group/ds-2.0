@@ -1,4 +1,5 @@
 import { ILegendColor } from '../../types';
+import { isUnsupportedColor } from '../../utils';
 
 /**
  * Получить цвет элемента, в зависимости от состояния, и проверить валидность color.default
@@ -10,7 +11,7 @@ export const getBackgroundColor = (
   const defaultColorVal = 'var(--steel-80)';
 
   // Проверяем валидность color.default
-  if (color.default && 'supports' in CSS && !CSS.supports('color', color.default)) {
+  if (isUnsupportedColor(color.default)) {
     return defaultColorVal;
   }
 

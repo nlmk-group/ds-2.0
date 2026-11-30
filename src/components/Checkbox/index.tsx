@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 
-import { IconDeleteMinusFilled16, IconDoneCheckFilled16, Typography } from '@components/index';
+import { IconDeleteMinusFilled16, IconDoneCheckFilled16 } from '@components/Icon/IconsDirectory';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import type { ICheckboxProps } from './types';

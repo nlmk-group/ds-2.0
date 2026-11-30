@@ -1,4 +1,4 @@
-import React, { FC, PropsWithChildren, useState } from 'react';
+import React, { FC, PropsWithChildren, useEffect, useState } from 'react';
 
 import Tooltip from '@components/Tooltip';
 import { ETooltipPlacementType } from '@components/Tooltip/enums';
@@ -13,11 +13,15 @@ interface ICopyWrapper extends PropsWithChildren {
 export const CopyWrapper: FC<ICopyWrapper> = ({ copy, children, placement = 'top' }) => {
   const [isCopy, setCopy] = useState(false);
 
+  useEffect(() => {
+    if (!isCopy) return;
+    const timer = window.setTimeout(() => setCopy(false), 1000);
+    return () => window.clearTimeout(timer);
+  }, [isCopy]);
+
   const onClick = () => {
     if (isCopy) return;
-    copyToClipboard(copy);
-    setCopy(true);
-    setTimeout(() => setCopy(false), 1000);
+    copyToClipboard(copy, () => setCopy(true));
   };
 
   return (

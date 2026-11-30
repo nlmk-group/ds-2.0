@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { EIconsAccordion, EVariantsAccordion } from '@components/Accordion/enums';
-import { IconChevronArrowUpOutlined24, IconCloseOutlined16 } from '@components/Icon/IconsDirectory';
+import { IconChevronArrowDownOutlined24, IconCloseOutlined16 } from '@components/Icon/IconsDirectory';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 
@@ -47,20 +47,16 @@ const AccordionItem: React.FC<IAccordionItemProps> = ({
   };
 
   const getExpandIcon = (icon: `${EIconsAccordion}`, testid: string) => {
-    const iconsStyles = {
-      plus: ['icon_cross', 'icon_plus'],
-      arrow: ['icon_down', 'icon_up']
-    };
-
-    const Icon = icon === EIconsAccordion.plus ? IconCloseOutlined16 : IconChevronArrowUpOutlined24;
+    const isPlus = icon === EIconsAccordion.plus;
+    const Icon = isPlus ? IconCloseOutlined16 : IconChevronArrowDownOutlined24;
 
     return (
       <span
         data-testid={testid}
-        className={clsx(
-          styles['icon_helper'],
-          isExpanded ? styles[iconsStyles[icon][0]] : styles[iconsStyles[icon][1]]
-        )}
+        className={clsx(styles.icon_helper, {
+          [styles.icon_plus]: isPlus && !isExpanded,
+          [styles.icon_arrow_open]: !isPlus && isExpanded
+        })}
       >
         <Icon {...iconProps} />
       </span>

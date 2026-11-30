@@ -1,25 +1,24 @@
-.space {
-  margin: 0 16px;
-}
-
 .divider-content {
   color: var(--steel-90);
 }
 
-.test-classname {
+.example {
+  box-sizing: border-box;
+  width: min(100%, 540px);
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  background: var(--unique-background);
   color: var(--steel-90);
-  & * {
-    border-bottom-width: 1px;
-    border-bottom-color: var(--steel-90);
-  }
 }
 
-.btn-divider-handler {
-  margin: 0 8px;
-}
-
-.show-divider-group {
+.caption,
+.metadata {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
+  align-items: center;
+  gap: 8px;
+}
+
+.test-classname {
+  padding-block: 8px;
 }

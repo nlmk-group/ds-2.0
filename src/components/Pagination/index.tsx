@@ -55,14 +55,7 @@ const Pagination: FC<IPaginationProps> = ({
 
   const handlePageChange = useCallback(
     (newPage: number) => {
-      if (setCurrentPage) {
-        setCurrentPage(prev => {
-          if (typeof prev === 'function') {
-            return newPage;
-          }
-          return newPage;
-        });
-      }
+      setCurrentPage?.(newPage);
       onPageChange?.(newPage);
     },
     [setCurrentPage, onPageChange]
@@ -71,12 +64,7 @@ const Pagination: FC<IPaginationProps> = ({
   const handlePageSizeChange = useCallback(
     (selectedValue: string | number) => {
       const newSize = Number(selectedValue);
-      setElementsPerPage?.(prev => {
-        if (typeof prev === 'function') {
-          return newSize;
-        }
-        return newSize;
-      });
+      setElementsPerPage?.(newSize);
       onPageSizeChange?.(newSize);
       handlePageChange(1);
     },
@@ -146,6 +134,7 @@ const Pagination: FC<IPaginationProps> = ({
               size="xs"
               onClick={handlePrevPage}
               disabled={currentPage <= 1}
+              aria-label="Предыдущая страница"
               data-ui-pagination-button-chevron-left
             />
           </div>
@@ -175,6 +164,7 @@ const Pagination: FC<IPaginationProps> = ({
               size="xs"
               onClick={handleNextPage}
               disabled={currentPage >= maxPageCount}
+              aria-label="Следующая страница"
               data-ui-pagination-button-chevron-right
             />
           </div>

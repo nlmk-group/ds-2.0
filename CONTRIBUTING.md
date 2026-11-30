@@ -47,7 +47,7 @@ npm install
 yarn
 ```
 
-Обратите внимание на версию Node.js: она должна быть выше версии 18 LTS.
+Используйте Node.js 20.19+ в ветке 20.x или 22.12+ и Yarn Classic. Запустите `yarn lint` для проверки ESLint и TypeScript, `yarn test:ci` для модульных тестов и `yarn build` для сборки библиотеки. Для ручного запуска Chromatic задайте переменную `CHROMATIC_PROJECT_TOKEN` в окружении или одноимённый секрет GitHub Actions.
 
 ### 🧩 3. Создание и тестирование компонента
 

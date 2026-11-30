@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
-import { DndProvider, useDrag, useDragLayer, useDrop } from 'react-dnd';
+import { DndProvider, useDrag, useDragDropManager, useDragLayer, useDrop } from 'react-dnd';
 import { getEmptyImage, HTML5Backend } from 'react-dnd-html5-backend';
 import { createPortal } from 'react-dom';
 
@@ -68,37 +68,30 @@ const DraggableRow: FC<IDraggableRowProps> = ({ row, index, containerRef, onHove
     preview(getEmptyImage(), { captureDraggingState: true });
   }, [preview]);
 
+  const manager = useDragDropManager();
   const [, drop] = useDrop({
     accept: DRAG_TYPE,
-    hover: (item: IDragItem, monitor) => {
-      if (!ref.current || !containerRef.current) return;
-      if (item.index === index) {
-        onHover(null);
-        return;
-      }
-      const pointerOffset = monitor.getClientOffset();
-      if (!pointerOffset) return;
-      const hoveredRect = ref.current.getBoundingClientRect();
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const hoveredMiddleY = hoveredRect.top + hoveredRect.height / 2;
-      const position: 'before' | 'after' = pointerOffset.y < hoveredMiddleY ? 'before' : 'after';
-      const lineY =
-        position === 'before' ? hoveredRect.top - containerRect.top : hoveredRect.bottom - containerRect.top;
-      onHover({
-        targetIndex: index,
-        position,
-        lineY: lineY + containerRef.current.scrollTop - containerRef.current.clientTop
-      });
-    },
-    drop: (item: IDragItem) => {
-      onDrop(item.index);
-    }
+    drop: (item: IDragItem) => onDrop(item.index)
   });
+  const handleDragOver = (event: React.DragEvent<HTMLTableRowElement>) => {
+    const monitor = manager.getMonitor();
+    if (monitor.getItemType() !== DRAG_TYPE || !containerRef.current) return;
+    if ((monitor.getItem() as IDragItem).index === index) {
+      onHover(null);
+      return;
+    }
+    const target = event.currentTarget.getBoundingClientRect();
+    const position = event.clientY < target.top + target.height / 2 ? 'before' : 'after';
+    const edge = position === 'before' ? target.top : target.bottom;
+    const container = containerRef.current;
+    const lineY = edge - container.getBoundingClientRect().top + container.scrollTop - container.clientTop;
+    onHover({ targetIndex: index, position, lineY });
+  };
 
   drop(ref);
 
   return (
-    <Row ref={ref} className={clsx(styles.row, isDragging && styles.ghost)}>
+    <Row ref={ref} onDragOver={handleDragOver} className={clsx(styles.row, isDragging && styles.ghost)}>
       <Cell>
         <button
           type="button"
@@ -148,6 +141,8 @@ const DragPreviewLayer: FC<IDragPreviewLayerProps> = ({ rows }) => {
 
   return createPortal(
     <div
+      aria-hidden="true"
+      data-drag-preview
       className={styles.dragPreview}
       style={{ width: item.width, height: item.height, transform: `translate(${left}px, ${top}px)` }}
     >
@@ -262,7 +257,9 @@ const DraggableRowsIndicatorRDndExample: FC = () => {
             ))}
           </Tbody>
         </Table>
-        {indicator && <div className={styles.insertLine} style={{ top: indicator.lineY }} />}
+        {indicator && (
+          <div aria-hidden="true" data-insert-line className={styles.insertLine} style={{ top: indicator.lineY }} />
+        )}
       </Scrollbar>
       <DragPreviewLayer rows={table.getRowModel().rows} />
     </DndProvider>

@@ -44,8 +44,8 @@
     "packpackage": "cd lib && yarn pack",
     "generate:exports": "node script/generateExports.mjs",
     "generateIconsExports": "tsx src/components/Icon/generateIconsExports.ts && prettier --write src/components/Icon",
-    "chromatic": "yarn storybook:build && npx chromatic --project-token=chpt_aea96cf2943eaa5 --exit-zero-on-changes -d storybook-static/",
-    "chromatic:windows": "yarn storybook:build:windows && npx chromatic --project-token=chpt_aea96cf2943eaa5 --exit-zero-on-changes -d storybook-static/"
+    "chromatic": "yarn storybook:build && npx chromatic --exit-zero-on-changes -d storybook-static/",
+    "chromatic:windows": "yarn storybook:build:windows && npx chromatic --exit-zero-on-changes -d storybook-static/"
   },
   "pre-commit": [
     "lint:staged",
@@ -61,6 +61,7 @@
     ]
   },
   "dependencies": {
+    "@tanstack/react-table": "^8.20.6",
     "@floating-ui/react": "^0.27.16",
     "clsx": "^2.1.1",
     "date-fns": "3.3.1",
@@ -105,7 +106,6 @@
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-links": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
-    "@tanstack/react-table": "^8.20.6",
     "@tanstack/react-virtual": "^3.11.2",
     "@testing-library/jest-dom": "6.1.6",
     "@testing-library/react": "^15.0.0",

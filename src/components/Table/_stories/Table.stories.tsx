@@ -186,21 +186,20 @@ export const RowHighlight = () => <RowHighlightExamples />;
 RowHighlight.storyName = 'Варианты подсветки строк';
 RowHighlight.parameters = hiddenControlsParams;
 
-export const DraggableRowsTableIndicatorRDnd = () => <DraggableRowsIndicatorRDndExample />;
-DraggableRowsTableIndicatorRDnd.storyName = 'Таблица с dnd строк (react-dnd)';
-DraggableRowsTableIndicatorRDnd.parameters = hiddenControlsParams;
+type DragExampleArgs = { library: 'dnd-kit' | 'react-dnd' };
+const libraryControl = { library: { name: 'Библиотека', options: ['dnd-kit', 'react-dnd'], control: 'radio' } };
 
-export const DraggableRowsTableIndicatorDndKit = () => <DraggableRowsIndicatorDndKitExample />;
-DraggableRowsTableIndicatorDndKit.storyName = 'Таблица с dnd строк (dnd-kit)';
-DraggableRowsTableIndicatorDndKit.parameters = hiddenControlsParams;
+export const DraggableRowsTableIndicatorRDnd = ({ library }: DragExampleArgs) =>
+  library === 'dnd-kit' ? <DraggableRowsIndicatorDndKitExample /> : <DraggableRowsIndicatorRDndExample />;
+DraggableRowsTableIndicatorRDnd.storyName = 'Перестановка строк';
+DraggableRowsTableIndicatorRDnd.args = { library: 'react-dnd' };
+DraggableRowsTableIndicatorRDnd.argTypes = libraryControl;
 
-export const DraggableColumnsTableIndicatorRDnd = () => <DraggableColumnsIndicatorRDndExample />;
-DraggableColumnsTableIndicatorRDnd.storyName = 'Таблица с dnd столбцов (react-dnd)';
-DraggableColumnsTableIndicatorRDnd.parameters = hiddenControlsParams;
-
-export const DraggableColumnsTableIndicatorDndKit = () => <DraggableColumnsIndicatorDndKitExample />;
-DraggableColumnsTableIndicatorDndKit.storyName = 'Таблица с dnd столбцов (dnd-kit)';
-DraggableColumnsTableIndicatorDndKit.parameters = hiddenControlsParams;
+export const DraggableColumnsTableIndicatorRDnd = ({ library }: DragExampleArgs) =>
+  library === 'dnd-kit' ? <DraggableColumnsIndicatorDndKitExample /> : <DraggableColumnsIndicatorRDndExample />;
+DraggableColumnsTableIndicatorRDnd.storyName = 'Перестановка столбцов';
+DraggableColumnsTableIndicatorRDnd.args = { library: 'react-dnd' };
+DraggableColumnsTableIndicatorRDnd.argTypes = libraryControl;
 
 export const FillCellTable = () => <FillCellTableExample />;
 FillCellTable.storyName = 'Таблица с автозаполнением ячеек';

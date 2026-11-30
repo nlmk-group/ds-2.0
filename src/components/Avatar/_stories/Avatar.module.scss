@@ -1,14 +1,24 @@
 .wrapper {
-  background-color: var(--unique-background);
-  padding: 30px;
-  border-radius: 10px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 64px;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  padding: 24px 16px;
+  background: var(--unique-background);
 }
 
 .row {
   display: flex;
-  flex-flow: column nowrap;
-  gap: 32px;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+
+:global(.docs-story):has(.wrapper) > div {
+  width: 100%;
+  min-width: 0;
 }

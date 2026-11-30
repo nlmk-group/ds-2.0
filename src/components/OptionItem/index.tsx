@@ -1,6 +1,7 @@
-import React, { cloneElement, FC, isValidElement, MouseEvent, ReactElement, useEffect, useRef } from 'react';
+import React, { cloneElement, FC, isValidElement, MouseEvent, useEffect, useRef } from 'react';
 
 import { ListItem } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IOptionItemProps, sizesMappingOptionItem } from './types';
@@ -51,8 +52,10 @@ const OptionItem: FC<IOptionItemProps> = ({
   const isItemSelected = isSelected;
 
   const enhancedChildren =
-    isValidElement(children) && typeof children.type !== 'string'
-      ? cloneElement(children as ReactElement<any>, { isSelected: isItemSelected })
+    isValidElement<{ isSelected?: boolean }>(children) &&
+    typeof children.type !== 'string' &&
+    children.type !== Typography
+      ? cloneElement(children, { isSelected: isItemSelected })
       : children;
 
   return (

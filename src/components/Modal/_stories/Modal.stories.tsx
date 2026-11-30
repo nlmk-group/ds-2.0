@@ -1,20 +1,8 @@
-import React, { ReactNode, useState } from 'react';
+import React, { useId, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-import { IAutocompleteValue } from '@components/Autocomplete/types';
-import DatePicker from '@components/DatePicker';
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Dropdown,
-  DropdownMenuItem,
-  Input,
-  OptionItem,
-  SimpleSelect,
-  Typography
-} from '@components/index';
+import { Button, Input, Typography } from '@components/index';
 import { Meta } from '@storybook/react-vite';
-import { action } from 'storybook/actions';
 
 import styles from './Modal.module.scss';
 
@@ -22,257 +10,158 @@ import Modal from '..';
 import { IModalProps } from '../types';
 import { argsTypes } from './argsTypes';
 
-const withWrapper = (Story: any) => {
-  return (
-    <Box className={styles.wrapper} alignItems="center" justifyContent="center">
-      <Story />
-    </Box>
-  );
-};
-
-const defaultOptions: IAutocompleteValue[] = [
-  { id: 1, value: 'blast_furnace', label: 'Доменная печь' },
-  { id: 2, value: 'converter', label: 'Конвертер' },
-  { id: 3, value: 'rolling_mill', label: 'Прокатный стан' },
-  { id: 4, value: 'sinter_plant', label: 'Агломерационная фабрика' },
-  { id: 5, value: 'coke_plant', label: 'Коксовая батарея' },
-  { id: 6, value: 'steel_ladle', label: 'Сталеразливочный ковш' },
-  { id: 7, value: 'continuous_casting', label: 'Машина непрерывного литья' },
-  { id: 8, value: 'electric_furnace', label: 'Электродуговая печь' },
-  { id: 9, value: 'oxygen_plant', label: 'Кислородная станция' },
-  { id: 10, value: 'heat_treatment', label: 'Термическая обработка' }
-];
-
-const options = [
-  { value: 'steel', label: 'High-Strength Low-Alloy Steel' },
-  { value: 'aluminum', label: 'Aluminum' },
-  { value: 'copper', label: 'Copper', disabled: true },
-  { value: 'nickel', label: 'Nickel' },
-  { value: 'zinc', label: 'Zinc' },
-  { value: 'lead', label: 'Lead' },
-  { value: 'tin', label: 'Tin' }
-];
-
-const positions = [
-  { value: 'Сталь' },
-  { value: 'Железо' },
-  { value: 'Чугун', disabled: true },
-  { value: 'Медь' },
-  { value: 'Цинк' },
-  { value: 'Титан' },
-  { value: 'Хром' }
-];
-
 export default {
   title: 'Components/Modal/Stories',
   component: Modal,
-  decorators: [withWrapper],
-  argTypes: argsTypes
+  argTypes: { ...argsTypes, isOpen: { control: false }, children: { control: false } }
 } as Meta<typeof Modal>;
 
-export const ModalDefault = (argsTypes: IModalProps): ReactNode => {
-  const [isOpen, setIsOpen] = useState(false);
+function StoryModal({ className, ...props }: IModalProps) {
+  return createPortal(
+    <Modal {...props} className={[styles.dialog, className].filter(Boolean).join(' ')} />,
+    document.body
+  );
+}
 
+export const ModalDefault = (args: IModalProps) => {
+  const [open, setOpen] = useState(false);
+  const [saved, setSaved] = useState('Плановая проверка');
+  const [draft, setDraft] = useState(saved);
+  const id = useId();
+  const close = () => {
+    setOpen(false);
+    args.onClose?.();
+  };
   return (
-    <div>
-      <Button onClick={() => setIsOpen(true)}>Открыть модальное окно</Button>
-      <Modal
-        {...argsTypes}
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-          action('modalClosed')();
+    <div className={styles.example}>
+      <Typography>Название заявки: {saved}</Typography>
+      <Button
+        type="button"
+        onClick={() => {
+          setDraft(saved);
+          setOpen(true);
         }}
       >
-        <Typography color="var(--steel-90)">Содержимое модального окна</Typography>
-      </Modal>
+        Изменить название
+      </Button>
+      <StoryModal {...args} isOpen={open} onClose={close} aria-labelledby={id}>
+        <form
+          className={styles.content}
+          onSubmit={event => {
+            event.preventDefault();
+            if (draft.trim()) {
+              setSaved(draft.trim());
+              close();
+            }
+          }}
+        >
+          <h2 id={id}>Редактирование заявки</h2>
+          <Input
+            label="Название заявки"
+            aria-label="Название"
+            value={draft}
+            onChange={event => setDraft(event.target.value)}
+          />
+          <div className={styles.actions}>
+            <Button type="submit" disabled={!draft.trim()}>
+              Сохранить
+            </Button>
+            <Button type="button" variant="secondary" onClick={close}>
+              Отменить
+            </Button>
+          </div>
+        </form>
+      </StoryModal>
     </div>
   );
 };
-ModalDefault.storyName = 'Модальное окно · Modal';
+ModalDefault.storyName = 'Редактирование заявки';
 
-export const ModalScroll = (argsTypes: IModalProps): ReactNode => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div>
-      <Button onClick={() => setIsOpen(true)}>Открыть модальное окно</Button>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse venenatis quam sed sollicitudin aliquam. In
-      gravida aliquam nisl at commodo. In vitae blandit orci. Class aptent taciti sociosqu ad litora torquent per
-      conubia nostra, per inceptos himenaeos. Nullam quis consequat libero. Mauris metus tellus, porta a egestas sit
-      amet, rhoncus at velit. In cursus mi leo, eget tristique metus sagittis ac. Donec ultricies tortor lacus, nec
-      sagittis ligula lobortis et. In finibus efficitur massa eget porta. Sed condimentum nulla at orci fringilla, in
-      auctor tortor dignissim. Nulla facilisi. Vestibulum non blandit sem. Nunc felis orci, vulputate quis quam ac,
-      blandit auctor felis. Nullam eros ligula, tempus in tincidunt sed, pulvinar sit amet justo. Vestibulum ante ipsum
-      primis in faucibus orci luctus et ultrices posuere cubilia curae; Nulla non vestibulum nisl, et vulputate leo.
-      Proin egestas nulla leo, in tincidunt lorem auctor sed. Suspendisse vitae nulla sagittis, cursus mauris eu,
-      eleifend ex. Morbi tincidunt, odio nec tristique aliquam, lacus massa ullamcorper tortor, et venenatis purus orci
-      lacinia arcu. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus
-      non tempor mi. Aliquam cursus metus sit amet ante porta placerat. Pellentesque habitant morbi tristique senectus
-      et netus et malesuada fames ac turpis egestas. Maecenas eget lorem nulla. Phasellus porta nisi vel facilisis
-      pellentesque. Vestibulum quis libero ante. Praesent pretium consectetur viverra. Nam imperdiet ipsum nec felis
-      laoreet malesuada. Vivamus ornare ipsum ac nibh faucibus, sit amet pellentesque erat auctor. Vestibulum ac ligula
-      vel quam consequat iaculis. Fusce malesuada nisl ut cursus varius. Donec non enim a risus dignissim ultricies sit
-      amet ut ligula. Morbi dapibus libero ultricies, efficitur tortor ac, sodales nulla. Sed velit massa, gravida vel
-      lectus sed, blandit rhoncus mauris. Nullam varius erat lectus, et commodo nisi condimentum ut. Curabitur in
-      accumsan enim, ac viverra ante. Etiam pulvinar, felis non placerat varius, felis nulla malesuada est, in
-      condimentum eros eros eu lectus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-      curae; Proin congue diam eget odio viverra, et molestie massa efficitur. Donec fringilla tortor orci, eget dictum
-      sapien interdum blandit. Vestibulum sit amet erat nec magna placerat facilisis. Nullam elementum vehicula neque,
-      fringilla posuere erat tincidunt non. Fusce vel viverra sem. Duis hendrerit ut neque ut commodo. Nullam ut sem vel
-      magna consectetur porta. Nunc eget velit lacus. Aliquam id lectus ac nunc pharetra rutrum eget placerat diam.
-      Nulla nec urna massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse venenatis quam sed
-      sollicitudin aliquam. In gravida aliquam nisl at commodo. In vitae blandit orci. Class aptent taciti sociosqu ad
-      litora torquent per conubia nostra, per inceptos himenaeos. Nullam quis consequat libero. Mauris metus tellus,
-      porta a egestas sit amet, rhoncus at velit. In cursus mi leo, eget tristique metus sagittis ac. Donec ultricies
-      tortor lacus, nec sagittis ligula lobortis et. In finibus efficitur massa eget porta. Sed condimentum nulla at
-      orci fringilla, in auctor tortor dignissim. Nulla facilisi. Vestibulum non blandit sem. Nunc felis orci, vulputate
-      quis quam ac, blandit auctor felis. Nullam eros ligula, tempus in tincidunt sed, pulvinar sit amet justo.
-      Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nulla non vestibulum nisl,
-      et vulputate leo. Proin egestas nulla leo, in tincidunt lorem auctor sed. Suspendisse vitae nulla sagittis, cursus
-      mauris eu, eleifend ex. Morbi tincidunt, odio nec tristique aliquam, lacus massa ullamcorper tortor, et venenatis
-      purus orci lacinia arcu. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
-      Phasellus non tempor mi. Aliquam cursus metus sit amet ante porta placerat. Pellentesque habitant morbi tristique
-      senectus et netus et malesuada fames ac turpis egestas. Maecenas eget lorem nulla. Phasellus porta nisi vel
-      facilisis pellentesque. Vestibulum quis libero ante. Praesent pretium consectetur viverra. Nam imperdiet ipsum nec
-      felis laoreet malesuada. Vivamus ornare ipsum ac nibh faucibus, sit amet pellentesque erat auctor. Vestibulum ac
-      ligula vel quam consequat iaculis. Fusce malesuada nisl ut cursus varius. Donec non enim a risus dignissim
-      ultricies sit amet ut ligula. Morbi dapibus libero ultricies, efficitur tortor ac, sodales nulla. Sed velit massa,
-      gravida vel lectus sed, blandit rhoncus mauris. Nullam varius erat lectus, et commodo nisi condimentum ut.
-      Curabitur in accumsan enim, ac viverra ante. Etiam pulvinar, felis non placerat varius, felis nulla malesuada est,
-      in condimentum eros eros eu lectus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere
-      cubilia curae; Proin congue diam eget odio viverra, et molestie massa efficitur. Donec fringilla tortor orci, eget
-      dictum sapien interdum blandit. Vestibulum sit amet erat nec magna placerat facilisis. Nullam elementum vehicula
-      neque, fringilla posuere erat tincidunt non. Fusce vel viverra sem. Duis hendrerit ut neque ut commodo. Nullam ut
-      sem vel magna consectetur porta. Nunc eget velit lacus. Aliquam id lectus ac nunc pharetra rutrum eget placerat
-      diam. Nulla nec urna massa. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse venenatis quam
-      sed sollicitudin aliquam. In gravida aliquam nisl at commodo. In vitae blandit orci. Class aptent taciti sociosqu
-      ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quis consequat libero. Mauris metus tellus,
-      porta a egestas sit amet, rhoncus at velit. In cursus mi leo, eget tristique metus sagittis ac. Donec ultricies
-      tortor lacus, nec sagittis ligula lobortis et. In finibus efficitur massa eget porta. Sed condimentum nulla at
-      orci fringilla, in auctor tortor dignissim. Nulla facilisi. Vestibulum non blandit sem. Nunc felis orci, vulputate
-      quis quam ac, blandit auctor felis. Nullam eros ligula, tempus in tincidunt sed, pulvinar sit amet justo.
-      Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nulla non vestibulum nisl,
-      et vulputate leo. Proin egestas nulla leo, in tincidunt lorem auctor sed. Suspendisse vitae nulla sagittis, cursus
-      mauris eu, eleifend ex. Morbi tincidunt, odio nec tristique aliquam, lacus massa ullamcorper tortor, et venenatis
-      purus orci lacinia arcu. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
-      Phasellus non tempor mi. Aliquam cursus metus sit amet ante porta placerat. Pellentesque habitant morbi tristique
-      senectus et netus et malesuada fames ac turpis egestas. Maecenas eget lorem nulla. Phasellus porta nisi vel
-      facilisis pellentesque. Vestibulum quis libero ante. Praesent pretium consectetur viverra. Nam imperdiet ipsum nec
-      felis laoreet malesuada. Vivamus ornare ipsum ac nibh faucibus, sit amet pellentesque erat auctor. Vestibulum ac
-      ligula vel quam consequat iaculis. Fusce malesuada nisl ut cursus varius. Donec non enim a risus dignissim
-      ultricies sit amet ut ligula. Morbi dapibus libero ultricies, efficitur tortor ac, sodales nulla. Sed velit massa,
-      gravida vel lectus sed, blandit rhoncus mauris. Nullam varius erat lectus, et commodo nisi condimentum ut.
-      Curabitur in accumsan enim, ac viverra ante. Etiam pulvinar, felis non placerat varius, felis nulla malesuada est,
-      in condimentum eros eros eu lectus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere
-      cubilia curae; Proin congue diam eget odio viverra, et molestie massa efficitur. Donec fringilla tortor orci, eget
-      dictum sapien interdum blandit. Vestibulum sit amet erat nec magna placerat facilisis. Nullam elementum vehicula
-      neque, fringilla posuere erat tincidunt non. Fusce vel viverra sem. Duis hendrerit ut neque ut commodo. Nullam ut
-      sem vel magna consectetur porta. Nunc eget velit lacus. Aliquam id lectus ac nunc pharetra rutrum eget placerat
-      diam. Nulla nec urna massa.
-      <Modal
-        {...argsTypes}
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-          action('modalClosed')();
-        }}
-      >
-        <Typography color="var(--steel-90)">Содержимое модального окна</Typography>
-      </Modal>
-    </div>
-  );
+const steps = [
+  'Проверить номер партии',
+  'Сверить маркировку',
+  'Осмотреть поверхность',
+  'Проверить комплектность',
+  'Записать результаты',
+  'Передать образец в лабораторию'
+];
+type DetailsProps = {
+  args: IModalProps;
+  title: string;
+  trigger: string;
+  description: string;
+  children: React.ReactNode;
 };
-ModalScroll.storyName = 'Открытие модального окна убирает скролл на странице';
+function Details({ args, title, trigger, description, children }: DetailsProps) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const close = () => {
+    setOpen(false);
+    args.onClose?.();
+  };
+  return (
+    <>
+      <Button type="button" onClick={() => setOpen(true)}>
+        {trigger}
+      </Button>
+      <StoryModal {...args} isOpen={open} onClose={close} aria-labelledby={id}>
+        <div className={styles.content}>
+          <h2 id={id}>{title}</h2>
+          <p>{description}</p>
+          {children}
+          <div className={styles.actions}>
+            <Button type="button" onClick={close}>
+              Готово
+            </Button>
+          </div>
+        </div>
+      </StoryModal>
+    </>
+  );
+}
+
+export const ModalScroll = (args: IModalProps) => (
+  <Details
+    args={args}
+    trigger="Открыть инструкцию"
+    title="Приёмка партии"
+    description="До передачи партии на склад выполните шесть проверок."
+  >
+    <ol className={styles.steps}>
+      {steps.map(step => (
+        <li key={step}>{step}</li>
+      ))}
+    </ol>
+  </Details>
+);
+ModalScroll.storyName = 'Инструкция с блокировкой прокрутки страницы';
 ModalScroll.args = { disablePageScroll: true };
 
-export const DraggableModal = (argsTypes: IModalProps): ReactNode => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div>
-      <Button onClick={() => setIsOpen(true)}>Открыть перетаскиваемое модальное окно</Button>
-      <Modal
-        {...argsTypes}
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-          action('modalClosed')();
-        }}
-      >
-        <Typography color="primary">Это перетаскиваемое модальное окно.</Typography>
-      </Modal>
-    </div>
-  );
-};
-DraggableModal.storyName = 'Перетаскиваемое модальное окно';
+export const DraggableModal = (args: IModalProps) => (
+  <Details
+    args={args}
+    trigger="Открыть данные смены"
+    title="Данные смены"
+    description="Перетащите окно за маркер сверху, чтобы видеть данные под ним."
+  >
+    <Typography>Цех №2 · Смена А · 08:00–16:00</Typography>
+  </Details>
+);
+DraggableModal.storyName = 'Перемещение окна';
 DraggableModal.args = { isDraggable: true };
 
-export const ResizableModal = (argsTypes: IModalProps): ReactNode => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [value, onChange] = useState(new Date());
-  const [selected, setSelected] = useState('');
-  const [items, setItems] = useState<IAutocompleteValue[]>(defaultOptions);
-  const [selectedAutocomplete, setSelectedAutocomplete] = useState<IAutocompleteValue | undefined>(undefined);
-
-  return (
-    <div>
-      <Button onClick={() => setIsOpen(true)}>Открыть модальное окно изменяемого размера</Button>
-      <Modal
-        {...argsTypes}
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-          action('modalClosed')();
-        }}
-      >
-        <Box flexDirection="column" gap="8px">
-          <Typography color="primary" style={{ marginBottom: '10px' }}>
-            Это модальное окно изменяемого размера.
-          </Typography>
-          <DatePicker withPortal value={value} onChange={onChange} />
-          <SimpleSelect
-            value={selected}
-            onChange={newValue => {
-              setSelected(newValue as string);
-            }}
-            withPortal
-          >
-            {options.map(({ value, label, disabled }) => (
-              <OptionItem key={value} value={value} label={label} disabled={disabled}>
-                <Typography variant="Body1-Medium">{label}</Typography>
-              </OptionItem>
-            ))}
-          </SimpleSelect>
-          <Autocomplete
-            withPortal
-            items={items}
-            nameGetter={item => item.label || ''}
-            onCreateItem={undefined}
-            selected={selectedAutocomplete}
-            onChange={setSelectedAutocomplete}
-          />
-          <Input />
-        </Box>
-        <div style={{ position: 'relative', marginTop: '10px' }}>
-          <Dropdown buttonChildren="Dropdown Button" size="m" menuStyle={{ width: '200px' }} withPortal>
-            {positions.map(({ value, disabled }) => (
-              <DropdownMenuItem
-                key={value}
-                value={value}
-                disabled={disabled}
-                onClick={() => {
-                  console.log(value);
-                }}
-              >
-                <Typography variant="Body1-Medium">{value}</Typography>
-              </DropdownMenuItem>
-            ))}
-          </Dropdown>
-        </div>
-      </Modal>
-    </div>
-  );
-};
-ResizableModal.storyName = 'Модальное окно изменяемого размера';
+export const ResizableModal = (args: IModalProps) => (
+  <Details
+    args={args}
+    trigger="Открыть заключение"
+    title="Заключение лаборатории"
+    description="Потяните за нижний правый угол, чтобы изменить размер окна."
+  >
+    <Typography>
+      Партия №248 прошла проверку состава. Показатели образца соответствуют спецификации. Разрешена передача в прокатный
+      цех.
+    </Typography>
+  </Details>
+);
+ResizableModal.storyName = 'Изменение размера окна';
 ResizableModal.args = { isResizable: true };

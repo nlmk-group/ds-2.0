@@ -624,9 +624,10 @@ test('Код из справочника назначается партии п�
   const y = start.y + start.height / 2;
   await page.mouse.down();
   await page.mouse.move(x + 10, y, { steps: 4 });
-  await product.scrollIntoViewIfNeeded();
-  const target = (await product.boundingBox())!;
-  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 8 });
+  await product.hover();
+  // Chromium emits dragover after dragenter. Keep the pointer inside this row for both events.
+  await product.hover({ position: { x: 2, y: 2 } });
+  await expect(codeCell).toHaveClass(/selected/);
   await page.mouse.up();
   await expect(codeCell).toHaveText('DEF-014');
   await source.getByRole('button', { name: 'DEF-027' }).click();
@@ -638,4 +639,37 @@ test('Код из справочника назначается партии п�
   await first.getByRole('button', { name: 'Назначить DEF-088 партии ПБ-240201' }).press('Enter');
   await expect(codeCell).toHaveText('DEF-088');
   await expect(page.getByRole('status').filter({ hasText: 'Партии ПБ-240201 назначен код DEF-088' })).toBeVisible();
+});
+
+test('Окна Modal целиком видны поверх прокрученной страницы Docs', async ({ page }, info) => {
+  await page.goto('/iframe.html?id=components-modal-stories--docs&viewMode=docs');
+  for (const [id, triggerName] of [
+    ['modal-default', 'Изменить название'],
+    ['modal-scroll', 'Открыть инструкцию'],
+    ['draggable-modal', 'Открыть данные смены'],
+    ['resizable-modal', 'Открыть заключение']
+  ]) {
+    const story = page.locator(`#story--components-modal-stories--${id}-inner`);
+    await story.scrollIntoViewIfNeeded();
+    const trigger = story.getByRole('button', { name: triggerName });
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeInViewport({ ratio: 1 });
+    await expect(dialog.getByRole('heading')).toBeInViewport({ ratio: 1 });
+    for (const button of await dialog.getByRole('button').all()) await expect(button).toBeInViewport({ ratio: 1 });
+    const rect = (await dialog.boundingBox())!;
+    expect(rect.width).toBeGreaterThan(300);
+    expect(await dialog.evaluate(el => el.closest('.docs-story') === null)).toBe(true);
+    if (id === 'modal-scroll') await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    if (id === 'modal-default') {
+      await dialog.getByRole('textbox').fill('Проверить прокат');
+      await page.screenshot({ path: info.outputPath('edit.png') });
+      await dialog.getByRole('button', { name: 'Сохранить' }).click();
+      await expect(story).toContainText('Проверить прокат');
+    } else {
+      await page.keyboard.press('Escape');
+    }
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
 });

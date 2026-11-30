@@ -8,7 +8,7 @@ import { ERadioColors } from '../enums';
 import { IRadioProps } from '../types';
 import { argsTypes } from './argsTypes';
 
-const withPadding = (Story: () => any) => <div className={styles.wrapper}>{<Story />}</div>;
+const withPadding = (Story: () => JSX.Element) => <div className={styles.wrapper}>{<Story />}</div>;
 
 export default {
   title: 'Components/Radio/Stories',
@@ -27,22 +27,28 @@ export const RadioDefault = ({ checked: initialChecked, ...args }: IRadioProps):
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setChecked(event.target.value);
+    args.onChange?.(event);
   };
 
+  const selectedLabel = checked === 'option 2' ? 'Москва' : args.label;
+
   return (
-    <Box flexDirection="column" gap="8px">
-      <Radio name={name} {...args} checked={checked === args.value} onChange={handleChange} />
-      <Radio
-        name={args.name ?? name}
-        checked={checked === 'option 2'}
-        onChange={handleChange}
-        value="option 2"
-        label="Москва"
-      />
-      <Typography variant="Body1-Bold" color="var(--steel-90)">
-        Выбранная опция: {checked}
-      </Typography>
-    </Box>
+    <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+      <legend>Площадка отгрузки</legend>
+      <Box flexDirection="column" gap="8px">
+        <Radio name={name} {...args} checked={checked === args.value} onChange={handleChange} />
+        <Radio
+          name={args.name ?? name}
+          checked={checked === 'option 2'}
+          onChange={handleChange}
+          value="option 2"
+          label="Москва"
+        />
+        <Typography variant="Body1-Bold" color="var(--steel-90)">
+          Площадка: {checked ? selectedLabel : 'не выбрана'}
+        </Typography>
+      </Box>
+    </fieldset>
   );
 };
 
@@ -54,65 +60,34 @@ RadioDefault.args = {
 };
 
 export const RadioColors = (): JSX.Element => {
-  const prefix = React.useId();
-  const [selectedValues, setSelectedValues] = useState<Record<string, string>>(() =>
-    Object.values(ERadioColors).reduce(
-      (acc, color) => ({
-        ...acc,
-        [color]: `${color}-1`
-      }),
-      {}
-    )
-  );
-
-  const handleChange = (color: string) => (event: ChangeEvent<HTMLInputElement>) => {
-    setSelectedValues(prev => ({
-      ...prev,
-      [color]: event.target.value
-    }));
-  };
+  const name = React.useId();
+  const [selected, setSelected] = useState(ERadioColors.brand);
+  const options = [
+    { value: ERadioColors.brand, label: 'Ожидает проверки' },
+    { value: ERadioColors.success, label: 'Соответствует требованиям' },
+    { value: ERadioColors.warning, label: 'Нужна повторная проба' },
+    { value: ERadioColors.error, label: 'Обнаружен дефект' }
+  ];
 
   return (
-    <Box flexDirection="column" gap="24px">
-      {Object.values(ERadioColors).map(color => (
-        <Box key={color} flexDirection="column" gap="8px">
-          <Typography variant="Body1-Bold" color="var(--steel-90)">
-            {color}
-          </Typography>
-          <Box flexDirection="column" gap="8px">
-            <Radio
-              name={prefix + color}
-              color={color}
-              value={`${color}-1`}
-              label="Анализ содержания углерода"
-              checked={selectedValues[color] === `${color}-1`}
-              onChange={handleChange(color)}
-            />
-            <Radio
-              name={prefix + color}
-              color={color}
-              value={`${color}-2`}
-              label="Коррозионные испытания"
-              checked={selectedValues[color] === `${color}-2`}
-              onChange={handleChange(color)}
-            />
-            <Radio
-              name={prefix + color}
-              color={color}
-              value={`${color}-3`}
-              label="Тест на твердость (disabled)"
-              checked={selectedValues[color] === `${color}-3`}
-              onChange={handleChange(color)}
-              disabled
-            />
-          </Box>
-        </Box>
-      ))}
-    </Box>
+    <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+      <legend>Результат контроля партии</legend>
+      <Box flexDirection="column" gap={12}>
+        {options.map(({ value, label }) => (
+          <Radio
+            key={value}
+            name={name}
+            color={value}
+            value={value}
+            label={label}
+            checked={selected === value}
+            onChange={() => setSelected(value)}
+          />
+        ))}
+      </Box>
+    </fieldset>
   );
 };
 
-RadioColors.storyName = 'Варианты цветов Radio';
-RadioColors.parameters = {
-  controls: { disable: true }
-};
+RadioColors.storyName = 'Статус проверки';
+RadioColors.parameters = { controls: { disable: true } };

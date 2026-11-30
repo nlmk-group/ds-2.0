@@ -39,15 +39,11 @@ const App = () => {
     { stepName: 'Отгрузка', index: 4, state: EStepState.disabled }
   ];
 
-  const steps = baseSteps.map(step => ({
-    ...step,
-    state:
-      step.state === EStepState.disabled
-        ? EStepState.disabled
-        : step.index <= currentStep
-        ? EStepState.filled
-        : EStepState.notFilled
-  }));
+  const steps = baseSteps.map(step => {
+    if (step.state === EStepState.disabled) return step;
+    const state = step.index <= currentStep ? EStepState.filled : EStepState.notFilled;
+    return { ...step, state };
+  });
 
   return (
     <div style={{ width: '100%' }}>

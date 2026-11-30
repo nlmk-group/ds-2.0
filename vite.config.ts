@@ -154,7 +154,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@components': resolve(__dirname, 'src/components'),
-      '@root': resolve(__dirname, 'src')
+      '@root': resolve(__dirname)
     }
   },
 

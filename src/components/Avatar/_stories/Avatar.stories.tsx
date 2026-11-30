@@ -10,7 +10,7 @@ import styles from './Avatar.module.scss';
 import { EAvatarSize } from '../enums';
 import { argsTypes } from './argsTypes';
 
-const withPadding = (Story: () => any) => <div style={{ minHeight: 80 }}>{<Story />}</div>;
+const withPadding = (Story: React.ComponentType) => <div style={{ minHeight: 80 }}>{<Story />}</div>;
 
 const AvatarImageMock = getStorybookImageSrc('/img/avatar_mock.png');
 
@@ -21,46 +21,17 @@ export default {
   argTypes: argsTypes
 };
 
-const SetOfAvatars = (argsTypes: IAvatarProps) => {
+const SetOfAvatars = ({ compact = false, ...props }: IAvatarProps & { compact?: boolean }) => {
+  const sizes = Object.values(EAvatarSize).filter(size => !compact || size !== EAvatarSize.xxxl);
   return (
     <>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} imageSrc={AvatarImageMock} />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} userName="Антон" userSurname="Валуев" />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} />;
-        })}
-      </div>
-    </>
-  );
-};
-const SetOfAvatarsSmall = (argsTypes: IAvatarProps) => {
-  const avatarSizes = Object.values(EAvatarSize).filter(size => size !== EAvatarSize.xxxl);
-  return (
-    <>
-      <div className={styles.row}>
-        {avatarSizes.map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} imageSrc={AvatarImageMock} />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {avatarSizes.map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} userName="Антон" userSurname="Валуев" />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {avatarSizes.map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} />;
-        })}
-      </div>
+      {[{ imageSrc: AvatarImageMock }, { userName: 'Антон', userSurname: 'Валуев' }, {}].map((variant, index) => (
+        <div key={index} className={styles.row}>
+          {sizes.map(size => (
+            <Avatar key={size} {...props} {...variant} size={size} />
+          ))}
+        </div>
+      ))}
     </>
   );
 };
@@ -110,7 +81,7 @@ AvatarOffline.args = {
 export const AvatarWithNumber = (argsTypes: IAvatarProps): JSX.Element => {
   return (
     <div className={styles.wrapper}>
-      <SetOfAvatarsSmall {...argsTypes} />
+      <SetOfAvatars compact {...argsTypes} />
     </div>
   );
 };
@@ -122,21 +93,7 @@ AvatarWithNumber.args = {
 export const AvatarWithDefaultBadge = (argsTypes: IAvatarProps): JSX.Element => {
   return (
     <div className={styles.wrapper}>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} imageSrc={AvatarImageMock} />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} userName="Антон" userSurname="Валуев" />;
-        })}
-      </div>
-      <div className={styles.row}>
-        {Object.values(EAvatarSize).map((size, i) => {
-          return <Avatar key={i} {...argsTypes} size={size} />;
-        })}
-      </div>
+      <SetOfAvatars {...argsTypes} />
     </div>
   );
 };

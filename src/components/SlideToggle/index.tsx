@@ -8,7 +8,7 @@ import { TSlideToggleProps } from './types';
 
 import styles from './SlideToggle.module.scss';
 
-import { IconStackCollapsed16, IconStackCollapsed24, Typography } from '..';
+import { IconChevronArrowDownOutlined16, IconChevronArrowDownOutlined24, Typography } from '..';
 
 /**
  * Компонент SlideToggle используется для отображения развертывающегося контента с заголовком и дополнительными элементами.
@@ -50,20 +50,23 @@ const SlideToggle: FC<TSlideToggleProps> = ({
 
   const renderIcon = () => {
     return size === ESizeMapping.default ? (
-      <IconStackCollapsed24 htmlColor="var(--steel-90)" />
+      <IconChevronArrowDownOutlined24 htmlColor="var(--steel-90)" />
     ) : (
-      <IconStackCollapsed16 htmlColor="var(--steel-90)" />
+      <IconChevronArrowDownOutlined16 htmlColor="var(--steel-90)" />
     );
   };
 
-  const renderTitle = () => {
-    const titleId = useMemo(() => `titleId-${titleWrapperId || generateUUID()}`, [titleWrapperId]);
-    const actionId = useMemo(() => `titleId-${afterWrapperId || generateUUID()}`, [afterWrapperId]);
+  const titleId = useMemo(() => `titleId-${titleWrapperId || generateUUID()}`, [titleWrapperId]);
+  const actionId = useMemo(() => `titleId-${afterWrapperId || generateUUID()}`, [afterWrapperId]);
 
+  const labelId = titleId + '-label';
+
+  const renderTitle = () => {
     return (
       <div className={styles['title-container']} id={titleId} data-ui-slide-toggle-title>
         {typeof title === 'string' ? (
           <Typography
+            id={labelId}
             className={styles['label-wrapper']}
             variant={size === ESizeMapping.default ? 'Heading3' : 'Body1-Bold'}
             color="var(--steel-90)"
@@ -71,7 +74,9 @@ const SlideToggle: FC<TSlideToggleProps> = ({
             {title}
           </Typography>
         ) : (
-          <div className={styles['label-wrapper']}>{title}</div>
+          <div id={labelId} className={styles['label-wrapper']}>
+            {title}
+          </div>
         )}
         {after && (
           <div className={styles['action-block']} id={actionId} data-ui-slide-toggle-action-block>
@@ -88,7 +93,11 @@ const SlideToggle: FC<TSlideToggleProps> = ({
   return (
     <div className={clsx(styles['slide-toggle-wrapper'], className)} data-testid="slide-toggle-wrapper">
       <div className={clsx(styles['title-wrapper'], styles[`title-wrapper-${size}`])} onClick={handleToggle}>
-        <div
+        <button
+          type="button"
+          aria-labelledby={labelId}
+          aria-controls={(isShow ?? open) ? contentId : undefined}
+          aria-expanded={isShow ?? open}
           className={clsx(
             styles['icon-wrapper'],
             styles[`icon-wrapper-${size}`],
@@ -98,7 +107,7 @@ const SlideToggle: FC<TSlideToggleProps> = ({
           data-ui-slide-toggle-show-icon
         >
           {renderIcon()}
-        </div>
+        </button>
         {renderTitle()}
       </div>
       {(isShow ?? open) && (

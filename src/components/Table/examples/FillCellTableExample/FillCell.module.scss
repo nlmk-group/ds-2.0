@@ -1,5 +1,89 @@
-.tableContainer {
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  color: var(--steel-90);
+}
+
+.heading,
+.footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
+.heading h3,
+.keys p {
+  margin: 0;
+}
+
+.tableContainer .plan {
+  width: 100%;
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.teamHeading {
+  width: 24%;
+}
+.tableContainer .dayHeading {
+  padding-inline: 16px;
+}
+
+.team {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-right: 1px solid var(--unique-divider);
+  border-bottom: 1px solid var(--unique-divider);
+}
+
+.plan tr:last-child .team {
+  border-bottom: 0;
+}
+.plan th:last-child,
+.plan td:last-child {
+  border-right-width: 0;
+}
+
+.hint,
+.keys {
+  color: var(--steel-80);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.hint {
+  display: grid;
+}
+
+.hint > * {
+  grid-area: 1 / 1;
+}
+.reservedHint {
+  visibility: hidden;
+}
+
+.keys summary {
   width: fit-content;
+  cursor: pointer;
+  color: var(--steel-90);
+}
+
+.keys[open] {
+  flex-basis: 100%;
+}
+.keys p {
+  margin-top: 6px;
+}
+
+.tableContainer {
+  width: 100%;
+  border-radius: 6px;
+  scrollbar-gutter: auto;
   max-width: 100%;
   box-sizing: border-box;
   overflow: auto;
@@ -9,6 +93,9 @@
 .cell {
   position: relative;
   user-select: none;
+  padding: 12px 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 
   &::before {
     content: "";
@@ -16,12 +103,13 @@
     inset: 0;
     pointer-events: none;
     border: 0 solid var(--brand-sapphire-50);
-    opacity: 0.5;
+    opacity: 1;
     z-index: 2;
   }
 }
 
 .selected {
+  background: color-mix(in srgb, var(--brand-sapphire-50) 12%, transparent);
   outline: 2px solid var(--brand-sapphire-50);
   outline-offset: -2px;
   z-index: 1;
@@ -48,13 +136,22 @@
 }
 
 .fillHandle {
+  touch-action: none;
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border-radius: 2px;
   background: var(--brand-sapphire-50);
   border: 1px solid var(--steel-10);
   cursor: crosshair;
   z-index: 3;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
 }
 
 .fillHandleTopLeft {

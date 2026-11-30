@@ -1,32 +1,17 @@
 import React from 'react';
 
-import { EBadgeColors } from '@components/Badge/enums';
-import {
-  Badge,
-  Box,
-  Button,
-  Drawer,
-  Header,
-  NotificationCard,
-  NotificationGroup,
-  Switch,
-  Tabs,
-  Typography
-} from '@components/index';
+import { Box, NotificationCard, NotificationGroup } from '@components/index';
 
 import styles from '@components/_storybook/styles.module.scss';
 
 import { INotificationGroupProps } from '../types';
 import { argsTypes } from './argsTypes';
+import NotificationInbox from './NotificationInbox';
+import inboxSource from './NotificationInbox.tsx?raw';
 
 const WrapperDecorator = (Story: any) => {
   return (
-    <Box
-      alignItems="flex-start"
-      justifyContent="center"
-      st={{ minHeight: '400px', marginTop: '40px', borderRadius: '10px', padding: '24px' }}
-      className={styles.wrapper}
-    >
+    <Box alignItems="flex-start" justifyContent="center" st={{ padding: '16px' }} className={styles.wrapper}>
       <Story />
     </Box>
   );
@@ -116,140 +101,8 @@ export const NotificationGroupTwo = () => {
 NotificationGroupTwo.storyName = 'NotificationGroup из 2 карточек';
 NotificationGroupTwo.parameters = { controls: { disable: true } };
 
-const vacationBody =
-  'Сервис «График отпусков». Добрый день, Иван Петрович. Мария Смирнова делегировала вам согласование графика отпусков на 2026 год по сотрудникам отдела маркетинга. Подробная информация доступна по ссылке. Обратите, пожалуйста, внимание на сроки согласования — до 30 апреля.';
-
-const mockNotificationGroups = [
-  {
-    id: '1',
-    category: 'График отпусков',
-    title: 'Планирование графика отпусков на следующий год',
-    unread: true,
-    cards: [
-      {
-        title: 'Планирование графика отпусков на следующий календарный год',
-        body: vacationBody,
-        timestamp: 'сегодня, 14:13',
-        unread: true
-      },
-      {
-        title: 'Напоминание о согласовании графика',
-        body: 'Напоминаем, что до окончания срока согласования графика отпусков на 2026 год осталось 5 рабочих дней. Пожалуйста, не забудьте подтвердить даты.',
-        timestamp: 'вчера, 10:00',
-        unread: true
-      },
-      {
-        title: 'Обновление регламента согласования',
-        body: 'Обновлён регламент согласования графика отпусков: теперь подтверждение возможно в том числе из мобильного приложения.',
-        timestamp: '14 апреля, 18:30'
-      }
-    ]
-  },
-  {
-    id: '2',
-    category: 'График отпусков',
-    title: 'Планирование графика отпусков на следующий год сотрудника',
-    unread: true,
-    cards: [
-      {
-        title: 'Планирование графика отпусков на следующий календарный год',
-        body: vacationBody,
-        timestamp: 'сегодня, 14:13',
-        unread: true
-      },
-      {
-        title: 'Запрос на перенос дат отпуска',
-        body: 'Сотрудник Соколов А.В. запросил перенос отпуска с июля на сентябрь. Пожалуйста, согласуйте или отклоните запрос в сервисе.',
-        timestamp: 'сегодня, 11:42',
-        unread: true
-      }
-    ]
-  }
-];
-
-const tabItems = [
-  { label: 'Требуется сделать', count: 2, badgeColor: EBadgeColors.error },
-  { label: 'Важно ознакомиться', count: 7, badgeColor: EBadgeColors.error },
-  { label: 'Для информации', count: 115, badgeColor: EBadgeColors.brand }
-];
-
-export const NotificationGroupInDrawer = () => {
-  const [isOpen, setIsOpen] = React.useState(true);
-  const [activeTab, setActiveTab] = React.useState(0);
-  const [unreadOnly, setUnreadOnly] = React.useState(true);
-
-  return (
-    <Box st={{ position: 'relative', width: '100%' }}>
-      <Header
-        title="Портал сотрудника"
-        showNotification
-        notificationAmount={115}
-        onNotificationClick={() => setIsOpen(prev => !prev)}
-      />
-      <Drawer isOpen={isOpen} onClose={() => setIsOpen(false)} position="right" width="820px">
-        <Box flexDirection="column" gap={32} st={{ padding: '32px 32px 48px' }} color="var(--steel-90)">
-          <Typography variant="Heading2">Уведомления</Typography>
-
-          <Box flexDirection="column" gap={16}>
-            <Tabs>
-              {tabItems.map((item, index) => (
-                <Tabs.Tab
-                  key={item.label}
-                  label={item.label}
-                  hasBadge
-                  badgeChildren={item.count > 99 ? '99+' : item.count}
-                  badgeColor={item.badgeColor}
-                  active={activeTab === index}
-                  onClick={() => setActiveTab(index)}
-                />
-              ))}
-            </Tabs>
-
-            <Box alignItems="center" justifyContent="flex-end" gap={8}>
-              <Switch checked={unreadOnly} onChange={() => setUnreadOnly(prev => !prev)} />
-              <Typography variant="Body1-Medium">Только непрочитанные</Typography>
-            </Box>
-          </Box>
-
-          <Box flexDirection="column" gap={32}>
-            {mockNotificationGroups.map(group => (
-              <Box key={group.id} flexDirection="column" gap={16}>
-                <Box flexDirection="column" gap={8} py={12}>
-                  <Box>
-                    <Badge color={EBadgeColors.brand} variant="solid" size="l">
-                      {group.category}
-                    </Badge>
-                  </Box>
-                  <Box alignItems="center" justifyContent="space-between">
-                    <Box alignItems="center">
-                      <Typography variant="Subheading3-Medium" color="var(--brand-sapphire-50)">
-                        {group.title}
-                      </Typography>
-                    </Box>
-                    <Button type="button" size="xs" variant="primary" color="ghost">
-                      Отметить все как прочитанные
-                    </Button>
-                  </Box>
-                </Box>
-                <NotificationGroup>
-                  {group.cards.map((card, idx) => (
-                    <NotificationCard
-                      key={idx}
-                      title={card.title}
-                      body={card.body}
-                      timestamp={card.timestamp}
-                      unread={card.unread}
-                    />
-                  ))}
-                </NotificationGroup>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Drawer>
-    </Box>
-  );
+export const NotificationGroupInDrawer = () => <NotificationInbox />;
+NotificationGroupInDrawer.storyName = 'Центр уведомлений в Drawer';
+NotificationGroupInDrawer.parameters = {
+  docs: { source: { code: inboxSource.replace("'@components/index'", "'@nlmk/ds-2.0'") } }
 };
-
-NotificationGroupInDrawer.storyName = 'NotificationGroup в Drawer';
-NotificationGroupInDrawer.parameters = { controls: { disable: true } };

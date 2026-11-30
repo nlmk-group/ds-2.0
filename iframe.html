@@ -45,7 +45,7 @@
       window.LOGLEVEL = 'info';
       window.FRAMEWORK_OPTIONS = {};
       window.CHANNEL_OPTIONS = {};
-      window.FEATURES = {"argTypeTargetsV7":true,"legacyDecoratorFileOrder":false,"disallowImplicitActionsInRenderV8":true,"viewport":true,"highlight":true,"controls":true,"interactions":true,"actions":true,"backgrounds":true,"outline":true,"measure":true,"interactionsDebugger":true};
+      window.FEATURES = {"actions":true,"argTypeTargetsV7":true,"babelRemoveBugfixes":false,"backgrounds":true,"changeDetection":true,"componentsManifest":false,"controls":true,"disallowImplicitActionsInRenderV8":true,"highlight":true,"interactions":true,"legacyDecoratorFileOrder":false,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true,"interactionsDebugger":true};
       window.STORIES = [{"titlePrefix":"","directory":"./src","files":"**/*.mdx","importPathMatcher":"^\\.[\\\\/](?:src(?:\\/(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/|\\/|$)(?!\\.)(?=.)[^/]*?\\.mdx)$"},{"titlePrefix":"","directory":"./src","files":"**/*.stories.@(js|jsx|mjs|ts|tsx)","importPathMatcher":"^\\.[\\\\/](?:src(?:\\/(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/|\\/|$)(?!\\.)(?=.)[^/]*?\\.stories\\.(js|jsx|mjs|ts|tsx))$"}];
       window.DOCS_OPTIONS = {"defaultName":"Docs"};
       window.TAGS_OPTIONS = {};
@@ -57,7 +57,45 @@
       window.module = undefined;
       window.global = window;
     </script>
-    <base target="_parent" />
+    <script>
+  (() => {
+    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('nlmk-storybook-theme');
+      const savedClass = localStorage.getItem('nlmk-storybook-theme-class');
+      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+      else if (savedClass) dark = savedClass === 'dark-theme';
+    } catch {
+      // Embedded previews may have no storage access.
+    }
+    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+  })();
+</script>
+<link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/pt-root-ui.css" />
+<style>
+  :focus,
+  :has(> [tabindex]:focus-visible),
+  input:focus-visible + [data-ui-switch-controller] {
+    outline: none !important;
+  }
+
+  :root {
+    color-scheme: light;
+    --sb-loading-bg: #fff;
+    --brand-sapphire-60: #1952b6;
+    --steel-40: #e4e6e8;
+    background-color: var(--sb-loading-bg);
+  }
+
+  :root[data-theme='dark-theme'] {
+    color-scheme: dark;
+    --sb-loading-bg: #455161;
+    --brand-sapphire-60: #619eff;
+    --steel-40: #5e6d7e;
+  }
+</style>
+<base target="_parent" />
 
 <style>
   /* While we aren't showing the main block yet, but still preparing, we want everything the user has rendered, which may or may not be in #storybook-root, to be display none */
@@ -169,7 +207,13 @@
     margin: auto;
     padding: 30px;
     border-radius: 10px;
-    background: rgba(0, 0, 0, 0.03);
+    background: rgb(247, 247, 247);
+    color: rgb(46, 52, 56);
+  }
+
+  .sb-nopreview_main * {
+    background: rgb(247, 247, 247);
+    color: rgb(46, 52, 56);
   }
 
   .sb-nopreview_heading {
@@ -183,49 +227,6 @@
     width: 100vw;
     min-height: 100vh;
     box-sizing: border-box;
-
-    & ol {
-      padding-left: 18px;
-      margin: 0;
-    }
-
-    & h1 {
-      font-family: Nunito Sans;
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 30px;
-      font-weight: normal;
-      margin: 0;
-
-      &::before {
-        content: '';
-        display: inline-block;
-        width: 12px;
-        height: 12px;
-        background: #ff4400;
-        border-radius: 50%;
-        margin-right: 8px;
-      }
-    }
-
-    & p,
-    & ol {
-      font-family: Nunito Sans;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 19px;
-      margin: 0;
-    }
-
-    & li + li {
-      margin: 0;
-      padding: 0;
-      padding-top: 12px;
-    }
-
-    & a {
-      color: currentColor;
-    }
   }
 
   .sb-errordisplay_main {
@@ -239,12 +240,68 @@
     width: 100%;
     border-radius: 6px;
     background: white;
+    color: black;
     border: 1px solid #ff0000;
     box-shadow: 0 0 64px rgba(0, 0, 0, 0.1);
     gap: 24px;
   }
 
-  .sb-errordisplay_code {
+  .sb-errordisplay_main ol {
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  /* Redefine colors to ensure readability regardless of user-provided * selectors. */
+  .sb-errordisplay_main * {
+    background: white;
+    color: black;
+  }
+
+  /* Exclude error code block from the universal reset to preserve ANSI colors and dark theme */
+  .sb-errordisplay_main .sb-errordisplay_code,
+  .sb-errordisplay_main .sb-errordisplay_code * {
+    background: #242424;
+    color: #c6c6c6;
+  }
+
+  .sb-errordisplay_main h1 {
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 30px;
+    margin: 0;
+  }
+
+  .sb-errordisplay_main h1::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #ff4400;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .sb-errordisplay_main p,
+  .sb-errordisplay_main ol {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19px;
+    margin: 0;
+  }
+
+  .sb-errordisplay_main li + li {
+    margin: 0;
+    padding: 0;
+    padding-top: 12px;
+  }
+
+  .sb-errordisplay_main a {
+    color: currentColor;
+  }
+
+  .sb-errordisplay_main .sb-errordisplay_code {
     padding: 10px;
     flex: 1;
     background: #242424;
@@ -263,9 +320,13 @@
     overflow: auto;
   }
 
-  .sb-errordisplay pre {
+  .sb-errordisplay_main .sb-errordisplay_code code {
+    background-color: inherit;
+    color: inherit;
+  }
+
+  .sb-errordisplay_main .sb-errordisplay_code {
     white-space: pre-wrap;
-    white-space: revert;
   }
 
   @-webkit-keyframes sb-rotate360 {
@@ -528,42 +589,13 @@
     console.warn('unable to connect to top frame for connecting dev tools');
   }
 </script>
+<script>
+    const previewParams = new URLSearchParams(location.search);
+    document.documentElement.dataset.previewSkeleton = previewParams.get('viewMode') === 'docs' ? 'docs'
+        : previewParams.get('id')?.startsWith('table-stories--') ? 'table' : 'component';
+</script>
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
 <style type="text/css">
-    @font-face {
-        font-family: 'PT Root UI';
-        src: url('fonts/PT_Root_Regular.eot');
-        src:
-            url('fonts/PT_Root_Regular.eot?#iefix') format('embedded-opentype'),
-            url('fonts/PT_Root_Regular.woff2') format('woff2'),
-            url('fonts/PT_Root_Regular.woff') format('woff'),
-            url('fonts/PT_Root_Regular.ttf') format('truetype');
-        font-weight: normal;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'PT Root UI';
-        src: url('fonts/PT_Root_Bold.eot');
-        src:
-            url('fonts/PT_Root_Bold.eot?#iefix') format('embedded-opentype'),
-            url('fonts/PT_Root_Bold.woff2') format('woff2'),
-            url('fonts/PT_Root_Bold.woff') format('woff'),
-            url('fonts/PT_Root_Bold.ttf') format('truetype');
-        font-weight: bold;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'PT Root UI';
-        src:
-            url('fonts/PT_Root_Medium.woff2') format('woff2'),
-            url('fonts/PT_Root_Medium.woff') format('woff'),
-            url('fonts/PT_Root_Medium.ttf') format('truetype');
-        font-weight: 500;
-        font-style: normal;
-    }
-
     :root {
         --body-font-family: PT Root UI;
         --body-font-style: normal;
@@ -573,8 +605,43 @@
     }
 
 
-    * {
-        font-family: var(--body-font-family) !important;
+    input, button, select, textarea {
+        font-family: inherit;
+    }
+
+    .sb-preparing-story.sb-wrapper,
+    .sb-preparing-docs.sb-wrapper {
+        background: var(--sb-loading-bg);
+    }
+
+    .sb-preparing-docs > *, .sb-preparing-story > .sb-loader { display: none; }
+    #preview-loading {
+        display: none;
+        pointer-events: none;
+    }
+
+
+    body:not(.sb-show-main, .sb-show-errordisplay, .sb-show-nopreview) > #preview-loading,
+    body.sb-show-main:has(#storybook-root[hidden] + #storybook-docs:empty) > #preview-loading {
+        display: grid;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        place-items: center;
+        overflow: hidden;
+    }
+
+    #preview-loading > [data-sb-skeleton] { display: none; }
+    #preview-loading > [data-sb-skeleton="component"] { width: min(calc(100% - 32px), 440px); }
+    #preview-loading > [data-sb-skeleton="table"] { width: min(calc(100% - 32px), 1200px); }
+    #preview-loading > [data-sb-skeleton="docs"] { align-self: start; }
+
+    html[data-preview-skeleton="component"] #preview-loading > [data-sb-skeleton="component"],
+    html[data-preview-skeleton="table"] #preview-loading > [data-sb-skeleton="table"],
+    html[data-preview-skeleton="docs"] #preview-loading > [data-sb-skeleton="docs"] { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+        body [data-ui-skeleton-item] { animation: none; background-image: none; }
     }
 
     .development-block {
@@ -588,8 +655,28 @@
         font-family: var(--body-font-family), sans-serif;
     }
 
-    .sb-show-main.sb-main-centered #root {
-        padding: 0 !important;
+    .sb-show-main.sb-main-centered #storybook-root {
+        max-height: none;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-block: 24px;
+    }
+
+    @media (max-width: 767px) {
+        .sb-show-main.sb-main-centered #storybook-root {
+            width: 100%;
+        }
+
+        .sb-show-main.sb-main-centered #storybook-root > * {
+            max-width: 100%;
+            box-sizing: border-box;
+            margin-inline: auto;
+        }
+    }
+
+    .sb-show-main.sb-main-padded {
+        padding-block: 24px;
     }
 
     .innerZoomElementWrapper>* {
@@ -604,6 +691,14 @@
         font-size: 16px !important;
     }
 
+    .sbdocs-preview-actions button {
+        color: var(--steel-70);
+    }
+
+    .sbdocs-preview-actions button:hover {
+        color: var(--steel-90);
+    }
+
     .sbdocs-title,
     #stories,
     .sb-anchor h3,
@@ -612,7 +707,7 @@
     }
 
     body {
-        background-color: var(--steel-10);
+        background-color: var(--steel-10, var(--sb-loading-bg));
     }
 
     .sbdocs-wrapper {
@@ -628,12 +723,37 @@
 
 <script>
     window.global = window;
+
+    // Recover an older tab only if the server actually has a different preview build.
+    let checkingBuild = false;
+    window.addEventListener('vite:preloadError', async () => {
+        if (checkingBuild) return;
+        const selector = 'script[type="module"][src^="./assets/iframe-"]';
+        const current = document.querySelector(selector)?.getAttribute('src');
+        if (!current) return;
+        checkingBuild = true;
+        try {
+            const url = new URL(location.href);
+            const response = await fetch(url, { cache: 'no-store' });
+            if (!response.ok) return;
+            const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const latest = html.querySelector(selector)?.getAttribute('src');
+            if (latest && latest !== current && url.searchParams.get('sb-build') !== latest) {
+                url.searchParams.set('sb-build', latest);
+                location.replace(url);
+            }
+        } catch {
+            // Let the preview report the original error when the server is unavailable.
+        } finally {
+            checkingBuild = false;
+        }
+    });
 </script>
 
-<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PTRootUIWeb\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Темная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#FFFFFF","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PTRootUIWeb\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"Переключить на тему {theme}"}};</script>
-    <script type="module" crossorigin src="./assets/iframe-DJB5J1Gm.js"></script>
+<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Темная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#455161","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"Переключить на тему {theme}"}};</script>
+    <script type="module" crossorigin src="./assets/iframe-B4O91zr2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-    <link rel="stylesheet" crossorigin href="./assets/iframe-SOV3SL4e.css">
+    <link rel="stylesheet" crossorigin href="./assets/iframe-MZ_F4Iw5.css">
   </head>
 
   <body>
@@ -757,7 +877,216 @@
     <pre class="sb-errordisplay_code"><code id="error-stack"></code></pre>
   </div>
 </div>
+<style>@keyframes _wave_8kig6_1 {
+  from {
+    background-position: -200px 0;
+  }
+  to {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+@keyframes _pulse_8kig6_1 {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+._loading-wrapper_8kig6_17 {
+  display: inline-block;
+  line-height: 1;
+  margin-bottom: 10px;
+  background-color: var(--steel-20);
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  cursor: wait;
+}
+._loading-wrapper_8kig6_17:not(:last-child) {
+  margin-right: 10px;
+}
+._loading-wrapper-wave_8kig6_30 {
+  background-image: linear-gradient(90deg, var(--steel-20), var(--steel-40), var(--steel-20));
+  animation: _wave_8kig6_1 1.2s ease-in-out infinite;
+}
+._loading-wrapper-pulse_8kig6_34 {
+  background-color: var(--steel-20);
+  animation: _pulse_8kig6_1 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
 
+@media (prefers-reduced-motion: reduce) {
+  ._loading-wrapper_8kig6_17 {
+    animation: none;
+  }
+}._skeleton_r24oq_1 {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  animation: _reveal_r24oq_1 140ms step-end both;
+}
+._skeleton_r24oq_1 [data-ui-skeleton],
+._skeleton_r24oq_1 [data-ui-skeleton-item] {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+}
+._skeleton_r24oq_1 [data-ui-skeleton-item] {
+  background-color: var(--steel-20, #eef0f2);
+  background-image: linear-gradient(90deg, transparent, var(--steel-40, #e4e6e8), transparent);
+}
+
+[data-theme="dark-theme"] ._skeleton_r24oq_1 {
+  --steel-20: #505e6e;
+  --steel-40: #637284;
+}
+
+@keyframes _reveal_r24oq_1 {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+._component_r24oq_31,
+._code_r24oq_32,
+._docs_r24oq_33 {
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+._component_r24oq_31 {
+  width: min(100%, 440px);
+  padding: 20px;
+}
+
+._code_r24oq_32 {
+  width: 100%;
+  padding: 20px;
+  gap: 14px;
+}
+._code_r24oq_32 > :nth-child(3) {
+  margin-top: 12px;
+}
+._code_r24oq_32 > :nth-child(n+4) {
+  margin-left: 16px;
+}
+
+._docs_r24oq_33 {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px);
+}
+._docs_r24oq_33 > :first-child {
+  margin-bottom: 10px;
+}
+
+._example_r24oq_66,
+._table_r24oq_67 {
+  overflow: hidden;
+  border: 1px solid var(--unique-divider, var(--steel-40));
+  border-radius: 6px;
+}
+
+._example_r24oq_66 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  min-height: 200px;
+}
+._example_r24oq_66 > ._code_r24oq_32 {
+  border-right: 1px solid var(--unique-divider, var(--steel-40));
+}
+
+._row_r24oq_83 {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr 2fr;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding-inline: 12px;
+}
+._row_r24oq_83 + ._row_r24oq_83 {
+  border-top: 1px solid var(--unique-divider, var(--steel-40));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ._skeleton_r24oq_1 [data-ui-skeleton-item] {
+    animation: none;
+    background-image: none;
+  }
+}
+._fields_r24oq_101,
+._fields_r24oq_101 > div,
+._tableLayout_r24oq_103 {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+._fields_r24oq_101 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+._tools_r24oq_114,
+._tabs_r24oq_115,
+._toolbar_r24oq_116 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+._tools_r24oq_114 > [data-ui-skeleton],
+._toolbar_r24oq_116 > [data-ui-skeleton],
+._tabs_r24oq_115 > [data-ui-skeleton] {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+._tools_r24oq_114 > :first-child,
+._toolbar_r24oq_116 > :first-child {
+  flex: 1;
+}
+
+._tabs_r24oq_115 {
+  margin-block: 8px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--unique-divider, #c9cfd4);
+}
+
+._toolbar_r24oq_116 {
+  justify-content: space-between;
+}
+
+._example_r24oq_66 > ._toolbar_r24oq_116 {
+  grid-column: 1/-1;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--unique-divider, #c9cfd4);
+}
+
+._row_r24oq_83:first-child {
+  background: var(--steel-20, #eef0f2);
+}
+._row_r24oq_83:first-child [data-ui-skeleton-item] {
+  background-color: var(--steel-40, #dbe0e4);
+}
+
+@media (max-width: 760px) {
+  ._example_r24oq_66 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ._example_r24oq_66 ._component_r24oq_31 {
+    grid-row: 2;
+  }
+  ._example_r24oq_66 ._code_r24oq_32 {
+    border-right: 0;
+    border-top: 1px solid var(--unique-divider, #c9cfd4);
+  }
+}</style><div id="preview-loading"><div class="_skeleton_r24oq_1" data-sb-skeleton="component" role="status" aria-label="Загрузка компонента"><div class="_component_r24oq_31"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_r24oq_101"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_skeleton_r24oq_1" data-sb-skeleton="docs" role="status" aria-label="Загрузка документации"><div class="_docs_r24oq_33"><div class="_tools_r24oq_114"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(52%, 320px);height:36px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:74px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(88%, 680px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(66%, 460px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_tools_r24oq_114"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_tabs_r24oq_115"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(68%, 380px);height:18px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_example_r24oq_66"><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:24px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_code_r24oq_32"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:76%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:44%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:52%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:71%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:22%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_component_r24oq_31"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_r24oq_101"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div><div class="_skeleton_r24oq_1" data-sb-skeleton="table" role="status" aria-label="Загрузка таблицы"><div class="_tableLayout_r24oq_103"><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(42%, 260px);height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_table_r24oq_67"><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div>
     <div id="storybook-root"></div>
     <div id="storybook-docs"></div>
     <script>
@@ -766,10 +1095,10 @@
         if (hostname !== 'localhost' && globalThis.CONFIG_TYPE === 'DEVELOPMENT') {
           const message = `Failed to load the Storybook preview file 'vite-app.js':
 
-It looks like you're visiting the Storybook development server on another hostname than localhost: '${hostname}', but you haven't configured the necessary security features to support this.
-Please re-run your Storybook development server with the '--host ${hostname}' flag, or manually configure your Vite allowedHosts configuration with viteFinal.
+      It looks like you're visiting the Storybook development server on another hostname than localhost: '${hostname}', but you haven't configured the necessary security features to support this.
+      Please re-run your Storybook development server with the '--host ${hostname}' flag, or manually configure your Vite allowedHosts configuration with viteFinal.
 
-See:`;
+      See:`;
           const docs = [
             'https://storybook.js.org/docs/api/cli-options#dev',
             'https://storybook.js.org/docs/api/main-config/main-config-vite-final',
@@ -781,7 +1110,7 @@ See:`;
             `<p style="color: red; max-width: 70ch">${message.replaceAll(
               '\n',
               '<br/>'
-            )}<ul>${docs.map((doc) => `<li><a href='${doc}' target='_blank'>${doc}</a></li>`).join('')}<ul></p>`;
+            )}<ul>${docs.map((doc) => `<li><a href='${doc}' target='_blank'>${doc}</a></li>`).join('')}</ul></p>`;
           return;
         }
       }

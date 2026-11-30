@@ -279,8 +279,8 @@
   --ac-segment-text: #001729;
   --ac-segment-stroke: #ccd1d4;
   --ac-segment-default-bg: #ffffff;
-  --ac-segment-hover-bg: #ccd1d4;
-  --ac-segment-active-bg: #aad5ff;
+  --ac-segment-hover-bg: var(--steel-50);
+  --ac-segment-active-bg: var(--spectrum-sky-30);
   --ac-segment-error-bg: #ffa0a0;
   --ac-segment-warning-bg: #ffcc82;
   --ac-segment-success-bg: #98e1a1;
@@ -477,7 +477,7 @@
   --ac-avatar-icon-hover-bg: #ccd1d4;
   --ac-avatar-icon-hover-icon: #ffffff;
   --ac-avatar-placeholder-default-bg: #ccd1d4;
-  --ac-avatar-placeholder-default-initials: #ffffff;
+  --ac-avatar-placeholder-default-initials: var(--steel-90);
   --ac-avatar-placeholder-hover-bg: #ccd1d4;
   --ac-avatar-placeholder-hover-initials: #ffffff;
   --ac-treelist-opened-default-text: #167ffb;

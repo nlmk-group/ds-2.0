@@ -7,8 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    
     <style>
       @font-face {
         font-family: 'Nunito Sans';
@@ -52,8 +50,50 @@
     
     <link href="./sb-addons/docs-2/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/sb-theme-switcher-3/manager-bundle.js" rel="modulepreload" />
-      <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+    <link href="./sb-addons/a11y-3/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/sb-theme-switcher-4/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-5/manager-bundle.js" rel="modulepreload" />
+      <script>
+  (() => {
+    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('nlmk-storybook-theme');
+      const savedClass = localStorage.getItem('nlmk-storybook-theme-class');
+      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+      else if (savedClass) dark = savedClass === 'dark-theme';
+    } catch {
+      // Embedded previews may have no storage access.
+    }
+    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+  })();
+</script>
+<link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/pt-root-ui.css" />
+<style>
+  :focus,
+  :has(> [tabindex]:focus-visible),
+  input:focus-visible + [data-ui-switch-controller] {
+    outline: none !important;
+  }
+
+  :root {
+    color-scheme: light;
+    --sb-loading-bg: #fff;
+    --brand-sapphire-60: #1952b6;
+    --steel-40: #e4e6e8;
+    background-color: var(--sb-loading-bg);
+  }
+
+  :root[data-theme='dark-theme'] {
+    color-scheme: dark;
+    --sb-loading-bg: #455161;
+    --brand-sapphire-60: #619eff;
+    --steel-40: #5e6d7e;
+  }
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
 <link rel="shortcut icon" href="img/favicon.ico" />
@@ -61,6 +101,18 @@
 <style>
     :root {
         --border-bar-color: #D6DADD;
+    }
+
+    html[data-theme] body,
+    html[data-theme] #root:empty,
+    html[data-theme] #storybook-preview-wrapper,
+    html[data-theme] #storybook-preview-iframe {
+        background-color: var(--sb-loading-bg);
+    }
+
+    /* The iframe owns the DS loading indicator throughout preview initialization. */
+    :has(> #preview-loader) {
+        display: none;
     }
 
     .dark {
@@ -72,8 +124,36 @@
         justify-content: center;
     }
 
-    a:active,
-    a:focus {
+    .ds-package-label {
+        flex: none;
+        align-self: flex-start;
+        margin: 4px 10px 8px;
+        max-width: calc(100% - 20px);
+        box-sizing: border-box;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 3px 6px;
+        border: 1px solid var(--border-bar-color);
+        border-radius: 4px;
+        background: var(--sb-loading-bg);
+        color: inherit;
+        font-size: 12px;
+        cursor: text;
+        user-select: text;
+    }
+
+    .ds-package-label span {
+        user-select: all;
+    }
+
+    .ds-package-label::selection,
+    .ds-package-label span::selection {
+        background-color: #1952b6;
+        color: white;
+    }
+
+    a:active {
         outline: 0;
         border-color: transparent !important;
         -moz-outline-style: none;
@@ -88,7 +168,13 @@
         width: 13px !important;
     }
 
+    #storybook-sidebar-region > div:has(.sidebar-header) {
+        flex: 1;
+        min-height: 0;
+    }
+
     .sidebar-container {
+        flex-direction: column;
         border-right: 1px solid var(--border-bar-color);
     }
 </style>
@@ -116,7 +202,7 @@
 <!-- /Yandex.Metrika counter -->
 
 
-<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PTRootUIWeb\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Темная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#FFFFFF","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PTRootUIWeb\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"Переключить на тему {theme}"}};</script> 
+<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Темная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#455161","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"Переключить на тему {theme}"}};</script> 
 
     <style>
       #storybook-root[hidden] {
@@ -134,17 +220,22 @@
       
         
           window['FEATURES'] = {
-  "argTypeTargetsV7": true,
-  "legacyDecoratorFileOrder": false,
-  "disallowImplicitActionsInRenderV8": true,
-  "viewport": true,
-  "highlight": true,
-  "controls": true,
-  "interactions": true,
   "actions": true,
+  "argTypeTargetsV7": true,
+  "babelRemoveBugfixes": false,
   "backgrounds": true,
-  "outline": true,
+  "changeDetection": true,
+  "componentsManifest": false,
+  "controls": true,
+  "disallowImplicitActionsInRenderV8": true,
+  "highlight": true,
+  "interactions": true,
+  "legacyDecoratorFileOrder": false,
   "measure": true,
+  "outline": true,
+  "menuOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": true,
+  "viewport": true,
   "interactionsDebugger": true
 };
         
@@ -165,6 +256,10 @@
       
         
           window['CONFIG_TYPE'] = "PRODUCTION";
+        
+      
+        
+          window['DOCGEN_STORY_PREPARED'] = false;
         
       
         
@@ -202,7 +297,11 @@
       
         import './sb-addons/docs-2/manager-bundle.js';
       
-        import './sb-addons/sb-theme-switcher-3/manager-bundle.js';
+        import './sb-addons/a11y-3/manager-bundle.js';
+      
+        import './sb-addons/sb-theme-switcher-4/manager-bundle.js';
+      
+        import './sb-addons/storybook-5/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';

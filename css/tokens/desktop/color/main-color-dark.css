@@ -274,8 +274,8 @@
   --ac-segment-text: #eaf0ff;
   --ac-segment-stroke: #8f9ca6;
   --ac-segment-default-bg: #617794;
-  --ac-segment-hover-bg: #404f66;
-  --ac-segment-active-bg: #2a8cff;
+  --ac-segment-hover-bg: var(--steel-40);
+  --ac-segment-active-bg: var(--spectrum-sky-20);
   --ac-segment-error-bg: #76141e;
   --ac-segment-warning-bg: #A86522;
   --ac-segment-success-bg: #2D6922;

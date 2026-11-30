@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import Avatar from '.';
 import { IconDoneCheckFilled24 } from '..';
@@ -20,6 +20,18 @@ describe('src/components/Avatar', () => {
   test("Avatar renders user's image", () => {
     render(<Avatar {...defaultProps} imageSrc={'fake/url'} />);
     expect(screen.getByTestId('AVATAR_IMAGE')).toBeInTheDocument();
+  });
+
+  test('показывает инициалы при ошибке и загружает новую фотографию при смене адреса', () => {
+    const person = { userName: 'Антон', userSurname: 'Валуев' };
+    const { rerender } = render(<Avatar {...person} />);
+    rerender(<Avatar {...person} imageSrc="first.jpg" />);
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByText('АВ')).toBeVisible();
+    rerender(<Avatar {...person} imageSrc="second.jpg" />);
+    expect(screen.getByRole('img')).toHaveAttribute('src', 'second.jpg');
+    rerender(<Avatar {...person} />);
+    expect(screen.getByText('АВ')).toBeVisible();
   });
 
   test("Avatar renders user's letters", () => {

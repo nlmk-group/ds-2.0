@@ -42,11 +42,11 @@ export const GridDefault = (args: IGrid) => (
     ))}
   </Grid>
 );
-GridDefault.args = { container: true, gap: 12 };
+GridDefault.args = { container: true, gap: 8 };
 GridDefault.storyName = 'Равные колонки · Сводка смены';
 
 export const SettingOneColumnWidth = () => (
-  <Grid container gap={16}>
+  <Grid container gap={8}>
     <Grid size={{ xs: 12, md: 8 }}>
       <div className={styles.panel}>
         <Typography variant="Subheading2-Medium">Партия № 248</Typography>

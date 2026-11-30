@@ -96,3 +96,17 @@ test.each([5, 12])('page buttons support Tab, Enter and Space (%i pages)', async
   await user.keyboard(' ');
   expect(change).toHaveBeenLastCalledWith(maxPageCount);
 });
+
+test('в режиме rows выбор размера страницы работает отдельно от номеров', async () => {
+  const user = userEvent.setup();
+  const pageChange = jest.fn();
+  const sizeChange = jest.fn();
+  render(
+    <Pagination mode="rows" currentPage={3} maxPageCount={9} onPageChange={pageChange} onPageSizeChange={sizeChange} />
+  );
+  expect(screen.queryByRole('button', { name: 'Следующая страница' })).toBeNull();
+  await user.click(screen.getByDisplayValue('10 записей'));
+  await user.click(await screen.findByText('20 записей'));
+  expect(sizeChange).toHaveBeenCalledWith(20);
+  expect(pageChange).toHaveBeenCalledWith(1);
+});

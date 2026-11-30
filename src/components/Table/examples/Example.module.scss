@@ -122,19 +122,6 @@
   }
 }
 
-.tableContainerExpandable {
-  th.expanderColumn,
-  td.expanderColumn {
-    border-right: none;
-  }
-}
-
-.tableHeaderSticky {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
 // стили по дата атрибутам ячейки Cell
 .fullWidthCell {
   [data-ui-cell-content] {

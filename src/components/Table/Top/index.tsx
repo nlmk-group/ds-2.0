@@ -65,7 +65,7 @@ const Top = forwardRef<HTMLTableCellElement, ITopProps>(
                 styles.content,
                 !disable && onClick && styles.clickable,
                 number && styles.number,
-                sort && number && styles['sort-with-number'],
+                sort && sortDirection && number && styles['sort-with-number'],
                 sort && sortDirection && styles.sort,
                 right && styles.right
               )}

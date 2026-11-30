@@ -97,7 +97,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
             color="ghost"
             variant="secondary"
             size="s"
-            iconButton={<IconDragIndicatorDotsFilled24 htmlColor={'var(--steel-70)'} />}
+            iconButton={<IconDragIndicatorDotsFilled24 htmlColor="var(--brand-sapphire-60)" />}
           />
         </div>
       )}

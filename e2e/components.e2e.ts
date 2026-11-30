@@ -706,3 +706,130 @@ test('Меню Filter выходит за границы примера и сл�
   await frame.click({ position: { x: 8, y: 8 } });
   await expect(menu).toHaveCount(0);
 });
+
+for (const [cellSize, height] of [
+  ['m', 56],
+  ['s', 40],
+  ['xs', 32]
+] as const) {
+  test(`Фильтр таблицы сохраняет геометрию ${cellSize} и отмечает выбранную операцию`, async ({ page }) => {
+    await story(page, 'components-filter-stories--filter-default', `cellSize:${cellSize};align:right`);
+    const field = page.getByRole('textbox');
+    await expect(field).toHaveCSS('height', `${height}px`);
+    await expect(field).toHaveCSS('text-align', 'right');
+    const trigger = page.locator('[data-ui-input-custom-icon]');
+    await trigger.click();
+    const menu = page.locator('[data-popper-placement]');
+    await expect(menu).toBeVisible();
+    const option = menu.locator('[data-ui-list-item]').filter({ hasText: 'Содержит' });
+    await expect(option).toHaveCSS('height', `${height}px`);
+    await expect(option.locator('[aria-hidden="true"] > svg').last()).toBeVisible();
+    await menu.getByText('Равно', { exact: true }).click();
+    await expect(menu).toHaveCount(0);
+    await trigger.click();
+    await expect(
+      menu.getByText('Равно', { exact: true }).locator('..').locator('span[aria-hidden="true"]')
+    ).toBeVisible();
+  });
+}
+
+test('Цвета ячеек предупреждения совпадают с макетом в обеих темах', async ({ page }) => {
+  await story(page, 'table-stories--cell-states', 'size:xs');
+  const table = page.getByRole('table', { name: 'Состояния ячеек' });
+  const warning = (state: string) => table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) }).getByRole('cell').nth(3);
+  const normal = warning('Обычная');
+  for (const [theme, base, hover, selected] of [
+    ['light-theme', 'rgb(252, 236, 150)', 'rgb(255, 249, 194)', 'rgb(255, 225, 119)'],
+    ['dark-theme', 'rgb(142, 122, 52)', 'rgb(100, 91, 59)', 'rgb(165, 140, 50)']
+  ]) {
+    await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+    await table.getByRole('columnheader').first().hover();
+    await expect(normal).toHaveCSS('height', '32px');
+    await expect(normal).toHaveCSS('background-color', base);
+    await normal.hover();
+    await expect(normal).toHaveCSS('background-color', hover);
+    await expect(warning('Выбрана')).toHaveCSS('background-color', selected);
+    await expect(warning('Активна')).toHaveCSS('outline-width', '2px');
+  }
+});
+
+test('Раскрытие партии работает мышью и клавиатурой и сохраняется после сортировки', async ({ page }) => {
+  await story(page, 'table-stories--expandable-table');
+  const table = page.getByRole('table', { name: 'Входной контроль материалов' });
+  const steel = table.getByRole('button', { name: 'Сталь 45' });
+  const iron = table.getByRole('button', { name: 'Чугун СЧ20' });
+  await expect(steel).toHaveAttribute('aria-expanded', 'true');
+  await steel.click();
+  await expect(table.getByText('Партия М-2418')).toHaveCount(0);
+  await iron.focus();
+  await iron.press('Space');
+  await expect(table.getByText('Партия М-2419')).toBeVisible();
+  await table.getByRole('button', { name: 'Масса, кг' }).click();
+  await expect(iron).toHaveAttribute('aria-expanded', 'true');
+  await expect(table.getByText('Партия М-2419')).toBeVisible();
+  await iron.press('Enter');
+  await expect(table.getByText('Партия М-2419')).toHaveCount(0);
+  await expect(iron).toBeFocused();
+});
+
+test('В заголовке таблицы у фильтра один нижний разделитель', async ({ page }) => {
+  await story(page, 'table-stories--filterable-table');
+  const header = page.getByRole('columnheader').first();
+  const input = header.getByRole('textbox');
+  await expect(header).toHaveCSS('border-bottom-width', '1px');
+  await expect(header.locator('[data-ui-table-filter]')).toHaveCSS('box-shadow', 'none');
+  const initial = await header.evaluate(el => getComputedStyle(el).borderBottomColor);
+  await input.focus();
+  await expect(header).not.toHaveCSS('border-bottom-color', initial);
+  await input.fill('10');
+  await input.press('Enter');
+  await expect(header).toHaveCSS('border-bottom-width', '2px');
+});
+
+test('Флажок и отметка имеют общий центр при касании', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 800 } });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:6010/iframe.html?id=components-checkbox-stories--checkbox-default&viewMode=story');
+    const input = page.getByRole('checkbox');
+    await input.check();
+    const mark = page.locator('[data-ui-checkbox-checkmark]');
+    await expect(mark).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-ui-checkbox-wrapper]')).toHaveCSS('width', '44px');
+    expect(await mark.boundingBox()).toEqual(await input.boundingBox());
+  } finally {
+    await context.close();
+  }
+});
+
+test('Сегменты сохраняют плотность и контраст подписи при выборе и наведении', async ({ page }) => {
+  for (const [size, height] of [['s', '28px'], ['m', '40px']]) {
+    await story(page, 'components-segmentbuttongroup-stories--segment-button-group-default', 'size:' + size);
+    const button = page.getByRole('button', { name: 'Сталь', exact: true });
+    await expect(button).toHaveCSS('height', height);
+    for (const theme of ['light-theme', 'dark-theme']) {
+      await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+      const contrast = () => button.evaluate(el => {
+        function luminance(rgb: string) {
+          const channels = rgb.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(value => {
+            const n = Number(value) / 255;
+            return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+          });
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        }
+        const text = luminance(getComputedStyle(el.firstElementChild!).color);
+        const background = luminance(getComputedStyle(el).backgroundColor);
+        return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+      });
+      await page.mouse.move(0, 0);
+      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      await button.hover();
+      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'false');
+    }
+  }
+});

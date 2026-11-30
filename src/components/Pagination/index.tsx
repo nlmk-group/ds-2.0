@@ -46,6 +46,7 @@ const Pagination: FC<IPaginationProps> = ({
   maxPageCount,
   className,
   withSelect = false,
+  mode = withSelect ? 'both' : 'pages',
   pageSizes = DEFAULT_PAGE_SIZES,
   onPageChange,
   onPageSizeChange,
@@ -95,7 +96,7 @@ const Pagination: FC<IPaginationProps> = ({
   return (
     <div className={clsx(styles.pagination, className)}>
       <div className={styles.panel}>
-        {withSelect && (
+        {mode !== 'pages' && (
           <div className={styles.show}>
             <div className={styles.showTitle} data-ui-pagination-select-title>
               Отображать
@@ -123,52 +124,54 @@ const Pagination: FC<IPaginationProps> = ({
             </SimpleSelect>
           </div>
         )}
-        <div className={styles.controls}>
-          <div className={styles.chevronWrapper}>
-            <Button
-              type="button"
-              className={clsx(styles.chevron, styles.left)}
-              iconButton={<IconChevronArrowLeftOutlined16 />}
-              color="grey"
-              variant="secondary"
-              size="xs"
-              onClick={handlePrevPage}
-              disabled={currentPage <= 1}
-              aria-label="Предыдущая страница"
-              data-ui-pagination-button-chevron-left
-            />
+        {mode !== 'rows' && (
+          <div className={styles.controls}>
+            <div className={styles.chevronWrapper}>
+              <Button
+                type="button"
+                className={clsx(styles.chevron, styles.left)}
+                iconButton={<IconChevronArrowLeftOutlined16 />}
+                color="grey"
+                variant="secondary"
+                size="xs"
+                onClick={handlePrevPage}
+                disabled={currentPage <= 1}
+                aria-label="Предыдущая страница"
+                data-ui-pagination-button-chevron-left
+              />
+            </div>
+            {isPlainButtons ? (
+              <PlainButtons
+                maxPageCount={maxPageCount}
+                currentPage={currentPage}
+                setCurrentPage={setPageWrapper}
+                start={0}
+                data-ui-pagination-buttons-plain
+              />
+            ) : (
+              <ComplexButtons
+                maxPageCount={maxPageCount}
+                currentPage={currentPage}
+                setCurrentPage={setPageWrapper}
+                data-ui-pagination-buttons-complex
+              />
+            )}
+            <div className={styles.chevronWrapper}>
+              <Button
+                type="button"
+                className={clsx(styles.chevron, styles.right)}
+                iconButton={<IconChevronArrowRightOutlined16 />}
+                color="grey"
+                variant="secondary"
+                size="xs"
+                onClick={handleNextPage}
+                disabled={currentPage >= maxPageCount}
+                aria-label="Следующая страница"
+                data-ui-pagination-button-chevron-right
+              />
+            </div>
           </div>
-          {isPlainButtons ? (
-            <PlainButtons
-              maxPageCount={maxPageCount}
-              currentPage={currentPage}
-              setCurrentPage={setPageWrapper}
-              start={0}
-              data-ui-pagination-buttons-plain
-            />
-          ) : (
-            <ComplexButtons
-              maxPageCount={maxPageCount}
-              currentPage={currentPage}
-              setCurrentPage={setPageWrapper}
-              data-ui-pagination-buttons-complex
-            />
-          )}
-          <div className={styles.chevronWrapper}>
-            <Button
-              type="button"
-              className={clsx(styles.chevron, styles.right)}
-              iconButton={<IconChevronArrowRightOutlined16 />}
-              color="grey"
-              variant="secondary"
-              size="xs"
-              onClick={handleNextPage}
-              disabled={currentPage >= maxPageCount}
-              aria-label="Следующая страница"
-              data-ui-pagination-button-chevron-right
-            />
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

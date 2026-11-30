@@ -26,7 +26,7 @@ try {
     .replace(/\s/g, ' '); // убираем излишние пробелы и переносы строк
 
   // Оборачиваем все стили в единый селектор :root[data-theme="dark-theme"]
-  const storyBookTheme = `:root[data-theme="dark-theme"] {\n${cleanStyles}\n}`;
+  const storyBookTheme = `:root[data-theme="dark-theme"] {\n${cleanStyles.trimEnd()}\n}`;
 
   // Записываем результирующие файлы
   fs.writeFileSync(writeFilePath, `export const darkThemeStyles = \`:root{${cleanStyles}}\`;\n`);

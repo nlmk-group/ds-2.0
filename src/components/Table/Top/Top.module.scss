@@ -8,15 +8,18 @@ $default-padding: 4px 8px;
 
   border-bottom: 1px solid var(--unique-divider);
 
-  &.filtered {
+  &:has(> .wrapper > [data-ui-table-filter][data-highlighted="true"]) {
     border-bottom-color: var(--brand-sapphire-60);
   }
 
+  &.filtered {
+    border-bottom: 2px solid var(--brand-sapphire-60);
+  }
+
   &.disabled {
-    // вот почему все через opactity в фигме? Если заголовок закреплен
-    // и неактивен то все просвечивается, а надо всего
-    // то текст изменить и/или другой background
-    // opacity: 0.5;
+    .content {
+      opacity: 0.5;
+    }
     pointer-events: none;
     cursor: default;
   }
@@ -42,7 +45,7 @@ $default-padding: 4px 8px;
 
 .xs {
   height: 32px;
-  padding: 2px 6px;
+  padding: 2px 8px;
 }
 
 .wrapper {
@@ -53,6 +56,10 @@ $default-padding: 4px 8px;
   justify-content: center;
   width: 100%;
   height: 100%;
+
+  > [data-ui-table-filter] {
+    box-shadow: none;
+  }
 }
 
 .arrow > div > svg {
@@ -75,14 +82,18 @@ $default-padding: 4px 8px;
   }
 
   &.number {
-    justify-content: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding-right: 24px;
   }
 
   &.sort-with-number {
     justify-content: end;
     gap: 2px;
+    padding-right: 8px;
   }
 
+  &.clickable:hover,
   &.sort:hover {
     .label {
       color: var(--brand-sapphire-60);

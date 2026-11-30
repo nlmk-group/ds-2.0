@@ -47,13 +47,12 @@ $checkbox-colors: (
     opacity: 0.5;
   }
 
-  // Круг при ховере
-  &:not(:has(input:disabled)) {
+  &:not(:has(input:disabled)) .wrapper {
     &::after {
       content: "";
       position: absolute;
       top: 50%;
-      left: 16px;
+      left: 50%;
       transform: translate(-50%, -50%);
       width: $checkbox-focus-size;
       height: $checkbox-focus-size;
@@ -64,11 +63,10 @@ $checkbox-colors: (
       z-index: -1;
       background-color: var(--steel-90);
     }
+  }
 
-    // Круг при ховере
-    &:hover::after {
-      opacity: 0.06;
-    }
+  &:not(:has(input:disabled)):hover .wrapper::after {
+    opacity: 0.06;
   }
 }
 
@@ -133,8 +131,8 @@ $checkbox-colors: (
 
 .checkmark {
   position: absolute;
-  left: 7px;
-  top: 7px;
+  inset: 0;
+  margin: auto;
   width: $checkbox-size;
   height: $checkbox-size;
   border-radius: 2px;

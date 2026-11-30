@@ -94,15 +94,17 @@ $white: var(--unique-white);
   cursor: pointer;
   z-index: var(--z-base);
 
-  &:hover {
+  .avatar:hover & {
     opacity: 1;
     background-color: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
   }
-  width: 220px;
-  height: 220px;
+  inset: 0;
 }
-.avatar.xxxl:hover .letters {
-  display: none;
+.avatar.xxxl:hover {
+  .letters,
+  .user-icon {
+    visibility: hidden;
+  }
 }
 .number-indicator {
   @include flex-center;

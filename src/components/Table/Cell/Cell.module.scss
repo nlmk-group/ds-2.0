@@ -1,6 +1,7 @@
 .cell {
   position: relative;
   border: none;
+  padding: 0;
   box-sizing: border-box;
 
   // Размеры
@@ -22,103 +23,42 @@
     outline-offset: -2px;
   }
 
+  --cell-background: var(--steel-10);
+  --cell-hover: var(--steel-30);
+  --cell-selected: var(--brand-sapphire-10);
+  --cell-selected-hover: var(--brand-sapphire-20);
+  background-color: var(--cell-background);
+
+  @each $status, $color in (error: red, success: green, warning: yellow) {
+    &.#{$status} {
+      --cell-background: var(--spectrum-#{$color}-20);
+      --cell-hover: var(--spectrum-#{$color}-10);
+      --cell-selected: var(--spectrum-#{$color}-30);
+      --cell-selected-hover: var(--spectrum-#{$color}-40);
+    }
+  }
+
+  &.selected {
+    background-color: var(--cell-selected);
+  }
+
+  &:not(.disableHover, .active, .disabled):hover {
+    background-color: var(--cell-hover);
+
+    &.selected {
+      background-color: var(--cell-selected-hover);
+    }
+  }
+
   &.disabled {
-    opacity: 0.5;
     pointer-events: none;
-  }
 
-  &.disableHover {
-    &.default:hover {
-      background-color: var(--steel-10);
-    }
-    &.error:hover {
-      background-color: var(--spectrum-red-20);
-    }
-    &.warning:hover {
-      background-color: var(--spectrum-yellow-10);
-    }
-    &.success:hover {
-      background-color: var(--spectrum-green-20);
-    }
-  }
-
-  // Статусы
-  &.default {
-    background-color: var(--steel-10);
-    &:hover {
+    &.default {
       background-color: var(--steel-30);
     }
 
-    &.selected {
-      background-color: var(--brand-sapphire-10);
-      &:hover {
-        background-color: var(--brand-sapphire-20);
-      }
-    }
-
-    &.disabled {
+    .content {
       opacity: 0.5;
-      pointer-events: none;
-    }
-  }
-
-  &.error {
-    background-color: var(--spectrum-red-20);
-
-    &:hover {
-      background-color: var(--spectrum-red-10);
-    }
-
-    &.selected {
-      background-color: var(--spectrum-red-30);
-      &:hover {
-        background-color: var(--spectrum-red-40);
-      }
-    }
-
-    &.disabled {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-  }
-
-  &.success {
-    background-color: var(--spectrum-green-20);
-
-    &:hover {
-      background-color: var(--spectrum-green-10);
-    }
-
-    &.selected {
-      background-color: var(--spectrum-green-30);
-      &:hover {
-        background-color: color-mix(in srgb, var(--spectrum-green-30) 75%, var(--spectrum-green-40));
-      }
-    }
-
-    &.disabled {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-  }
-
-  &.warning {
-    background-color: var(--spectrum-yellow-10);
-
-    &:hover {
-      background-color: color-mix(in srgb, var(--spectrum-yellow-10) 80%, var(--spectrum-yellow-20));
-    }
-
-    &.selected {
-      background-color: color-mix(in srgb, var(--spectrum-yellow-10) 65%, var(--spectrum-yellow-20));
-      &:hover {
-        background-color: color-mix(in srgb, var(--spectrum-yellow-10) 55%, var(--spectrum-yellow-20));
-      }
-    }
-
-    &.disabled {
-      opacity: 0.5;
-      pointer-events: none;
     }
   }
 

@@ -11,6 +11,7 @@ import transferData from '../examples/CrossTableCellTransferExample/constants.ts
 import transferSource from '../examples/CrossTableCellTransferExample/index.tsx?raw';
 import SupplyRegistryExample from '../examples/SupplyRegistry';
 import supplyRegistrySource from '../examples/SupplyRegistry/index.tsx?raw';
+import TableComponentsExample from '../examples/TableComponents';
 import TableWithTanStackExample from '../examples/TableDefault';
 import Table from '../Table';
 
@@ -93,6 +94,15 @@ CompactTable.parameters = {
     source: { code: compactTableSource.replace("'@components/Table'", "'@nlmk/ds-2.0/Table'") }
   }
 };
+
+export const CellStates = (args: React.ComponentProps<typeof TableComponentsExample>) => (
+  <Scrollbar className={styles.tableContainer}>
+    <TableComponentsExample {...args} />
+  </Scrollbar>
+);
+CellStates.storyName = 'Состояния ячеек';
+CellStates.args = { size: 'm' };
+CellStates.argTypes = { size: { options: ['m', 's', 'xs'], control: 'inline-radio' } };
 
 export const SupplyRegistry = (args: React.ComponentProps<typeof SupplyRegistryExample>) => (
   <SupplyRegistryExample key={args.initialState} {...args} />

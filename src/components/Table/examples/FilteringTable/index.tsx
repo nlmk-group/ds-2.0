@@ -105,7 +105,8 @@ const FilterableTableExample = () => {
                         filterTypeOptions={tableFilterOperations}
                         filterValueOptions={getSelectOptionsForColumn(header.column.id)}
                         placeholder="Поиск ..."
-                        withPortal={false}
+                        align={header.column.columnDef.meta?.isNumeric && index !== 0 ? 'right' : 'left'}
+                        withPortal
                         onFilterChange={(value, filterType) => {
                           if (!value || !filterType) {
                             header.column.setFilterValue(undefined);

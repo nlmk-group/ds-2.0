@@ -64,7 +64,7 @@ export const PaginationWithRightGap = (argsTypes: IPaginationProps): JSX.Element
 PaginationWithRightGap.storyName = 'Pagination с правым разрывом';
 
 export const PaginationWithSelect = (argsTypes: IPaginationProps): JSX.Element => {
-  const [currentPage, setCurrentPage] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
   const [elementsPerPage, setElementsPerPage] = useState(10);
 
   return (
@@ -105,7 +105,7 @@ export const PaginationWithCustomLabel = (): JSX.Element => {
         setCurrentPage={setCurrentPage}
         elementsPerPage={elementsPerPage}
         setElementsPerPage={setElementsPerPage}
-        withSelect
+        mode="rows"
         maxPageCount={15}
         itemsLabel="строк"
       />

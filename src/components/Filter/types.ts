@@ -18,6 +18,10 @@ export type TMenuState = 'type' | 'value' | null;
 export type TFilterMode = 'autocomplete' | 'multiselect';
 
 export interface IFilterProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'onChange'> {
+  /** Высота поля и пунктов меню в табличной ячейке. */
+  cellSize?: 'm' | 's' | 'xs';
+  /** Выравнивание значения по краю колонки. */
+  align?: 'left' | 'right';
   /** Массив опций для "типов фильтра" (при клике на иконку) */
   filterTypeOptions: IFilterTypeOption[];
   /** Массив опций для "значений" (при фокусе на инпут) */

@@ -48,6 +48,10 @@ export type TFilterMode = 'autocomplete' | 'multiselect';
  * Свойства компонента Filter.
  */
 export interface IFilterProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'onChange'> {
+  /** Высота поля и пунктов меню в табличной ячейке. */
+  cellSize?: 'm' | 's' | 'xs';
+  /** Выравнивание значения по краю колонки. */
+  align?: 'left' | 'right';
   /** Массив опций для "типов фильтра" (при клике на иконку) */
   filterTypeOptions: IFilterTypeOption[];
 

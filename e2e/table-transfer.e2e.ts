@@ -126,36 +126,25 @@ for (const axis of ['columns', 'rows']) {
   test(`Проекция ${axis} остаётся под курсором на прокрученной странице документации`, async ({ page }, info) => {
     await page.goto('/iframe.html?id=table-stories--docs&viewMode=docs');
     const story = page.locator(`#story--table-stories--draggable-${axis}-table-indicator-r-dnd-inner`);
-    await story.scrollIntoViewIfNeeded();
     const rows = axis === 'rows';
     const items = story.locator(rows ? 'tbody tr' : 'thead th');
-    const handle = rows ? items.first().getByRole('button').first() : items.first();
-    await handle.hover();
-    const scroller = story.locator('[class*="tableContainer"]').first();
-    if (!rows && info.project.name === 'mobile-width') {
-      // Keep a grabbable part of the first header and the far edge of the second header visible.
-      const nextHeader = await bounds(items.nth(1));
-      const frame = await bounds(scroller);
-      await scroller.evaluate(
-        (node, offset) => {
-          node.scrollLeft += offset;
-        },
-        Math.max(0, nextHeader.x + nextHeader.width - frame.x - frame.width + 8)
-      );
-    }
-    const viewport = await bounds(scroller);
-    const source = await bounds(items.first());
-    const grip = await bounds(handle);
-    const next = await bounds(items.nth(1));
-    const x = rows ? grip.x + grip.width / 2 : Math.max(viewport.x + 8, grip.x + Math.min(grip.width / 2, 30));
-    const y = grip.y + grip.height / 2;
-    const endX = rows ? x : Math.min(next.x + next.width * 0.65, page.viewportSize()!.width - 10);
-    const endY = rows ? next.y + next.height * 0.75 : y + 2;
-    await page.mouse.move(x, y);
+    const source = items.nth(1);
+    const target = items.first();
+    const grip = (item: Locator) => (rows ? item.getByRole('button').first() : item);
+    const sourceGrip = grip(source);
+    const targetGrip = grip(target);
+    await expect(sourceGrip).toHaveAttribute('draggable', 'true');
+    const before = await items.allTextContents();
+
+    // Grab the second item and drop before the first. The insertion edge is visible even on a narrow screen.
+    // Use the same point on both grips so the projected item should align with the target.
+    const position = { x: 12, y: 12 };
+    await sourceGrip.hover({ position });
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     await page.mouse.down();
-    await page.mouse.move(x + 7, y, { steps: 3 });
-    await page.mouse.move(endX, endY, { steps: 12 });
-    await page.mouse.move(endX + 1, endY + 1);
+    await sourceGrip.hover({ position: { ...position, x: position.x + 8 } });
+    await targetGrip.hover({ position: { ...position, x: position.x + 2 } });
+    await targetGrip.hover({ position });
     const preview = page.locator('[data-drag-preview]');
     await expect(preview).toHaveCount(1);
     await expect(preview).toBeInViewport();
@@ -163,13 +152,15 @@ for (const axis of ['columns', 'rows']) {
     await expect
       .poll(async () => {
         const box = await bounds(preview);
-        return Math.max(Math.abs(box.y - (endY + 1 - y + source.y)), Math.abs(box.x - (endX + 1 - x + source.x)));
+        const destination = await bounds(target);
+        return Math.max(Math.abs(box.y - destination.y), Math.abs(box.x - destination.x));
       })
       .toBeLessThan(5);
     const path = info.outputPath(`docs-${axis}.png`);
     await page.screenshot({ path });
     await info.attach('Проекция в документации', { path, contentType: 'image/png' });
     await page.mouse.up();
+    await expect.poll(() => items.allTextContents()).toEqual([before[1], before[0], ...before.slice(2)]);
     await expect(preview).toHaveCount(0);
   });
 }

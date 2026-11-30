@@ -18,6 +18,7 @@ const FilterInput: FC<IFilterInputProps> = ({
   className,
   inputRef,
   forceReset = false,
+  rightAlignedText,
   ...props
 }) => {
   const defaultRef = useRef<HTMLInputElement>(null);
@@ -32,7 +33,11 @@ const FilterInput: FC<IFilterInputProps> = ({
   const isCustomIconVisible = Boolean(icon);
 
   return (
-    <div className={clsx(styles.filterInput, className)} data-ui-filter-input>
+    <div
+      className={clsx(styles.filterInput, rightAlignedText !== undefined && styles.rightAligned, className)}
+      data-ui-filter-input
+      data-display={rightAlignedText}
+    >
       {isCustomIconVisible && (
         <div className={styles.icon} data-ui-input-custom-icon>
           {icon}

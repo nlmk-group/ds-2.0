@@ -36,7 +36,7 @@
 
 .textfield {
   width: 100%;
-  height: 40px;
+  height: var(--filter-height, 40px);
   color: var(--steel-90);
   box-sizing: border-box;
   font-family: inherit;
@@ -46,7 +46,7 @@
   outline: none;
   background: transparent;
   font-variant-numeric: tabular-nums lining-nums;
-  padding: 0 32px;
+  padding: 0 32px 0 calc(12px + var(--filter-icon-size, 20px));
 
   &::placeholder {
     @include font-styles;
@@ -82,7 +82,7 @@
 
 %input-icon-base {
   position: absolute;
-  height: 40px;
+  height: var(--filter-height, 40px);
   top: 0;
   display: flex;
   align-items: center;
@@ -93,7 +93,7 @@
 
 .icon {
   @extend %input-icon-base;
-  left: 0;
+  left: 8px;
   color: var(--steel-60);
   background: transparent;
 }
@@ -101,4 +101,45 @@
 .reset {
   @extend %input-icon-base;
   right: 0;
+}
+
+.rightAligned {
+  display: flex;
+  box-sizing: border-box;
+  height: var(--filter-height);
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 8px;
+
+  &::after {
+    @include font-styles;
+    content: attr(data-display);
+    font-variant-numeric: tabular-nums lining-nums;
+    visibility: hidden;
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .icon {
+    position: relative;
+    left: auto;
+    flex-shrink: 0;
+  }
+
+  .textfield {
+    position: absolute;
+    inset: 0;
+    text-align: right;
+    padding-right: 8px;
+  }
+
+  &:has(.reset) {
+    padding-right: 32px;
+
+    .textfield {
+      padding-right: 32px;
+    }
+  }
 }

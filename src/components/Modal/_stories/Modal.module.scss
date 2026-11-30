@@ -1,7 +1,40 @@
-.wrapper {
-  background-color: var(--unique-background);
-  padding: 30px;
-  border-radius: 10px;
-  width: 900px;
-  min-height: 60vh;
+.example,
+.content {
+  display: grid;
+  gap: 16px;
+  color: var(--steel-90);
+}
+.example {
+  justify-items: start;
+}
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+}
+.content {
+  min-width: 0;
+}
+.content h2,
+.content p {
+  margin: 0;
+}
+.content h2 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.content p {
+  font-size: 16px;
+  line-height: 22px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.steps {
+  padding-inline-start: 24px;
+  margin: 0;
+}
+.steps li {
+  padding-block: 4px;
 }

@@ -48,6 +48,7 @@ const SegmentButton: FC<ISegmentButtonProps> = ({
       type="button"
       onClick={handleClick}
       disabled={isDisabled}
+      aria-pressed={active}
       className={clsx(
         styles.segmentButton,
         active && styles.active,

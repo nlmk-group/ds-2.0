@@ -1,4 +1,4 @@
-import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefObject, useMemo, useState } from 'react';
+import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefObject, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
@@ -52,8 +52,6 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
   });
 
   useFloatingReferenceSync(inputRef, popperElement, refs, setIsPositioned);
-
-  const portalContainer = useMemo(() => document.getElementById(portalContainerId) as HTMLElement, [portalContainerId]);
 
   if (!isOpen) return null;
 
@@ -145,7 +143,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
     </ClickAwayListener>
   );
 
-  return withPortal ? createPortal(menu, portalContainer) : menu;
+  return withPortal ? createPortal(menu, document.getElementById(portalContainerId) ?? document.body) : menu;
 };
 
 export default Options;

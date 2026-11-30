@@ -57,6 +57,7 @@ const CallbackExample = () => {
 | elementsPerPage | number | 10 | Количество элементов на странице |
 | setElementsPerPage | Dispatch<SetStateAction<number>> | - | Функция для изменения количества элементов |
 | className | string | - | Дополнительный CSS класс |
+| mode | `'pages' \| 'rows' \| 'both'` | зависит от withSelect | Номера страниц, выбор количества записей или оба элемента. Явное значение имеет приоритет. |
 | withSelect | boolean | false | Флаг отображения селектора элементов |
 | pageSizes | number[] | [10,20,30,50,100] | Массив значений для выбора количества элементов |
 | onPageChange | (page: number) => void | - | Колбэк при изменении страницы |
@@ -64,6 +65,14 @@ const CallbackExample = () => {
 | itemsLabel | string | 'записей' | Текст для отображения рядом с числом в селекте |
 
 ## Режимы отображения
+
+| Вариант Figma | Prop `mode` | Что видит пользователь |
+| --- | --- | --- |
+| only pagination | `pages` | Номера страниц и стрелки |
+| only rows | `rows` | Выбор количества записей |
+| rows + pagination | `both` | Выбор количества записей и навигация |
+
+[Панель Pagination в Figma](https://www.figma.com/design/oPDzwafb5EpQ3M7vckuG5x/NLMK-Table?node-id=7107-38254).
 
 - **Простой режим**: Активируется при maxPageCount <= 5. Отображает все страницы в виде кнопок.
 - **Сложный режим**: Активируется при maxPageCount > 5. Отображает первую, последнюю и некоторые промежуточные страницы с разделителями.

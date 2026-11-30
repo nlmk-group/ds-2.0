@@ -2,24 +2,19 @@ import { useEffect, useState } from 'react';
 
 export const useFavorites = () => {
   const [favorites, setFavorites] = useState<string[]>(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      try {
-        return JSON.parse(localStorage.getItem('favorites') ?? '[]');
-      } catch (error) {
-        console.error('Ошибка при парсинге favorites из localStorage:', error);
-        return [];
-      }
+    try {
+      const stored: unknown = JSON.parse(window.localStorage.getItem('favorites') ?? '[]');
+      return Array.isArray(stored) ? stored.filter((id): id is string => typeof id === 'string') : [];
+    } catch {
+      return [];
     }
-    return [];
   });
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      try {
-        localStorage.setItem('favorites', JSON.stringify(favorites));
-      } catch (error) {
-        console.error('Ошибка при записи favorites в localStorage:', error);
-      }
+    try {
+      window.localStorage.setItem('favorites', JSON.stringify(favorites));
+    } catch {
+      // Favorites continue to work in memory when storage is unavailable.
     }
   }, [favorites]);
 

@@ -1,7 +1,6 @@
 import React, { ReactNode } from 'react';
 
-import { Button, Divider, Icon, Link, Typography } from '@components/index';
-import { clsx } from 'clsx';
+import { Divider, Icon, Typography } from '@components/index';
 
 import style from './Divider.module.scss';
 import styles from '@components/_storybook/styles.module.scss';
@@ -24,7 +23,7 @@ export const DividerDefault = (argTypes: IDividerProps): ReactNode => {
   );
 };
 
-DividerDefault.storyName = 'Divider по умолчанию';
+DividerDefault.storyName = 'Разделитель · Divider';
 DividerDefault.args = {
   children: <Typography>Divider по умолчанию</Typography>
 };
@@ -47,13 +46,13 @@ export const DividerOrientation = (argTypes: IDividerProps): ReactNode => {
   return (
     <div className={styles.wrapper}>
       <Divider {...argTypes} orientation={EDividerOrientation.left}>
-        <Typography className={style['divider-content']}>Left</Typography>
+        <Typography className={style['divider-content']}>Слева</Typography>
       </Divider>
       <Divider {...argTypes} orientation={EDividerOrientation.center}>
-        <Typography className={style['divider-content']}>Center</Typography>
+        <Typography className={style['divider-content']}>По центру</Typography>
       </Divider>
       <Divider {...argTypes} orientation={EDividerOrientation.right}>
-        <Typography className={style['divider-content']}>Right</Typography>
+        <Typography className={style['divider-content']}>Справа</Typography>
       </Divider>
     </div>
   );
@@ -79,12 +78,12 @@ DividerOrientationWithCustomSpace.args = {
 export const DividerVertical = (argTypes: IDividerProps): ReactNode => {
   return (
     <div className={styles.wrapper}>
-      <div style={{ display: 'flex' }}>
-        <Typography className={style['divider-content']}>Текст №1</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} className={style.space} />
-        <Typography className={style['divider-content']}>Текст №2</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} dashed className={style.space} />
-        <Typography className={style['divider-content']}>Текст №3</Typography>
+      <div className={style.metadata}>
+        <Typography className={style['divider-content']}>Цех №2</Typography>
+        <Divider {...argTypes} type={EDividerType.vertical} />
+        <Typography className={style['divider-content']}>Смена А</Typography>
+        <Divider {...argTypes} type={EDividerType.vertical} dashed />
+        <Typography className={style['divider-content']}>Участок 5</Typography>
       </div>
     </div>
   );
@@ -96,15 +95,10 @@ export const DividerCustomClassName = (argTypes: IDividerProps): ReactNode => {
   return (
     <div className={styles.wrapper}>
       <Divider {...argTypes} orientation={EDividerOrientation.left} className={style['test-classname']}>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <Typography className={style['divider-content']}>Экспертиза</Typography>
-          <Button
-            type="button"
-            size="m"
-            className={style['btn-divider-handler']}
-            iconButton={<Icon name="IconChemical24" containerSize={16} htmlColor="var(--unique-white)" />}
-          />
-        </div>
+        <span className={style.caption}>
+          <Icon name="IconChemical24" containerSize={16} htmlColor="currentColor" />
+          <Typography>Экспертиза</Typography>
+        </span>
       </Divider>
     </div>
   );
@@ -114,55 +108,20 @@ DividerCustomClassName.storyName = 'Divider с кастомным классом
 
 export const DividerType = (argTypes: IDividerProps): ReactNode => {
   return (
-    <div className={clsx(styles.wrapper, style['show-divider-group'])}>
-      <Divider {...argTypes} dashed />
-
-      <div style={{ display: 'flex', gap: '16px' }}>
-        <Typography className={style['divider-content']}>Текст №1</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} />
-        <Typography className={style['divider-content']}>Текст №2</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} dashed />
-        <Typography className={style['divider-content']}>Текст №3</Typography>
-      </div>
-
-      <Divider {...argTypes} dashed>
-        <Button type="button">
-          <span>Нажать</span>
-        </Button>
-      </Divider>
-
-      <div style={{ display: 'flex', gap: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <Typography className={style['divider-content']}>Текст №1</Typography>
-        </div>
-        <Divider {...argTypes} type={EDividerType.vertical} className={style.space} />
-        <Button type="button" variant="secondary">
-          <span>Нажать</span>
-        </Button>
-        <Divider {...argTypes} type={EDividerType.vertical} dashed className={style.space} />
-        <Button
-          type="button"
-          variant="primary"
-          color="ghost"
-          iconButton={<Icon name="IconChemical24" containerSize={24} htmlColor="var(--brand-sapphire-60)" />}
-        />
-        <Divider {...argTypes} type={EDividerType.vertical} dashed className={style.space} />
-        <span style={{ display: 'flex', alignItems: 'center' }}>
-          <Link href="#">Ссылка</Link>
-        </span>
-      </div>
-
+    <div className={style.example}>
       <Divider {...argTypes} orientation={EDividerOrientation.left}>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <Typography className={style['divider-content']}>Экспертиза</Typography>
-          <Button
-            type="button"
-            variant="primary"
-            color="ghost"
-            iconButton={<Icon name="IconChemical24" containerSize={24} htmlColor="var(--brand-sapphire-60)" />}
-          />
-        </div>
+        <span className={style.caption}>
+          <Icon name="IconChemical24" containerSize={16} htmlColor="currentColor" />
+          <Typography>Экспертиза</Typography>
+        </span>
       </Divider>
+      <div className={style.metadata}>
+        <Typography>Проба №24</Typography>
+        <Divider type={EDividerType.vertical} />
+        <Typography>Цех №2</Typography>
+      </div>
+      <Divider {...argTypes} dashed />
+      <Typography>Результат передан в лабораторию</Typography>
     </div>
   );
 };

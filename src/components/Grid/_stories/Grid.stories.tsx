@@ -1,511 +1,125 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-import Box from '@components/Box';
-import { IBox } from '@components/Box/types';
 import Grid from '@components/Grid';
+import { IGrid, TGridSize } from '@components/Grid/types';
+import { ToggleButtonGroup, Typography } from '@components/index';
 
-import styles from '@components/_storybook/styles.module.scss';
+import styles from './GridStories.module.scss';
 
 import { argsTypes } from './argsTypes';
-
-const withPadding = (Story: () => any) => (
-  <div className={styles.wrapper} style={{ minHeight: 80 }}>
-    {<Story />}
-  </div>
-);
 
 export default {
   title: 'Components/Grid/Stories',
   component: Grid,
-  decorators: [withPadding],
+  decorators: [
+    (Story: React.ComponentType) => (
+      <div className={styles.example}>
+        <Story />
+      </div>
+    )
+  ],
   argTypes: argsTypes
 };
 
-const { Column, Row } = Grid;
+const metrics = [
+  { name: 'План смены', value: '1 200', unit: 'т' },
+  { name: 'Выпущено', value: '960', unit: 'т' },
+  { name: 'Выполнение', value: '80', unit: '%' }
+];
 
-export const GridDefault = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      {Array.from({ length: 3 }, (_, index) => (
-        <Box key={index} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ flex: '1' }}>
-          Контент {index + 1}
-        </Box>
-      ))}
-    </Grid>
-  );
-};
-
-GridDefault.storyName = 'Grid по умолчанию';
-GridDefault.args = {
-  background: 'var(--steel-50)'
-};
-
-export const GridOrientation = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid {...argTypes}>
-      <Column st={{ flex: '1' }} background="var(--spectrum-red-30)">
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 1
-        </Box>
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 2
-        </Box>
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 3
-        </Box>
-      </Column>
-      <Row st={{ flex: '1' }} background="var(--spectrum-red-30)">
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 1
-        </Box>
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 2
-        </Box>
-        <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-          Контент 3
-        </Box>
-      </Row>
-    </Grid>
-  );
-};
-
-GridOrientation.storyName = 'Grid с разной ориентацией контейнеров';
-GridOrientation.args = {
-  background: 'var(--steel-50)'
-};
-
-export const GridEqualWidthColumns = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 2
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            2 из 2
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            2 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            3 из 3
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-GridEqualWidthColumns.storyName = 'Колонки равной ширины';
-GridEqualWidthColumns.args = {
-  background: 'var(--steel-50)'
-};
-
-export const SettingOneColumnWidth = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            2 из 3 (шире)
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            3 из 3
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="58.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            2 из 3 (шире)
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            3 из 3
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-SettingOneColumnWidth.storyName = 'Установка ширины одной колонки';
-SettingOneColumnWidth.args = {
-  background: 'var(--steel-50)'
-};
-
-export const VariableWidthContent = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="16.67%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="auto">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Переменная ширина контента
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="16.67%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            3 из 3
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            1 из 3
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="auto">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Переменная ширина контента
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="16.67%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            3 из 3
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-VariableWidthContent.storyName = 'Переменная ширина контента';
-VariableWidthContent.args = {
-  background: 'var(--steel-50)',
-  justifyContent: 'center'
-};
-
-export const EqualWidthMultiRow = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Колонка
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Колонка
-          </Box>
-        </Column>
-        <Row borderRadius="4px" background="var(--spectrum-red-30)" width="100%" />
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Колонка
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Колонка
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-EqualWidthMultiRow.storyName = 'Колонки равной ширины с несколькими строками';
-EqualWidthMultiRow.args = {
-  background: 'var(--steel-50)'
-};
-
-export const VerticalAlignment = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" alignItems="start">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" alignItems="center">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" alignItems="end">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из трех колонок
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-VerticalAlignment.storyName = 'Вертикальное выравнивание';
-VerticalAlignment.args = {
-  background: 'var(--steel-50)'
-};
-
-export const HorizontalAlignment = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" justifyContent="center">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" justifyContent="space-around">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-      </Row>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)" justifyContent="space-between">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Одна из двух колонок
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-HorizontalAlignment.storyName = 'Горизонтальное выравнивание';
-HorizontalAlignment.args = {
-  background: 'var(--steel-50)'
-};
-
-export const ColumnWrapping = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="75%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-9
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="33.33%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-4
-          </Box>
-          <br />
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Поскольку 9 + 4 = 13 &gt; 12, этот div шириной 4 колонки переносится на новую строку как единое целое.
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-6
-          </Box>
-          <br />
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            Последующие колонки продолжаются на новой строке.
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-ColumnWrapping.storyName = 'Перенос колонок';
-ColumnWrapping.args = {
-  background: 'var(--steel-50)'
-};
-
-export const ColumnBreaks = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid borderRadius="4px" {...argTypes}>
-      <Row borderRadius="4px" background="var(--spectrum-red-30)">
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-6
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-6
-          </Box>
-        </Column>
-        <Row borderRadius="4px" background="var(--spectrum-red-30)" width="100%" />
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-6
-          </Box>
-        </Column>
-        <Column borderRadius="4px" background="var(--spectrum-sky-40)" width="50%">
-          <Box st={{ flex: '1' }} px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)">
-            .col-6
-          </Box>
-        </Column>
-      </Row>
-    </Grid>
-  );
-};
-ColumnBreaks.storyName = 'Разрывы колонок';
-ColumnBreaks.args = {
-  background: 'var(--steel-50)'
-};
-
-export const GridWithSizeProp = (argTypes: IBox): JSX.Element => {
-  return (
-    <Grid container gap={32} {...argTypes}>
-      <Grid
-        size={{ xs: 6, sm: 8, lg: 3 }}
-        px="var(--8-space)"
-        py="var(--16-space)"
-        borderRadius="var(--4-border)"
-        background="var(--primary-blue-400)"
-      >
-        <div>xs=6 md=8 lg=3</div>
+export const GridDefault = (args: IGrid) => (
+  <Grid {...args}>
+    {metrics.map(metric => (
+      <Grid key={metric.name} size={{ xs: 12, sm: 4 }}>
+        <div className={styles.metric}>
+          <Typography variant="Body2-Medium">{metric.name}</Typography>
+          <div>
+            <Typography variant="Heading2">{metric.value}</Typography>{' '}
+            <Typography variant="Body1">{metric.unit}</Typography>
+          </div>
+        </div>
       </Grid>
-      <Grid
-        size={{ xs: 6, sm: 4, lg: 3 }}
-        px="var(--8-space)"
-        py="var(--16-space)"
-        borderRadius="var(--4-border)"
-        background="var(--primary-blue-400)"
-      >
-        <div>xs=6 md=4 lg=3</div>
-      </Grid>
-      <Grid
-        size={{ xs: 6, sm: 4, lg: 3 }}
-        px="var(--8-space)"
-        py="var(--16-space)"
-        borderRadius="var(--4-border)"
-        background="var(--primary-blue-400)"
-      >
-        <div>xs=6 md=4 lg=3</div>
-      </Grid>
-      <Grid
-        size={{ xs: 6, sm: 8, lg: 3 }}
-        px="var(--8-space)"
-        py="var(--16-space)"
-        borderRadius="var(--4-border)"
-        background="var(--primary-blue-400)"
-      >
-        <div>xs=6 md=8 lg=3</div>
-      </Grid>
+    ))}
+  </Grid>
+);
+GridDefault.args = { container: true, gap: 8 };
+GridDefault.storyName = 'Равные колонки · Сводка смены';
+
+export const SettingOneColumnWidth = () => (
+  <Grid container gap={8}>
+    <Grid size={{ xs: 12, md: 8 }}>
+      <div className={styles.panel}>
+        <Typography variant="Subheading2-Medium">Партия № 248</Typography>
+        <Typography>Горячекатаный лист, сталь 09Г2С</Typography>
+        <Typography variant="Body2">24 т · склад готовой продукции</Typography>
+      </div>
     </Grid>
-  );
-};
+    <Grid size={{ xs: 12, md: 4 }}>
+      <div className={styles.panel}>
+        <Typography variant="Body2">Погрузка</Typography>
+        <Typography variant="Subheading2-Medium">14:00–14:30</Typography>
+        <Typography variant="Body2">Путь № 2</Typography>
+      </div>
+    </Grid>
+  </Grid>
+);
+SettingOneColumnWidth.storyName = 'Две трети и треть · Отгрузка';
 
-GridWithSizeProp.storyName = 'Grid c использованием bootstrap параметра size';
+const stationNames = ['Резка', 'Прокатка', 'Отделка', 'Контроль качества', 'Упаковка', 'Отгрузка'];
+const spans: Record<number, TGridSize> = { 1: 12, 2: 6, 3: 4 };
 
-export const GridBootstrapResponsive = (argTypes: IBox): JSX.Element => {
+export const ColumnWrapping = () => {
+  const [columns, setColumns] = useState(2);
   return (
-    <Grid container gap={16} borderRadius="4px" {...argTypes}>
-      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=6 md=4 lg=3
-        </Box>
+    <div className={styles.wrapping}>
+      <div className={styles.toolbar} role="group" aria-label="Колонок в строке">
+        <Typography variant="Body2-Medium">Колонок в строке</Typography>
+        <ToggleButtonGroup size="s">
+          {[1, 2, 3].map(count => (
+            <ToggleButtonGroup.Button
+              key={count}
+              active={count === columns}
+              aria-pressed={count === columns}
+              onClick={() => setColumns(count)}
+            >
+              <ToggleButtonGroup.Button.Label>{count}</ToggleButtonGroup.Button.Label>
+            </ToggleButtonGroup.Button>
+          ))}
+        </ToggleButtonGroup>
+      </div>
+      <Grid container gap={8}>
+        {stationNames.map(name => (
+          <Grid key={name} size={spans[columns]}>
+            <div className={styles.station}>
+              <Typography variant="Body2-Medium">{name}</Typography>
+            </div>
+          </Grid>
+        ))}
       </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=6 md=4 lg=3
-        </Box>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=6 md=4 lg=3
-        </Box>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=6 md=4 lg=3
-        </Box>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 12, md: 8, lg: 9 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=12 md=8 lg=9
-        </Box>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 12, md: 4, lg: 3 }}>
-        <Box px="8px" py="16px" borderRadius="4px" background="var(--spectrum-sky-40)" st={{ textAlign: 'center' }}>
-          xs=12 sm=12 md=4 lg=3
-        </Box>
-      </Grid>
-    </Grid>
+    </div>
   );
 };
+ColumnWrapping.storyName = 'Перенос колонок · Производственные участки';
 
-GridBootstrapResponsive.storyName = 'Адаптивная сетка';
-GridBootstrapResponsive.args = {
-  background: 'var(--steel-50)'
-};
+export const GridOrientation = () => (
+  <Grid.Column gap={0} className={styles.shifts}>
+    {[
+      { label: 'Дневная смена', hours: '08:00–20:00', team: 'Бригада № 1' },
+      { label: 'Ночная смена', hours: '20:00–08:00', team: 'Бригада № 2' }
+    ].map(shift => (
+      <Grid.Row key={shift.label} gap={12} justifyContent="space-between" alignItems="center" className={styles.shift}>
+        <Grid.Column gap={2}>
+          <Typography variant="Body1-Medium">{shift.label}</Typography>
+          <Typography variant="Body2">{shift.hours}</Typography>
+        </Grid.Column>
+        <Typography variant="Body2-Medium">{shift.team}</Typography>
+      </Grid.Row>
+    ))}
+  </Grid.Column>
+);
+GridOrientation.storyName = 'Строки и вложенные колонки · Расписание';
+
+const staticExample = { controls: { disable: true } };
+SettingOneColumnWidth.parameters = staticExample;
+ColumnWrapping.parameters = staticExample;
+GridOrientation.parameters = staticExample;

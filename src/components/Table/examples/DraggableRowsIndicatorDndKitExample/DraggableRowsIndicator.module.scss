@@ -1,8 +1,11 @@
 .tableContainer {
+  box-sizing: border-box;
+  overflow: auto;
   position: relative;
-  width: 800px;
+  width: 100%;
   max-width: 100%;
   border: 1px solid var(--unique-divider);
+  border-radius: 4px;
 }
 
 .handle {
@@ -28,10 +31,10 @@
 .insertLine {
   position: absolute;
   inset-inline: 0;
-  height: 2px;
+  height: 3px;
   background: var(--brand-sapphire-60);
   pointer-events: none;
-  z-index: 2;
+  z-index: 1001;
   transform: translateY(-50%);
 }
 

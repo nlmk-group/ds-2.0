@@ -54,4 +54,14 @@ describe('Stepper Component', () => {
     rerender(<Stepper {...defaultProps} currentStep={1} index={2} />);
     expect(screen.getByText('3')).toBeInTheDocument();
   });
+
+  it('исключает отключённый шаг из фокуса и игнорирует активацию', () => {
+    const onClick = jest.fn();
+    render(<Stepper {...defaultProps} state={EStepState.disabled} onClick={onClick} />);
+    const button = screen.getByRole('button');
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    fireEvent.click(screen.getByText(defaultProps.stepName));
+    expect(onClick).not.toHaveBeenCalled();
+  });
 });

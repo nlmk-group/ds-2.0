@@ -1,4 +1,5 @@
 export const argsTypes = {
+  mode: { description: 'Элементы пагинации', options: ['pages', 'rows', 'both'], control: { type: 'inline-radio' } },
   currentPage: {
     description: 'Текущая выбранная страница.',
     table: {

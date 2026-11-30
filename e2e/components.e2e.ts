@@ -673,3 +673,36 @@ test('Окна Modal целиком видны поверх прокрученн
     await expect(trigger).toBeFocused();
   }
 });
+
+test('Меню Filter выходит за границы примера и следует за полем при прокрутке', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-filter-stories--docs&viewMode=docs');
+  const story = page.locator('#story--components-filter-stories--filter-multiselect-inner');
+  const input = story.getByRole('textbox');
+  await input.evaluate(element => element.scrollIntoView({ block: 'center' }));
+  await input.click();
+  const menu = page.locator('#root [data-popper-placement]');
+  await expect(menu).toBeVisible();
+
+  const option = menu.getByText('Дополнение', { exact: true });
+  const frame = page.locator('.sbdocs-preview').filter({ has: story });
+  const frameBox = (await frame.boundingBox())!;
+  const optionBox = (await option.boundingBox())!;
+  const optionY = optionBox.y + optionBox.height / 2;
+  expect(optionY < frameBox.y || optionY > frameBox.y + frameBox.height).toBe(true);
+  await option.click();
+  await menu.getByText('В работе', { exact: true }).click();
+  await expect(story.getByText('Выбрано: 2')).toBeVisible();
+
+  const fieldBefore = (await input.boundingBox())!;
+  const menuBefore = (await menu.boundingBox())!;
+  await page.evaluate(() => window.scrollBy(0, 40));
+  expect((await input.boundingBox())!.y).toBeLessThan(fieldBefore.y - 30);
+  await expect.poll(async () => {
+    const fieldNow = (await input.boundingBox())!;
+    const menuNow = (await menu.boundingBox())!;
+    return Math.abs(menuNow.y - menuBefore.y - (fieldNow.y - fieldBefore.y));
+  }).toBeLessThan(2);
+  await expect(input).toBeInViewport();
+  await frame.click({ position: { x: 8, y: 8 } });
+  await expect(menu).toHaveCount(0);
+});

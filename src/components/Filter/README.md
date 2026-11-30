@@ -68,6 +68,8 @@ Uncontrolled-вариант:
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| cellSize | `'m' \| 's' \| 'xs'` | `'s'` | Высота поля и строки меню — 56px, 40px или 32px. |
+| align | `'left' \| 'right'` | `'left'` | Для числовой колонки укажите `right`. |
 | filterTypeOptions | `IFilterTypeOption[]` | — | Массив опций для "типов фильтра" (при клике на иконку) |
 | filterValueOptions | `IFilterValueOption[]` | — | Массив опций для "значений" (при фокусе на инпут) |
 | onFilterChange | `(value: string \| undefined, filterType: string) => void` | — | Вызывается при изменении value или типа. В `multiselect` параметр `value` всегда `undefined`. |

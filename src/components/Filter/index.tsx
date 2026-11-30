@@ -6,12 +6,13 @@ import {
   Box,
   Checkbox,
   ClickAwayListener,
+  IconDoneCheckOutlined16,
   IconSelectionContains24,
   List,
   ListItem,
   Typography
 } from '@components/index';
-import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
+import { autoUpdate, flip, limitShift, offset, shift, size, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 
 import { IFilterProps, IFilterTypeOption, IFilterValueOption, TMenuState } from './types';
@@ -30,6 +31,8 @@ const Filter: FC<IFilterProps> = ({
   portalContainerId = 'root',
   className,
   mode = 'autocomplete',
+  cellSize = 's',
+  align = 'left',
   selectedValues,
   defaultSelectedValues,
   onSelectedValuesChange,
@@ -64,27 +67,23 @@ const Filter: FC<IFilterProps> = ({
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null);
   const [isPositioned, setIsPositioned] = useState(false);
 
-  const referenceElement = useMemo(() => {
-    if (openedMenu === 'type') return iconRef.current;
-    if (openedMenu === 'value') return inputRef.current;
-    return null;
-  }, [openedMenu]);
-
-  const offsetValue = openedMenu === 'type' ? 16 : 8;
-
   const { refs, floatingStyles, placement } = useFloating({
-    placement: 'bottom-start',
+    placement: align === 'right' ? 'bottom-end' : 'bottom-start',
     middleware: [
-      offset(offsetValue),
-      flip({ fallbackPlacements: ['top-start'] }),
-      shift({ limiter: limitShift(), padding: 8 })
+      offset(4),
+      flip({ fallbackPlacements: [align === 'right' ? 'top-end' : 'top-start'] }),
+      shift({ limiter: limitShift(), padding: 8 }),
+      size({
+        padding: 8,
+        apply({ availableHeight, elements }) {
+          elements.floating.style.maxHeight = `${Math.min(400, Math.max(0, availableHeight))}px`;
+        }
+      })
     ],
     whileElementsMounted: autoUpdate
   });
 
-  useFloatingReferenceSync(referenceElement, popperElement, refs, setIsPositioned);
-
-  const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
+  useFloatingReferenceSync(inputRef, popperElement, refs, setIsPositioned);
 
   const currentFilterOption = useMemo(() => {
     return (
@@ -180,6 +179,11 @@ const Filter: FC<IFilterProps> = ({
           <div className={styles.menuItem}>
             {opt.icon && <div className={styles.menuItemIcon}>{opt.icon}</div>}
             <Typography variant="Body1-Medium">{opt.label}</Typography>
+            {opt.value === filterType && (
+              <span className={styles.checkmark} aria-hidden="true">
+                <IconDoneCheckOutlined16 />
+              </span>
+            )}
           </div>
         </ListItem>
       ));
@@ -241,14 +245,14 @@ const Filter: FC<IFilterProps> = ({
         ref={setPopperElement}
         style={{
           ...floatingStyles,
-          width: openedMenu === 'type' ? 'fit-content' : undefined,
-          minWidth: openedMenu === 'type' ? 200 : Math.min(inputRef.current?.offsetWidth || 200, 400),
+          width: openedMenu === 'type' ? 'min(266px, calc(100vw - 16px))' : undefined,
+          minWidth: openedMenu === 'type' ? undefined : Math.min(inputRef.current?.offsetWidth || 200, 400),
           maxWidth: openedMenu === 'value' ? 400 : undefined,
           zIndex: 1100,
-          ...(withPortal && { marginTop: '0px' }),
+          marginTop: 0,
           visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility']
         }}
-        className={styles.menu}
+        className={clsx(styles.menu, styles[cellSize])}
         data-popper-placement={placement}
       >
         {renderMenuContent()}
@@ -256,20 +260,35 @@ const Filter: FC<IFilterProps> = ({
     </ClickAwayListener>
   );
 
-  const portalTarget = withPortal ? portalContainer : null;
-  const renderedMenu = portalTarget ? createPortal(menu, portalTarget) : menu;
+  const renderedMenu =
+    withPortal && menu ? createPortal(menu, document.getElementById(portalContainerId) ?? document.body) : menu;
 
   const showCounter = isMulti && effectiveSelected.length > 0 && !inputValue;
 
+  const counterText = `Выбрано: ${effectiveSelected.length}`;
+  const displayText = showCounter ? counterText : inputValue || inputProps.placeholder || '';
+
   return (
     <div
-      className={clsx(styles.filter, { [styles.disabled]: disabled }, className)}
+      className={clsx(
+        styles.filter,
+        styles[cellSize],
+        {
+          [styles.disabled]: disabled,
+          [styles.highlighted]: isIconHighlighted,
+          [styles.right]: align === 'right'
+        },
+        className
+      )}
       ref={inputRef}
+      data-ui-table-filter
+      data-highlighted={isIconHighlighted}
       onClick={e => e.stopPropagation()}
     >
       <FilterInput
         {...inputProps}
         placeholder={showCounter ? '' : inputProps.placeholder}
+        rightAlignedText={align === 'right' ? displayText : undefined}
         value={inputValue}
         onChange={e => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
@@ -290,7 +309,7 @@ const Filter: FC<IFilterProps> = ({
       />
       {showCounter && (
         <div className={styles.counter}>
-          <Typography variant="Body1-Medium">Выбрано: {effectiveSelected.length}</Typography>
+          <Typography variant="Body1-Medium">{counterText}</Typography>
         </div>
       )}
 

@@ -36,7 +36,6 @@ import {
   numberedDateByLevel,
   onlyYearFormat,
   onlyYearMask,
-  periodDefaultMask,
   periodInnerMaskByLevel,
   periodMaskByLevel,
   periodMaskByLeveWithOneDate,
@@ -56,6 +55,8 @@ import { format, isValid, parse, set } from 'date-fns';
 import { IDatePickerInputProps } from './types';
 
 import styles from './DatePickerInput.module.scss';
+
+import { DateInputResult, parsePeriodInput } from './parsePeriodInput';
 
 const PERIOD_SEPARATOR = ' — ';
 
@@ -275,10 +276,10 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       ref: maskRef,
       value: maskedValue,
       setValue: setMaskedValue
-    } = useIMask(
+    } = useIMask<HTMLInputElement>(
       withPeriod
         ? {
-            mask: false as any,
+            mask: '',
             lazy: false
           }
         : {
@@ -319,205 +320,41 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
     const isValueMatchesTheMask = (mask: string, value: string) => mask.replace(/9/gi, '_') === value;
 
-    const applyIfEnabled: (
-      dateFrom?: Date | null,
-      dateTo?: Date | null,
-      shiftFrom?: number,
-      shiftTo?: number
-    ) => [any, any, any, any] = (dateFrom: Date | null = null, dateTo: Date | null = null, shiftFrom, shiftTo) => {
-      const args = [shiftFrom, shiftTo];
-      const referenceDate = dateFrom || value || new Date();
-      const hourFrom = enabledHourFrom && referenceDate && Number(enabledHourFrom(referenceDate));
-      const hourTo = enabledHourTo && referenceDate && Number(enabledHourTo(referenceDate));
-      const minuteFrom = enabledMinuteFrom && referenceDate && Number(enabledMinuteFrom(referenceDate));
-      const minuteTo = enabledMinuteTo && referenceDate && Number(enabledMinuteTo(referenceDate));
-      const withHoursRange = Boolean(enabledHourFrom || enabledHourTo || enabledHourFrom === 0);
-      const withMinutesRange = Boolean(enabledMinuteFrom || enabledMinuteFrom === 0 || enabledMinuteTo);
-
-      const hourFromValue = hourFrom || 0;
-      const hourToValue = hourTo || 23;
-      const minuteFromValue = minuteFrom && minuteFrom > 0 ? minuteFrom : 0;
-      const minuteToValue = minuteTo && minuteTo < 60 ? minuteTo : 59;
-
-      const enabledHoursRange = Array.from({ length: hourToValue - hourFromValue + 1 }, (_, i) => hourFromValue + i);
-      const enabledMinutesRange = Array.from(
-        { length: minuteToValue - minuteFromValue + 1 },
-        (_, i) => minuteFromValue + i
-      );
-      const makeEnabledTimeRangeDate = (date: Date) => {
-        if (!date) return null;
-        const isEnabledHour = enabledHoursRange.includes(new Date(date).getHours());
-        const isEnabledMinute = enabledMinutesRange.includes(new Date(date).getMinutes());
-        return set(new Date(date), {
-          hours: isEnabledHour ? new Date(date).getHours() : enabledHoursRange[0],
-          minutes: isEnabledMinute ? new Date(date).getMinutes() : enabledMinutesRange[0]
-        });
-      };
-      if (enabledFrom && !enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          (dateFrom && numberedDateByLevel(dateFrom, level) >= numberedDateByLevel(enabledFrom, level)) ||
-          (dateTo && numberedDateByLevel(dateTo, level) >= numberedDateByLevel(enabledFrom, level))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, args[0] as any, args[1] as any];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, args[0] as any, args[1] as any];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, args[0] as any, args[1] as any];
-          } else {
-            return [value ? new Date(value) : null, null, args[0] as any, args[1] as any];
-          }
-        }
+    const applyIfEnabled = (
+      dateFrom: Date | null = null,
+      dateTo: Date | null = null,
+      startShift?: number,
+      endShift?: number
+    ): DateInputResult => {
+      const endpoints = [dateFrom, dateTo]
+        .filter((date): date is Date => date !== null)
+        .map(date => numberedDateByLevel(date, level));
+      const allowed =
+        !dateFrom ||
+        ((!enabledFrom || endpoints.some(n => n >= numberedDateByLevel(enabledFrom, level))) &&
+          (!enabledTo || endpoints.some(n => n <= numberedDateByLevel(enabledTo, level))));
+      if (withPeriod) {
+        const start = allowed ? dateFrom : valueFrom;
+        const end = allowed ? dateTo : valueTo;
+        return [start ? new Date(start) : null, end ? new Date(end) : null, startShift, endShift];
       }
-      if (!enabledFrom && enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          (dateFrom && numberedDateByLevel(dateFrom, level) <= numberedDateByLevel(enabledTo, level)) ||
-          (dateTo && numberedDateByLevel(dateTo, level) <= numberedDateByLevel(enabledTo, level))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, null, null];
-          } else {
-            return [value ? new Date(value) : null, null, null, null];
-          }
-        }
-      }
-      if (enabledFrom && enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          ((dateFrom && numberedDateByLevel(dateFrom, level) >= numberedDateByLevel(enabledFrom, level)) ||
-            (dateTo && numberedDateByLevel(dateTo, level) >= numberedDateByLevel(enabledFrom, level))) &&
-          ((dateFrom && numberedDateByLevel(dateFrom, level) <= numberedDateByLevel(enabledTo, level)) ||
-            (dateTo && numberedDateByLevel(dateTo, level) <= numberedDateByLevel(enabledTo, level)))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, null, null];
-          } else {
-            return [value ? new Date(value) : null, null, null, null];
-          }
-        }
-      }
-      if (!enabledFrom && !enabledTo) {
-        if (withPeriod) {
-          return [
-            dateFrom ? new Date(dateFrom) : null,
-            dateTo ? new Date(dateTo) : null,
-            args[0] as any,
-            args[1] as any
-          ];
-        } else if (withHoursRange || withMinutesRange) {
-          return [dateFrom ? makeEnabledTimeRangeDate(dateFrom) : null, null, null, null];
-        } else {
-          return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-        }
-      }
-      return [
-        dateFrom ? new Date(dateFrom) : dateFrom,
-        dateTo ? new Date(dateTo) : dateTo,
-        args[0] as any,
-        args[1] as any
-      ];
+      const chosen = allowed ? dateFrom : value;
+      if (!chosen) return [null, null, undefined, undefined];
+      const reference = dateFrom ?? chosen;
+      const firstHour = Number(enabledHourFrom?.(reference) ?? 0);
+      const lastHour = Number(enabledHourTo?.(reference) ?? 23);
+      const firstMinute = enabledMinuteFrom?.(reference) ?? 0;
+      const lastMinute = enabledMinuteTo?.(reference) ?? 59;
+      const hour = chosen.getHours();
+      const minute = chosen.getMinutes();
+      const result = set(chosen, {
+        hours: hour >= firstHour && hour <= lastHour ? hour : firstHour,
+        minutes: minute >= firstMinute && minute <= lastMinute ? minute : firstMinute
+      });
+      return [result, null, undefined, undefined];
     };
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    const computeNewDate: () => [Date | null, Date | null, number | undefined, number | undefined] = useCallback(() => {
+    const computeNewDate = useCallback((): DateInputResult => {
       try {
         if (!withPeriod) {
           const numOfPlaceholders = innerMaskedValue.match(/_/gi);
@@ -526,7 +363,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
             if (level === LEVEL_MAPPING_ENUM.quarter) {
               const [quarter, , year] = innerMaskedValue.split(' ');
-              newDate = new Date(+year, quarterMonthKeys[quarter as unknown as keyof typeof quarterMonthKeys]);
+              newDate = new Date(+year, quarterMonthKeys[Number(quarter) as keyof typeof quarterMonthKeys]);
             } else {
               const formats = {
                 date: isHideYear ? dateFormatWithoutYear : dateFormat,
@@ -572,93 +409,25 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             return [value === undefined || value === null ? null : value, undefined, undefined, undefined];
           }
         } else {
-          let [maskedValueFrom, maskedValueTo] = innerMaskedValue.split(' — ');
-          let shiftFrom, shiftTo;
-
-          if (withShift) {
-            [maskedValueFrom, shiftFrom] = maskedValueFrom.split('/');
-            [maskedValueTo, shiftTo] = maskedValueTo.split('/');
-          }
-
-          const fromPlaceholders = maskedValueFrom.match(/_/gi);
-          const toPlaceholders = maskedValueTo.match(/_/gi);
-          const shiftToInt = shiftTo ? parseInt(shiftTo, 10) : undefined;
-
-          if (!fromPlaceholders && maskedValueFrom && !toPlaceholders && maskedValueTo) {
-            let parsedFrom, parsedTo;
-
-            if (level === LEVEL_MAPPING_ENUM.quarter) {
-              const [quarterFrom, , yearFrom] = maskedValueFrom.split(' ');
-              const [quarterTo, , yearTo] = maskedValueTo.split(' ');
-
-              parsedFrom = new Date(
-                +yearFrom,
-                quarterMonthKeys[quarterFrom as unknown as keyof typeof quarterMonthKeys]
-              );
-              parsedTo = new Date(+yearTo, quarterMonthKeys[quarterTo as unknown as keyof typeof quarterMonthKeys]);
-            } else {
-              const dateFormat = dateFormatByLevel[level];
-              parsedFrom = parse(maskedValueFrom, dateFormat, new Date());
-              parsedTo = parse(maskedValueTo, dateFormat, new Date());
-            }
-
-            if (isValid(parsedFrom) && isValid(parsedTo)) {
-              const [dateFrom, dateTo] = +parsedFrom > +parsedTo ? [parsedTo, parsedFrom] : [parsedFrom, parsedTo];
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (!fromPlaceholders && maskedValueFrom && toPlaceholders) {
-            const dateFormat = dateFormatByLevel[level];
-            const parsedFrom = parse(maskedValueFrom, dateFormat, new Date());
-
-            if (isValid(parsedFrom)) {
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [parsedFrom, null, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (!toPlaceholders && maskedValueTo && fromPlaceholders) {
-            const dateFormat = dateFormatByLevel[level];
-            const parsedTo = parse(maskedValueTo, dateFormat, new Date());
-
-            if (isValid(parsedTo)) {
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [null, parsedTo, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (innerMaskedValue.replace(/_/gi, '9') === periodDefaultMask) {
-            return [null, null, undefined, undefined];
-          }
+          return parsePeriodInput(innerMaskedValue, level, withShift, valueFrom, valueTo);
         }
-      } catch (e) {
-        console.error(e);
+      } catch {
+        return [valueFrom ?? value ?? null, valueTo ?? null, undefined, undefined];
       }
       return [null, null, undefined, undefined];
-    }, [innerMaskedValue, level, showTime, value, valueFrom, valueTo, withPeriod, withSeconds, withShift]);
+    }, [
+      innerMaskedValue,
+      isHideYear,
+      language,
+      level,
+      showTime,
+      value,
+      valueFrom,
+      valueTo,
+      withPeriod,
+      withSeconds,
+      withShift
+    ]);
 
     const rollbackPeriodValue = useCallback(() => {
       const emptyMask = getEmptyMask();
@@ -820,7 +589,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
     return (
       <Input
-        inputRef={maskRef as any}
+        inputRef={maskRef}
         value={innerMaskedValue}
         onChange={handleChange}
         onFocus={() => {

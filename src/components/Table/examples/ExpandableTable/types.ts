@@ -1,9 +1,9 @@
 import { ECellStatus } from '@components/Table/Cell/types';
 
 export interface IExpandableData {
-  id: number;
+  batch: string;
   name: string;
-  age: number;
+  weight: number;
   status: ECellStatus;
-  details?: string;
+  note: string;
 }

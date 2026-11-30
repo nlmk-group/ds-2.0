@@ -1,17 +1,20 @@
 .tableContainer {
+  box-sizing: border-box;
+  overflow: auto;
   position: relative;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   border: 1px solid var(--unique-divider);
+  border-radius: 4px;
 }
 
 .insertLine {
   position: absolute;
   inset-block: 0;
-  width: 2px;
+  width: 3px;
   background: var(--brand-sapphire-60);
   pointer-events: none;
-  z-index: 2;
+  z-index: 1001;
   transform: translateX(-50%);
 }
 

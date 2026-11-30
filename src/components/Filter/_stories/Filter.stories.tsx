@@ -52,13 +52,13 @@ const hiddenControlsParams = {
 export const FilterDefault = (args: IFilterProps): JSX.Element => {
   return <Filter {...args} filterTypeOptions={filterTypeOptions} filterValueOptions={filterValueOptions} />;
 };
-FilterDefault.storyName = 'Filter по умолчанию';
+FilterDefault.storyName = 'Фильтр · Filter';
 FilterDefault.args = {
   defaultValue: '',
   defaultFilterType: 'contains',
   mode: 'autocomplete',
   placeholder: 'Поиск',
-  withPortal: false
+  withPortal: true
 };
 
 export const FilterMultiselect = (): JSX.Element => {
@@ -66,6 +66,7 @@ export const FilterMultiselect = (): JSX.Element => {
 
   return (
     <Filter
+      withPortal
       mode="multiselect"
       filterTypeOptions={multiFilterTypeOptions}
       filterValueOptions={filterValueOptions}
@@ -81,6 +82,7 @@ FilterMultiselect.parameters = hiddenControlsParams;
 export const FilterMultiselectUncontrolled = (): JSX.Element => {
   return (
     <Filter
+      withPortal
       mode="multiselect"
       filterTypeOptions={multiFilterTypeOptions}
       filterValueOptions={filterValueOptions}
@@ -102,6 +104,7 @@ export const FilterVariants = (): JSX.Element => {
           Autocomplete
         </Typography>
         <Filter
+          withPortal
           filterTypeOptions={filterTypeOptions}
           filterValueOptions={filterValueOptions}
           defaultFilterType="contains"
@@ -114,6 +117,7 @@ export const FilterVariants = (): JSX.Element => {
           Multiselect
         </Typography>
         <Filter
+          withPortal
           mode="multiselect"
           filterTypeOptions={multiFilterTypeOptions}
           filterValueOptions={filterValueOptions}

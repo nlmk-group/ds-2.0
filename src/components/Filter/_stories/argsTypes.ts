@@ -1,4 +1,6 @@
 export const argsTypes = {
+  cellSize: { description: 'Размер табличной ячейки', options: ['m', 's', 'xs'], control: { type: 'inline-radio' } },
+  align: { description: 'Выравнивание значения', options: ['left', 'right'], control: { type: 'inline-radio' } },
   filterTypeOptions: {
     description: 'Массив опций для "типов фильтра" (при клике на иконку)',
     control: { type: 'object' }
@@ -49,6 +51,7 @@ export const argsTypes = {
     action: 'onSelectedValuesChange'
   },
   placeholder: {
+    table: { type: { summary: 'string' } },
     description: 'Placeholder для инпута',
     control: { type: 'text' }
   },

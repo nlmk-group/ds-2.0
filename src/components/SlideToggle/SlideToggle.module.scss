@@ -8,6 +8,7 @@
 }
 
 .title-container {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
 }
@@ -35,7 +36,20 @@
 }
 
 .icon-wrapper {
-  transition: 0.3s ease-in-out;
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-sapphire-60);
+  }
+  transition: transform 300ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   &-default {
     height: 24px;
@@ -46,7 +60,7 @@
   }
 
   &-show {
-    transform: rotate(90deg);
+    transform: rotate(180deg);
   }
 }
 

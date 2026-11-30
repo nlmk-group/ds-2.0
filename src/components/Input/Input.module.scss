@@ -1,24 +1,24 @@
 @use "adaptive" as *;
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
+.input > input:-webkit-autofill,
+.input > input:-webkit-autofill:hover,
+.input > input:-webkit-autofill:focus,
+.input > input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px var(--steel-10) inset !important;
   -webkit-text-fill-color: var(--steel-90) !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
-input:-moz-autofill,
-input:-moz-autofill:hover,
-input:-moz-autofill:focus {
+.input > input:-moz-autofill,
+.input > input:-moz-autofill:hover,
+.input > input:-moz-autofill:focus {
   background-color: var(--steel-10) !important;
   color: var(--steel-90) !important;
 }
 
-input:autofill,
-input:autofill:hover,
-input:autofill:focus {
+.input > input:autofill,
+.input > input:autofill:hover,
+.input > input:autofill:focus {
   background-color: var(--steel-10) !important;
   -webkit-text-fill-color: var(--steel-90) !important;
   box-shadow: 0 0 0 30px var(--steel-10) inset !important;

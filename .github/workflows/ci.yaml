@@ -34,5 +34,14 @@ jobs:
       - name: Build library
         run: yarn build
 
+      - name: Test published entry points with React 18
+        run: node script/check-packed-package.mjs
+
       - name: Build Storybook
         run: yarn storybook:build
+
+      - name: Install Chromium for browser tests
+        run: yarn playwright install --with-deps chromium
+
+      - name: Test built Storybook in Chromium
+        run: yarn test:e2e

@@ -58,8 +58,6 @@ const Options: FC<IOptionsProps> = ({ children }) => {
 
   useFloatingReferenceSync(inputRef, popperElement, refs, setIsPositioned);
 
-  const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
-
   if (!isOpen) return null;
 
   const handleClickAway = () => {
@@ -139,7 +137,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     </ClickAwayListener>
   );
 
-  return withPortal ? createPortal(menu, portalContainer) : menu;
+  return withPortal ? createPortal(menu, document.getElementById(portalContainerId) ?? document.body) : menu;
 };
 
 export default Options;

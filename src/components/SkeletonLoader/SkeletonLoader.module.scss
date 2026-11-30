@@ -48,3 +48,9 @@ $margin: 10px;
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-wrapper {
+    animation: none;
+  }
+}

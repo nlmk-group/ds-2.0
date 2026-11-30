@@ -1,4 +1,4 @@
-import React, { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import Icon from '@components/Icon';
 import { IconBirthday16, IconDoneCheckFilled16, IconDoneCheckFilled32 } from '@components/Icon/IconsDirectory';
@@ -49,7 +49,8 @@ const Avatar: IAvatarComponent = ({
   const sizeParameters = AVATAR_SIZE_PARAMETERS[size];
   const { iconSize, lettersVariant } = sizeParameters;
 
-  const [imageIsAvailable, setImageIsAvailable] = useState<boolean>(Boolean(imageSrc));
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const imageIsAvailable = Boolean(imageSrc && imageSrc !== failedSrc);
   const firstLetter = userName?.charAt(0);
   const secondLetter = userSurname?.charAt(0);
   const shouldShowLetters = !imageIsAvailable && firstLetter && secondLetter;
@@ -101,11 +102,6 @@ const Avatar: IAvatarComponent = ({
   const renderedBadgeIconName = iconMappings[size];
   const isXxxlWithBirthdayIcon = badgeSpecialIcon && size === EAvatarSize.xxxl;
 
-  const onLoadImageError = useCallback((e: SyntheticEvent) => {
-    (e.target as HTMLImageElement).style.display = 'none';
-    setImageIsAvailable(false);
-  }, []);
-
   return (
     <div
       className={clsx(styles.avatar, styles[size], styles.circle, className, {
@@ -124,10 +120,12 @@ const Avatar: IAvatarComponent = ({
       )}
       {imageIsAvailable && (
         <img
+          key={imageSrc}
           src={imageSrc}
           className={styles.image}
           alt="avatar image"
-          onError={onLoadImageError}
+          onLoad={() => setFailedSrc(undefined)}
+          onError={() => setFailedSrc(imageSrc)}
           data-ui-avatar-image
           data-testid="AVATAR_IMAGE"
         />

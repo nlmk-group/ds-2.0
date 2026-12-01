@@ -1,0 +1,1 @@
+import{E as o}from"./index-BJQM5OjX.js";const t={children:{description:"Текст или элементы для отображения внутри span."},variant:{description:"Стиль текста из шкалы типографики ДС.",options:Object.values(o),control:{type:"select"}},color:{description:"Цвет текста",control:{type:"color"}}};export{t as a};

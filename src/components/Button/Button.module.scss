@@ -16,7 +16,7 @@
   box-sizing: border-box;
 
   &:focus-visible {
-    outline: 2px solid var(--foreground-accent);
+    outline: 2px solid var(--brand-sapphire-60);
     outline-offset: 2px;
   }
 
@@ -200,6 +200,11 @@
 }
 
 /* GHOST */
+.ghost-primary,
+.ghost-secondary {
+  @include badgeStyles(var(--brand-sapphire-30), var(--steel-90));
+}
+
 .ghost-primary {
   background: transparent;
   color: var(--unique-bluewhite);
@@ -233,9 +238,6 @@
 
   &:hover:not(:disabled) {
     color: var(--steel-90);
-    svg {
-      color: var(--steel-90);
-    }
   }
 
   &:active:not(:disabled) {
@@ -244,7 +246,7 @@
   }
 
   svg {
-    color: var(--brand-sapphire-60);
+    color: inherit;
   }
 }
 

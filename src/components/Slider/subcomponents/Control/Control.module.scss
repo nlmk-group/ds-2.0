@@ -10,7 +10,7 @@
   transform: translate3d(0, -50%, 0);
   z-index: 2;
   cursor: pointer;
-  background-color: var(--foreground-accent);
+  background-color: var(--brand-sapphire-60);
 
   &-disabled {
     background-color: var(--steel-60);
@@ -18,7 +18,7 @@
 
   .hover-wrapper {
     position: relative;
-    background-color: var(--foreground-accent);
+    background-color: var(--brand-sapphire-60);
   }
 
   .point-hover {
@@ -31,7 +31,7 @@
     height: 40px;
     opacity: 0.15;
     border-radius: 100px;
-    background-color: var(--foreground-accent);
+    background-color: var(--brand-sapphire-60);
   }
 
   .control-tooltip {
@@ -90,7 +90,7 @@
     height: 4px;
     width: 4px;
     background-color: inherit;
-    border-right: 1px solid var(--steel-10);
-    border-left: 1px solid var(--steel-10);
+    border-right: 1px solid var(--unique-white);
+    border-left: 1px solid var(--unique-white);
   }
 }

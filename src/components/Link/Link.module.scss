@@ -23,7 +23,7 @@
   > a,
   path {
     @include transition-effect;
-    color: var(--foreground-accent);
+    color: var(--brand-sapphire-60);
     text-decoration: none;
   }
 
@@ -32,9 +32,9 @@
   &:active {
     > a,
     path {
-      color: var(--foreground-accent);
+      color: var(--brand-sapphire-60);
       text-decoration: underline;
-      fill: var(--foreground-accent);
+      fill: var(--brand-sapphire-60);
     }
   }
 
@@ -44,20 +44,20 @@
 
   &:hover > a,
   &:hover path {
-    color: var(--foreground-accent);
-    fill: var(--foreground-accent);
+    color: var(--brand-sapphire-60);
+    fill: var(--brand-sapphire-60);
   }
 
   &:visited > a,
   &:visited path {
-    color: var(--foreground-accent);
-    fill: var(--foreground-accent);
+    color: var(--brand-sapphire-60);
+    fill: var(--brand-sapphire-60);
   }
 
   &:active > a,
   &:active path {
-    color: var(--foreground-accent);
-    fill: var(--foreground-accent);
+    color: var(--brand-sapphire-60);
+    fill: var(--brand-sapphire-60);
   }
 }
 

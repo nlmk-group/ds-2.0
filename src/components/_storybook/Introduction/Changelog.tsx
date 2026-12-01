@@ -46,6 +46,29 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.33.3 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title="Цвета компонентов">
+              <li>
+                Цвета в светлой и тёмной темах приведены к макетам Figma. У Radio, Checkbox и Switch обновлены цвета
+                контура и отметки выбора. Отключённый Radio сохраняет цвет своего варианта с прозрачностью 50%.
+              </li>
+              <li>
+                У кнопок ghost исправлены цвета бейджа и иконки при нажатии. В SegmentButtonGroup, списках выбора и
+                DatePicker обновлены заливки выбранных элементов и состояний наведения.
+              </li>
+              <li>
+                Обновлены цвета текста, иконок и фона у Alert, Badge, Status и Snackbar. У ProgressBar цвет подписи
+                процента теперь отличается от цвета заполненной полосы.
+              </li>
+              <li>
+                Ячейки Table со статусами ошибки, предупреждения и успеха используют заливки соответствующего статуса в
+                обычном и выбранном состояниях.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.2 - <span className={styles.date}>01.12.26</span>
           </Typography>
           <ul className={styles.list}>

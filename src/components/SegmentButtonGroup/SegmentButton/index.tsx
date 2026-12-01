@@ -58,7 +58,7 @@ const SegmentButton: FC<ISegmentButtonProps> = ({
       data-ui-segment-button
       data-testid="SEGMENT_BUTTON"
     >
-      {children}
+      <span className={styles.content}>{children}</span>
     </button>
   );
 };

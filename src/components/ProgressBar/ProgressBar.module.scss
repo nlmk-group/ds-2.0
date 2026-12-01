@@ -12,7 +12,7 @@
 
   &-fill {
     height: 100%;
-    background-color: var(--foreground-accent);
+    background-color: var(--brand-sapphire-60);
     border-radius: 27px;
     transition: width 0.3s ease;
   }
@@ -25,7 +25,7 @@
 
   &-percentage {
     white-space: nowrap;
-    color: var(--foreground-accent);
+    color: var(--steel-90);
     text-align: right;
     min-width: 4ch;
     padding-left: 12px;

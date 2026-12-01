@@ -7,22 +7,26 @@ $checkbox-focus-size: 32px;
 
 $checkbox-colors: (
   brand: (
-    border: var(--steel-70),
+    border: var(--steel-60),
+    contrast-border: var(--steel-70),
     border-checked: color-mix(in srgb, var(--brand-sapphire-60) 70%, var(--unique-bluewhite)),
     background: var(--brand-sapphire-60)
   ),
   error: (
-    border: var(--foreground-error),
+    border: var(--spectrum-red-50),
+    contrast-border: var(--foreground-error),
     border-checked: var(--foreground-error),
     background: var(--spectrum-red-50)
   ),
   warning: (
-    border: var(--foreground-warning),
+    border: var(--spectrum-yellow-50),
+    contrast-border: var(--foreground-warning),
     border-checked: var(--foreground-warning),
     background: var(--spectrum-yellow-50)
   ),
   success: (
-    border: var(--foreground-success),
+    border: var(--spectrum-green-50),
+    contrast-border: var(--foreground-success),
     border-checked: var(--foreground-success),
     background: var(--spectrum-green-50)
   )
@@ -100,7 +104,7 @@ $checkbox-colors: (
   transition: all 0.15s ease-in-out;
 
   &:focus-visible {
-    outline: 2px solid var(--foreground-accent);
+    outline: 2px solid var(--brand-sapphire-60);
     outline-offset: 2px;
   }
 
@@ -109,6 +113,10 @@ $checkbox-colors: (
     &[data-color="#{$color}"] {
       border-color: map.get($values, border);
       background-color: var(--steel-10);
+
+      @media (prefers-contrast: more) {
+        border-color: map.get($values, contrast-border);
+      }
 
       // Отмеченное состояние
       &:checked,

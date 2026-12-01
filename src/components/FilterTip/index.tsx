@@ -81,7 +81,7 @@ const FilterTip: FC<IFilterTipProps> = ({
     classNameProps
   );
   // htmlColor иконки закрытия компонента
-  const htmlColorIcon = isActive ? 'var(--foreground-accent)' : 'var(--steel-70)';
+  const htmlColorIcon = isActive ? 'var(--spectrum-sky-50)' : 'var(--steel-60)';
   // Цвет текста внутри Typography
   const typographyColor = isActive ? 'var(--unique-bluewhite)' : 'var(--steel-90)';
 

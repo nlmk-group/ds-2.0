@@ -28,7 +28,7 @@
   left: -12px;
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--foreground-accent);
+    outline: 2px solid var(--brand-sapphire-60);
     outline-offset: 4px;
   }
 }

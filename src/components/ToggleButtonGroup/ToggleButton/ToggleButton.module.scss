@@ -69,32 +69,31 @@
 }
 
 .button-default {
-  @include button-helper(var(--foreground-accent), transparent);
+  @include button-helper(var(--brand-sapphire-60), transparent);
 
   path {
-    fill: var(--foreground-accent);
+    fill: var(--brand-sapphire-60);
   }
 
   &:hover {
-    @include button-helper(var(--foreground-accent), var(--brand-sapphire-10));
+    @include button-helper(var(--brand-sapphire-60), var(--brand-sapphire-10));
   }
 
   &:active {
-    @include button-helper(var(--foreground-accent), var(--brand-sapphire-20));
+    @include button-helper(var(--brand-sapphire-60), var(--brand-sapphire-20));
   }
 }
 
 .button-active-default {
-  box-shadow: inset 0 -2px var(--foreground-accent);
-  @include button-helper(var(--foreground-accent), var(--brand-sapphire-20));
+  @include button-helper(var(--brand-sapphire-60), var(--brand-sapphire-20));
 
   &:hover {
-    @include button-helper(var(--foreground-accent), var(--brand-sapphire-20));
+    @include button-helper(var(--brand-sapphire-60), var(--brand-sapphire-20));
   }
 }
 
 .test-class-wrapper {
-  border-color: var(--foreground-accent);
+  border-color: var(--brand-sapphire-60);
 }
 
 .test-class-button {

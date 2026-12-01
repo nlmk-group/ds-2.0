@@ -7,28 +7,24 @@ $radio-dot-size: 10px;
 
 $radio-colors: (
   brand: (
-    border: var(--steel-70),
-    border-checked: var(--foreground-accent),
-    hover-checked: var(--foreground-accent),
-    dot: var(--foreground-accent)
+    border: var(--steel-60),
+    border-checked: var(--brand-sapphire-60),
+    dot: var(--brand-sapphire-60)
   ),
   error: (
-    border: var(--foreground-error),
-    border-checked: var(--foreground-error),
-    hover-checked: var(--foreground-error),
-    dot: var(--foreground-error)
+    border: var(--spectrum-red-50),
+    border-checked: var(--spectrum-red-50),
+    dot: var(--spectrum-red-50)
   ),
   warning: (
-    border: var(--foreground-warning),
-    border-checked: var(--foreground-warning),
-    hover-checked: var(--foreground-warning),
-    dot: var(--foreground-warning)
+    border: var(--spectrum-yellow-50),
+    border-checked: var(--spectrum-yellow-50),
+    dot: var(--spectrum-yellow-50)
   ),
   success: (
-    border: var(--foreground-success),
-    border-checked: var(--foreground-success),
-    hover-checked: var(--foreground-success),
-    dot: var(--foreground-success)
+    border: var(--spectrum-green-50),
+    border-checked: var(--spectrum-green-50),
+    dot: var(--spectrum-green-50)
   )
 );
 
@@ -69,7 +65,7 @@ $radio-colors: (
     &:before {
       content: "";
       @include radio-circle($radio-circle-size);
-      border: 2px solid var(--steel-70);
+      border: 2px solid var(--steel-60);
       background: var(--steel-10);
     }
 
@@ -80,6 +76,11 @@ $radio-colors: (
       @include radio-circle($radio-dot-size);
       opacity: 0;
       transition: opacity 0.2s ease-in-out;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
     }
 
     @each $color, $values in $radio-colors {
@@ -105,50 +106,6 @@ $radio-colors: (
         &:not(:disabled) {
           &:hover {
             background: rgb(from var(--steel-90) r g b / 6%);
-          }
-        }
-
-        // Стили для отключенной радио-кнопки с учетом цвета
-        &:disabled {
-          cursor: default;
-
-          @if $color == "brand" {
-            &:before {
-              background-color: var(--steel-30);
-              border-color: var(--steel-50);
-            }
-
-            &:checked {
-              &:before {
-                border-color: var(--foreground-accent);
-              }
-
-              &:before,
-              &:after {
-                opacity: 0.5;
-              }
-
-              &:after {
-                background-color: var(--foreground-accent);
-              }
-            }
-          } @else {
-            &:before {
-              background-color: var(--steel-30);
-              border-color: map.get($values, border);
-              opacity: 0.5;
-            }
-
-            &:checked {
-              &:before {
-                border-color: map.get($values, border);
-              }
-
-              &:after {
-                background-color: map.get($values, dot);
-                opacity: 0.5;
-              }
-            }
           }
         }
       }

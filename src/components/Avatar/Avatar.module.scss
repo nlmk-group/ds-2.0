@@ -19,7 +19,7 @@ $white: var(--unique-white);
   background-color: var(--steel-50);
   color: var(--unique-white);
 
-  &:has(.letters) {
+  &:hover:has(.letters, .user-icon) {
     background-color: var(--steel-40);
   }
 
@@ -123,7 +123,7 @@ $white: var(--unique-white);
 }
 
 .letters {
-  color: var(--ac-avatar-placeholder-default-initials);
+  color: var(--ac-avatar-placeholder-default-initials, var(--unique-white));
   @include flex-center;
   cursor: default;
   width: 100%;

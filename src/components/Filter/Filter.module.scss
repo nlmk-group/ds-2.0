@@ -18,7 +18,7 @@
   box-shadow: inset 0 -1px var(--unique-divider);
 
   &.highlighted {
-    box-shadow: inset 0 -1px var(--foreground-accent);
+    box-shadow: inset 0 -1px var(--brand-sapphire-60);
   }
 
   &.right {
@@ -83,7 +83,7 @@
   }
 
   &.active {
-    color: var(--foreground-accent);
+    color: var(--brand-sapphire-60);
   }
 }
 
@@ -132,7 +132,7 @@
   display: flex;
   flex-shrink: 0;
   margin-left: auto;
-  color: var(--foreground-accent);
+  color: var(--brand-sapphire-60);
 }
 
 .menuItemIcon {
@@ -140,7 +140,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--foreground-accent);
+  color: var(--brand-sapphire-60);
 }
 
 .xs .menuItemIcon > svg {

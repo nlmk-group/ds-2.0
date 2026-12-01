@@ -10,17 +10,17 @@ $track-colors: (
 );
 
 $touch-bg-colors-on: (
-  brand: var(--foreground-accent),
-  error: var(--foreground-error),
-  warning: var(--foreground-warning),
-  success: var(--foreground-success)
+  brand: var(--brand-sapphire-60),
+  error: var(--spectrum-red-50),
+  warning: var(--spectrum-yellow-50),
+  success: var(--spectrum-green-50)
 );
 
 $track-bg-colors-off: (
-  brand: var(--steel-70),
-  error: var(--steel-70),
-  warning: var(--steel-70),
-  success: var(--steel-70)
+  brand: var(--steel-60),
+  error: var(--spectrum-red-40),
+  warning: var(--spectrum-yellow-40),
+  success: var(--spectrum-green-40)
 );
 
 @each $variant in $variants {
@@ -63,7 +63,7 @@ $track-bg-colors-off: (
   clip-path: inset(50%);
 
   &:focus-visible + .controller {
-    outline: 2px solid var(--foreground-accent);
+    outline: 2px solid var(--brand-sapphire-60);
     outline-offset: 2px;
     border-radius: 4px;
   }

@@ -13,7 +13,7 @@
   }
 
   &.disabled {
-    opacity: 0.45;
+    opacity: 0.5;
 
     div {
       cursor: default;
@@ -22,27 +22,28 @@
   }
 
   &.focused {
-    outline: 2px solid var(--foreground-accent);
+    outline: 2px solid var(--brand-sapphire-60);
     outline-offset: -2px;
     background-color: var(--steel-30);
   }
 
   &.selected {
-    background-color: var(--brand-sapphire-20);
+    background-color: var(--brand-sapphire-10);
 
     &:hover,
     &.focused {
-      outline: 1px solid var(--unique-bluewhite);
-      outline-offset: -1px;
+      background-color: var(--brand-sapphire-20);
     }
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      border-inline-start: 4px solid var(--unique-bluewhite);
-      pointer-events: none;
+    @media (prefers-contrast: more) {
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        border-inline-start: 4px solid var(--unique-bluewhite);
+        pointer-events: none;
+      }
     }
   }
 }

@@ -9,13 +9,15 @@
   width: 40px;
   height: 20px;
   appearance: none;
-  border: 1px solid #ff8a00;
+  border: 1px solid var(--steel-60);
   border-radius: 10px;
-  background: radial-gradient(circle, #ff8a00 7px, transparent 7px) -9px center;
+  background: radial-gradient(circle, var(--steel-10) 7px, transparent 7px) -9px center var(--steel-60);
   transition: background-position 0.2s;
   cursor: pointer;
 
   &:checked {
-    background: radial-gradient(circle, #ff8a00 7px, transparent 7px) 9px center;
+    border-color: var(--brand-sapphire-20);
+    background: radial-gradient(circle, var(--brand-sapphire-60) 7px, transparent 7px) 9px center
+      var(--brand-sapphire-20);
   }
 }

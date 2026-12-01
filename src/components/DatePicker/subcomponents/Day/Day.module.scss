@@ -50,11 +50,11 @@
 
 .selected {
   & .wrapper {
-    background-color: color-mix(in srgb, var(--brand-sapphire-50) 90%, var(--unique-black));
+    background-color: var(--brand-sapphire-50);
     color: var(--unique-white);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--brand-sapphire-50) 80%, var(--unique-black));
+      background-color: var(--brand-sapphire-40);
     }
   }
 }
@@ -142,7 +142,7 @@
     }
 
     & .wrapper {
-      background-color: color-mix(in srgb, var(--brand-sapphire-50) 90%, var(--unique-black));
+      background-color: var(--brand-sapphire-50);
     }
 
     &:hover .wrapper {
@@ -269,7 +269,7 @@
     }
 
     & .wrapper {
-      background-color: color-mix(in srgb, var(--brand-sapphire-50) 90%, var(--unique-black));
+      background-color: var(--brand-sapphire-50);
     }
 
     &:hover .wrapper {

@@ -18,11 +18,11 @@ const childrenVariants: Record<EStatusSize, ETypographyVariants> = {
 };
 
 const iconColors: Record<EStatusColor, string> = {
-  [EStatusColor.default]: 'var(--foreground-accent)',
-  [EStatusColor.error]: 'var(--foreground-error)',
-  [EStatusColor.success]: 'var(--foreground-success)',
-  [EStatusColor.warning]: 'var(--foreground-warning)',
-  [EStatusColor.grey]: 'var(--steel-90)'
+  [EStatusColor.default]: 'var(--brand-sapphire-60)',
+  [EStatusColor.error]: 'var(--spectrum-red-60)',
+  [EStatusColor.success]: 'var(--spectrum-green-60)',
+  [EStatusColor.warning]: 'var(--spectrum-yellow-60)',
+  [EStatusColor.grey]: 'var(--steel-70)'
 };
 
 const iconContainerSizes: Record<EStatusFill, Record<EStatusSize, TContainerSize>> = {

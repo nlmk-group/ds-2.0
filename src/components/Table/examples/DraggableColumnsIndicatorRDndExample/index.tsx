@@ -24,6 +24,7 @@ const DRAG_TYPE = 'shift-column-indicator-rdnd';
 interface IDragItem {
   columnId: string;
   headerLabel: string;
+  right: boolean;
   width: number;
   height: number;
   initialLeft: number;
@@ -52,11 +53,13 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, containerRef, inde
   const columnId = column.id;
   const headerText = typeof column.columnDef.header === 'string' ? column.columnDef.header : columnId;
 
+  const right = index > 0 && Boolean(column.columnDef.meta?.isNumeric);
+
   const [{ isDragging }, drag, preview] = useDrag({
     type: DRAG_TYPE,
     item: (): IDragItem => {
       const { width, height, left: initialLeft, top: initialTop } = ref.current!.getBoundingClientRect();
-      return { columnId, headerLabel: headerText, width, height, initialLeft, initialTop };
+      return { columnId, headerLabel: headerText, right, width, height, initialLeft, initialTop };
     },
     canDrag: () => !resizingRef.current,
     end: () => onDragEnd(),
@@ -119,7 +122,7 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, containerRef, inde
       ref={composedRef}
       onDragOver={handleDragOver}
       title={flexRender(column.columnDef.header, header.getContext())}
-      right={column.columnDef.meta?.isNumeric && index !== 0}
+      right={right}
       drag
       onMouseDown={resizeMouseDown}
       onTouchStart={resizeTouchStart}
@@ -161,7 +164,7 @@ const DragPreviewLayer: FC = () => {
       <Table className={styles.dragPreviewTable}>
         <Thead>
           <Row>
-            <Top title={item.headerLabel} style={{ width: item.width }} />
+            <Top title={item.headerLabel} right={item.right} style={{ width: item.width }} />
           </Row>
         </Thead>
       </Table>

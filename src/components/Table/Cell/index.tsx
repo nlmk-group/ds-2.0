@@ -63,6 +63,7 @@ const Cell: FC<ICellProps> = ({
         disableHover && styles.disableHover,
         className
       )}
+      aria-disabled={isDisabled || undefined}
       onClick={handleClick}
       {...props}
     >

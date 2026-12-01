@@ -95,12 +95,10 @@ export const columns: ColumnDef<ISelectionWithGrouping>[] = [
       ) as TIconName;
       const color = (status === EStatus.Done ? 'success' : 'warning') as EStatusColor;
       const title = status === EStatus.Done ? 'Выполнен' : 'В процессе';
-      const props = { color, icon };
-
       return (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', height: '100%' }}>
-          <Status {...props}>{title}</Status>
-        </div>
+        <Status color={color} icon={icon} size="s" fill="solid">
+          {title}
+        </Status>
       );
     },
     meta: {

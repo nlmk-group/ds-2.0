@@ -22,14 +22,27 @@
   }
 
   &.focused {
+    outline: 2px solid var(--foreground-accent);
+    outline-offset: -2px;
     background-color: var(--steel-30);
   }
 
   &.selected {
-    background: var(--brand-sapphire-10);
+    background-color: var(--brand-sapphire-20);
 
-    &:hover {
-      background-color: var(--brand-sapphire-20);
+    &:hover,
+    &.focused {
+      outline: 1px solid var(--unique-bluewhite);
+      outline-offset: -1px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      border-inline-start: 4px solid var(--unique-bluewhite);
+      pointer-events: none;
     }
   }
 }

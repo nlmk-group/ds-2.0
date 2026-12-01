@@ -91,7 +91,7 @@ const ExpandableTableExample = () => {
                     </Cell>
                     <Cell disableHover align="right" text={weight.toLocaleString('ru-RU')} />
                     <Cell disableHover>
-                      <Badge size="s" color={status === ECellStatus.DEFAULT ? 'grey' : status}>
+                      <Badge size="l" color={status === ECellStatus.DEFAULT ? 'grey' : status}>
                         {statusLabels[status]}
                       </Badge>
                     </Cell>

@@ -48,29 +48,30 @@ export default () => (
           />
 
           <Editor
-            description="Цветовые варианты Checkbox."
+            description="Отмеченные флажки во всех четырёх цветах. Нажмите на флажок, чтобы снять отметку."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
 export default () =>(
   <>
-    <Checkbox />
-    <Checkbox color="error"/>
-    <Checkbox color="warning"/>
-    <Checkbox color="success"/>
+    <Checkbox label="Основной" defaultChecked />
+    <Checkbox label="Ошибка" color="error" defaultChecked />
+    <Checkbox label="Предупреждение" color="warning" defaultChecked />
+    <Checkbox label="Успех" color="success" defaultChecked />
   </>
 )`}
           />
 
           <Editor
-            description="Сценарии checked, disabled и multiple с подписью label."
+            description="Сценарии checked, disabled и indeterminate с подписью label."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
 export default () =>(
   <>
-    <Checkbox label="Обычный" />
+    <Checkbox label="Не выбран" />
+    <Checkbox label="Выбран" defaultChecked />
     <Checkbox label="Недоступно" disabled />
-    <Checkbox label="Частичный выбор" multiple checked />
-    <Checkbox label="Частичный выбор недоступен" disabled multiple checked />
+    <Checkbox label="Частичный выбор" indeterminate />
+    <Checkbox label="Частичный выбор недоступен" disabled indeterminate />
   </>
 )`}
           />
@@ -101,8 +102,8 @@ export default () => {
             <>
               <Checkbox
                 label="Все цеха"
-                checked={isCheckedMultiple || (checked[0] && checked[1])}
-                multiple={isCheckedMultiple}
+                checked={checked[0] && checked[1]}
+                indeterminate={isCheckedMultiple}
                 onChange={handleChange1}
               />
               <Checkbox

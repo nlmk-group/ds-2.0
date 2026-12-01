@@ -107,16 +107,17 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, isActive, index, h
 
 interface IDragOverlayPreviewProps {
   label: string;
+  right: boolean;
   width: number;
   height: number;
 }
 
-const DragOverlayPreview: FC<IDragOverlayPreviewProps> = ({ label, width, height }) => (
+const DragOverlayPreview: FC<IDragOverlayPreviewProps> = ({ label, right, width, height }) => (
   <div aria-hidden="true" data-drag-preview className={styles.dragPreview} style={{ width, height }}>
     <Table className={styles.dragPreviewTable}>
       <Thead>
         <Row>
-          <Top title={label} style={{ width }} />
+          <Top title={label} right={right} style={{ width }} />
         </Row>
       </Thead>
     </Table>
@@ -267,6 +268,7 @@ const DraggableColumnsIndicatorDndKitExample: FC = () => {
           {activeHeader ? (
             <DragOverlayPreview
               label={activeLabel}
+              right={activeId !== columnOrder[0] && Boolean(activeHeader.meta?.isNumeric)}
               width={sourceSize.current.width}
               height={sourceSize.current.height}
             />

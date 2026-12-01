@@ -2,7 +2,7 @@ import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefOb
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
-import { Box, ClickAwayListener, Icon, List, OptionItem, Typography } from '@components/index';
+import { Box, Checkbox, ClickAwayListener, Icon, List, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
@@ -37,7 +37,8 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
     selectAll,
     showSelectAll,
     selectAllLabel,
-    allOptions,
+    isAllSelected,
+    isPartiallySelected,
     noOptionsText,
     size
   } = useMultiSelectContext();
@@ -91,8 +92,6 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
     return baseStyles as CSSProperties;
   };
 
-  const isAllSelected = allOptions.length > 0 && selectedOptions.length === allOptions.length;
-
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={[inputRef, arrowButtonRef]}>
       <List
@@ -108,19 +107,16 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
         data-popper-placement={placement}
         data-ui-multi-select-options
       >
-        {showSelectAll && allOptions.length > 0 && (
-          <OptionItem
-            value="__select_all__"
+        {showSelectAll && (
+          <Checkbox
+            className={styles.selectAll}
             label={selectAllLabel}
-            isSelected={isAllSelected}
-            size={size}
-            onSelect={selectAll}
+            checked={isAllSelected}
+            indeterminate={isPartiallySelected}
+            onChange={selectAll}
+            data-size={size}
             data-ui-multi-select-select-all
-          >
-            <Typography variant="Caption-Medium" color="var(--steel-70)">
-              {selectAllLabel}
-            </Typography>
-          </OptionItem>
+          />
         )}
 
         {childrenWithProps.length > 0 ? (

@@ -63,7 +63,6 @@ const GroupHeaderTableWithResizeExample = () => {
                     onTouchStart={header.getResizeHandler()}
                     onDoubleClick={() => header.column.resetSize()}
                     title={flexRender(header.column.columnDef.header, header.getContext())}
-                    number={header.colSpan > 1}
                     right={header.column.columnDef.meta?.isNumeric && header.column.id !== 'id'}
                   />
                 );

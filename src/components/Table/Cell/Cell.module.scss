@@ -31,10 +31,10 @@
 
   @each $status, $color in (error: red, success: green, warning: yellow) {
     &.#{$status} {
-      --cell-background: var(--spectrum-#{$color}-20);
+      --cell-background: color-mix(in srgb, var(--spectrum-#{$color}-20) 50%, var(--steel-10));
       --cell-hover: var(--spectrum-#{$color}-10);
-      --cell-selected: var(--spectrum-#{$color}-30);
-      --cell-selected-hover: var(--spectrum-#{$color}-40);
+      --cell-selected: color-mix(in srgb, var(--spectrum-#{$color}-30) 45%, var(--steel-10));
+      --cell-selected-hover: color-mix(in srgb, var(--spectrum-#{$color}-40) 45%, var(--steel-10));
     }
   }
 

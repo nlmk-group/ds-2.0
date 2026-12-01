@@ -7,3 +7,23 @@
 .not-found-item {
   padding: 12px;
 }
+
+.options .selectAll {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 8px;
+  padding-inline: 12px;
+  border-radius: 0;
+
+  &:has(input[data-size="s"]),
+  &:has(input[data-size="xs"]) {
+    min-height: 32px;
+    padding-inline: 8px;
+  }
+
+  &:hover,
+  &:focus-within {
+    background-color: var(--steel-20);
+  }
+}

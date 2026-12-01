@@ -1,7 +1,7 @@
-import { tableCustomFilterFn } from '@components/Table/constants';
+import { tableFilterOperations } from '@components/Table/constants';
 import { ColumnDef } from '@tanstack/react-table';
 
-import { TData } from './types';
+import { IFilterValue, TData } from './types';
 
 export const generateData = (count: number) => {
   const statuses = ['В наличии', 'Заканчивается', 'Нет в наличии', 'Под заказ'];
@@ -40,86 +40,32 @@ export const generateData = (count: number) => {
 
 export const data: TData[] = generateData(100);
 
-export const columns: Array<ColumnDef<TData, any>> = [
-  {
-    accessorKey: 'id',
-    header: 'ID',
-    cell: info => info.getValue(),
-    size: 200,
-    enableColumnFilter: true,
-    enableSorting: true,
-    filterFn: tableCustomFilterFn,
-    meta: {
-      isNumeric: true
-    }
-  },
-  {
-    accessorKey: 'name',
-    header: 'Название',
-    cell: info => info.getValue(),
-    enableColumnFilter: false,
-    enableSorting: false,
-    filterFn: tableCustomFilterFn
-  },
+type StockItem = Pick<TData, 'name' | 'amount' | 'status'>;
+
+export const stock: StockItem[] = [
+  { name: 'Лист горячекатаный', amount: 84, status: 'В наличии' },
+  { name: 'Рулон оцинкованный', amount: 36, status: 'В наличии' },
+  { name: 'Лист холоднокатаный', amount: 12, status: 'Заканчивается' },
+  { name: 'Прокат сортовой', amount: 58, status: 'В наличии' },
+  { name: 'Лист оцинкованный', amount: 0, status: 'Под заказ' },
+  { name: 'Полоса стальная', amount: 9, status: 'Заканчивается' }
+];
+
+export const textOperations = tableFilterOperations.filter(op => ['contains', 'not_contains'].includes(op.value));
+export const amountOperations = tableFilterOperations.filter(op =>
+  ['greater_or_equal', 'less_or_equal'].includes(op.value)
+);
+
+export const columns: ColumnDef<StockItem>[] = [
+  { accessorKey: 'name', header: 'Материал', size: 300 },
   {
     accessorKey: 'amount',
-    header: 'Количество',
-    cell: ({ getValue }) => getValue<number>().toLocaleString(),
-    enableColumnFilter: true,
-    enableSorting: true,
-    filterFn: tableCustomFilterFn,
-    meta: {
-      isNumeric: true
+    header: 'Остаток, т',
+    size: 180,
+    filterFn: (row, id, filter: IFilterValue) => {
+      const amount = row.getValue<number>(id);
+      return filter.type === 'greater_or_equal' ? amount >= Number(filter.value) : amount <= Number(filter.value);
     }
   },
-  {
-    accessorKey: 'status',
-    header: 'Статус',
-    cell: info => info.getValue(),
-    enableColumnFilter: true,
-    enableSorting: true,
-    filterFn: tableCustomFilterFn
-  },
-  {
-    accessorKey: 'category',
-    header: 'Категория',
-    cell: info => info.getValue(),
-    enableColumnFilter: true,
-    enableSorting: true,
-    filterFn: tableCustomFilterFn
-  },
-  {
-    accessorKey: 'price',
-    header: 'Цена',
-    cell: ({ getValue }) => `${getValue<number>().toLocaleString()} ₽`,
-    enableColumnFilter: true,
-    filterFn: tableCustomFilterFn,
-    meta: {
-      isNumeric: true
-    }
-  },
-  {
-    accessorKey: 'lastUpdate',
-    header: 'Последнее обновление',
-    cell: ({ getValue }) => new Date(getValue<string>()).toLocaleDateString(),
-    enableColumnFilter: true,
-    filterFn: tableCustomFilterFn
-  },
-  {
-    accessorKey: 'supplier',
-    header: 'Поставщик',
-    cell: info => info.getValue(),
-    enableColumnFilter: true,
-    filterFn: tableCustomFilterFn
-  },
-  {
-    accessorKey: 'quality',
-    header: 'Качество',
-    cell: ({ getValue }) => `${getValue<number>()}%`,
-    enableColumnFilter: true,
-    filterFn: tableCustomFilterFn,
-    meta: {
-      isNumeric: true
-    }
-  }
+  { accessorKey: 'status', header: 'Статус', size: 240 }
 ];

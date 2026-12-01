@@ -71,6 +71,10 @@
   --spectrum-orange-40: #d18340ff;
   --spectrum-orange-50: #de8c45ff;
   --spectrum-orange-60: #ffac65ff;
+  --foreground-accent: #cee5ff;
+  --foreground-error: #ffbfca;
+  --foreground-warning: #ffdd87;
+  --foreground-success: #a7e0b5;
   --steel-10: #455161ff;
   --steel-20: #4a5868ff;
   --steel-30: #526172ff;

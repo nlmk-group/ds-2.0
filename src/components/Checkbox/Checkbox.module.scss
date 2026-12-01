@@ -5,26 +5,28 @@ $checkbox-size: 18px;
 $checkbox-icon-size: 14px;
 $checkbox-focus-size: 32px;
 
+$brand-checked: color-mix(in srgb, var(--brand-sapphire-60) 70%, var(--unique-bluewhite));
+
 $checkbox-colors: (
   brand: (
     border: var(--steel-70),
-    border-checked: var(--brand-sapphire-60),
-    background: var(--brand-sapphire-60)
+    border-checked: $brand-checked,
+    background: $brand-checked
   ),
   error: (
-    border: var(--spectrum-red-50),
-    border-checked: var(--spectrum-red-50),
-    background: var(--spectrum-red-50)
+    border: var(--foreground-error),
+    border-checked: var(--foreground-error),
+    background: var(--foreground-error)
   ),
   warning: (
-    border: var(--spectrum-yellow-50),
-    border-checked: var(--spectrum-yellow-50),
-    background: var(--spectrum-yellow-50)
+    border: var(--foreground-warning),
+    border-checked: var(--foreground-warning),
+    background: var(--foreground-warning)
   ),
   success: (
-    border: var(--spectrum-green-50),
-    border-checked: var(--spectrum-green-50),
-    background: var(--spectrum-green-50)
+    border: var(--foreground-success),
+    border-checked: var(--foreground-success),
+    background: var(--foreground-success)
   )
 );
 
@@ -61,12 +63,13 @@ $checkbox-colors: (
       transition: opacity 0.15s ease-in-out;
       pointer-events: none;
       z-index: -1;
-      background-color: var(--steel-90);
+      border: 2px solid var(--steel-90);
+      box-sizing: border-box;
     }
   }
 
   &:not(:has(input:disabled)):hover .wrapper::after {
-    opacity: 0.06;
+    opacity: 0.16;
   }
 }
 
@@ -99,6 +102,11 @@ $checkbox-colors: (
   position: relative;
   transition: all 0.15s ease-in-out;
 
+  &:focus-visible {
+    outline: 2px solid var(--foreground-accent);
+    outline-offset: 2px;
+  }
+
   // Генерация стилей для разных цветовых вариантов
   @each $color, $values in $checkbox-colors {
     &[data-color="#{$color}"] {
@@ -106,7 +114,8 @@ $checkbox-colors: (
       background-color: var(--steel-10);
 
       // Отмеченное состояние
-      &:checked {
+      &:checked,
+      &:indeterminate {
         background-color: map.get($values, background);
         border-color: map.get($values, border-checked);
 
@@ -120,7 +129,8 @@ $checkbox-colors: (
         cursor: default;
         border-color: map.get($values, border);
 
-        &:checked {
+        &:checked,
+        &:indeterminate {
           background-color: map.get($values, background);
           border: none;
         }

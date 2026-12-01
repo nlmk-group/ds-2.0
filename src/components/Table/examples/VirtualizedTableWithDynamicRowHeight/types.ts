@@ -4,7 +4,7 @@ export interface IVirtualizedData {
   lastName: string;
   age: number;
   visits: number;
-  status: string;
+  status: 'На проверке' | 'Подтверждён';
   progress: number;
   createdAt: Date;
 }

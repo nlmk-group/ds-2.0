@@ -273,6 +273,7 @@ const SimpleSelect: FC<ISelectProps> = ({
           }}
           icon={
             <ArrowButton
+              tabIndex={-1}
               isOpen={isOpen}
               color={color}
               disabled={disabled}

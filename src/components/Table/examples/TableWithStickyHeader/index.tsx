@@ -1,15 +1,12 @@
 import React from 'react';
 
-import { TIconName } from '@components/Icon/IconsDirectory/unionType';
-import { Cell, Row, Status, Table, Tbody, Thead, Top } from '@components/index';
+import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
-import { EStatusColor } from '@components/Status/enums';
-import { ECellStatus } from '@components/Table/Cell/types';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 
 import styles from '../Example.module.scss';
 
-import { defaultColumns, defaultData, statusLabels } from '../constants';
+import { defaultColumns, defaultData } from '../constants';
 import { getCellProps } from '../utils';
 
 const TableWithStickyHeader = () => {
@@ -18,29 +15,6 @@ const TableWithStickyHeader = () => {
     columns: defaultColumns,
     getCoreRowModel: getCoreRowModel()
   });
-
-  const getStatusConfig = (status: ECellStatus) => {
-    const config: Record<ECellStatus, { color: EStatusColor; icon: TIconName }> = {
-      [ECellStatus.SUCCESS]: {
-        color: EStatusColor.success,
-        icon: 'IconAllDoneDoubleCheckOutlined24'
-      },
-      [ECellStatus.ERROR]: {
-        color: EStatusColor.error,
-        icon: 'IconBlockCloseOutlined24'
-      },
-      [ECellStatus.DEFAULT]: {
-        color: EStatusColor.default,
-        icon: 'IconCloudDoneOutlined24'
-      },
-      [ECellStatus.WARNING]: {
-        color: EStatusColor.success,
-        icon: 'IconPeopleCheckDoneOutlined24'
-      }
-    };
-
-    return config[status];
-  };
 
   return (
     <Scrollbar className={`${styles.tableContainer} ${styles.stickyTable}`}>
@@ -62,15 +36,9 @@ const TableWithStickyHeader = () => {
         <Tbody>
           {table.getRowModel().rows.map(row => (
             <Row key={row.id}>
-              {row.getVisibleCells().map((cell, index) =>
-                cell.column.id === 'status' ? (
-                  <Cell key={cell.id} {...getCellProps(cell)}>
-                    <Status {...getStatusConfig(row.original.status)}>{statusLabels[row.original.status]}</Status>
-                  </Cell>
-                ) : (
-                  <Cell key={cell.id} align={index === 0 ? 'left' : undefined} {...getCellProps(cell)} />
-                )
-              )}
+              {row.getVisibleCells().map((cell, index) => (
+                <Cell key={cell.id} align={index === 0 ? 'left' : undefined} {...getCellProps(cell)} />
+              ))}
             </Row>
           ))}
         </Tbody>

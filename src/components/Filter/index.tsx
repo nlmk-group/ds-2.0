@@ -169,6 +169,7 @@ const Filter: FC<IFilterProps> = ({
       return filterTypeOptions.map(opt => (
         <ListItem
           key={opt.value}
+          aria-disabled={opt.disabled || undefined}
           onClick={() => handleSelectFilterType(opt)}
           className={clsx({
             [styles.disabled]: opt.disabled,
@@ -195,6 +196,7 @@ const Filter: FC<IFilterProps> = ({
           return (
             <ListItem
               key={opt.value}
+              aria-disabled={opt.disabled || undefined}
               onClick={() => handleSelectValueOption(opt)}
               className={clsx({
                 [styles.disabled]: opt.disabled,

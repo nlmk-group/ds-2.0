@@ -11,7 +11,7 @@ import Table from '../../Table';
 import Tbody from '../../Tbody';
 import Thead from '../../Thead';
 import Top from '../../Top';
-import { defaultColumns, defaultData, statusLabels } from '../constants';
+import { defaultColumns, defaultData } from '../constants';
 import { getCellProps } from '../utils';
 
 const basicRows = defaultData.slice(0, 3);
@@ -48,7 +48,7 @@ const TableWithTanStackExample = () => {
                   key={cell.id}
                   color={cell.column.id === 'status' ? row.original.status : undefined}
                   align={index === 0 ? 'left' : undefined}
-                  {...(cell.column.id === 'status' ? { text: statusLabels[row.original.status] } : getCellProps(cell))}
+                  {...getCellProps(cell)}
                 />
               ))}
             </Row>

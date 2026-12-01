@@ -69,7 +69,7 @@ export const createColumns = (
             onCellChange(rowId, 'quantity', parseInt(e.target.value) || 0);
           }}
           size="s"
-          style={{ width: '100%' }}
+          style={{ width: '100%', textAlign: 'right' }}
         />
       );
     },
@@ -92,7 +92,7 @@ export const createColumns = (
           value={value.toString()}
           onChange={(e: any) => onCellChange(rowId, 'price', parseFloat(e.target.value) || 0)}
           size="s"
-          style={{ width: '100%' }}
+          style={{ width: '100%', textAlign: 'right' }}
         />
       );
     },
@@ -202,16 +202,10 @@ export const createColumns = (
       isEditable: true
     }
   }),
-  columnHelper.display({
+  columnHelper.accessor(row => row.quantity * row.price, {
     id: 'total',
     header: 'Сумма (₽)',
-    cell: info => {
-      const quantity = info.row.original.quantity;
-      const price = info.row.original.price;
-      const total = quantity * price;
-
-      return total;
-    },
+    enableSorting: false,
     size: 120,
     meta: {
       title: 'Общая сумма',

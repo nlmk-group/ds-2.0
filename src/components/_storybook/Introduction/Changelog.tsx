@@ -46,6 +46,64 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.33.1 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="MultiSelect" /> и <ComponentLink name="SimpleSelect" />
+                </>
+              }
+            >
+              <li>
+                Выбранный пункт отмечен контрастной полосой у края строки. Полоса видна при наведении и при перемещении
+                по списку с клавиатуры в обеих темах.
+              </li>
+              <li>
+                В MultiSelect флажок «Выбрать все» показывает минус, когда выбрана часть пунктов, и галочку, когда
+                выбраны все.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Управление с клавиатуры">
+              <li>В Modal фокус переходит на первый доступный элемент. Кнопка закрытия называется «Закрыть окно».</li>
+              <li>Стрелки SimpleSelect и MultiSelect получили доступные имена и пропускаются при переходе по Tab.</li>
+              <li>Кнопки Button показывают контрастную обводку при фокусе с клавиатуры.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Icon" />}>
+              <li>
+                В документации добавлена рекомендация по именованному импорту иконок для уменьшения размера сборки.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Checkbox" />}>
+              <li>В тёмной теме контраст заливки отмеченного флажка к фону списка увеличен с 3,01:1 до 4,13:1.</li>
+              <li>
+                Свойство <code>indeterminate</code> включает нативное состояние частичного выбора.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Alert" />}>
+              <li>
+                При <code>{'severity="error"'}</code> заголовок и текст используют нейтральный цвет. Контраст на красной
+                подложке составляет 13,48:1 в светлой теме и 7,54:1 в тёмной.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Контраст компонентов в светлой и тёмной темах">
+              <li>У Checkbox проверены границы, галочки и знаки частичного выбора во всех четырёх цветах.</li>
+              <li>Скорректирован фон инициалов в Avatar и добавлена обводка текущей страницы в Pagination.</li>
+              <li>
+                Обновлены цвета подписей полей, ссылок, кнопок, уведомлений и индикаторов состояния. В Storybook виден
+                клавиатурный фокус.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>
+                В примере складских остатков добавлены кнопки сортировки, видимые ручки изменения ширины и сброс
+                настроек.
+              </li>
+              <li>В примерах таблиц статусы отображаются с цветной заливкой.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.0 - <span className={styles.date}>27.11.26</span>
           </Typography>
           <ul className={styles.list}>

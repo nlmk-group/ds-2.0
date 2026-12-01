@@ -76,7 +76,7 @@ const Stories = (): JSX.Element => {
     <div className={styles.wrapper}>
       <Header
         title={COMPONENT_NAME}
-        description="Icon отображает иконки по имени из библиотеки и поддерживает цвет, контейнер и бейдж. Также иконки можно использовать как отдельные React-компоненты."
+        description="Для конкретной иконки используйте именованный импорт. Сборщик сможет исключить остальные иконки. Компонент Icon с выбором по имени подключает полный реестр."
         isStable
         codeLink={`https://github.com/nlmk-group/ds-2.0/tree/main/src/components/${COMPONENT_NAME}`}
       />
@@ -91,10 +91,10 @@ const Stories = (): JSX.Element => {
       {isActive(TabIds.catalog) && <IconCatalog />}
       {activeTab == TabIds.dev && (
         <>
-          <Editor description="Базовое отображение иконки через компонент Icon." code={defaultIconCode} />
+          <Editor description="Именованный импорт одной иконки." code={standaloneIconCode} />
+          <Editor description="Выбор иконки по имени во время выполнения." code={defaultIconCode} />
           <Editor description="Пользовательский цвет через color=inherit и htmlColor." code={inheritColorCode} />
           <Editor description="Отображение бейджа поверх иконки через prop badge." code={badgeIconCode} />
-          <Editor description="Использование иконки как отдельного React-компонента." code={standaloneIconCode} />
         </>
       )}
       {activeTab !== TabIds.tests && <Properties argsTypes={argsTypes} />}

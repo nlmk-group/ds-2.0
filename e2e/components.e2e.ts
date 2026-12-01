@@ -1,5 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
 
+import { contrast, luminance } from './contrast';
+
 async function story(page: Page, id: string, args?: string) {
   const params = new URLSearchParams({ id, viewMode: 'story' });
   if (args) params.set('args', args);
@@ -55,6 +57,57 @@ test('Сводка ошибок переводит фокус на соотве�
   await submit.click();
   await expect(page.getByRole('status')).toHaveText('Заявка отправлена');
 });
+
+test('Modal удерживает Tab и Shift+Tab и возвращает фокус после закрытия', async ({ page }) => {
+  await story(page, 'components-modal-stories--modal-default');
+  const trigger = page.getByRole('button', { name: 'Изменить название' });
+  const dialog = page.getByRole('dialog');
+  const field = dialog.getByRole('textbox');
+  const close = dialog.getByRole('button', { name: 'Закрыть окно' });
+  await page.keyboard.press('Tab');
+  await expect(trigger).toBeFocused();
+  await trigger.press('Enter');
+  await expect(field).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(field).toBeFocused();
+  for (const key of ['Tab', 'Shift+Tab']) {
+    for (let index = 0; index < 12; index++) {
+      await page.keyboard.press(key);
+      await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+    }
+  }
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.press('Space');
+  await close.click();
+  await expect(trigger).toBeFocused();
+});
+
+for (const id of ['simpleselect-stories--select-default', 'multiselect-stories--multi-select-default']) {
+  test(`Стрелка селекта доступна без дополнительной остановки Tab · ${id}`, async ({ page }) => {
+    await story(page, 'components-' + id);
+    const input = page.getByRole('textbox');
+    const arrow = page.locator('[data-ui-select-arrow-button]');
+    await expect(arrow).toHaveAccessibleName('Открыть список');
+    await expect(arrow).toHaveAttribute('tabindex', '-1');
+    await page.keyboard.press('Tab');
+    await expect(input).toBeFocused();
+    await expect(arrow).toHaveAccessibleName('Закрыть список');
+    await input.press('Escape');
+    await expect(arrow).toHaveAttribute('aria-expanded', 'false');
+    await input.press('ArrowDown');
+    await expect(arrow).toHaveAttribute('aria-expanded', 'true');
+    await input.press('Escape');
+    await page.keyboard.press('Tab');
+    await expect(arrow).not.toBeFocused();
+    await arrow.click();
+    await expect(arrow).toHaveAttribute('aria-expanded', 'true');
+    await arrow.click();
+    await expect(arrow).toHaveAttribute('aria-expanded', 'false');
+  });
+}
 
 test('Escape закрывает одно окно и возвращает фокус на кнопку открытия', async ({ page }) => {
   await page.goto('/iframe.html?id=introduction-z-index--docs&viewMode=docs');
@@ -178,7 +231,9 @@ test('Заголовки таблицы с пагинацией выровнен
       [page.getByRole('columnheader').nth(index), cells.nth(index)].map(locator =>
         locator.evaluate((cell, side) => {
           const range = document.createRange();
-          range.selectNodeContents(cell.querySelector('span')!);
+          const status = cell.querySelector('[data-ui-status]');
+          if (status) range.selectNode(status);
+          else range.selectNodeContents(cell.querySelector('span')!);
           const rect = range.getBoundingClientRect();
           return side === 'left' ? rect.left : rect.right;
         }, edge)
@@ -732,22 +787,27 @@ for (const [cellSize, height] of [
   });
 }
 
-test('Цвета ячеек предупреждения совпадают с макетом в обеих темах', async ({ page }) => {
+test('Текст ячеек предупреждения контрастен во всех состояниях в обеих темах', async ({ page }) => {
   await story(page, 'table-stories--cell-states', 'size:xs');
   const table = page.getByRole('table', { name: 'Состояния ячеек' });
-  const warning = (state: string) => table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) }).getByRole('cell').nth(3);
+  const warning = (state: string) =>
+    table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) }).getByRole('cell').nth(3);
   const normal = warning('Обычная');
-  for (const [theme, base, hover, selected] of [
-    ['light-theme', 'rgb(252, 236, 150)', 'rgb(255, 249, 194)', 'rgb(255, 225, 119)'],
-    ['dark-theme', 'rgb(142, 122, 52)', 'rgb(100, 91, 59)', 'rgb(165, 140, 50)']
-  ]) {
+  const selected = warning('Выбрана');
+  for (const theme of ['light-theme', 'dark-theme']) {
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
     await table.getByRole('columnheader').first().hover();
     await expect(normal).toHaveCSS('height', '32px');
-    await expect(normal).toHaveCSS('background-color', base);
+    const base = await luminance(normal, 'backgroundColor');
+    const text = await luminance(normal.getByText('128', { exact: true }), 'color');
+    expect(contrast(base, text)).toBeGreaterThanOrEqual(4.5);
     await normal.hover();
-    await expect(normal).toHaveCSS('background-color', hover);
-    await expect(warning('Выбрана')).toHaveCSS('background-color', selected);
+    const hover = await luminance(normal, 'backgroundColor');
+    const selection = await luminance(selected, 'backgroundColor');
+    expect(contrast(hover, text)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(selection, await luminance(selected.getByText('128', { exact: true }), 'color')))
+      .toBeGreaterThanOrEqual(4.5);
+    expect(new Set([base, hover, selection]).size).toBe(3);
     await expect(warning('Активна')).toHaveCSS('outline-width', '2px');
   }
 });
@@ -783,6 +843,47 @@ test('В заголовке таблицы у фильтра один нижни
   await input.fill('10');
   await input.press('Enter');
   await expect(header).toHaveCSS('border-bottom-width', '2px');
+});
+
+test('Складские остатки фильтруются, сортируются и меняют ширину столбцов', async ({ page }) => {
+  await story(page, 'table-stories--filterable-table');
+  const table = page.getByRole('table', { name: 'Остатки на складе' });
+  const rows = table.locator('tbody tr');
+  const material = table.getByRole('textbox', { name: 'Фильтр по столбцу «Материал»' });
+  await material.fill('лист');
+  await material.press('Enter');
+  await expect(rows).toHaveCount(3);
+  const sort = table.getByRole('button', { name: 'Сортировать по столбцу «Остаток, т»' });
+  await sort.click();
+  await expect(rows.first()).toContainText('Лист оцинкованный');
+  await sort.press('Enter');
+  await expect(rows.first()).toContainText('Лист горячекатаный');
+
+  const grip = table.getByRole('separator', { name: 'Ширина столбца «Материал»' });
+  await grip.press('ArrowRight');
+  await expect(grip).toHaveAttribute('aria-valuenow', '316');
+  await grip.scrollIntoViewIfNeeded();
+  const rect = (await grip.boundingBox())!;
+  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + rect.width / 2 - 32, rect.y + rect.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(table.getByRole('columnheader').first()).toHaveCSS('width', '284px');
+
+  await material.fill('несуществующий материал');
+  await material.press('Enter');
+  await expect(table.getByText('По этим фильтрам ничего не найдено')).toBeVisible();
+  await page.getByRole('button', { name: 'Сбросить настройки' }).click();
+  await expect(rows).toHaveCount(6);
+  await expect(material).toHaveValue('');
+  await expect(grip).toHaveAttribute('aria-valuenow', '300');
+  await expect(table.locator('[aria-sort]')).toHaveCount(0);
+  for (const theme of ['light-theme', 'dark-theme']) {
+    await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+    const status = rows.first().locator('[data-ui-status]');
+    await expect(status).toHaveText('В наличии');
+    await expect(status).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
 });
 
 test('Флажок и отметка имеют общий центр при касании', async ({ browser }) => {

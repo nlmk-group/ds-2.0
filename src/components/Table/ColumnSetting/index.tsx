@@ -3,6 +3,7 @@ import React, { FC } from 'react';
 import { ELocaleMapping } from '@components/declaration';
 import {
   Button,
+  IconChevronArrowRightOutlined24,
   IconDragIndicatorDotsFilled24,
   IconEyeFilled24,
   IconEyeOffFilled24,
@@ -10,8 +11,6 @@ import {
   IconPushPinOutlined24,
   IconRightColumnArrowFilled24,
   IconRightColumnArrowOutlined24,
-  IconStackCollapsed24,
-  IconStackExpandedTriangleDown24,
   Typography
 } from '@components/index';
 import clsx from 'clsx';
@@ -103,13 +102,16 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
       )}
 
       {hasChildren && (
-        <div className={styles.expandIcon} onClick={disabled ? undefined : handleExpandToggle}>
-          {expanded ? (
-            <IconStackExpandedTriangleDown24 htmlColor="var(--steel-90)" />
-          ) : (
-            <IconStackCollapsed24 htmlColor="var(--steel-90)" />
-          )}
-        </div>
+        <button
+          type="button"
+          className={styles.expandIcon}
+          aria-label={title}
+          aria-expanded={expanded}
+          disabled={disabled}
+          onClick={handleExpandToggle}
+        >
+          <IconChevronArrowRightOutlined24 htmlColor="currentColor" aria-hidden="true" />
+        </button>
       )}
 
       <Typography

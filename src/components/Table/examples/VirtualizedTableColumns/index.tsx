@@ -65,7 +65,7 @@ const VirtualizedTableWithHorizontalVirtualizationExample = () => {
                         width: header.getSize()
                       }}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      number
+                      right={header.column.getIndex() > 0 && header.column.columnDef.meta?.isNumeric}
                       className={styles.notSortable}
                     />
                   );
@@ -93,7 +93,7 @@ const VirtualizedTableWithHorizontalVirtualizationExample = () => {
                       style={{
                         width: cell.column.getSize()
                       }}
-                      align="center"
+                      align={cell.column.getIndex() === 0 ? 'left' : undefined}
                       {...getCellProps(cell)}
                     />
                   );

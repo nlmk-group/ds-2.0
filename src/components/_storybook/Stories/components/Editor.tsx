@@ -14,6 +14,7 @@ import React, {
 import { LiveContext, LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
 import * as ReactRouterDom from 'react-router-dom';
 
+import { lightCodeTheme } from '@components/_storybook/codeTheme';
 import * as UI from '@components/index';
 import { Box, Button, Typography } from '@components/index';
 import { Themes } from '@components/Theme/types';
@@ -170,7 +171,7 @@ const Editor: FC<{
               transformCode={transformCode}
               scope={scope}
               noInline={true}
-              theme={theme === Themes.DARK ? themes.vsDark : themes.github}
+              theme={theme === Themes.DARK ? themes.vsDark : lightCodeTheme}
             >
               <div
                 className={styles['editor-pane']}
@@ -183,7 +184,7 @@ const Editor: FC<{
                 <div
                   className={styles['line-numbers']}
                   style={{
-                    color: theme === Themes.DARK ? '#858585' : '#ccc',
+                    color: theme === Themes.DARK ? '#a0a0a0' : '#5b6672',
                     backgroundColor: theme === Themes.DARK ? '#1e1e1e' : '#f6f8fa',
                     borderRight: `1px solid ${theme === Themes.DARK ? '#333' : '#eee'}`
                   }}

@@ -50,7 +50,7 @@
 
 .loader {
   @include animationBlock;
-  color: var(--brand-sapphire-60);
+  color: var(--foreground-accent);
   position: absolute;
   left: 0;
   top: 0;

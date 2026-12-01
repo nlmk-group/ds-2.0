@@ -358,7 +358,7 @@ describe('SimpleSelect Component', () => {
     const arrowButton = screen.getByTestId('ARROW_BUTTON');
 
     // Open dropdown
-    fireEvent.mouseDown(arrowButton);
+    fireEvent.click(arrowButton);
 
     await waitFor(() => {
       expect(screen.getByText(options[0].label)).toBeInTheDocument();

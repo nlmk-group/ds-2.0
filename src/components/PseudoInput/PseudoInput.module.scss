@@ -27,15 +27,15 @@ $children-offset: 2px;
   }
 
   &.error {
-    color: var(--spectrum-red-60);
+    color: var(--foreground-error);
   }
 
   &.warning {
-    color: var(--spectrum-yellow-60);
+    color: var(--foreground-warning);
   }
 
   &.success {
-    color: var(--spectrum-green-60);
+    color: var(--foreground-success);
   }
 }
 

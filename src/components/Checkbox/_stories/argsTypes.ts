@@ -64,6 +64,10 @@ export const argsTypes = {
     },
     control: { type: 'boolean' }
   },
+  indeterminate: {
+    description: 'Частичный выбор. На флажке отображается минус.',
+    control: { type: 'boolean' }
+  },
   multiple: {
     description: 'Флаг множественного выбора (показывает минус вместо галочки)',
     table: {

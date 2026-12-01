@@ -45,6 +45,9 @@ export interface ICheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
    */
   multiple?: boolean;
 
+  /** Частичный выбор (нативное состояние флажка) */
+  indeterminate?: boolean;
+
   /**
    * Флаг для добавления цветного фона
    * @default false

@@ -148,6 +148,11 @@ const PinnedColumnsTableExample = () => {
     };
   }, [columnPinning]);
 
+  const firstColumn =
+    table.getLeftVisibleLeafColumns()[0] ??
+    table.getCenterVisibleLeafColumns()[0] ??
+    table.getRightVisibleLeafColumns()[0];
+
   return (
     <Box width="100%" flexDirection="column" gap={16}>
       <Box display="flex" gap={12} flexWrap="wrap" justifyContent="space-between" alignItems="center">
@@ -205,7 +210,7 @@ const PinnedColumnsTableExample = () => {
                           ? header.column.columnDef.header
                           : (header.column.columnDef.meta?.title as string) || header.id
                       }
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.column !== firstColumn && header.column.columnDef.meta?.isNumeric}
                     />
                   );
                 })}
@@ -227,7 +232,13 @@ const PinnedColumnsTableExample = () => {
                   };
 
                   return (
-                    <Cell key={cell.id} style={cellStyles} className={pinnedInfo?.className} {...getCellProps(cell)} />
+                    <Cell
+                      key={cell.id}
+                      style={cellStyles}
+                      className={pinnedInfo?.className}
+                      align={cell.column !== firstColumn && cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
+                      {...getCellProps(cell)}
+                    />
                   );
                 })}
               </Row>

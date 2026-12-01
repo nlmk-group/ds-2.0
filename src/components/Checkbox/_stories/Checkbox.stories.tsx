@@ -52,28 +52,22 @@ export const CheckboxColors = (): JSX.Element => {
             <Checkbox
               color={color}
               label="Производство стальной продукции"
-              checked={selectedValues[`${color}-1`]}
+              checked={selectedValues[`${color}-1`] ?? true}
               onChange={handleChange(`${color}-1`)}
             />
             <Checkbox
               color={color}
               label="Добыча сырьевых материалов"
-              checked={selectedValues[`${color}-2`]}
+              checked={selectedValues[`${color}-2`] ?? false}
               onChange={handleChange(`${color}-2`)}
             />
+            <Checkbox color={color} label="Оптимизация производства (disabled)" defaultChecked disabled />
             <Checkbox
               color={color}
-              label="Оптимизация производства (disabled)"
-              checked={selectedValues[`${color}-3`]}
-              onChange={handleChange(`${color}-3`)}
-              disabled
-            />
-            <Checkbox
-              color={color}
-              label="Внедрение инновационных технологий (multiple)"
-              checked={selectedValues[`${color}-4`]}
+              label="Внедрение инновационных технологий (частичный выбор)"
+              checked={selectedValues[`${color}-4`] ?? false}
+              indeterminate={selectedValues[`${color}-4`] === undefined}
               onChange={handleChange(`${color}-4`)}
-              multiple
             />
           </Box>
         </Box>

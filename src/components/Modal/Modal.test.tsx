@@ -15,7 +15,7 @@ describe('src/components/Modal', () => {
 
     expect(screen.getByText('Test Content')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно' }));
     expect(handleClose).toHaveBeenCalled();
   });
 

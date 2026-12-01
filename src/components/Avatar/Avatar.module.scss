@@ -19,6 +19,10 @@ $white: var(--unique-white);
   background-color: var(--steel-50);
   color: var(--unique-white);
 
+  &:has(.letters) {
+    background-color: var(--steel-40);
+  }
+
   &:hover {
     color: var(--unique-white);
     cursor: pointer;

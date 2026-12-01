@@ -194,6 +194,11 @@ const LocalStorageTableExample = () => {
     return null;
   };
 
+  const firstColumn =
+    table.getLeftVisibleLeafColumns()[0] ??
+    table.getCenterVisibleLeafColumns()[0] ??
+    table.getRightVisibleLeafColumns()[0];
+
   const renderHeader = (header: Header<Person, unknown>, side: 'left' | 'right' | 'center') => {
     const columnRelativeDepth = header.depth - header.column.depth;
     if (columnRelativeDepth > 1) return null;
@@ -233,7 +238,7 @@ const LocalStorageTableExample = () => {
             ? header.column.columnDef.header
             : (header.column.columnDef.meta?.title as string) || header.id
         }
-        right={!!header.column.columnDef.meta?.isNumeric}
+        right={header.column !== firstColumn && header.column.columnDef.meta?.isNumeric}
       />
     );
   };
@@ -296,7 +301,7 @@ const LocalStorageTableExample = () => {
                       key={cell.id}
                       style={{ width: size, minWidth: size, maxWidth: size, ...(pinnedInfo?.styles || {}) }}
                       className={pinnedInfo?.className}
-                      align={cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
+                      align={cell.column !== firstColumn && cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
                       {...getCellProps(cell)}
                     />
                   );

@@ -37,13 +37,13 @@
 
   &-indication {
     background-color: var(--steel-10);
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
     padding-left: 18px;
   }
 }
 
 .snackbar-sky {
-  @include content-helper(var(--spectrum-sky-50), var(--unique-white));
+  @include content-helper(var(--spectrum-sky-50), var(--unique-black));
 }
 
 .indicator-sky:before {
@@ -51,27 +51,27 @@
 }
 
 .snackbar-green {
-  @include content-helper(var(--spectrum-green-50), var(--unique-white));
+  @include content-helper(var(--spectrum-green-50), var(--unique-black));
 }
 
 .indicator-green:before {
-  @include content-helper(var(--spectrum-green-50), var(--unique-white));
+  @include content-helper(var(--spectrum-green-50), var(--unique-black));
 }
 
 .snackbar-red {
-  @include content-helper(var(--spectrum-red-50), var(--unique-white));
+  @include content-helper(color-mix(in srgb, var(--spectrum-red-50) 78%, var(--unique-white)), var(--unique-black));
 }
 
 .indicator-red:before {
-  @include content-helper(var(--spectrum-red-50), var(--unique-white));
+  @include content-helper(color-mix(in srgb, var(--spectrum-red-50) 78%, var(--unique-white)), var(--unique-black));
 }
 
 .snackbar-yellow {
-  @include content-helper(var(--spectrum-yellow-50), var(--unique-white));
+  @include content-helper(var(--spectrum-yellow-50), var(--unique-black));
 }
 
 .indicator-yellow:before {
-  @include content-helper(var(--spectrum-yellow-50), var(--unique-white));
+  @include content-helper(var(--spectrum-yellow-50), var(--unique-black));
 }
 
 .snackbar-light-sky {
@@ -121,7 +121,7 @@
 
     &-light {
       path {
-        fill: var(--unique-white);
+        fill: var(--unique-black);
       }
     }
 
@@ -140,31 +140,22 @@
 
   .action {
     padding: 0;
+    color: inherit;
     @include touch {
       @include touch-target;
     }
 
-    &:hover {
-      background-color: unset;
-    }
-
-    &-light {
-      color: var(--unique-bluewhite);
-    }
-
-    &-dark {
-      color: var(--unique-white);
-    }
-
-    &-indication {
-      color: var(--brand-sapphire-60);
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      color: inherit;
+      text-decoration: underline;
     }
   }
 }
 
 .text {
   &-light {
-    color: var(--unique-white);
+    color: var(--unique-black);
   }
 
   &-dark {
@@ -178,7 +169,7 @@
   }
 }
 .timer {
-  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
 }
 .icon {
   position: relative;
@@ -192,7 +183,7 @@
 
   &-light {
     path {
-      fill: var(--unique-white);
+      fill: var(--unique-black);
     }
   }
   &-red {

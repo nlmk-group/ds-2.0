@@ -26,31 +26,31 @@
 
 @mixin input-color-states {
   &.error {
-    color: var(--spectrum-red-60);
+    color: var(--foreground-error);
   }
 
   &.warning {
-    color: var(--spectrum-yellow-60);
+    color: var(--foreground-warning);
   }
 
   &.success {
-    color: var(--spectrum-green-60);
+    color: var(--foreground-success);
   }
 }
 
 @mixin input-border-color-states {
   &.error {
-    border-color: var(--spectrum-red-60);
+    border-color: var(--foreground-error);
     background-color: var(--steel-10);
   }
 
   &.warning {
-    border-color: var(--spectrum-yellow-60);
+    border-color: var(--foreground-warning);
     background-color: var(--steel-10);
   }
 
   &.success {
-    border-color: var(--spectrum-green-60);
+    border-color: var(--foreground-success);
     background-color: var(--steel-10);
   }
 }
@@ -133,7 +133,7 @@
   // Стили для лейбла в фокусе
   input:focus ~ label,
   textarea:focus ~ label {
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
     @include input-color-states;
   }
 
@@ -153,7 +153,7 @@
   @include font-styles;
   border-radius: 4px;
   z-index: 2;
-  border: 1px solid var(--steel-50);
+  border: 1px solid var(--steel-70);
   outline: none;
   background: var(--steel-10);
   font-variant-numeric: tabular-nums lining-nums;
@@ -220,7 +220,7 @@
   }
 
   &:focus {
-    border-color: var(--brand-sapphire-60);
+    border-color: var(--foreground-accent);
 
     @include input-border-color-states;
   }
@@ -283,7 +283,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--brand-sapphire-60);
+  color: var(--foreground-accent);
   background: transparent;
   right: 8px;
   cursor: text;
@@ -334,7 +334,7 @@
   }
 }
 .required {
-  color: var(--spectrum-red-60);
+  color: var(--foreground-error);
 }
 
 @include touch {

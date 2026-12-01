@@ -99,6 +99,10 @@ const MultiSelect: FC<IMultiSelectProps> = ({
     }));
   }, [options]);
 
+  const selectedValues = new Set(value);
+  const selectedCount = allOptions.filter(option => selectedValues.has(option.value)).length;
+  const isAllSelected = allOptions.length > 0 && selectedCount === allOptions.length;
+
   const selectedOptionsWithLabels = useMemo(() => {
     return value.map(val => {
       const option = allOptions.find(opt => opt.value === val);
@@ -158,7 +162,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     let newValue: Array<string | number>;
 
-    if (allOptions.length > 0 && value.length === allOptions.length) {
+    if (isAllSelected) {
       newValue = [];
     } else {
       newValue = allOptions.map(opt => opt.value);
@@ -241,12 +245,12 @@ const MultiSelect: FC<IMultiSelectProps> = ({
       return '';
     }
 
-    if (allOptions.length > 0 && selectedOptionsWithLabels.length === allOptions.length && allSelectedText) {
+    if (isAllSelected && allSelectedText) {
       return allSelectedText;
     }
 
     return selectedOptionsWithLabels.map(opt => opt.label).join(valueSeparator);
-  }, [selectedOptionsWithLabels, searchable, isOpen, searchTerm, allOptions.length, allSelectedText, valueSeparator]);
+  }, [selectedOptionsWithLabels, searchable, isOpen, searchTerm, isAllSelected, allSelectedText, valueSeparator]);
 
   return (
     <MultiSelectContext.Provider
@@ -272,9 +276,10 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         valueSeparator,
         selectAll,
         clearAll,
-        showSelectAll,
+        showSelectAll: showSelectAll && allOptions.length > 0,
         selectAllLabel,
-        allOptions,
+        isAllSelected,
+        isPartiallySelected: selectedCount > 0 && !isAllSelected,
         noOptionsText,
         size
       }}
@@ -301,6 +306,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           style={inputStyle}
           icon={
             <ArrowButton
+              tabIndex={-1}
               isOpen={isOpen}
               color={color as 'error' | 'success' | 'warning' | 'primary' | 'default'}
               disabled={disabled}

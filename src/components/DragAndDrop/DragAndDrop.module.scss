@@ -165,7 +165,7 @@
 }
 
 .title-error {
-  @include title-helper(var(--spectrum-red-60));
+  @include title-helper(var(--foreground-error));
 }
 
 .small-title-default {
@@ -177,11 +177,11 @@
 }
 
 .small-title-error {
-  @include title-helper(var(--spectrum-red-60));
+  @include title-helper(var(--foreground-error));
 }
 
 .text-color {
-  color: var(--steel-70);
+  color: var(--steel-80);
 }
 
 .btn-wrapper {

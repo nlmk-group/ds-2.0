@@ -107,7 +107,7 @@ const RowHighlightExamples = () => {
                 handleCellChange(rowId, 'quantity', parseInt(e.target.value) || 0);
               }}
               size="s"
-              style={{ width: '100%' }}
+              style={{ width: '100%', textAlign: 'right' }}
               disabled={rowId === '2'}
             />
           );
@@ -170,7 +170,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>
@@ -207,7 +207,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>
@@ -244,7 +244,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                       className={hoveredCell?.columnId === header.id ? styles.hoveredColumn : ''}
                     />
                   ))}
@@ -295,7 +295,7 @@ const RowHighlightExamples = () => {
                           ? header.column.columnDef.header
                           : (header.column.columnDef.meta?.title as string) || header.id
                       }
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>

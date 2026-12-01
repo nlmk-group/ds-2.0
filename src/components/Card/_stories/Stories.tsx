@@ -44,7 +44,7 @@ const Stories = (): JSX.Element => {
             code={`import { Box, Card, Typography } from '@nlmk/ds-2.0';
 
 export default () => (
-  <Box justifyContent="center" width="100%" background="var(--steel-10)" p={16}>
+  <Box justifyContent="center" width="100%" p={16}>
     <Card indicatorStatus="success" indicatorSize="m">
       <Box flexDirection="column" gap={4}>
         <Typography variant="Caption">Прокатный цех · Смена № 2</Typography>
@@ -69,7 +69,7 @@ export default () => {
   const [inProgress, setInProgress] = useState(false);
 
   return (
-    <Box justifyContent="center" width="100%" background="var(--steel-10)" p={16}>
+    <Box justifyContent="center" width="100%" p={16}>
       <Card orientation="horizontal"
         indicatorStatus={inProgress ? 'info' : 'warning'}
         indicatorSize={inProgress ? 's' : 'l'}>

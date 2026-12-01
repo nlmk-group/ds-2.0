@@ -6,6 +6,7 @@
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
 <style type="text/css">
     :root {
+        --sb-example-surface: var(--steel-20);
         --body-font-family: PT Root UI;
         --body-font-style: normal;
         --body-font-weight: 500;
@@ -13,6 +14,10 @@
         --body-font-size: 18px;
     }
 
+
+    :root[data-theme="dark-theme"] {
+        --sb-example-surface: var(--background-default);
+    }
 
     input, button, select, textarea {
         font-family: inherit;
@@ -51,6 +56,25 @@
 
     @media (prefers-reduced-motion: reduce) {
         body [data-ui-skeleton-item] { animation: none; background-image: none; }
+    }
+
+    .sbdocs-content :has(> table.docblock-argstable) {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    @media (max-width: 767px) {
+        .docs-story > :has(.innerZoomElementWrapper) {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .docs-story .sb-story > :first-child,
+        .docs-story .sb-story > :first-child > :first-child {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
     }
 
     .development-block {
@@ -116,7 +140,7 @@
     }
 
     body {
-        background-color: var(--steel-10, var(--sb-loading-bg));
+        background-color: var(--background-default, var(--sb-loading-bg));
     }
 
     .sbdocs-wrapper {

@@ -47,7 +47,7 @@ export const parameters = {
   layout: 'centered',
   backgrounds: {
     options: {
-      default: { name: 'default', value: 'var(--steel-10, #455161)' },
+      default: { name: 'default', value: 'var(--background-default, #edeeef)' },
       info: { name: 'info', value: 'var(--background-info, #636f7f)' },
       blue: { name: 'blue', value: 'var(--background-blue, #4c5f73)' }
     }

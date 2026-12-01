@@ -30,7 +30,7 @@ const meta = {
   },
   decorators: [
     Story => (
-      <Box p={16} justifyContent="center" background="var(--steel-10)" borderRadius={8}>
+      <Box p={16} justifyContent="center" background="var(--background-default)" borderRadius={8}>
         <Story />
       </Box>
     )

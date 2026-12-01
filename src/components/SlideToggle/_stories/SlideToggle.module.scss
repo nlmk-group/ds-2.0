@@ -6,6 +6,18 @@
   gap: 16px;
 }
 
-.color {
-  color: var(--foreground-success);
+.inspection {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--steel-10);
+
+  [data-ui-slide-toggle-title] {
+    gap: 4px 12px;
+  }
+}
+
+.inspectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

@@ -62,6 +62,13 @@
   }
 }
 
+@media (max-width: 767px) {
+  .tabs {
+    margin-inline: 40px;
+    zoom: 1;
+  }
+}
+
 .cursor-pointer {
   cursor: pointer;
 }
@@ -276,7 +283,12 @@ $sandpack-black: #21252b;
   }
 }
 
+.subtlePreview .preview-pane {
+  background-color: var(--sb-example-surface);
+}
+
 .preview-pane {
+  background-color: var(--background-default);
   width: var(--preview-pane-width);
   margin-left: auto;
   min-height: var(--preview-min-height, 280px);

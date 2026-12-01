@@ -213,9 +213,6 @@ const Editor: FC<{
                   styles['preview-pane'],
                   theme === Themes.DARK && 'dark-theme-wrapper'
                 )}
-                style={{
-                  backgroundColor: theme === Themes.DARK ? 'var(--background-default)' : 'var(--steel-10)'
-                }}
               >
                 <CompiledPreview />
               </div>

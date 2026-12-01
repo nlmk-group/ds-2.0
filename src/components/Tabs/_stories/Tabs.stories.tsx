@@ -41,7 +41,7 @@ export const TabDefault = (args: ITabProps): JSX.Element => {
       )}
       {Number(activeTab) == 1 && (
         <Typography variant="Heading4" color="var(--steel-90)">
-          Мои папки
+          Черновики
         </Typography>
       )}
     </div>

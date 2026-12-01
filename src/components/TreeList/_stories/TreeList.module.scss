@@ -1,6 +1,6 @@
 .wrapper {
   background-color: var(--steel-10);
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   border-radius: 10px;
   width: 900px;
   min-height: 350px;

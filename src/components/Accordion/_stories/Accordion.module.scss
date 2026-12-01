@@ -1,13 +1,14 @@
 .wrapper {
-  padding: 30px;
+  box-sizing: border-box;
+  padding: clamp(12px, 3vw, 30px);
   width: 70vw;
-  max-width: 900px;
+  max-width: min(100%, 900px);
   min-width: 150px;
   border-radius: 10px;
   display: flex;
   flex-flow: column nowrap;
   gap: 30px;
-  background-color: var(--unique-background);
+  background-color: var(--sb-example-surface);
 }
 
 .table {

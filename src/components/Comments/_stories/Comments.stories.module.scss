@@ -1,8 +1,15 @@
 .wrapper {
   background-color: var(--unique-background);
-  padding: 30px;
+  box-sizing: border-box;
+  padding: clamp(8px, 2vw, 24px);
   border-radius: 10px;
-  width: 900px !important;
+  width: min(900px, calc(100vw - 64px));
+  max-width: 100%;
+
+  > div {
+    box-sizing: border-box;
+    min-width: 0;
+  }
 }
 
 .alert {

@@ -30,7 +30,7 @@ const Stories = (): JSX.Element => {
   };
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${styles.subtlePreview}`}>
       <Header
         title={COMPONENT_NAME}
         description="Accordion группирует контент в раскрываемые секции и помогает экономить пространство интерфейса. Используйте компонент для независимых блоков информации, которые можно просматривать по требованию."

@@ -85,7 +85,7 @@ export default App;
 `;
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${styles.subtlePreview}`}>
       <Header
         title="ImagePicture"
         description="ImagePicture отображает изображение с настройкой соотношения сторон, скругления и зума при наведении. Компонент также поддерживает состояние без изображения."

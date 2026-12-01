@@ -31,7 +31,7 @@ const comments = [
 
 const App = () => {
   return (
-    <Box p={8} background="var(--steel-10)" borderRadius={4}>
+    <Box p={16} background="var(--steel-10)" borderRadius={8}>
       <Comments
         comments={comments}
         handleAddRootComment={() => {}}
@@ -156,7 +156,7 @@ const comments = [
 
 const App = () => {
   return (
-    <Box p={8} background="var(--steel-10)" borderRadius={4} width="100%">
+    <Box p={16} background="var(--steel-10)" borderRadius={8} width="100%">
       <Comments<CommentExtraData>
         comments={comments}
         handleAddRootComment={() => {}}

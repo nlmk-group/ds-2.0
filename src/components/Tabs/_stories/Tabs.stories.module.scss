@@ -10,9 +10,12 @@
   gap: 16px;
 }
 
+.wrapper:has([aria-orientation="horizontal"]) {
+  padding-inline: 56px;
+}
+
 .scrollable-wrapper {
   max-width: 480px;
-  padding: 0 48px;
   position: relative;
 }
 

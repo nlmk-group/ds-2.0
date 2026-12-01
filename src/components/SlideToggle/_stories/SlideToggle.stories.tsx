@@ -9,7 +9,6 @@ import {
   IconStarFilled24,
   IconStarOutlined16,
   IconStarOutlined24,
-  Input,
   SlideToggle,
   Typography
 } from '@components/index';
@@ -188,37 +187,27 @@ SlideToggleWithButton.argTypes = {
 };
 
 export const SlideToggleCustomized = (args: ISlideToggleBaseProps): JSX.Element => {
-  const [show, setShow] = useState<boolean>(false);
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    console.log('click');
-  };
-  const title = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginLeft: '16px' }}>
-      <Button type="button" onClick={handleClick} iconButton={<IconArticleOutlined24 />} />
-      <Typography variant="Body2-Medium">{args.title}</Typography>
-    </div>
-  );
-
-  const actionBlock = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginLeft: '16px' }}>
-      <Input label="input в action block" />
-      <Button type="button" onClick={handleClick} iconButton={<IconArticleOutlined24 />} />
-      <Button type="button" onClick={handleClick} iconButton={<IconArticleOutlined24 />} />
-      <Button type="button" onClick={handleClick} iconButton={<IconArticleOutlined24 />} />
-    </div>
-  );
+  const [expanded, setExpanded] = useState(true);
 
   return (
-    <SlideToggle {...args} isShow={show} onToggle={() => setShow(!show)} title={title} after={actionBlock}>
-      <Typography variant="Body2-Medium" color="primary">
-        {inspectionNote}
-      </Typography>
+    <SlideToggle
+      {...args}
+      className={style.inspection}
+      isShow={expanded}
+      onToggle={() => setExpanded(open => !open)}
+      title={
+        <span className={style.inspectionTitle}>
+          <IconArticleOutlined24 />
+          <Typography variant="Body1-Bold">{args.title}</Typography>
+        </span>
+      }
+      after={<Badge color="success">Принята</Badge>}
+    >
+      <Typography>Толщина листа 4 мм. Отклонений по результатам входного контроля нет.</Typography>
     </SlideToggle>
   );
 };
-SlideToggleCustomized.storyName = 'SlideToggle кастомный';
+SlideToggleCustomized.storyName = 'Приёмка партии · заголовок со статусом';
 SlideToggleCustomized.args = {
-  className: style['color'],
-  title: 'Это кастомный title компонента SlideToggle'
+  title: 'Партия № 418'
 };

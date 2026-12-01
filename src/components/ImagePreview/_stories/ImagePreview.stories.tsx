@@ -129,7 +129,7 @@ export const ImagePreviewNoPreviewSrc = (argTypes: IImagePreviewProps): JSX.Elem
   };
 
   return (
-    <Box p={24} background="var(--steel-10)" borderRadius={8}>
+    <Box p={24} background="var(--steel-20)" borderRadius={8}>
       <ImagePreview {...argTypes} checkedMap={checkedMap} handleCheckbox={handleCheckbox} />
     </Box>
   );

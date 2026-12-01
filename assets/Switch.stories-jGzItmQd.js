@@ -1,0 +1,80 @@
+import{j as s,r as o}from"./iframe-DD-KNQMR.js";import{S as h,E as p}from"./index-TcmKbOr5.js";import{g as w}from"./styles.module-G7Q0mNs_.js";import{a as m}from"./argsTypes-D231XgkV.js";import{I as g}from"./16-DNGPTThJ.js";import"./preload-helper-PPVm8Dsz.js";import"./index-wEUvWrkx.js";import"./IconsDirectory.module-CEwWgW3i.js";const{action:I}=__STORYBOOK_MODULE_ACTIONS__,y=e=>s.jsx("div",{className:w.wrapper,children:s.jsx(e,{})}),D={title:"Components/Switch/Stories",component:h,decorators:[y],argTypes:m},u=I("onChange"),d=e=>{const[c,n]=o.useState(e.checked||!1);return o.useEffect(()=>{e.checked!==c&&n(e.checked||!1)},[e.checked]),s.jsx(h,{...e,checked:c,onChange:t=>{n(t),typeof e.onChange=="function"&&e.onChange(t)}})};d.storyName="Переключатель · Switch";d.args={"aria-label":"Уведомления",checked:!1,onChange:u};const r=e=>{const[c,n]=o.useState(e.checked||!1);o.useEffect(()=>{e.checked!==c&&n(e.checked||!1)},[e.checked]);const t=Object.values(p);return s.jsx("div",{children:t.map(l=>o.createElement(h,{...e,checked:c,onChange:f=>{n(f),typeof e.onChange=="function"&&e.onChange(f)},color:l,key:l}))})};r.storyName="Варианты Switch с различными цветами";r.args={checked:!1,onChange:u};const i=e=>{const[c,n]=o.useState(e.checked||!1);return o.useEffect(()=>{e.checked!==c&&n(e.checked||!1)},[e.checked]),s.jsx(h,{...e,checked:c,onChange:t=>{n(t),typeof e.onChange=="function"&&e.onChange(t)}})};i.storyName="Switch в состоянии disabled";i.args={checked:!1,onChange:u,disabled:!0};const C=e=>{const[c,n]=o.useState(!1),[t,l]=o.useState(!0),[f,S]=o.useState(!1);return s.jsxs(s.Fragment,{children:[s.jsx(h,{...e,checked:c,onChange:a=>{n(a),typeof e.onChange=="function"&&e.onChange(a)},label:"Не активный Switch"}),s.jsx(h,{...e,checked:t,onChange:a=>{l(a),typeof e.onChange=="function"&&e.onChange(a)},label:"Активный Switch"}),s.jsx(h,{...e,checked:f,onChange:a=>{S(a),typeof e.onChange=="function"&&e.onChange(a)},label:"Заблокированный Switch",disabled:!0})]})};C.storyName="Switch с лейблом и текстом";C.args={onChange:u};const k=e=>{const[c,n]=o.useState(e.checked||!1);return o.useEffect(()=>{e.checked!==c&&n(e.checked||!1)},[e.checked]),s.jsx(h,{...e,checked:c,onChange:t=>{n(t),typeof e.onChange=="function"&&e.onChange(t)},activeIcon:s.jsx(g,{htmlColor:"var(--unique-white)"}),inactiveIcon:s.jsx(g,{htmlColor:"var(--steel-60)"})})};k.storyName="Switch с иконкой";k.args={checked:!1,onChange:u};const _=["DefaultSwitch","SwitchShowcase","DisabledSwitch","SwitchWithLabel","IconsSwitch"];d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`(argTypes: ISwitchProps): ReactNode => {
+  const [isChecked, setIsChecked] = useState<boolean>(argTypes.checked || false);
+  useEffect(() => {
+    if (argTypes.checked !== isChecked) {
+      setIsChecked(argTypes.checked || false);
+    }
+  }, [argTypes.checked]);
+  return <Switch {...argTypes} checked={isChecked} onChange={(newChecked: boolean) => {
+    setIsChecked(newChecked);
+    if (typeof argTypes.onChange === 'function') {
+      argTypes.onChange(newChecked);
+    }
+  }} />;
+}`,...d.parameters?.docs?.source}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`(argTypes: ISwitchProps): ReactNode => {
+  const [isChecked, setIsChecked] = useState<boolean>(argTypes.checked || false);
+  useEffect(() => {
+    if (argTypes.checked !== isChecked) {
+      setIsChecked(argTypes.checked || false);
+    }
+  }, [argTypes.checked]);
+  const colors = Object.values(ESwitchColors);
+  return <div>
+      {colors.map(color => <Switch {...argTypes} checked={isChecked} onChange={(newChecked: boolean) => {
+      setIsChecked(newChecked);
+      if (typeof argTypes.onChange === 'function') {
+        argTypes.onChange(newChecked);
+      }
+    }} color={color} key={color} />)}
+    </div>;
+}`,...r.parameters?.docs?.source}}};i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`(argTypes: ISwitchProps): ReactNode => {
+  const [isChecked, setIsChecked] = useState<boolean>(argTypes.checked || false);
+  useEffect(() => {
+    if (argTypes.checked !== isChecked) {
+      setIsChecked(argTypes.checked || false);
+    }
+  }, [argTypes.checked]);
+  return <Switch {...argTypes} checked={isChecked} onChange={(newChecked: boolean) => {
+    setIsChecked(newChecked);
+    if (typeof argTypes.onChange === 'function') {
+      argTypes.onChange(newChecked);
+    }
+  }} />;
+}`,...i.parameters?.docs?.source}}};C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`(argTypes: ISwitchProps): ReactNode => {
+  const [isChecked, setIsChecked] = useState<boolean>(false);
+  const [isSecondChecked, setIsSecondChecked] = useState<boolean>(true);
+  const [isThirdChecked, setIsThirdChecked] = useState<boolean>(false);
+  return <>
+      <Switch {...argTypes} checked={isChecked} onChange={(newChecked: boolean) => {
+      setIsChecked(newChecked);
+      if (typeof argTypes.onChange === 'function') {
+        argTypes.onChange(newChecked);
+      }
+    }} label={'Не активный Switch'} />
+      <Switch {...argTypes} checked={isSecondChecked} onChange={(newChecked: boolean) => {
+      setIsSecondChecked(newChecked);
+      if (typeof argTypes.onChange === 'function') {
+        argTypes.onChange(newChecked);
+      }
+    }} label={'Активный Switch'} />
+      <Switch {...argTypes} checked={isThirdChecked} onChange={(newChecked: boolean) => {
+      setIsThirdChecked(newChecked);
+      if (typeof argTypes.onChange === 'function') {
+        argTypes.onChange(newChecked);
+      }
+    }} label={'Заблокированный Switch'} disabled />
+    </>;
+}`,...C.parameters?.docs?.source}}};k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`(argTypes: ISwitchProps): ReactNode => {
+  const [isChecked, setIsChecked] = useState<boolean>(argTypes.checked || false);
+  useEffect(() => {
+    if (argTypes.checked !== isChecked) {
+      setIsChecked(argTypes.checked || false);
+    }
+  }, [argTypes.checked]);
+  return <Switch {...argTypes} checked={isChecked} onChange={(newChecked: boolean) => {
+    setIsChecked(newChecked);
+    if (typeof argTypes.onChange === 'function') {
+      argTypes.onChange(newChecked);
+    }
+  }} activeIcon={<IconStarOutlined16 htmlColor={'var(--unique-white)'} />} inactiveIcon={<IconStarOutlined16 htmlColor={'var(--steel-60)'} />} />;
+}`,...k.parameters?.docs?.source}}};export{d as DefaultSwitch,i as DisabledSwitch,k as IconsSwitch,r as SwitchShowcase,C as SwitchWithLabel,_ as __namedExportsOrder,D as default};

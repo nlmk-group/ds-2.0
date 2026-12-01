@@ -44,7 +44,8 @@ const Modal: FC<IModalProps> = ({
     panel: modalRef,
     setPanel,
     context,
-    opener
+    opener,
+    onFocusCapture
   } = useDialogFocus(isOpen, () => {
     onEscapeDown?.();
     onClose();
@@ -142,6 +143,7 @@ const Modal: FC<IModalProps> = ({
             aria-labelledby={ariaLabelledBy}
             className={styles.modalInner}
             ref={setPanel}
+            onFocusCapture={onFocusCapture}
             onMouseDown={handleMouseDown}
           >
             <div className={modalClasses}>

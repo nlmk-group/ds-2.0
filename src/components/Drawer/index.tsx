@@ -74,7 +74,7 @@ const Drawer: FC<IDrawerProps> = ({
     }
   }, [isOpen]);
 
-  const { panel, setPanel, context, opener } = useDialogFocus(isOpen, handleClose);
+  const { panel, setPanel, context, opener, onFocusCapture } = useDialogFocus(isOpen, handleClose);
   useEffect(() => {
     if (!isOpen) setIsClosing(false);
     return () => {
@@ -117,6 +117,7 @@ const Drawer: FC<IDrawerProps> = ({
       <FloatingFocusManager context={context} modal={overlay} returnFocus={opener} initialFocus={panel}>
         <div
           ref={setPanel}
+          onFocusCapture={onFocusCapture}
           role="dialog"
           aria-modal={overlay || undefined}
           aria-label={ariaLabel}

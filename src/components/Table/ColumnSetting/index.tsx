@@ -96,7 +96,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
             color="ghost"
             variant="secondary"
             size="s"
-            iconButton={<IconDragIndicatorDotsFilled24 htmlColor="var(--brand-sapphire-60)" />}
+            iconButton={<IconDragIndicatorDotsFilled24 htmlColor="var(--steel-70)" />}
           />
         </div>
       )}
@@ -134,7 +134,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
           onClick={handleToggleVisibility}
           iconButton={
             visible ? (
-              <IconEyeFilled24 htmlColor="var(--brand-sapphire-60)" />
+              <IconEyeFilled24 htmlColor="var(--steel-70)" />
             ) : (
               <IconEyeOffFilled24 htmlColor="var(--steel-70)" />
             )
@@ -152,7 +152,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
               onClick={handleTogglePinLeft}
               iconButton={
                 isPinnedLeft ? (
-                  <IconPushPinFilled24 htmlColor="var(--brand-sapphire-60)" />
+                  <IconPushPinFilled24 htmlColor="var(--steel-70)" />
                 ) : (
                   <IconPushPinOutlined24 htmlColor="var(--steel-70)" />
                 )
@@ -168,7 +168,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
               onClick={handleTogglePinRight}
               iconButton={
                 isPinnedRight ? (
-                  <IconRightColumnArrowFilled24 htmlColor="var(--brand-sapphire-60)" />
+                  <IconRightColumnArrowFilled24 htmlColor="var(--steel-70)" />
                 ) : (
                   <IconRightColumnArrowOutlined24 htmlColor="var(--steel-70)" />
                 )

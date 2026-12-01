@@ -109,6 +109,9 @@ export const Changelog = () => {
                 В настройках таблицы группы столбцов можно раскрывать и сворачивать с клавиатуры. Скринридеру доступно
                 состояние каждой группы.
               </li>
+              <li>
+                В настройках столбцов значки перетаскивания, видимости и закрепления используют нейтральный серый цвет.
+              </li>
               <li>Изменён фон ячеек ошибки, предупреждения и успеха для повышения контраста текста.</li>
               <li>В заголовке столбца с активным фильтром отображается один нижний разделитель.</li>
             </ReleaseItem>
@@ -1175,7 +1178,6 @@ export const Changelog = () => {
                 - Исправлена логика отображения кнопки сброса: теперь показывается только при наличии значения для
                 сброса
               </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
             </li>
             <li>
               • Обновлен компонент{' '}
@@ -1552,9 +1554,6 @@ export const Changelog = () => {
                 - Добавлены fallback hex значения в SVG иллюстрации для корректного отображения при отсутствии CSS
                 переменных
               </li>
-              <li className={styles['left-padding']}>
-                - Обновлены названия историй в Storybook с указанием размеров в скобочках для лучшей навигации
-              </li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -1822,17 +1821,6 @@ export const Changelog = () => {
               .<li className={styles['left-padding']}>- Актуаилизирована иконка CloseOutlined в соответствии макету</li>
             </li>
             <li>
-              • Исправлена документация к компоненту{' '}
-              <Link
-                href="./?path=/docs/components-checkbox-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Checkbox
-              </Link>
-              .<li className={styles['left-padding']}>- Исправлено поведение контролов в историях компонента</li>
-            </li>
-            <li>
               • Изменен компонент{' '}
               <Link
                 href="./?path=/docs/components-sidebar-info--docs"
@@ -1879,10 +1867,6 @@ export const Changelog = () => {
                 Stepper
               </Link>
               .<li className={styles['left-padding']}>- Добавлено свойство color в компонентах Step и Stepper</li>
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования нового свойства в истории компонента
-              </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента Stepper</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -1917,9 +1901,6 @@ export const Changelog = () => {
               .
               <li className={styles['left-padding']}>
                 - Добавлено свойство checkableSimple для независимого выбора чекбоксов в ComboTreeList
-              </li>
-              <li className={styles['left-padding']}>
-                - Добавлен пример использования с независимыми чекбоксами в истории компонента
               </li>
             </li>
             <li>
@@ -2014,8 +1995,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Исправлена работа свойств helperText и pseudo для компонента SimpleSelect
               </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
-              <li className={styles['left-padding']}>- Исправлен argsTypes в storybook</li>
               <li className={styles['left-padding']}>- Изменена иконка reset в компонентах Input на 16px</li>
             </li>
             <li>
@@ -2028,9 +2007,6 @@ export const Changelog = () => {
                 IconUnit
               </Link>{' '}
               для отображения единиц измерения в текстовом формате.
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования IconUnit в компоненты Input и Icon
-              </li>
             </li>
           </ul>
         </div>
@@ -2260,7 +2236,6 @@ export const Changelog = () => {
                 - Изменена логика использования и переименованы свойства для кнопок-обработчиков
               </li>
               <li className={styles['left-padding']}>- Добавлены кнопки message, print и video</li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
             </li>
             <li>
               • Исправлен компонент{' '}
@@ -2417,9 +2392,6 @@ export const Changelog = () => {
                 SegmentButtonGroup
               </Link>
               .<li className={styles['left-padding']}>- Добавлен экспорт SegmentButton</li>
-              <li className={styles['left-padding']}>
-                - Обновлен раздел Info в Storybook компонента SegmentButtonGroup
-              </li>
             </li>
           </ul>
         </div>
@@ -2515,7 +2487,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Изменена реализация использования компонента SegmentButtonGroup
               </li>
-              <li className={styles['left-padding']}>- Обновлены stories в Storybook</li>
               <li className={styles['left-padding']}>- Актуализированы тесты</li>
               <li className={styles['left-padding']}>- Удалено свойство color</li>
               <li className={styles['left-padding']}>- Актуализированы стили согласно макету</li>
@@ -2658,7 +2629,6 @@ export const Changelog = () => {
               .<li className={styles['left-padding']}>- Добавлены состояния hover и active</li>
               <li className={styles['left-padding']}>- Обновлены стили компонента, включая кнопки и бейджи</li>
               <li className={styles['left-padding']}>- Удалены неактуальные состояния</li>
-              <li className={styles['left-padding']}>- Адаптированы новые истории для сторибука</li>
               <li className={styles['left-padding']}>- Добавлены новые свойства для состояния active</li>
               <li className={styles['left-padding']}>- Обновлены тесты</li>
             </li>
@@ -2777,7 +2747,6 @@ export const Changelog = () => {
               </li>
               <li className={styles['left-padding']}>- Обновлены стили в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Добавлен размер xs</li>
-              <li className={styles['left-padding']}>- Актуализированы истории и документация</li>
             </li>
             <li className={styles['left-padding']}>- Компонент Chip отмечен как deprecated!</li>
           </ul>
@@ -2870,10 +2839,6 @@ export const Changelog = () => {
               .
               <li className={styles['left-padding']}>
                 - Реализованы базовые компоненты таблицы: Table, Top, Cell, Row, Theader, Tfooter, Tbody
-              </li>
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования с библиотекой @tanstack/react-table. Примеры сортировки, фильтрации,
-                пагинации, изменения размеров колонок и выбора строк
               </li>
               <li className={styles['left-padding']}>
                 - Реализован headless ui подход к построению табличного компонента
@@ -2972,9 +2937,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Обновлена логика работы DropdownMenuItem</li>
               <li className={styles['left-padding']}>- Актуализированы стили</li>
               <li className={styles['left-padding']}>- Добавлена типография по умолчанию</li>
-              <li className={styles['left-padding']}>
-                - Актуализированы истории в сторибуке для лучшего понимания работы компонента
-              </li>
             </li>
           </ul>
         </div>
@@ -3037,7 +2999,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Стили актуализированы в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Удалено свойство status</li>
-              <li className={styles['left-padding']}>- Обновлены истории для Storybook</li>
               <li className={styles['left-padding']}>- Изменена логика работы разделителя</li>
               <li className={styles['left-padding']}>- Изменены нейминги подкомпонентов</li>
             </li>
@@ -3114,7 +3075,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Исправлен баг с trim при точном совпадении</li>
               <li className={styles['left-padding']}>- Исправлена подсветка при наличии лишних пробелов</li>
-              <li className={styles['left-padding']}>- Исправлена работа истории Autocomplete</li>
             </li>
           </ul>
         </div>
@@ -3215,7 +3175,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Стили актуализированы в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Добавлена возможность управления процентами у ползунков</li>
-              <li className={styles['left-padding']}>- Истории для storybook обновлены</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -3230,7 +3189,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Добавлены label и проценты заполнения над компонентом</li>
               <li className={styles['left-padding']}>- Добавлена возможность управлять состоянием процентов</li>
               <li className={styles['left-padding']}>- Убраны проценты у ползунка</li>
-              <li className={styles['left-padding']}>- Истории для storybook обновлены</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -3288,9 +3246,7 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Изменено свойство variant</li>
               <li className={styles['left-padding']}>- Добавлены новое свойство color</li>
               <li className={styles['left-padding']}>- Добавлены data-атрибуты для удобной стилизации</li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
               <li className={styles['left-padding']}>- Актуализированы тесты</li>
-              <li className={styles['left-padding']}>- Обновлены stories в Storybook</li>
             </li>
           </ul>
         </div>
@@ -3320,7 +3276,6 @@ export const Changelog = () => {
                 ErrorPage
               </Link>
               .<li className={styles['left-padding']}>- Заменены токены на статические значения</li>
-              <li className={styles['left-padding']}>- Добавлена документация</li>
             </li>
             <li>
               • Исправлен баг c z-index и отображением контента в компоненте{' '}
@@ -3418,7 +3373,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Добавлены возможность задать значение по умолчанию для раскрытия меню
               </li>
-              <li className={styles['left-padding']}>- Обновлены истории компонента в Storybook</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -3434,9 +3388,7 @@ export const Changelog = () => {
                 - Добавлены новые токены цветов, актуализированы и изменены стили
               </li>
               <li className={styles['left-padding']}>- Добавлены props style и color</li>
-              <li className={styles['left-padding']}>- Обновлена документация</li>
               <li className={styles['left-padding']}>- Обновлены тесты для новых цветов</li>
-              <li className={styles['left-padding']}>- Добавлена история для просмотра новых цветов Switch</li>
             </li>
           </ul>
         </div>
@@ -3528,7 +3480,6 @@ export const Changelog = () => {
                 Alert
               </Link>
               .<li className={styles['left-padding']}>- Актуализированы стили в соответствии макету</li>
-              <li className={styles['left-padding']}>- Обновлены истории для Storybook</li>
               <li className={styles['left-padding']}>- Заменена иконка закрытия Alert</li>
             </li>
             <li>
@@ -3682,7 +3633,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Изменена логика для MenuItem в горизонтальном и вертикальном Sidebar
               </li>
-              <li className={styles['left-padding']}>- Актуализированы истории для Sidebar</li>
             </li>
           </ul>
         </div>
@@ -4328,7 +4278,6 @@ export const Changelog = () => {
                 Drawer
               </Link>
               .<li className={styles['left-padding']}>- Обновлены токены цветов</li>
-              <li className={styles['left-padding']}>- Добавлена документация для компонента</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -4341,7 +4290,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Обновлены токены цветов</li>
               <li className={styles['left-padding']}>- Обновлен стиль overlay</li>
-              <li className={styles['left-padding']}>- Добавлена документация для компонента</li>
             </li>
           </ul>
         </div>
@@ -5668,7 +5616,7 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Добавлены иконки и документация с поиском для компонента{' '}
+              • Добавлены иконки для компонента{' '}
               <Link href="./?path=/docs/components-icon-info--docs" target="blank" className={styles['link-changelog']}>
                 Icon
               </Link>
@@ -5719,7 +5667,6 @@ export const Changelog = () => {
               .
             </li>
             <li>• Удалены ненужные зависимости из package.json.</li>
-            <li>• Обновление версии Storybook до 7.6.10.</li>
           </ul>
         </div>
         <div className={styles.history}>
@@ -5741,7 +5688,6 @@ export const Changelog = () => {
               </Link>
               .
             </li>
-            <li>• Обновление версии Storybook до 7.6.9.</li>
             <li>
               • Сделан рефакторинг компонента{' '}
               <Link href="./?path=/docs/components-tabs-info--docs" target="blank" className={styles['link-changelog']}>
@@ -5779,7 +5725,6 @@ export const Changelog = () => {
             v1.0.2 - <span className={styles.date}>11.12.23</span>
           </Typography>
           <ul className={styles.list}>
-            <li>• Исправлена документация к компонентам Radio, PseudoInput.</li>
             <li>• Исправлены стили к компоненту Select.</li>
             <li>• Добавлена возможность добавить className к компоненту Link.</li>
           </ul>
@@ -5808,7 +5753,6 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>• Добавлены компоненты ядра дизайн системы.</li>
-            <li>• Добавлена страница приветствия дизайн системы.</li>
             <li>• Настройка сборки для выхода в Open Source.</li>
           </ul>
         </div>

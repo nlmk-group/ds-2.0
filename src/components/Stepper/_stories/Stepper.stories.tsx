@@ -2,13 +2,18 @@ import React, { useState } from 'react';
 
 import { Box, Button, Stepper } from '@components/index';
 
+import layout from './StepperStories.module.scss';
 import styles from '@components/_storybook/styles.module.scss';
 
 import { EStepColor, EStepState } from '../subcomponents/Step/enums';
 import { IStepperProps } from '../types';
 import { argsTypes } from './argsTypes';
 
-const withPadding = (Story: () => any) => <div style={{ minHeight: 80 }}>{<Story />}</div>;
+const withPadding = (Story: () => JSX.Element) => (
+  <div className={layout.preview}>
+    <Story />
+  </div>
+);
 
 export default {
   title: 'Components/Stepper/Stories',
@@ -54,7 +59,7 @@ export const StepperWithSteps = () => {
 
   return (
     <div className={styles.wrapper}>
-      <Box flexDirection="row" width="100%" gap={16} st={{ overflowX: 'auto' }}>
+      <div className={layout.steps}>
         {steps.map((step, i) => (
           <Stepper
             currentStep={currentStep}
@@ -66,7 +71,7 @@ export const StepperWithSteps = () => {
             onClick={() => setCurrentStep(i)}
           />
         ))}
-      </Box>
+      </div>
     </div>
   );
 };
@@ -100,7 +105,7 @@ export const StepperWithInteractive = () => {
 
   return (
     <div className={styles.wrapper}>
-      <Box flexDirection="row" width="100%" gap={16} st={{ overflowX: 'auto' }}>
+      <div className={layout.steps}>
         {steps.map((step, i) => (
           <Stepper
             currentStep={currentStep}
@@ -113,7 +118,7 @@ export const StepperWithInteractive = () => {
             onClick={() => setCurrentStep(i)}
           />
         ))}
-      </Box>
+      </div>
       <Box pt={24} gap={8}>
         {!isCompleted ? (
           <Button onClick={handleNext}>
@@ -146,7 +151,7 @@ export const StepperWithError = () => {
 
   return (
     <div className={styles.wrapper}>
-      <Box flexDirection="row" width="100%" gap={16} st={{ overflowX: 'auto' }}>
+      <div className={layout.steps}>
         {steps.map((step, i) => (
           <Stepper
             currentStep={currentStep}
@@ -159,7 +164,7 @@ export const StepperWithError = () => {
             onClick={() => setCurrentStep(i)}
           />
         ))}
-      </Box>
+      </div>
     </div>
   );
 };

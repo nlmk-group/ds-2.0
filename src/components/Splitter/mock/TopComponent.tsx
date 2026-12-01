@@ -28,7 +28,7 @@ const defaultColumns: ColumnDef<IData>[] = [
   { header: 'ID', accessorKey: 'id', meta: { isNumeric: true } },
   { header: 'Группа продукции', accessorKey: 'name' },
   { header: 'Плавка', accessorKey: 'melt', meta: { isNumeric: true } },
-  { header: 'Партия', accessorKey: 'batch' }
+  { header: 'Партия', accessorKey: 'batch', meta: { isNumeric: true } }
 ];
 export const TopComponent = () => {
   const table = useReactTable({

@@ -2,7 +2,7 @@ import type { Locator } from '@playwright/test';
 
 export async function luminance(
   locator: Locator,
-  property: 'backgroundColor' | 'borderInlineStartColor' | 'color' | 'fill' | 'outlineColor',
+  property: 'backgroundColor' | 'borderInlineStartColor' | 'color' | 'fill' | 'stroke' | 'outlineColor',
   pseudo?: string
 ) {
   return locator.evaluate(

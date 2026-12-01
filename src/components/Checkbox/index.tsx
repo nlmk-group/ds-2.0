@@ -44,7 +44,7 @@ const Checkbox: FC<ICheckboxProps> = ({
   defaultChecked,
   ...inputProps
 }) => {
-  const markColor = 'var(--steel-10)';
+  const markColor = 'var(--unique-white)';
 
   return (
     <label

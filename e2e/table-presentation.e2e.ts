@@ -93,3 +93,53 @@ for (const example of ['table-with-settings', 'local-storage-table']) {
     await expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 }
+
+test('Граница «Предприятие» меняет ширину только при перетаскивании', async ({ page }) => {
+  await page.goto('/iframe.html?id=table-stories--group-header-table-with-resize&viewMode=story');
+  const grip = page.getByRole('separator', { name: 'Ширина: Предприятие', exact: true });
+  const header = page.locator('th').filter({ has: grip });
+  await grip.scrollIntoViewIfNeeded();
+  const bounds = (await header.boundingBox())!;
+  const x = Math.floor(bounds.x + bounds.width - 1);
+  const y = Math.floor(bounds.y + bounds.height * 0.75);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.mouse.move(x + 40, y);
+  await expect(grip).toHaveAttribute('aria-valuenow', '150');
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 50, y + 80, { steps: 5 });
+  await expect(grip).toHaveAttribute('aria-valuenow', '200');
+  await page.mouse.up();
+  await page.mouse.move(x + 100, y);
+  await expect(header).toHaveCSS('width', '200px');
+  await grip.press('ArrowLeft');
+  await expect(header).toHaveCSS('width', '184px');
+});
+
+test('Недоступное количество закрашивает всю ячейку при наведении на строку', async ({ page }) => {
+  await page.goto('/iframe.html?id=table-stories--row-highlight&viewMode=story');
+  const cell = page
+    .getByRole('cell', { name: '8', exact: true })
+    .filter({ hasNot: page.getByRole('spinbutton') })
+    .and(page.locator('td[aria-disabled="true"]'));
+  await expect(cell).toBeVisible();
+  for (const theme of ['light-theme', 'dark-theme']) {
+    await page.evaluate(t => {
+      document.documentElement.dataset.theme = t;
+    }, theme);
+    const gray = await cell.evaluate(el => {
+      const probe = document.createElement('span');
+      probe.style.backgroundColor = 'var(--steel-30)';
+      el.append(probe);
+      const color = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return color;
+    });
+    await expect(cell).toHaveCSS('background-color', gray);
+    await cell.locator('..').getByRole('cell').first().hover();
+    await expect(cell).toHaveCSS('background-color', gray);
+  }
+});

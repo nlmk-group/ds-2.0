@@ -51,7 +51,7 @@
 .editableRowHoverTable {
   tbody tr {
     &:hover {
-      td {
+      td:not([aria-disabled="true"]) {
         background-color: var(--steel-20) !important;
       }
     }
@@ -81,14 +81,6 @@
   td {
     [data-ui-input] {
       width: 100%;
-    }
-  }
-
-  td.disabledCell {
-    cursor: not-allowed;
-
-    [data-ui-input] {
-      pointer-events: none;
     }
   }
 }

@@ -843,6 +843,7 @@ test('В заголовке таблицы у фильтра один нижни
   await input.fill('10');
   await input.press('Enter');
   await expect(header).toHaveCSS('border-bottom-width', '2px');
+  await expect(header.locator('[data-ui-table-filter]')).toHaveCSS('box-shadow', 'none');
 });
 
 test('Складские остатки фильтруются, сортируются и меняют ширину столбцов', async ({ page }) => {

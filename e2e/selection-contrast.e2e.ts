@@ -29,16 +29,19 @@ for (const theme of ['light-theme', 'dark-theme']) {
       localStorage.setItem('nlmk-storybook-theme-class', theme);
     }, theme);
     await page.goto('/iframe.html?id=components-checkbox-info--docs&viewMode=docs');
-    const preview = page.locator('.preview-container').filter({ has: page.getByRole('checkbox', { name: 'Основной' }) });
+    const preview = page
+      .locator('.preview-container')
+      .filter({ has: page.getByRole('checkbox', { name: 'Основной' }) });
     const inputs = preview.getByRole('checkbox');
     await expect(inputs).toHaveCount(4);
     const background = await luminance(preview, 'backgroundColor');
     for (const input of await inputs.all()) {
       await expect(input).toBeChecked();
       const mark = input.locator('..').locator('svg path').first();
-      const fill = await luminance(input, 'backgroundColor');
-      expect(contrast(fill, background)).toBeGreaterThanOrEqual(3);
-      expect(contrast(await luminance(mark, 'fill'), fill)).toBeGreaterThanOrEqual(3);
+      const border = await luminance(input, 'borderInlineStartColor');
+      expect(contrast(border, background)).toBeGreaterThanOrEqual(3);
+      await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
+      expect(contrast(await luminance(mark, 'fill'), await luminance(mark, 'stroke'))).toBeGreaterThanOrEqual(3);
       await input.uncheck();
       expect(contrast(await luminance(input, 'borderInlineStartColor'), background)).toBeGreaterThanOrEqual(3);
     }
@@ -80,16 +83,27 @@ for (const theme of ['light-theme', 'dark-theme']) {
         const mark = page.locator('[data-ui-checkbox-checkmark]');
         await expect(mark).toHaveCSS('opacity', '1');
         await input.hover();
-        const fill = await luminance(input, 'backgroundColor');
         const glyph = await luminance(mark.locator('svg path').first(), 'fill');
-        const ratios = [contrast(fill, list), contrast(fill, surface), contrast(glyph, fill)];
+        const border = await luminance(input, 'borderInlineStartColor');
+        const stroke = await luminance(mark.locator('svg path').first(), 'stroke');
+        const ratios = [contrast(border, list), contrast(border, surface), contrast(glyph, stroke)];
+        const expectedFill = {
+          brand: '--brand-sapphire-60',
+          error: '--spectrum-red-50',
+          warning: '--spectrum-yellow-50',
+          success: '--spectrum-green-50'
+        }[color]!;
+        const token = await input.evaluate(
+          (el, name) => getComputedStyle(el).getPropertyValue(name).trim(),
+          expectedFill
+        );
+        const rgb = [1, 3, 5].map(i => parseInt(token.slice(i, i + 2), 16));
+        await expect(input).toHaveCSS('background-color', 'rgb(' + rgb.join(', ') + ')');
         expect(Math.min(...ratios)).toBeGreaterThanOrEqual(3);
-        test
-          .info()
-          .annotations.push({
-            type: color + (mixed ? ' mixed' : ' checked'),
-            description: ratios.map(n => n.toFixed(2)).join(' / ')
-          });
+        test.info().annotations.push({
+          type: color + (mixed ? ' mixed' : ' checked'),
+          description: ratios.map(n => n.toFixed(2)).join(' / ')
+        });
       }
     }
   });
@@ -137,19 +151,21 @@ for (const theme of ['light-theme', 'dark-theme']) {
       test.info().annotations.push({ type: 'indicator / row', description: contrast(indicator, row).toFixed(2) });
 
       if (multi) {
-        const selectedFill = await luminance(selected.getByRole('checkbox'), 'backgroundColor');
-        expect(contrast(selectedFill, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
+        const border = await luminance(selected.getByRole('checkbox'), 'borderInlineStartColor');
+        expect(contrast(border, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
         test
           .info()
-          .annotations.push({ type: 'checkbox / selected row', description: contrast(selectedFill, row).toFixed(2) });
+          .annotations.push({ type: 'checkbox border / selected row', description: contrast(border, row).toFixed(2) });
         await all.press('Space');
         await expect(all).toBeChecked();
         await page.mouse.move(0, 0);
         const mark = all.locator('..').locator('[data-ui-checkbox-checkmark]');
         await expect(mark).toHaveCSS('opacity', '1');
-        const fill = await luminance(all, 'backgroundColor');
-        expect(contrast(fill, surface)).toBeGreaterThanOrEqual(4);
-        test.info().annotations.push({ type: 'checkbox / list', description: contrast(fill, surface).toFixed(2) });
+        const edge = await luminance(all, 'borderInlineStartColor');
+        expect(contrast(edge, surface)).toBeGreaterThanOrEqual(4);
+        test
+          .info()
+          .annotations.push({ type: 'checkbox border / list', description: contrast(edge, surface).toFixed(2) });
         await all.click();
         await expect(all).not.toBeChecked();
         await expect(mark).toHaveCSS('opacity', '0');

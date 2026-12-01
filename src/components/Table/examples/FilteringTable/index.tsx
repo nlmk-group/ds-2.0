@@ -96,6 +96,7 @@ const FilterableTableExample = () => {
                     key={id}
                     scope="col"
                     right={numeric}
+                    data-numeric={numeric || undefined}
                     style={{ width }}
                     filtered={column.getIsFiltered()}
                     aria-sort={sorted ? directions[sorted] : undefined}

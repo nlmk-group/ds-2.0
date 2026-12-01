@@ -114,7 +114,12 @@ $checkbox-colors: (
       &:checked,
       &:indeterminate {
         background-color: map.get($values, background);
-        border-color: map.get($values, border-checked);
+        border-width: 0;
+
+        @media (prefers-contrast: more) {
+          border-width: 2px;
+          border-color: map.get($values, border-checked);
+        }
 
         ~ .checkmark {
           opacity: 1;
@@ -155,10 +160,12 @@ $checkbox-colors: (
     width: $checkbox-icon-size;
     height: $checkbox-icon-size;
     color: inherit;
-    stroke: var(--brand-jeans-30);
-    stroke-width: 1.5px;
-    stroke-linejoin: round;
-    paint-order: stroke fill;
+    @media (prefers-contrast: more) {
+      stroke: var(--brand-jeans-30);
+      stroke-width: 1.5px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+    }
   }
 }
 

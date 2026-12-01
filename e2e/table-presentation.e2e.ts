@@ -99,24 +99,31 @@ test('Граница «Предприятие» меняет ширину тол
   const grip = page.getByRole('separator', { name: 'Ширина: Предприятие', exact: true });
   const header = page.locator('th').filter({ has: grip });
   await grip.scrollIntoViewIfNeeded();
+  const table = page.locator('#storybook-root table');
+  const dimensions = await table.evaluate(el => ({
+    viewport: el.parentElement!.clientWidth,
+    width: el.getBoundingClientRect().width
+  }));
+  expect(dimensions.width).toBeGreaterThanOrEqual(dimensions.viewport - 1);
   const bounds = (await header.boundingBox())!;
+  const initial = Math.round(bounds.width);
   const x = Math.floor(bounds.x + bounds.width - 1);
   const y = Math.floor(bounds.y + bounds.height * 0.75);
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.up();
   await page.mouse.move(x + 40, y);
-  await expect(grip).toHaveAttribute('aria-valuenow', '150');
+  await expect(grip).toHaveAttribute('aria-valuenow', String(initial));
 
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + 50, y + 80, { steps: 5 });
-  await expect(grip).toHaveAttribute('aria-valuenow', '200');
+  await expect(grip).toHaveAttribute('aria-valuenow', String(initial + 50));
   await page.mouse.up();
   await page.mouse.move(x + 100, y);
-  await expect(header).toHaveCSS('width', '200px');
+  expect(Math.round((await header.boundingBox())!.width)).toBe(initial + 50);
   await grip.press('ArrowLeft');
-  await expect(header).toHaveCSS('width', '184px');
+  expect(Math.round((await header.boundingBox())!.width)).toBe(initial + 34);
 });
 
 test('Недоступное количество закрашивает всю ячейку при наведении на строку', async ({ page }) => {

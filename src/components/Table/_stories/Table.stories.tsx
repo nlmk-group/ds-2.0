@@ -54,8 +54,8 @@ const VirtualizedTableWithHorizontalVirtualizationExample = React.lazy(
   () => import('../examples/VirtualizedTableColumns')
 );
 
-const withTableLayout = (Story: React.ComponentType) => (
-  <div className={styles.story}>
+const withTableLayout = (Story: React.ComponentType, { parameters }: { parameters: { fullWidthTable?: boolean } }) => (
+  <div className={styles.story} data-full-width={parameters.fullWidthTable || undefined}>
     <React.Suspense fallback={<PreviewSkeleton kind="table" />}>
       <Story />
     </React.Suspense>
@@ -153,7 +153,7 @@ GroupingHeaderTable.parameters = hiddenControlsParams;
 
 export const GroupHeaderTableWithResize = () => <GroupHeaderTableWithResizeExample />;
 GroupHeaderTableWithResize.storyName = 'Таблица с группировкой и заголовками с возможностью изменения ширины столбцов';
-GroupHeaderTableWithResize.parameters = hiddenControlsParams;
+GroupHeaderTableWithResize.parameters = { ...hiddenControlsParams, fullWidthTable: true };
 
 export const TableWithSettings = () => <SettingsTableExample />;
 TableWithSettings.storyName = 'Таблица с настройками колонок';

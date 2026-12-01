@@ -96,7 +96,7 @@ const NotificationCard: FC<INotificationCardProps> = ({
     <div className={clsx(styles.card, className)} style={style} data-ui-notification-card>
       <div className={styles.header}>
         {unread && <div className={styles['unread-dot']} data-testid="NOTIFICATION_CARD_UNREAD" />}
-        <Typography variant={ETypographyVariants['Body2-Medium']} color="var(--steel-70)">
+        <Typography variant={ETypographyVariants['Body2-Medium']} color="var(--steel-80)">
           {timestamp}
         </Typography>
       </div>

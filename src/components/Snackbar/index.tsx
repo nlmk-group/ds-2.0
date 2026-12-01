@@ -142,11 +142,7 @@ const Snackbar: FC<ISnackbarProps> = ({
             variant="secondary"
             size="xs"
             onClick={actionButton}
-            className={clsx(
-              styles.action,
-              type === ESnackbarTypes.indication && styles['action-indication'],
-              isDarkVariant ? styles['action-dark'] : styles['action-light']
-            )}
+            className={styles.action}
             data-ui-snackbar-action
           >
             <Typography variant="Body1Mono-Bold">{actionText || 'Посмотреть'}</Typography>

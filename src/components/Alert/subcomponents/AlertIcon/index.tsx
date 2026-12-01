@@ -8,10 +8,10 @@ import { IAlertIconProps } from './types';
 import { EAlertSeverity } from '../../enums';
 
 const severityStyles: Record<EAlertSeverity, string> = {
-  [EAlertSeverity.success]: 'var(--spectrum-green-60)',
-  [EAlertSeverity.error]: 'var(--spectrum-red-60)',
-  [EAlertSeverity.warning]: 'var(--spectrum-orange-60)',
-  [EAlertSeverity.info]: 'var(--spectrum-sky-60)'
+  [EAlertSeverity.success]: 'var(--foreground-success)',
+  [EAlertSeverity.error]: 'var(--foreground-error)',
+  [EAlertSeverity.warning]: 'var(--foreground-warning)',
+  [EAlertSeverity.info]: 'var(--foreground-accent)'
 };
 
 const iconNames: Record<EAlertSeverity, TIconName> = {

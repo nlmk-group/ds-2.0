@@ -24,7 +24,7 @@ export default function TableComponentsExample({ size = 'm' }: Pick<ICellProps, 
         <Row>
           <Top size={size} title="Состояние" scope="col" />
           {statuses.map(([color, title]) => (
-            <Top key={color} size={size} title={title} scope="col" />
+            <Top key={color} size={size} title={title} scope="col" right />
           ))}
         </Row>
       </Thead>

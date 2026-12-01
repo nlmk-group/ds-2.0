@@ -1,11 +1,7 @@
 @use "adaptive" as *;
 
-@mixin standard-helper($bg, $color) {
-  background: $bg;
-  color: $color;
-}
-
 .wrapper {
+  color: var(--steel-90);
   display: flex;
   border-radius: 4px;
   padding: 12px;
@@ -18,19 +14,19 @@
   justify-content: center;
 
   &-success {
-    @include standard-helper(var(--spectrum-green-10), var(--spectrum-green-60));
+    background: var(--spectrum-green-10);
   }
 
   &-error {
-    @include standard-helper(var(--spectrum-red-10), var(--spectrum-red-60));
+    background: var(--spectrum-red-10);
   }
 
   &-warning {
-    @include standard-helper(var(--spectrum-yellow-10), var(--spectrum-orange-60));
+    background: var(--spectrum-yellow-10);
   }
 
   &-info {
-    @include standard-helper(var(--spectrum-sky-10), var(--spectrum-sky-60));
+    background: var(--spectrum-sky-10);
   }
 }
 

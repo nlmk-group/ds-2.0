@@ -17,7 +17,8 @@ const ArrowButton: FC<IArrowButtonProps> = ({
   color = EArrowButtonColor.primary,
   isOpen,
   toggleDropdown,
-  buttonRef
+  buttonRef,
+  tabIndex
 }) => {
   const colorsArray = Object.values(EArrowButtonColor);
   const getIconColor = (): TIconColor => {
@@ -39,7 +40,11 @@ const ArrowButton: FC<IArrowButtonProps> = ({
       color="ghost"
       variant="secondary"
       size="s"
-      onMouseDown={toggleDropdown}
+      aria-label={isOpen ? 'Закрыть список' : 'Открыть список'}
+      aria-expanded={isOpen}
+      tabIndex={tabIndex}
+      onMouseDown={event => event.preventDefault()}
+      onClick={toggleDropdown}
       className={clsx(styles.button, {
         [styles.disabled]: disabled
       })}

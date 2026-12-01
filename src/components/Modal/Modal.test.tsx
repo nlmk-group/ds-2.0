@@ -1,10 +1,38 @@
 import React from 'react';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import Modal from './index';
 
 describe('src/components/Modal', () => {
+  it('returns focus to the opener when a child uses autoFocus', async () => {
+    function Example() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Открыть</button>
+          {open && (
+            <Modal isOpen onClose={() => setOpen(false)}>
+              <input autoFocus aria-label="Название" />
+            </Modal>
+          )}
+        </>
+      );
+    }
+
+    render(
+      <React.StrictMode>
+        <Example />
+      </React.StrictMode>
+    );
+    const trigger = screen.getByRole('button', { name: 'Открыть' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    await waitFor(() => expect(screen.getByRole('textbox')).toHaveFocus());
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
   it('It should renders and closes on onClose', () => {
     const handleClose = jest.fn();
     render(
@@ -15,7 +43,7 @@ describe('src/components/Modal', () => {
 
     expect(screen.getByText('Test Content')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно' }));
     expect(handleClose).toHaveBeenCalled();
   });
 

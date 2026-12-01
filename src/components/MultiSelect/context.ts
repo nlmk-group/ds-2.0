@@ -74,8 +74,8 @@ export interface IMultiSelectContextProps {
   /** Лейбл для кнопки "Выбрать все" */
   selectAllLabel: string;
 
-  /** Все опции доступные для выбора */
-  allOptions: ISelectedOption[];
+  isAllSelected: boolean;
+  isPartiallySelected: boolean;
 
   /** Текст, отображаемый, когда нет доступных опций */
   noOptionsText: string;

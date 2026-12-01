@@ -9,7 +9,6 @@ import { IOptionItemProps, sizesMappingOptionItem } from './types';
 import styles from './OptionItem.module.scss';
 
 const OptionItem: FC<IOptionItemProps> = ({
-  value,
   label,
   children,
   disabled = false,
@@ -49,23 +48,22 @@ const OptionItem: FC<IOptionItemProps> = ({
     ...style
   };
 
-  const isItemSelected = isSelected;
-
   const enhancedChildren =
     isValidElement<{ isSelected?: boolean }>(children) &&
     typeof children.type !== 'string' &&
     children.type !== Typography
-      ? cloneElement(children, { isSelected: isItemSelected })
+      ? cloneElement(children, { isSelected })
       : children;
 
   return (
     <ListItem
       ref={itemRef}
       title=""
+      aria-disabled={disabled || undefined}
       className={clsx(
         styles.item,
         {
-          [styles.selected]: isItemSelected && value,
+          [styles.selected]: isSelected,
           [styles.focused]: isFocused,
           [styles.disabled]: disabled,
           [styles['item-size-s']]: size === sizesMappingOptionItem.s,

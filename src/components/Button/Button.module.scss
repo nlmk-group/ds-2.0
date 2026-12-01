@@ -8,10 +8,17 @@
   border: unset;
   outline: none;
   cursor: pointer;
-  transition: 0.1s ease-in-out;
+  transition:
+    background-color 0.1s ease-in-out,
+    color 0.1s ease-in-out;
   width: max-content;
   height: 40px;
   box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground-accent);
+    outline-offset: 2px;
+  }
 
   &:disabled {
     cursor: default;

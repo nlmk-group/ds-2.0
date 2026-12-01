@@ -240,6 +240,11 @@ const SettingsTableExample = () => {
     setColumnPinning({ left, right });
   };
 
+  const firstColumn =
+    table.getLeftVisibleLeafColumns()[0] ??
+    table.getCenterVisibleLeafColumns()[0] ??
+    table.getRightVisibleLeafColumns()[0];
+
   return (
     <div>
       <CustomSettings
@@ -296,7 +301,7 @@ const SettingsTableExample = () => {
                           ? header.column.columnDef.header
                           : (header.column.columnDef.meta?.title as string) || header.id
                       }
-                      right={!!header.column.columnDef.meta?.isNumeric}
+                      right={header.column !== firstColumn && header.column.columnDef.meta?.isNumeric}
                     />
                   );
                 })}
@@ -315,7 +320,7 @@ const SettingsTableExample = () => {
                       key={cell.id}
                       style={{ width: size, ...(pinnedInfo?.styles || {}) }}
                       className={pinnedInfo?.className}
-                      align={cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
+                      align={cell.column !== firstColumn && cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
                       {...getCellProps(cell)}
                     />
                   );

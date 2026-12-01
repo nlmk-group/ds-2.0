@@ -4,7 +4,6 @@ import { Box, Input, OptionItem, SimpleSelect, Typography } from '@components/in
 import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
-import clsx from 'clsx';
 
 import styles from './RowHighlightExamples.module.scss';
 
@@ -107,8 +106,7 @@ const RowHighlightExamples = () => {
                 handleCellChange(rowId, 'quantity', parseInt(e.target.value) || 0);
               }}
               size="s"
-              style={{ width: '100%' }}
-              disabled={rowId === '2'}
+              style={{ width: '100%', textAlign: 'right' }}
             />
           );
         },
@@ -170,7 +168,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>
@@ -207,7 +205,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>
@@ -244,7 +242,7 @@ const RowHighlightExamples = () => {
                     <Top
                       key={header.id}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                       className={hoveredCell?.columnId === header.id ? styles.hoveredColumn : ''}
                     />
                   ))}
@@ -295,7 +293,7 @@ const RowHighlightExamples = () => {
                           ? header.column.columnDef.header
                           : (header.column.columnDef.meta?.title as string) || header.id
                       }
-                      right={header.column.columnDef.meta?.isNumeric}
+                      right={header.index > 0 && header.column.columnDef.meta?.isNumeric}
                     />
                   ))}
                 </Row>
@@ -306,16 +304,15 @@ const RowHighlightExamples = () => {
                 <Row key={row.id}>
                   {row.getVisibleCells().map(cell => {
                     const isEditable = cell.column.columnDef.meta?.isEditable;
-                    const isDisabledCell = cell.column.id === 'quantity' && row.original.id === '2';
+                    if (cell.column.id === 'quantity' && row.original.id === '2') {
+                      return <Cell key={cell.id} state="disabled" number={row.original.quantity} />;
+                    }
 
                     return (
                       <Cell
                         key={cell.id}
                         style={{ width: cell.column.getSize() }}
-                        className={clsx({
-                          [styles.editableCell]: isEditable && !isDisabledCell,
-                          [styles.disabledCell]: isDisabledCell
-                        })}
+                        className={isEditable ? styles.editableCell : undefined}
                         disableHover
                         {...(isEditable ? {} : getCellProps(cell))}
                       >

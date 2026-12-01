@@ -100,12 +100,10 @@ const SelectableTableWithGroupingHeaderExample = () => {
                       width: cell.column.getSize()
                     }}
                     align={index === 1 ? 'left' : undefined}
-                    {...(cell.column.id !== 'select' ? getCellProps(cell) : {})}
-                  >
-                    {flexRenderCells.includes(cell.column.id)
-                      ? flexRender(cell.column.columnDef.cell, cell.getContext())
-                      : null}
-                  </Cell>
+                    {...(flexRenderCells.includes(cell.column.id)
+                      ? { children: flexRender(cell.column.columnDef.cell, cell.getContext()) }
+                      : getCellProps(cell))}
+                  />
                 ))}
               </Row>
             );

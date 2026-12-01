@@ -104,7 +104,7 @@ const VirtualizedTableWithDynamicRowHeightExample = () => {
                         flex: `${size} 0 ${size}px`
                       }}
                       title={flexRender(header.column.columnDef.header, header.getContext())}
-                      number
+                      right={header.column.getIndex() > 0 && header.column.columnDef.meta?.isNumeric}
                       className={styles.notSortable}
                     />
                   );
@@ -144,7 +144,7 @@ const VirtualizedTableWithDynamicRowHeightExample = () => {
                         style={{
                           flex: `${size} 0 ${size}px`
                         }}
-                        align="center"
+                        align={cell.column.getIndex() === 0 ? 'left' : undefined}
                         {...getCellProps(cell)}
                       />
                     );

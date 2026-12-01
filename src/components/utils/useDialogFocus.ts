@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { FocusEvent, useCallback, useEffect, useRef } from 'react';
 
 import { useFloating } from '@floating-ui/react';
 
@@ -18,12 +18,19 @@ export function useDialogFocus(open: boolean, close: () => void) {
   const { refs, context } = useFloating<HTMLDivElement>({ open });
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const onFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
+    // A child with autoFocus can receive focus before React attaches the panel ref.
+    const previous = event.relatedTarget;
+    if (!panel.current && !event.currentTarget.contains(previous)) {
+      opener.current = previous instanceof HTMLElement ? previous : null;
+    }
+  };
   const { setFloating } = refs;
   const setPanel = useCallback(
     (node: HTMLDivElement | null) => {
       if (node && !panel.current) {
         const active = node.ownerDocument.activeElement;
-        opener.current = active instanceof HTMLElement ? active : null;
+        if (!node.contains(active)) opener.current = active instanceof HTMLElement ? active : null;
       }
       panel.current = node;
       setFloating(node);
@@ -54,5 +61,5 @@ export function useDialogFocus(open: boolean, close: () => void) {
     };
   }, [open]);
 
-  return { panel, setPanel, context, opener };
+  return { panel, setPanel, context, opener, onFocusCapture };
 }

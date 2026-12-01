@@ -3,6 +3,7 @@ import React, { FC } from 'react';
 import { ELocaleMapping } from '@components/declaration';
 import {
   Button,
+  IconChevronArrowRightOutlined24,
   IconDragIndicatorDotsFilled24,
   IconEyeFilled24,
   IconEyeOffFilled24,
@@ -10,8 +11,6 @@ import {
   IconPushPinOutlined24,
   IconRightColumnArrowFilled24,
   IconRightColumnArrowOutlined24,
-  IconStackCollapsed24,
-  IconStackExpandedTriangleDown24,
   Typography
 } from '@components/index';
 import clsx from 'clsx';
@@ -97,19 +96,22 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
             color="ghost"
             variant="secondary"
             size="s"
-            iconButton={<IconDragIndicatorDotsFilled24 htmlColor="var(--brand-sapphire-60)" />}
+            iconButton={<IconDragIndicatorDotsFilled24 htmlColor="var(--steel-70)" />}
           />
         </div>
       )}
 
       {hasChildren && (
-        <div className={styles.expandIcon} onClick={disabled ? undefined : handleExpandToggle}>
-          {expanded ? (
-            <IconStackExpandedTriangleDown24 htmlColor="var(--steel-90)" />
-          ) : (
-            <IconStackCollapsed24 htmlColor="var(--steel-90)" />
-          )}
-        </div>
+        <button
+          type="button"
+          className={styles.expandIcon}
+          aria-label={title}
+          aria-expanded={expanded}
+          disabled={disabled}
+          onClick={handleExpandToggle}
+        >
+          <IconChevronArrowRightOutlined24 htmlColor="currentColor" aria-hidden="true" />
+        </button>
       )}
 
       <Typography
@@ -132,7 +134,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
           onClick={handleToggleVisibility}
           iconButton={
             visible ? (
-              <IconEyeFilled24 htmlColor="var(--brand-sapphire-60)" />
+              <IconEyeFilled24 htmlColor="var(--steel-70)" />
             ) : (
               <IconEyeOffFilled24 htmlColor="var(--steel-70)" />
             )
@@ -150,7 +152,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
               onClick={handleTogglePinLeft}
               iconButton={
                 isPinnedLeft ? (
-                  <IconPushPinFilled24 htmlColor="var(--brand-sapphire-60)" />
+                  <IconPushPinFilled24 htmlColor="var(--steel-70)" />
                 ) : (
                   <IconPushPinOutlined24 htmlColor="var(--steel-70)" />
                 )
@@ -166,7 +168,7 @@ const ColumnSetting: FC<IColumnSettingProps> = ({
               onClick={handleTogglePinRight}
               iconButton={
                 isPinnedRight ? (
-                  <IconRightColumnArrowFilled24 htmlColor="var(--brand-sapphire-60)" />
+                  <IconRightColumnArrowFilled24 htmlColor="var(--steel-70)" />
                 ) : (
                   <IconRightColumnArrowOutlined24 htmlColor="var(--steel-70)" />
                 )

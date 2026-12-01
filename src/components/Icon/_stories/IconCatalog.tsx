@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 
+import { lightCodeTheme } from '@components/_storybook/codeTheme';
 import CopyCodeButton from '@components/_storybook/Stories/components/CopyCodeButton';
 import { usePreviewTheme } from '@components/_storybook/Stories/usePreviewTheme';
 import { Button, Input, OptionItem, Pagination, SimpleSelect, ToggleButtonGroup } from '@components/index';
@@ -178,7 +179,7 @@ export default function IconCatalog() {
             <div className={styles.codeHeader}>
               Пример JSX <CopyCodeButton key={jsx} code={jsx} />
             </div>
-            <Highlight code={jsx} language="tsx" theme={theme === Themes.DARK ? themes.vsDark : themes.github}>
+            <Highlight code={jsx} language="tsx" theme={theme === Themes.DARK ? themes.vsDark : lightCodeTheme}>
               {({ tokens, style, getTokenProps }) => (
                 <pre className={styles.snippet} style={style}>
                   <code>

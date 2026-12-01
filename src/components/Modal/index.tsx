@@ -44,7 +44,8 @@ const Modal: FC<IModalProps> = ({
     panel: modalRef,
     setPanel,
     context,
-    opener
+    opener,
+    onFocusCapture
   } = useDialogFocus(isOpen, () => {
     onEscapeDown?.();
     onClose();
@@ -133,7 +134,7 @@ const Modal: FC<IModalProps> = ({
     <>
       <div className={styles.backdrop} onClick={handleBackdropClick} data-ui-modal-backdrop />
       <div className={styles.modalWrapper} data-ui-modal>
-        <FloatingFocusManager context={context} returnFocus={opener} initialFocus={modalRef}>
+        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus>
           <div
             role="dialog"
             tabIndex={-1}
@@ -142,6 +143,7 @@ const Modal: FC<IModalProps> = ({
             aria-labelledby={ariaLabelledBy}
             className={styles.modalInner}
             ref={setPanel}
+            onFocusCapture={onFocusCapture}
             onMouseDown={handleMouseDown}
           >
             <div className={modalClasses}>
@@ -154,7 +156,7 @@ const Modal: FC<IModalProps> = ({
               color="ghost"
               variant="secondary"
               className={styles.modalClose}
-              aria-label="Close"
+              aria-label="Закрыть окно"
               onClick={e => onClose(e)}
               size={EButtonSize.s}
               data-ui-modal-button

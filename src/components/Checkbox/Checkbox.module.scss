@@ -8,22 +8,22 @@ $checkbox-focus-size: 32px;
 $checkbox-colors: (
   brand: (
     border: var(--steel-70),
-    border-checked: var(--brand-sapphire-60),
+    border-checked: color-mix(in srgb, var(--brand-sapphire-60) 70%, var(--unique-bluewhite)),
     background: var(--brand-sapphire-60)
   ),
   error: (
-    border: var(--spectrum-red-50),
-    border-checked: var(--spectrum-red-50),
+    border: var(--foreground-error),
+    border-checked: var(--foreground-error),
     background: var(--spectrum-red-50)
   ),
   warning: (
-    border: var(--spectrum-yellow-50),
-    border-checked: var(--spectrum-yellow-50),
+    border: var(--foreground-warning),
+    border-checked: var(--foreground-warning),
     background: var(--spectrum-yellow-50)
   ),
   success: (
-    border: var(--spectrum-green-50),
-    border-checked: var(--spectrum-green-50),
+    border: var(--foreground-success),
+    border-checked: var(--foreground-success),
     background: var(--spectrum-green-50)
   )
 );
@@ -99,6 +99,11 @@ $checkbox-colors: (
   position: relative;
   transition: all 0.15s ease-in-out;
 
+  &:focus-visible {
+    outline: 2px solid var(--foreground-accent);
+    outline-offset: 2px;
+  }
+
   // Генерация стилей для разных цветовых вариантов
   @each $color, $values in $checkbox-colors {
     &[data-color="#{$color}"] {
@@ -106,7 +111,8 @@ $checkbox-colors: (
       background-color: var(--steel-10);
 
       // Отмеченное состояние
-      &:checked {
+      &:checked,
+      &:indeterminate {
         background-color: map.get($values, background);
         border-color: map.get($values, border-checked);
 
@@ -120,7 +126,8 @@ $checkbox-colors: (
         cursor: default;
         border-color: map.get($values, border);
 
-        &:checked {
+        &:checked,
+        &:indeterminate {
           background-color: map.get($values, background);
           border: none;
         }
@@ -148,6 +155,10 @@ $checkbox-colors: (
     width: $checkbox-icon-size;
     height: $checkbox-icon-size;
     color: inherit;
+    stroke: var(--brand-jeans-30);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
   }
 }
 

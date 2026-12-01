@@ -1,10 +1,34 @@
 import React from 'react';
 
+import Status from '@components/Status';
+import type { IStatusProps } from '@components/Status/types';
 import Typography from '@components/Typography';
 import { flexRender } from '@tanstack/react-table';
 
 import { ECellStatus } from '../Cell/types';
 import { statusLabels } from './constants';
+
+type TableStatusColor = Extract<IStatusProps['color'], 'success' | 'warning' | 'error' | 'default'>;
+
+const statusColors: Partial<Record<string, TableStatusColor>> = {
+  'Принято': 'success',
+  'Подтверждён': 'success',
+  'В наличии': 'success',
+  'Активен': 'success',
+  'На проверке': 'warning',
+  'Ограничено': 'warning',
+  'Заканчивается': 'warning',
+  'Больничный': 'warning',
+  'Отклонено': 'error',
+  'Нет в наличии': 'error'
+};
+
+const statusIcons = {
+  success: 'IconDoneCheckOutlined16',
+  warning: 'IconScheduleTimeWatchOutlined16',
+  error: 'IconBlockCloseOutlined16',
+  default: 'IconInProcessOutlined16'
+} as const;
 
 export const getCellProps = (cell: any) => {
   const value = cell.getValue();
@@ -21,8 +45,20 @@ export const getCellProps = (cell: any) => {
   }
 
   if (typeof value === 'string') {
-    const status = cell.column.id === 'status' && Object.prototype.hasOwnProperty.call(statusLabels, value);
-    return { text: status ? statusLabels[value as ECellStatus] : value };
+    if (cell.column.id === 'status') {
+      const label = Object.prototype.hasOwnProperty.call(statusLabels, value)
+        ? statusLabels[value as ECellStatus]
+        : value;
+      const color = statusColors[label] ?? 'default';
+      return {
+        children: (
+          <Status size="s" fill="solid" color={color} icon={statusIcons[color]}>
+            {label}
+          </Status>
+        )
+      };
+    }
+    return { text: value };
   }
 
   return {

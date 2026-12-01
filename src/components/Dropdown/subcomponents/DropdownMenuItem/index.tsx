@@ -38,6 +38,7 @@ const DropdownMenuItem: FC<IDropdownMenuItemProps> = ({ children, onClick, value
 
   return (
     <ListItem
+      aria-disabled={disabled || undefined}
       data-ui-dropdown-menu-item-container
       className={clsx(styles.item, { [styles.disabled]: disabled })}
       onClick={handleClick}

@@ -16,11 +16,11 @@
   transition: all 1.2ms ease-in-out;
   &:hover {
     > span {
-      color: var(--brand-sapphire-60);
+      color: var(--foreground-accent);
     }
     svg {
       path {
-        fill: var(--brand-sapphire-60);
+        fill: var(--foreground-accent);
       }
     }
   }
@@ -103,7 +103,7 @@
 }
 
 /* Позиции индикатора */
-$indicator-border: 2px solid var(--brand-sapphire-60);
+$indicator-border: 2px solid var(--foreground-accent);
 
 .tab-indicator--top {
   border-top: $indicator-border;
@@ -131,6 +131,6 @@ $indicator-border: 2px solid var(--brand-sapphire-60);
 }
 
 .tab-wrapper:focus-visible {
-  outline: 2px solid var(--brand-sapphire-60);
+  outline: 2px solid var(--foreground-accent);
   outline-offset: -2px;
 }

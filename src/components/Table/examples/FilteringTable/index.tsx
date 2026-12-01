@@ -1,150 +1,176 @@
 import React, { useState } from 'react';
 
-import { Cell, Filter, Row, Table, tableFilterOperations, Tbody, Thead, Top } from '@components/index';
-import Scrollbar from '@components/Scrollbar';
 import {
-  ColumnFiltersState,
-  ColumnResizeMode,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  SortingState,
-  useReactTable
-} from '@tanstack/react-table';
+  Button,
+  Cell,
+  Filter,
+  IconArrowDownOutlined16,
+  IconArrowUpOutlined16,
+  IconUnfoldMore16,
+  Row,
+  Table,
+  Tbody,
+  Thead,
+  Top,
+  Typography
+} from '@components/index';
+import Scrollbar from '@components/Scrollbar';
+import { getCoreRowModel, getFilteredRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
 
-import { TData } from './types';
+import { IFilterValue } from './types';
 
 import styles from '../Example.module.scss';
+import local from './FilteringTable.module.scss';
 
 import { getCellProps } from '../utils';
-import { columns, data } from './constants';
+import { amountOperations, columns, stock, textOperations } from './constants';
+
+const minWidth = 150;
+const maxWidth = 600;
+const arrows = { asc: IconArrowUpOutlined16, desc: IconArrowDownOutlined16 };
+const directions = { asc: 'ascending', desc: 'descending' } as const;
+const placeholders: Record<string, string> = { name: 'Например, лист', amount: 'Количество', status: 'Все статусы' };
 
 const FilterableTableExample = () => {
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnResizeMode] = useState<ColumnResizeMode>('onChange');
-
+  const [filterVersion, setFilterVersion] = useState(0);
   const table = useReactTable({
-    data,
-    columns: columns,
-    state: {
-      columnFilters,
-      sorting
-    },
-    onColumnFiltersChange: setColumnFilters,
-    onSortingChange: setSorting,
+    data: stock,
+    columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    columnResizeMode,
-    enableColumnResizing: true,
+    enableMultiSort: false,
+    enableSortingRemoval: false,
+    columnResizeMode: 'onChange',
     defaultColumn: {
-      minSize: 200,
-      maxSize: 800,
-      size: 200
+      minSize: minWidth,
+      maxSize: maxWidth,
+      sortDescFirst: false,
+      filterFn: (row, id, filter: IFilterValue) => {
+        const includes = row.getValue<string>(id).toLowerCase().includes(String(filter.value).toLowerCase());
+        return filter.type === 'contains' ? includes : !includes;
+      }
     }
   });
-
-  const getSelectOptionsForColumn = (columnId: string) => {
-    const uniqueValues = new Set<string>();
-    data.forEach(row => {
-      const value = row[columnId as keyof TData];
-      if (value !== undefined && value !== null) {
-        uniqueValues.add(String(value));
-      }
-    });
-    return Array.from(uniqueValues).map(value => ({
-      value,
-      label: value
-    }));
+  const rows = table.getRowModel().rows;
+  const reset = () => {
+    table.resetColumnFilters();
+    table.resetSorting();
+    table.resetColumnSizing();
+    setFilterVersion(version => version + 1);
   };
 
   return (
-    <Scrollbar className={styles.tableContainer}>
-      <Table
-        horizontalBorders
-        verticalBorders
-        style={{
-          tableLayout: 'fixed',
-          width: table.getCenterTotalSize()
-        }}
-      >
-        <Thead>
-          {table.getHeaderGroups().map(headerGroup => (
-            <Row key={headerGroup.id}>
-              {headerGroup.headers.map((header, index) => {
-                const canSort = header.column.getCanSort();
-                const isSorted = header.column.getIsSorted();
-
+    <section className={styles.compactExample} style={{ width: table.getTotalSize() + 2, maxWidth: '100%' }}>
+      <header className={local.header}>
+        <Typography variant="Subheading3-Medium">Остатки на складе</Typography>
+        <Button type="button" size="s" variant="secondary" onClick={reset}>
+          Сбросить настройки
+        </Button>
+      </header>
+      <Typography variant="Body2-Medium" color="var(--steel-70)">
+        Введите «лист» в фильтр материала и нажмите Enter. Для сортировки нажмите название столбца. Чтобы изменить
+        ширину, потяните за ручку справа от названия.
+      </Typography>
+      <Scrollbar className={styles.tableContainer}>
+        <Table
+          verticalBorders
+          aria-label="Остатки на складе"
+          style={{ tableLayout: 'fixed', width: table.getTotalSize(), minWidth: 0 }}
+        >
+          <Thead>
+            <Row>
+              {table.getLeafHeaders().map(header => {
+                const { column, id } = header;
+                const title = String(column.columnDef.header);
+                const sorted = column.getIsSorted();
+                const SortIcon = sorted ? arrows[sorted] : IconUnfoldMore16;
+                const numeric = id === 'amount';
+                const operations = numeric ? amountOperations : textOperations;
+                const width = column.getSize();
+                const options = Array.from(
+                  new Set(stock.map(item => String(item[id as keyof (typeof stock)[number]])))
+                );
                 return (
                   <Top
-                    key={header.id}
-                    style={{
-                      width: header.getSize()
-                    }}
-                    drag={true}
-                    onMouseDown={header.getResizeHandler()}
-                    onTouchStart={header.getResizeHandler()}
-                    sort={canSort}
-                    filtered={!!header.column.getFilterValue()}
-                    sortDirection={isSorted}
-                    onClick={() => {
-                      if (canSort) {
-                        header.column.toggleSorting();
-                      }
-                    }}
-                    className={!header.column.getCanSort() ? styles.notSortable : ''}
-                    title={flexRender(header.column.columnDef.header, header.getContext())}
-                    right={header.column.columnDef.meta?.isNumeric && index !== 0}
+                    key={id}
+                    scope="col"
+                    right={numeric}
+                    data-numeric={numeric || undefined}
+                    style={{ width }}
+                    filtered={column.getIsFiltered()}
+                    aria-sort={sorted ? directions[sorted] : undefined}
+                    title={
+                      <button
+                        type="button"
+                        className={local.sort}
+                        aria-label={`Сортировать по столбцу «${title}»`}
+                        onClick={column.getToggleSortingHandler()}
+                      >
+                        {title}
+                        <SortIcon htmlColor="currentColor" aria-hidden="true" />
+                      </button>
+                    }
                   >
-                    {header.column.getCanFilter() && (
-                      <Filter
-                        defaultValue=""
-                        defaultFilterType="contains"
-                        filterTypeOptions={tableFilterOperations}
-                        filterValueOptions={getSelectOptionsForColumn(header.column.id)}
-                        placeholder="Поиск ..."
-                        align={header.column.columnDef.meta?.isNumeric && index !== 0 ? 'right' : 'left'}
-                        withPortal
-                        onFilterChange={(value, filterType) => {
-                          if (!value || !filterType) {
-                            header.column.setFilterValue(undefined);
-                            return;
-                          }
-                          let filterValue = value;
-                          if (header.column.id === 'lastUpdate' && value) {
-                            filterValue = new Date(value).toISOString();
-                          }
-                          header.column.setFilterValue({
-                            type: filterType,
-                            value: filterValue
-                          });
-                        }}
-                      />
-                    )}
+                    <Filter
+                      key={filterVersion}
+                      withPortal
+                      align={numeric ? 'right' : 'left'}
+                      aria-label={`Фильтр по столбцу «${title}»`}
+                      placeholder={placeholders[id]}
+                      filterTypeOptions={operations}
+                      defaultFilterType={operations[0].value}
+                      filterValueOptions={options.map(value => ({ value, label: value }))}
+                      onFilterChange={(value, type) => column.setFilterValue(value ? { value, type } : undefined)}
+                    />
+                    <div
+                      role="separator"
+                      tabIndex={0}
+                      aria-orientation="vertical"
+                      aria-label={`Ширина столбца «${title}»`}
+                      aria-valuenow={width}
+                      aria-valuemin={minWidth}
+                      aria-valuemax={maxWidth}
+                      aria-valuetext={`${width} пикселей`}
+                      className={local.grip}
+                      title="Потяните или нажмите стрелку влево или вправо"
+                      onMouseDown={header.getResizeHandler()}
+                      onTouchStart={header.getResizeHandler()}
+                      onKeyDown={event => {
+                        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                        event.preventDefault();
+                        const next = Math.max(
+                          minWidth,
+                          Math.min(maxWidth, width + (event.key === 'ArrowRight' ? 16 : -16))
+                        );
+                        table.setColumnSizing(previous => ({ ...previous, [id]: next }));
+                      }}
+                    />
                   </Top>
                 );
               })}
             </Row>
-          ))}
-        </Thead>
-        <Tbody>
-          {table.getRowModel().rows.map(row => (
-            <Row key={row.id}>
-              {row.getVisibleCells().map((cell, index) => (
-                <Cell
-                  key={cell.id}
-                  style={{ width: cell.column.getSize() }}
-                  align={index === 0 ? 'left' : undefined}
-                  {...getCellProps(cell)}
-                />
-              ))}
-            </Row>
-          ))}
-        </Tbody>
-      </Table>
-    </Scrollbar>
+          </Thead>
+          <Tbody>
+            {rows.map(row => (
+              <Row key={row.id}>
+                {row.getVisibleCells().map(cell => (
+                  <Cell key={cell.id} {...getCellProps(cell)} />
+                ))}
+              </Row>
+            ))}
+            {!rows.length && (
+              <Row>
+                <Cell colSpan={columns.length} text="По этим фильтрам ничего не найдено" />
+              </Row>
+            )}
+          </Tbody>
+        </Table>
+      </Scrollbar>
+      <Typography variant="Caption-Medium" color="var(--steel-70)" role="status">
+        Показано строк: {rows.length} из {stock.length}
+      </Typography>
+    </section>
   );
 };
 

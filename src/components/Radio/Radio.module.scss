@@ -7,28 +7,28 @@ $radio-dot-size: 10px;
 
 $radio-colors: (
   brand: (
-    border: var(--steel-60),
-    border-checked: var(--brand-sapphire-60),
-    hover-checked: var(--brand-sapphire-60),
-    dot: var(--brand-sapphire-60)
+    border: var(--steel-70),
+    border-checked: var(--foreground-accent),
+    hover-checked: var(--foreground-accent),
+    dot: var(--foreground-accent)
   ),
   error: (
-    border: var(--spectrum-red-50),
-    border-checked: var(--spectrum-red-50),
-    hover-checked: var(--spectrum-red-50),
-    dot: var(--spectrum-red-50)
+    border: var(--foreground-error),
+    border-checked: var(--foreground-error),
+    hover-checked: var(--foreground-error),
+    dot: var(--foreground-error)
   ),
   warning: (
-    border: var(--spectrum-yellow-50),
-    border-checked: var(--spectrum-yellow-50),
-    hover-checked: var(--spectrum-yellow-50),
-    dot: var(--spectrum-yellow-50)
+    border: var(--foreground-warning),
+    border-checked: var(--foreground-warning),
+    hover-checked: var(--foreground-warning),
+    dot: var(--foreground-warning)
   ),
   success: (
-    border: var(--spectrum-green-50),
-    border-checked: var(--spectrum-green-50),
-    hover-checked: var(--spectrum-green-50),
-    dot: var(--spectrum-green-50)
+    border: var(--foreground-success),
+    border-checked: var(--foreground-success),
+    hover-checked: var(--foreground-success),
+    dot: var(--foreground-success)
   )
 );
 
@@ -69,7 +69,7 @@ $radio-colors: (
     &:before {
       content: "";
       @include radio-circle($radio-circle-size);
-      border: 2px solid var(--steel-60);
+      border: 2px solid var(--steel-70);
       background: var(--steel-10);
     }
 
@@ -120,7 +120,7 @@ $radio-colors: (
 
             &:checked {
               &:before {
-                border-color: var(--brand-sapphire-60);
+                border-color: var(--foreground-accent);
               }
 
               &:before,
@@ -129,7 +129,7 @@ $radio-colors: (
               }
 
               &:after {
-                background-color: var(--brand-sapphire-60);
+                background-color: var(--foreground-accent);
               }
             }
           } @else {

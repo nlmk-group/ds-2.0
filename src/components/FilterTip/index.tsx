@@ -81,7 +81,7 @@ const FilterTip: FC<IFilterTipProps> = ({
     classNameProps
   );
   // htmlColor иконки закрытия компонента
-  const htmlColorIcon = isActive ? 'var(--spectrum-sky-50)' : 'var(--steel-60)';
+  const htmlColorIcon = isActive ? 'var(--foreground-accent)' : 'var(--steel-70)';
   // Цвет текста внутри Typography
   const typographyColor = isActive ? 'var(--unique-bluewhite)' : 'var(--steel-90)';
 
@@ -89,6 +89,7 @@ const FilterTip: FC<IFilterTipProps> = ({
     <div
       className={className}
       onClick={isDisabled ? undefined : onClickHandler}
+      aria-disabled={isDisabled || undefined}
       data-ui-filter-tip
       data-testid={`${id}_filter_tip`}
     >

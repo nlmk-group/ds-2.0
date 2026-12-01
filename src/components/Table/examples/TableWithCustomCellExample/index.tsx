@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Cell, Row, Table, Tbody, Thead, Top, Typography } from '@components/index';
+import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { CellContext, ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 
@@ -8,6 +8,7 @@ import styles from '../Example.module.scss';
 
 import { defaultColumns, defaultData } from '../constants';
 import { IData } from '../types';
+import { getCellProps } from '../utils';
 
 const CustomCell = ({ row }: CellContext<IData, unknown>) => (
   <div style={{ width: '100%', height: '100%', background: 'var(--spectrum-green-20)' }}>{row.original.name}</div>
@@ -53,10 +54,11 @@ export const TableWithCustomCellExample = () => {
           {table.getRowModel().rows.map(row => (
             <Row key={row.id}>
               {row.getVisibleCells().map((cell, index) => {
-                const isCustomCell = !!cell.column.columnDef.cell;
+                const isCustomCell = cell.column.id === 'custom';
                 return (
                   <Cell
-                    key={index}
+                    key={cell.id}
+                    align={index === 0 ? 'left' : undefined}
                     size="xs"
                     title={cell.renderValue<string>()}
                     style={{
@@ -66,15 +68,10 @@ export const TableWithCustomCellExample = () => {
                       width: cell.column.getSize()
                     }}
                     className={cell.column.columnDef.meta?.getCellClassName?.(row)}
-                  >
-                    {isCustomCell ? (
-                      flexRender(cell.column.columnDef.cell, cell.getContext())
-                    ) : (
-                      <Typography color="var(--steel-90)" variant="Body1-Medium" className={styles.content}>
-                        {cell.renderValue<string>()}
-                      </Typography>
-                    )}
-                  </Cell>
+                    {...(isCustomCell
+                      ? { children: flexRender(cell.column.columnDef.cell, cell.getContext()) }
+                      : getCellProps(cell))}
+                  />
                 );
               })}
             </Row>

@@ -271,6 +271,35 @@ describe('MultiSelect Component', () => {
     expect(input.value).toBe('Все');
   });
 
+  test('select all follows the available option values, including zero and partial selections', () => {
+    const handleChange = jest.fn();
+    const select = (value: number[]) => (
+      <MultiSelect value={value} onChange={handleChange} showSelectAll>
+        {[0, 1, 2].map(number => (
+          <OptionItem key={number} value={number} label={String(number)} />
+        ))}
+      </MultiSelect>
+    );
+    const { rerender } = render(select([0, 1, 99]));
+    fireEvent.focus(screen.getByRole('textbox'));
+    const all = screen.getByRole('checkbox', { name: 'Выбрать все' });
+    expect(screen.getByText('0')).toHaveClass('selected');
+    expect(all).toBePartiallyChecked();
+    fireEvent.click(all);
+    expect(handleChange).toHaveBeenCalledWith([0, 1, 2]);
+    expect(all).toBePartiallyChecked();
+
+    rerender(select([0, 1, 2]));
+    expect(all).toBeChecked();
+    expect(all).not.toBePartiallyChecked();
+    fireEvent.click(all);
+    expect(handleChange).toHaveBeenLastCalledWith([]);
+
+    rerender(select([]));
+    expect(all).not.toBeChecked();
+    expect(all).not.toBePartiallyChecked();
+  });
+
   test('uses custom valueSeparator', () => {
     render(
       <MultiSelect value={['steel', 'aluminum']} onChange={jest.fn()} label="Test MultiSelect" valueSeparator=" | ">

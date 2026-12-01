@@ -31,6 +31,25 @@
 }
 
 .expandIcon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--steel-90);
+
+  svg {
+    transition: transform 200ms ease;
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+
   display: flex;
   align-items: center;
   justify-content: center;

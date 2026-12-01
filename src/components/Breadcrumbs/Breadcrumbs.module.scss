@@ -22,11 +22,11 @@
   &:hover,
   &:focus-within {
     .link {
-      color: var(--brand-sapphire-60);
+      color: var(--foreground-accent);
     }
 
     .separator svg {
-      color: var(--brand-sapphire-60);
+      color: var(--foreground-accent);
     }
   }
 
@@ -71,19 +71,19 @@
   @include body1mono-medium;
 
   &:hover {
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
 
     .separator svg {
-      color: var(--brand-sapphire-60);
+      color: var(--foreground-accent);
     }
   }
 }
 
 .show {
-  color: var(--brand-sapphire-60);
+  color: var(--foreground-accent);
 
   .separator svg {
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
   }
 }
 
@@ -99,7 +99,7 @@
   overflow-y: auto;
 
   &:focus {
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
   }
 }
 

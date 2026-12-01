@@ -79,10 +79,10 @@ const SelectableTableWithPaginationExample = () => {
                         width: cell.column.getSize()
                       }}
                       align={index === 1 ? 'left' : undefined}
-                      {...(cell.column.id !== 'select' ? getCellProps(cell) : {})}
-                    >
-                      {cell.column.id === 'select' ? flexRender(cell.column.columnDef.cell, cell.getContext()) : null}
-                    </Cell>
+                      {...(cell.column.id === 'select'
+                        ? { children: flexRender(cell.column.columnDef.cell, cell.getContext()) }
+                        : getCellProps(cell))}
+                    />
                   ))}
                 </Row>
               );

@@ -46,6 +46,20 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.33.2 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Checkbox" />}>
+              <li>
+                У отмеченного и частично выбранного флажка теперь сплошная заливка. Белая галочка и знак минуса
+                отображаются без обводки. При включённой повышенной контрастности у флажка и знака появляется контур.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>Исправлено предупреждение Sass при сборке стилей кнопки раскрытия группы столбцов.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.1 - <span className={styles.date}>01.12.26</span>
           </Typography>
           <ul className={styles.list}>

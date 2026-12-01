@@ -38,20 +38,20 @@ for (const theme of ['light-theme', 'dark-theme']) {
     for (const input of await inputs.all()) {
       await expect(input).toBeChecked();
       const mark = input.locator('..').locator('svg path').first();
-      const border = await luminance(input, 'borderInlineStartColor');
-      expect(contrast(border, background)).toBeGreaterThanOrEqual(3);
+      await expect(input).toHaveCSS('border-width', '0px');
+      await expect(mark).toHaveCSS('stroke', 'none');
       await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
-      expect(contrast(await luminance(mark, 'fill'), await luminance(mark, 'stroke'))).toBeGreaterThanOrEqual(3);
       await input.uncheck();
       expect(contrast(await luminance(input, 'borderInlineStartColor'), background)).toBeGreaterThanOrEqual(3);
     }
   });
 
-  test(`Checkbox, ${theme}: граница, галочка, частичный выбор и фокус`, async ({ page }) => {
+  test(`Checkbox, ${theme}: граница, галочка, частичный выбор и фокус при повышенной контрастности`, async ({ page }) => {
     await page.addInitScript(theme => {
       localStorage.setItem('nlmk-storybook-theme', theme === 'dark-theme' ? 'dark' : 'light');
       localStorage.setItem('nlmk-storybook-theme-class', theme);
     }, theme);
+    await page.emulateMedia({ contrast: 'more' });
     for (const color of ['brand', 'error', 'warning', 'success']) {
       for (const mixed of [false, true]) {
         const args = new URLSearchParams({
@@ -151,6 +151,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
       test.info().annotations.push({ type: 'indicator / row', description: contrast(indicator, row).toFixed(2) });
 
       if (multi) {
+        await page.emulateMedia({ contrast: 'more' });
         const border = await luminance(selected.getByRole('checkbox'), 'borderInlineStartColor');
         expect(contrast(border, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
         test

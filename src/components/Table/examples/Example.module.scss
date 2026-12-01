@@ -12,6 +12,10 @@
   align-items: stretch;
   color-scheme: light;
 
+  &[data-full-width] {
+    max-width: none;
+  }
+
   // The scroll container already draws the outer edge of each example.
   table > tbody:last-child > tr:last-child > td {
     border-bottom-width: 0;

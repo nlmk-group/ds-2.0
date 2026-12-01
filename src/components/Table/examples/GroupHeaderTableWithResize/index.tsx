@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 import { Cell, Row, Table, Tbody, Thead, Top, Typography } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
@@ -13,6 +13,18 @@ import { columns, data } from './constants';
 const GroupHeaderTableWithResizeExample = () => {
   const drag = useRef<{ pointerId: number; startX: number; columns: { id: string; width: number }[] } | null>(null);
 
+  const container = useRef<HTMLDivElement>(null);
+  const [availableWidth, setAvailableWidth] = useState(0);
+
+  useLayoutEffect(() => {
+    const element = container.current!;
+    const measure = () => setAvailableWidth(element.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const table = useReactTable({
     data,
     columns,
@@ -24,19 +36,29 @@ const GroupHeaderTableWithResizeExample = () => {
     }
   });
 
+  const leaves = table.getVisibleLeafColumns();
+  const sizing = table.getState().columnSizing;
+  const baseWidth = leaves.reduce((sum, column) => sum + column.columnDef.size!, 0);
+  const scale = Math.max(1, availableWidth / baseWidth);
+  const widths = Object.fromEntries(
+    leaves.map(column => [column.id, sizing[column.id] ?? column.columnDef.size! * scale])
+  );
+  const totalWidth = Object.values(widths).reduce((sum, width) => sum + width, 0);
+  if (totalWidth < availableWidth) {
+    const filler = [...leaves].reverse().find(column => sizing[column.id] === undefined) ?? leaves[leaves.length - 1];
+    widths[filler.id] += availableWidth - totalWidth;
+  }
+
   return (
-    <Scrollbar
-      className={styles.tableContainer}
-      style={{ maxHeight: 500, width: table.getTotalSize() + 2, maxWidth: '100%' }}
-    >
+    <Scrollbar ref={container} className={styles.tableContainer} style={{ maxHeight: 500 }}>
       <Table
         verticalBorders
         horizontalBorders
-        style={{ tableLayout: 'fixed', width: table.getTotalSize(), minWidth: 0 }}
+        style={{ tableLayout: 'fixed', width: Math.max(availableWidth, totalWidth) }}
       >
         <colgroup>
-          {table.getVisibleLeafColumns().map(column => (
-            <col key={column.id} style={{ width: column.getSize() }} />
+          {leaves.map(column => (
+            <col key={column.id} style={{ width: widths[column.id] }} />
           ))}
         </colgroup>
         <Thead>
@@ -74,7 +96,7 @@ const GroupHeaderTableWithResizeExample = () => {
                     return next;
                   });
                 };
-                const startWidths = () => leafColumns.map(column => ({ id: column.id, width: column.getSize() }));
+                const startWidths = () => leafColumns.map(column => ({ id: column.id, width: widths[column.id] }));
                 return (
                   <Top
                     key={header.id}
@@ -93,7 +115,7 @@ const GroupHeaderTableWithResizeExample = () => {
                       role="separator"
                       aria-label={`Ширина: ${header.column.columnDef.header}`}
                       aria-orientation="vertical"
-                      aria-valuenow={Math.round(header.getSize())}
+                      aria-valuenow={Math.round(leafColumns.reduce((sum, column) => sum + widths[column.id], 0))}
                       aria-valuemin={30 * leafColumns.length}
                       aria-valuemax={800 * leafColumns.length}
                       tabIndex={0}
@@ -139,14 +161,7 @@ const GroupHeaderTableWithResizeExample = () => {
           {table.getRowModel().rows.map(row => (
             <Row key={row.id}>
               {row.getVisibleCells().map((cell, index) => (
-                <Cell
-                  key={cell.id}
-                  style={{
-                    width: cell.column.getSize()
-                  }}
-                  align={index === 0 ? 'left' : undefined}
-                  {...getCellProps(cell)}
-                />
+                <Cell key={cell.id} align={index === 0 ? 'left' : undefined} {...getCellProps(cell)} />
               ))}
             </Row>
           ))}

@@ -33,34 +33,24 @@
 
 .grip {
   position: absolute;
-  inset-block-start: 0;
+  inset-block: -4px;
   inset-inline-end: -8px;
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 28px;
+  width: 8px;
   cursor: col-resize;
   touch-action: none;
   user-select: none;
 
-  th[data-numeric] & {
-    inset-inline-end: -16px;
-  }
-
-  &::before {
-    content: "";
-    height: 15px;
-    width: 2px;
-    border-inline: 1px solid var(--steel-70);
-  }
-
   &:hover,
+  &:active,
   &:focus-visible {
-    background: var(--brand-sapphire-10);
+    box-shadow: inset -2px 0 var(--foreground-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
   }
 }
 
-.sort:focus-visible,
-.grip:focus-visible {
+.sort:focus-visible {
   outline: 2px solid var(--unique-bluewhite);
 }

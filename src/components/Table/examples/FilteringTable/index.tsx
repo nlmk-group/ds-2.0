@@ -70,7 +70,7 @@ const FilterableTableExample = () => {
       </header>
       <Typography variant="Body2-Medium" color="var(--steel-70)">
         Введите «лист» в фильтр материала и нажмите Enter. Для сортировки нажмите название столбца. Чтобы изменить
-        ширину, потяните за ручку справа от названия.
+        ширину, потяните правую границу заголовка.
       </Typography>
       <Scrollbar className={styles.tableContainer}>
         <Table
@@ -133,7 +133,6 @@ const FilterableTableExample = () => {
                       aria-valuemax={maxWidth}
                       aria-valuetext={`${width} пикселей`}
                       className={local.grip}
-                      title="Потяните или нажмите стрелку влево или вправо"
                       onMouseDown={header.getResizeHandler()}
                       onTouchStart={header.getResizeHandler()}
                       onKeyDown={event => {

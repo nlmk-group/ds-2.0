@@ -31,6 +31,10 @@
 }
 
 .expandIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
   padding: 0;
   border: 0;
   background: transparent;
@@ -49,11 +53,6 @@
       transition: none;
     }
   }
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
 }
 
 .columnTitle {

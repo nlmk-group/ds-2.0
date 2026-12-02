@@ -49,11 +49,6 @@ export const Changelog = () => {
             v2.33.4 - <span className={styles.date}>02.12.26</span>
           </Typography>
           <ul className={styles.list}>
-            <ReleaseItem title="npm">
-              <li>
-                Установка версии — <code>npm install @nlmk/ds-2.0@2.33.4</code>.
-              </li>
-            </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Icon" />}>
               <li>При сборке с разделением кода Icon загружает SVG по имени при первом отображении.</li>
               <li>Компоненты ДС импортируют встроенные иконки напрямую из SVG-модулей.</li>

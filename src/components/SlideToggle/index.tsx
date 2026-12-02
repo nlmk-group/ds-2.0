@@ -1,6 +1,8 @@
 import React, { FC, useMemo, useState } from 'react';
 
 import { generateUUID } from '@components/declaration';
+import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import { ESizeMapping } from '@components/SlideToggle/enum';
 import clsx from 'clsx';
 
@@ -8,7 +10,7 @@ import { TSlideToggleProps } from './types';
 
 import styles from './SlideToggle.module.scss';
 
-import { IconChevronArrowDownOutlined16, IconChevronArrowDownOutlined24, Typography } from '..';
+import { Typography } from '..';
 
 /**
  * Компонент SlideToggle используется для отображения развертывающегося контента с заголовком и дополнительными элементами.

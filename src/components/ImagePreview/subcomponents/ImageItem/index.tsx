@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 
-import Icon from '@components/Icon';
+import IconFileNoType32 from '@components/Icon/IconsDirectory/System/FileNoType/32';
+import IconZoomInOutlined24 from '@components/Icon/IconsDirectory/System/ZoomInOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import type { IImageItem } from '@components/ImagePreview/types';
 import { hasPreviewSrc } from '@components/ImagePreview/utils';
-import { Box, Checkbox, IconFileNoType32, Tooltip, Typography } from '@components/index';
+import { Box, Checkbox, Tooltip, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './ImageItem.module.scss';
@@ -87,7 +89,7 @@ const ImageItem = ({
         {isHovered && hasPreview && (
           <>
             <div className={styles['hover-icon']}>
-              <Icon name="IconZoomInOutlined24" containerSize={32} data-ui-image-preview-hover-zoom-icon />
+              <StaticIcon glyph={IconZoomInOutlined24} containerSize={32} data-ui-image-preview-hover-zoom-icon />
             </div>
             <div className={styles['hover-overlay']} data-ui-image-preview-hover-overlay />
           </>

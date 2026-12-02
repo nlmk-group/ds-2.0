@@ -1,6 +1,7 @@
 import React, { cloneElement, FC } from 'react';
 
-import { Icon } from '@components/index';
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import clsx from 'clsx';
 
 import styles from '../Breadcrumbs.module.scss';
@@ -21,7 +22,7 @@ const Crumb: FC<IInternalCrumbProps> = ({ isLast = false, showSeparator = true, 
       } as any)}
       {showSeparator && (
         <div className={styles.separator} data-ui-crumb-separator data-testid="CRUMB_SEPARATOR">
-          <Icon name="IconChevronArrowRightOutlined24" containerSize={16} />
+          <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={16} />
         </div>
       )}
     </div>

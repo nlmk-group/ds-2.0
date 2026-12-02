@@ -10,6 +10,8 @@ import React, {
   useRef
 } from 'react';
 
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import { Icon, TIconName, Typography } from '@components/index';
 import { SidebarProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
@@ -135,7 +137,7 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
                 [styles[`icon-${orientation}-rotated`]]: isActive
               })}
             >
-              <Icon name={'IconChevronArrowRightOutlined24'} containerSize={24} htmlColor="var(--unique-white)" />
+              <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={24} htmlColor="var(--unique-white)" />
             </div>
           )}
         </div>

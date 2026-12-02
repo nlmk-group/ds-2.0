@@ -13,7 +13,10 @@ const withLoadingTheme = head => readFileSync(new URL('./loading-head.html', imp
 let skeletonMarkup;
 
 export default {
-  managerHead: withLoadingTheme,
+  managerHead: head => {
+    const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    return withLoadingTheme(head) + `<meta name="ds-package" content="${name}" data-version="${version}">`;
+  },
   previewHead: withLoadingTheme,
   previewBody: async body => {
     skeletonMarkup ??= renderPreviewSkeleton();

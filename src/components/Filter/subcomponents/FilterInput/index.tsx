@@ -1,7 +1,9 @@
 import React, { FC, useMemo, useRef } from 'react';
 
 import { generateUUID } from '@components/declaration';
-import { Icon, Typography } from '@components/index';
+import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IFilterInputProps } from './types';
@@ -53,7 +55,7 @@ const FilterInput: FC<IFilterInputProps> = ({
       )}
       {isResetIconVisible && (
         <div className={styles.reset} data-ui-input-reset-icon data-testid="RESET_ICON" onClick={onReset}>
-          <Icon htmlColor="var(--brand-sapphire-60)" containerSize={16} name="IconCloseOutlined16" />
+          <StaticIcon htmlColor="var(--brand-sapphire-60)" containerSize={16} glyph={IconCloseOutlined16} />
         </div>
       )}
     </div>

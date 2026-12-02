@@ -1,7 +1,10 @@
 import React, { FC } from 'react';
 
-import { TIconName } from '@components/Icon/IconsDirectory/unionType';
-import { Icon } from '@components/index';
+import IconAttentionWarningAlertErrorOutlined24 from '@components/Icon/IconsDirectory/System/AttentionWarningAlertErrorOutlined/24';
+import IconInfoOutlined24 from '@components/Icon/IconsDirectory/System/InfoOutlined/24';
+import IconSuccessOutlined24 from '@components/Icon/IconsDirectory/System/SuccessOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import type { TIconComponent } from '@components/Icon/types';
 
 import { IAlertIconProps } from './types';
 
@@ -14,17 +17,16 @@ const severityStyles: Record<EAlertSeverity, string> = {
   [EAlertSeverity.info]: 'var(--spectrum-sky-60)'
 };
 
-const iconNames: Record<EAlertSeverity, TIconName> = {
-  [EAlertSeverity.success]: 'IconSuccessOutlined24',
-  [EAlertSeverity.error]: 'IconAttentionWarningAlertErrorOutlined24',
-  [EAlertSeverity.warning]: 'IconAttentionWarningAlertErrorOutlined24',
-  [EAlertSeverity.info]: 'IconInfoOutlined24'
+const severityIcons: Record<EAlertSeverity, TIconComponent> = {
+  [EAlertSeverity.success]: IconSuccessOutlined24,
+  [EAlertSeverity.error]: IconAttentionWarningAlertErrorOutlined24,
+  [EAlertSeverity.warning]: IconAttentionWarningAlertErrorOutlined24,
+  [EAlertSeverity.info]: IconInfoOutlined24
 };
 
 const AlertIcon: FC<IAlertIconProps> = ({ severity = EAlertSeverity.success }) => {
   const htmlColor = severityStyles[severity];
-  const iconName = iconNames[severity];
-  return <Icon name={iconName} htmlColor={htmlColor} data-ui-alert-icon />;
+  return <StaticIcon glyph={severityIcons[severity]} htmlColor={htmlColor} data-ui-alert-icon />;
 };
 
 export default AlertIcon;

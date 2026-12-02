@@ -3,7 +3,9 @@ import { useDrag, useDrop } from 'react-dnd';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
-import { Checkbox, Icon, Spinner, Typography } from '@components/index';
+import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Checkbox, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IComboDraggableListProps } from './types';
@@ -148,7 +150,7 @@ const ComboDraggableList = <T extends IComboBoxOption>({
           style={{ opacity: isDragging ? 0.5 : 1 }}
         >
           <span className={styles['drag-indicator']}>
-            <Icon name="IconDragIndicatorDotsOutlined24" />
+            <StaticIcon glyph={IconDragIndicatorDotsOutlined24} />
           </span>
           {isMultiple && (
             <Checkbox

@@ -46,6 +46,42 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.33.4 - <span className={styles.date}>02.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title="npm">
+              <li>
+                Установка версии — <code>npm install @nlmk/ds-2.0@2.33.4</code>.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Icon" />}>
+              <li>При сборке с разделением кода Icon загружает SVG по имени при первом отображении.</li>
+              <li>Компоненты ДС импортируют встроенные иконки напрямую из SVG-модулей.</li>
+              <li>
+                В Button передавайте известную иконку через startIcon или endIcon. Для выбора из нескольких имён
+                используйте createIconSet.
+              </li>
+              <li>
+                Если весь каталог нужен в одном JS-файле, добавьте условие nlmk-single-file в esbuild. В контрольной
+                сборке все 1 807 иконок вошли по одному разу. Размер JS после gzip снизился с 1 219 до 819 кБ.
+              </li>
+              <li>
+                На проверенном производственном экране браузер при первом открытии загрузил 224 кБ JavaScript вместо 471
+                кБ в версии 2.32.2. Экономия составила около 248 кБ, или 53%. Переходы в заказы и оборудование
+                дополнительной загрузки JS не потребовали.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Header" />}>
+              <li>Заголовок страницы выводится элементом h1 с оформлением Heading2.</li>
+              <li>В DateTime добавлен отступ 8 пикселей между датой и временем, в том числе в шапке страницы.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="DatePicker" />}>
+              <li>
+                В тёмной теме при наведении фон выбранной даты светлеет. Это также касается начала и конца диапазона.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.3 - <span className={styles.date}>01.12.26</span>
           </Typography>
           <ul className={styles.list}>

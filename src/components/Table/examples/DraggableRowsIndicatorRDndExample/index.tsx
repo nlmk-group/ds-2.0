@@ -3,7 +3,9 @@ import { DndProvider, useDrag, useDragDropManager, useDragLayer, useDrop } from 
 import { getEmptyImage, HTML5Backend } from 'react-dnd-html5-backend';
 import { createPortal } from 'react-dom';
 
-import { Cell, Icon, Row, Table, Tbody, Thead, Top } from '@components/index';
+import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { flexRender, getCoreRowModel, Row as TableRow, useReactTable } from '@tanstack/react-table';
 import clsx from 'clsx';
@@ -106,7 +108,7 @@ const DraggableRow: FC<IDraggableRowProps> = ({ row, index, containerRef, onHove
           }}
           className={styles.handle}
         >
-          <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+          <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
         </button>
       </Cell>
       {row.getVisibleCells().map((cell, colIdx) => (
@@ -156,7 +158,7 @@ const DragPreviewLayer: FC<IDragPreviewLayerProps> = ({ rows }) => {
           <Row>
             <Cell style={{ width: item.cellWidths[0] }}>
               <span className={styles.handle}>
-                <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+                <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
               </span>
             </Cell>
             {row.getVisibleCells().map((cell, colIdx) => (

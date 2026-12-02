@@ -2,16 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
-import {
-  Badge,
-  Box,
-  Button,
-  Drawer,
-  IconSearchOutlined24,
-  IconSettingOutlined24,
-  Input,
-  Typography
-} from '@components/index';
+import IconSearchOutlined24 from '@components/Icon/IconsDirectory/System/SearchOutlined/24';
+import IconSettingOutlined24 from '@components/Icon/IconsDirectory/System/SettingOutlined/24';
+import { Badge, Box, Button, Drawer, Input, Typography } from '@components/index';
 
 import { ICustomSettingsProps } from './types';
 

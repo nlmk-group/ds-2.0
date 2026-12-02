@@ -70,6 +70,8 @@
   gap: 8px;
 }
 .title {
+  composes: typography typography--variant-Heading2 from "../Typography/Typography.module.scss";
+  margin: 0;
   color: var(--steel-90);
   overflow: hidden;
   text-overflow: ellipsis;

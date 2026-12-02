@@ -15,6 +15,7 @@ import { LiveContext, LiveEditor, LiveError, LivePreview, LiveProvider } from 'r
 import * as ReactRouterDom from 'react-router-dom';
 
 import { lightCodeTheme } from '@components/_storybook/codeTheme';
+import { createIconSet } from '@components/createIconSet';
 import * as UI from '@components/index';
 import { Box, Button, Typography } from '@components/index';
 import { Themes } from '@components/Theme/types';
@@ -67,6 +68,7 @@ const Editor: FC<{
     () => ({
       ...ReactRouterDom,
       ...UI,
+      createIconSet,
       React,
       useState,
       useEffect,

@@ -10,19 +10,12 @@ import { IStatusProps } from './types';
 import styles from './Status.module.scss';
 
 import { EStatusColor, EStatusFill, EStatusSize } from './enums';
+import { iconColors } from './iconColors';
 
 const childrenVariants: Record<EStatusSize, ETypographyVariants> = {
   [EStatusSize.l]: ETypographyVariants['Subheading3-Medium'],
   [EStatusSize.m]: ETypographyVariants['Body1-Medium'],
   [EStatusSize.s]: ETypographyVariants['Body2-Medium']
-};
-
-const iconColors: Record<EStatusColor, string> = {
-  [EStatusColor.default]: 'var(--brand-sapphire-60)',
-  [EStatusColor.error]: 'var(--spectrum-red-60)',
-  [EStatusColor.success]: 'var(--spectrum-green-60)',
-  [EStatusColor.warning]: 'var(--spectrum-yellow-60)',
-  [EStatusColor.grey]: 'var(--steel-70)'
 };
 
 const iconContainerSizes: Record<EStatusFill, Record<EStatusSize, TContainerSize>> = {

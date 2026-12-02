@@ -13,7 +13,11 @@ import React, {
 import { CSSTransition } from 'react-transition-group';
 
 import { EButtonSize } from '@components/Button/enums';
-import { Button, Icon, IconStarFilled32, IconStarOutlined32, ImagePicture, Typography } from '@components/index';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import IconStarFilled32 from '@components/Icon/IconsDirectory/System/StarFilled/32';
+import IconStarOutlined32 from '@components/Icon/IconsDirectory/System/StarOutlined/32';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button, ImagePicture, Typography } from '@components/index';
 import { SidebarProperties, SubmenuProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
 import { ISidebarProperties, ISubmenuItemProps, ISubmenuProperties } from '@components/Sidebar/types';
@@ -199,7 +203,11 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
             </Typography>
             {submenu && isVertical && (
               <div className={clsx(styles.icon, { [styles[`icon-rotated`]]: isSubmenuVisible })}>
-                <Icon htmlColor={'var(--brand-sapphire-60)'} containerSize={24} name="IconChevronArrowDownOutlined24" />
+                <StaticIcon
+                  htmlColor={'var(--brand-sapphire-60)'}
+                  containerSize={24}
+                  glyph={IconChevronArrowDownOutlined24}
+                />
               </div>
             )}
           </div>

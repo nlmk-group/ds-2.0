@@ -1,7 +1,8 @@
 import React, { FC, MouseEvent } from 'react';
 
 import { colorsMapping, sizesMapping } from '@components/declaration';
-import { Badge, Button, IconNotificationsBellOutlined24 } from '@components/index';
+import IconNotificationsBellOutlined24 from '@components/Icon/IconsDirectory/System/NotificationsBellOutlined/24';
+import { Badge, Button } from '@components/index';
 
 import { IButtonNotificationProps } from './types';
 

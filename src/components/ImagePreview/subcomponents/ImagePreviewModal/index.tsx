@@ -1,22 +1,17 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 
+import IconChevronArrowLeftOutlined32 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/32';
+import IconChevronArrowRightOutlined32 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/32';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import IconDownloadOutlined24 from '@components/Icon/IconsDirectory/System/DownloadOutlined/24';
 import {
   ImagePreviewCarouselMobile,
   ImagePreviewMeta,
   ImagePreviewSidebar
 } from '@components/ImagePreview/subcomponents';
 import { IImagePreviewModalProps } from '@components/ImagePreview/types';
-import {
-  Button,
-  IconChevronArrowLeftOutlined32,
-  IconChevronArrowRightOutlined32,
-  IconCloseOutlined24,
-  IconDownloadOutlined24,
-  Spinner,
-  Tooltip,
-  Typography
-} from '@components/index';
+import { Button, Spinner, Tooltip, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './ImagePreviewModal.module.scss';

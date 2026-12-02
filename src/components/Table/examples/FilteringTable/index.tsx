@@ -1,19 +1,9 @@
 import React, { useState } from 'react';
 
-import {
-  Button,
-  Cell,
-  Filter,
-  IconArrowDownOutlined16,
-  IconArrowUpOutlined16,
-  IconUnfoldMore16,
-  Row,
-  Table,
-  Tbody,
-  Thead,
-  Top,
-  Typography
-} from '@components/index';
+import IconArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ArrowDownOutlined/16';
+import IconArrowUpOutlined16 from '@components/Icon/IconsDirectory/System/ArrowUpOutlined/16';
+import IconUnfoldMore16 from '@components/Icon/IconsDirectory/System/UnfoldMore/16';
+import { Button, Cell, Filter, Row, Table, Tbody, Thead, Top, Typography } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { getCoreRowModel, getFilteredRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
 

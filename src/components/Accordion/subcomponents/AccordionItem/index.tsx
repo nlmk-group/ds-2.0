@@ -1,7 +1,8 @@
 import React from 'react';
 
 import { EIconsAccordion, EVariantsAccordion } from '@components/Accordion/enums';
-import { IconChevronArrowDownOutlined24, IconCloseOutlined16 } from '@components/Icon/IconsDirectory';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 

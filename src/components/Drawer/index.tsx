@@ -2,7 +2,8 @@ import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
 
 import { EButtonSize } from '@components/Button/enums';
 import { EClickAwayEvent } from '@components/ClickAwayListener/types';
-import { Button, IconCloseOutlined24 } from '@components/index';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import { Button } from '@components/index';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';

@@ -1,11 +1,9 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 
-import { Divider, Icon, Typography } from '@components/index';
+import { Divider, IconChemical24, Typography } from '@components/index';
 
-import style from './Divider.module.scss';
-import styles from '@components/_storybook/styles.module.scss';
+import styles from './Divider.module.scss';
 
-import { EDividerOrientation, EDividerType } from '../enums';
 import { IDividerProps } from '../types';
 import argsTypes from './argsTypes';
 
@@ -15,115 +13,98 @@ export default {
   argTypes: argsTypes
 };
 
-export const DividerDefault = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <Divider {...argTypes} />
+export const DividerDefault = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Typography>План на смену · 180 т</Typography>
+    <Divider {...args} />
+    <Typography>Выпуск за смену · 186 т</Typography>
+  </div>
+);
+
+DividerDefault.storyName = 'Сплошная линия';
+
+export const DividerDashed = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Typography>Первая партия · 96 т</Typography>
+    <Typography>Вторая партия · 90 т</Typography>
+    <Divider {...args} />
+    <Typography>Итого · 186 т</Typography>
+  </div>
+);
+
+DividerDashed.storyName = 'Пунктир перед итогом';
+DividerDashed.args = { dashed: true };
+
+export const DividerOrientation = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Divider {...args} orientation="left">
+      Начало смены
+    </Divider>
+    <Divider {...args} orientation="center">
+      Перерыв
+    </Divider>
+    <Divider {...args} orientation="right">
+      Конец смены
+    </Divider>
+  </div>
+);
+
+DividerOrientation.storyName = 'Положение подписи';
+
+export const DividerOrientationWithCustomSpace = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Divider orientation="left" {...args}>
+      Приёмка
+    </Divider>
+    <Divider orientation="right" {...args}>
+      Отгрузка
+    </Divider>
+  </div>
+);
+
+DividerOrientationWithCustomSpace.storyName = 'Отступ подписи от края';
+DividerOrientationWithCustomSpace.args = { orientationSpace: 64 };
+
+export const DividerVertical = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <div className={styles.metadata}>
+      <Typography>Цех № 2</Typography>
+      <Divider {...args} />
+      <Typography>Смена А</Typography>
     </div>
-  );
-};
+  </div>
+);
 
-DividerDefault.storyName = 'Разделитель · Divider';
-DividerDefault.args = {
-  children: <Typography>Divider по умолчанию</Typography>
-};
+DividerVertical.storyName = 'Вертикальная линия между реквизитами';
+DividerVertical.args = { type: 'vertical' };
 
-export const DividerDashed = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <Divider {...argTypes} />
+export const DividerCustomClassName = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Divider orientation="left" className={styles.section} {...args}>
+      <span className={styles.caption}>
+        <IconChemical24 />
+        Лаборатория
+      </span>
+    </Divider>
+    <Typography>Проба № 24 передана на анализ.</Typography>
+  </div>
+);
+
+DividerCustomClassName.storyName = 'Подпись с иконкой и дополнительным отступом';
+
+export const DividerType = (args: IDividerProps) => (
+  <div className={styles.example}>
+    <Divider orientation="left" {...args}>
+      Контроль качества
+    </Divider>
+    <div className={styles.metadata}>
+      <Typography>Проба № 24</Typography>
+      <Divider type="vertical" />
+      <Typography>Цех № 2</Typography>
     </div>
-  );
-};
+    <Divider dashed />
+    <Typography>Результат передан в лабораторию.</Typography>
+  </div>
+);
 
-DividerDashed.storyName = 'Divider с пунктирной линией';
-DividerDashed.args = {
-  children: <Typography className={style['divider-content']}>Divider с пунктирной линией</Typography>,
-  dashed: true
-};
-
-export const DividerOrientation = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <Divider {...argTypes} orientation={EDividerOrientation.left}>
-        <Typography className={style['divider-content']}>Слева</Typography>
-      </Divider>
-      <Divider {...argTypes} orientation={EDividerOrientation.center}>
-        <Typography className={style['divider-content']}>По центру</Typography>
-      </Divider>
-      <Divider {...argTypes} orientation={EDividerOrientation.right}>
-        <Typography className={style['divider-content']}>Справа</Typography>
-      </Divider>
-    </div>
-  );
-};
-
-DividerOrientation.storyName = 'Варианты ориентаций Divider';
-DividerOrientation.args = {};
-
-export const DividerOrientationWithCustomSpace = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <Divider {...argTypes} orientation={EDividerOrientation.left} orientationSpace={68} />
-      <Divider {...argTypes} orientation={EDividerOrientation.right} orientationSpace={72} />
-    </div>
-  );
-};
-
-DividerOrientationWithCustomSpace.storyName = 'Кастомизация размера пространства';
-DividerOrientationWithCustomSpace.args = {
-  children: <Typography className={style['divider-content']}>Кастомизация размера пространства</Typography>
-};
-
-export const DividerVertical = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <div className={style.metadata}>
-        <Typography className={style['divider-content']}>Цех №2</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} />
-        <Typography className={style['divider-content']}>Смена А</Typography>
-        <Divider {...argTypes} type={EDividerType.vertical} dashed />
-        <Typography className={style['divider-content']}>Участок 5</Typography>
-      </div>
-    </div>
-  );
-};
-
-DividerVertical.storyName = 'Вертикальный Divider';
-
-export const DividerCustomClassName = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={styles.wrapper}>
-      <Divider {...argTypes} orientation={EDividerOrientation.left} className={style['test-classname']}>
-        <span className={style.caption}>
-          <Icon name="IconChemical24" containerSize={16} htmlColor="currentColor" />
-          <Typography>Экспертиза</Typography>
-        </span>
-      </Divider>
-    </div>
-  );
-};
-
-DividerCustomClassName.storyName = 'Divider с кастомным классом';
-
-export const DividerType = (argTypes: IDividerProps): ReactNode => {
-  return (
-    <div className={style.example}>
-      <Divider {...argTypes} orientation={EDividerOrientation.left}>
-        <span className={style.caption}>
-          <Icon name="IconChemical24" containerSize={16} htmlColor="currentColor" />
-          <Typography>Экспертиза</Typography>
-        </span>
-      </Divider>
-      <div className={style.metadata}>
-        <Typography>Проба №24</Typography>
-        <Divider type={EDividerType.vertical} />
-        <Typography>Цех №2</Typography>
-      </div>
-      <Divider {...argTypes} dashed />
-      <Typography>Результат передан в лабораторию</Typography>
-    </div>
-  );
-};
-
-DividerType.storyName = 'Типы Divider';
+DividerType.storyName = 'Горизонтальный и вертикальный разделители вместе';

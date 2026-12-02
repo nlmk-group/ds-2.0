@@ -13,8 +13,12 @@ import { CSSTransition } from 'react-transition-group';
 
 import { IAvatarProps } from '@components/Avatar/types';
 import { ELocaleMapping } from '@components/declaration';
+import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
+import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
+import IconMenuBurgerOutlined32 from '@components/Icon/IconsDirectory/System/MenuBurgerOutlined/32';
 import { LogoSvgIcon } from '@components/Icon/IconsInternal';
-import { Avatar, Button, ClickAwayListener, Icon, Scrollbar, Typography } from '@components/index';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Avatar, Button, ClickAwayListener, Scrollbar, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IComponentWithType, IMenuItemProps, ISidebarProps, ISubmenuItemProps } from './types';
@@ -249,7 +253,7 @@ const Sidebar: FC<ISidebarProps> &
     [menuItems]
   );
 
-  const actionIconName = isLoggedIn ? 'IconExitOutlined24' : 'IconEnterOutlined24';
+  const actionIcon = isLoggedIn ? IconExitOutlined24 : IconEnterOutlined24;
   const actionTitle = isLoggedIn ? 'Выйти' : 'Войти';
   const handleAction = isLoggedIn && onLogout ? onLogout : onLogin;
 
@@ -287,7 +291,7 @@ const Sidebar: FC<ISidebarProps> &
       aria-label={COLLAPSE_TEXTS[locale].expand}
       title={COLLAPSE_TEXTS[locale].expand}
     >
-      <Icon name="IconMenuBurgerOutlined32" containerSize={32} htmlColor="var(--unique-white)" />
+      <StaticIcon glyph={IconMenuBurgerOutlined32} containerSize={32} htmlColor="var(--unique-white)" />
     </button>
   );
 
@@ -415,7 +419,7 @@ const Sidebar: FC<ISidebarProps> &
               aria-label={COLLAPSE_TEXTS[locale].collapse}
               aria-expanded={true}
             >
-              <Icon name="IconMenuBurgerOutlined32" containerSize={32} htmlColor="var(--unique-white)" />
+              <StaticIcon glyph={IconMenuBurgerOutlined32} containerSize={32} htmlColor="var(--unique-white)" />
             </button>
           )}
           <div className={styles.head}>
@@ -452,7 +456,7 @@ const Sidebar: FC<ISidebarProps> &
                   variant="secondary"
                   className={clsx(styles.head, styles.auth)}
                   onClick={handleAction}
-                  iconButton={<Icon name={actionIconName} htmlColor="var(--unique-white)" />}
+                  iconButton={<StaticIcon glyph={actionIcon} htmlColor="var(--unique-white)" />}
                   title={actionTitle}
                   data-ui-sidebar-action-button
                 />

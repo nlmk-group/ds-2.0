@@ -83,6 +83,12 @@ const buildPostProcessPlugin = () => ({
     const packageJson = {
       type: 'module',
       sideEffects: ['./css/**/*.css', './index.js'],
+      imports: {
+        '#nlmk-icon-resolver': {
+          'nlmk-single-file': './Icon/getIconSingleFile.js',
+          default: './Icon/getIcon.js'
+        }
+      },
       exports: {
         '.': {
           import: './index.js',
@@ -229,6 +235,31 @@ export default defineConfig({
     ...(!isLibBuild ? [tsConfigPaths()] : []),
     ...(isLibBuild
       ? [
+          {
+            name: 'isolate-lazy-icon-entry-points',
+            enforce: 'pre' as const,
+            buildStart() {
+              for (const name of ['getIcon', 'getIconSingleFile']) {
+                this.emitFile({
+                  type: 'chunk',
+                  id: resolve(__dirname, 'src/components/Icon', name + '.ts'),
+                  fileName: 'Icon/' + name + '.js'
+                });
+              }
+            },
+            resolveId(source, importer) {
+              if (source === './getIcon' && importer?.endsWith('/Icon/index.tsx')) {
+                return { id: '#nlmk-icon-resolver', external: true };
+              }
+            },
+            resolveDynamicImport(specifier, importer) {
+              if (importer.endsWith('/Icon/IconsDirectory/loaders.ts') && typeof specifier === 'string') {
+                // The public named export and the lazy entry share one file on disk.
+                // Separate module IDs keep esbuild from eagerly linking every lazy chunk through the root.
+                return { id: specifier + '.js?nlmk-icon', external: true };
+              }
+            }
+          },
           cssInjectedByJsPlugin({
             relativeCSSInjection: true,
             jsAssetsFilterFunction: chunk => {

@@ -1,8 +1,11 @@
 import React from 'react';
 
-import { TIconName } from '@components/Icon/IconsDirectory/unionType';
+import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
+import IconScheduleTimeWatchOutlined24 from '@components/Icon/IconsDirectory/System/ScheduleTimeWatchOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import { Checkbox, Status } from '@components/index';
 import { EStatusColor } from '@components/Status/enums';
+import { iconColors } from '@components/Status/iconColors';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 
 import { EStatus, ISelectionWithGrouping } from './types';
@@ -90,13 +93,16 @@ export const columns: ColumnDef<ISelectionWithGrouping>[] = [
     header: 'Статус',
     cell: ({ cell }) => {
       const status = cell.getValue() as EStatus;
-      const icon = (
-        status === EStatus.Done ? 'IconDoneCheckOutlined24' : 'IconScheduleTimeWatchOutlined24'
-      ) as TIconName;
+      const icon = status === EStatus.Done ? IconDoneCheckOutlined24 : IconScheduleTimeWatchOutlined24;
       const color = (status === EStatus.Done ? 'success' : 'warning') as EStatusColor;
       const title = status === EStatus.Done ? 'Выполнен' : 'В процессе';
       return (
-        <Status color={color} icon={icon} size="s" fill="solid">
+        <Status
+          color={color}
+          icon={<StaticIcon glyph={icon} containerSize={16} htmlColor={iconColors[color]} />}
+          size="s"
+          fill="solid"
+        >
           {title}
         </Status>
       );

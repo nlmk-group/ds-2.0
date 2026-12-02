@@ -2,7 +2,8 @@ import React, { FC, isValidElement, useEffect, useRef, useState } from 'react';
 
 import Button from '@components/Button';
 import Icon from '@components/Icon';
-import { IconChevronArrowLeftOutlined24, IconChevronArrowRightOutlined24 } from '@components/Icon/IconsDirectory';
+import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
 import { TIconProps } from '@components/Icon/types';
 import Tooltip from '@components/Tooltip';
 import { ITooltipProps } from '@components/Tooltip/types';

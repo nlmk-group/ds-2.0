@@ -34,7 +34,7 @@ jobs:
       - name: Build library
         run: yarn build
 
-      - name: Test published entry points with React 18
+      - name: Test packed entry points and icon bundle budgets with React 18
         run: node script/check-packed-package.mjs
 
       - name: Build Storybook

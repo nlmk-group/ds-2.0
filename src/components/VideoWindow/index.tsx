@@ -2,12 +2,10 @@ import React, { useState } from 'react';
 
 import Button from '@components/Button';
 import { ELocaleMapping } from '@components/declaration';
-import {
-  IconASIImplementationOutlined24,
-  IconCloseOutlined24,
-  IconDeleteMinusOutlined24,
-  IconFullScreenOpenOutlined24
-} from '@components/Icon/IconsDirectory';
+import IconASIImplementationOutlined24 from '@components/Icon/IconsDirectory/Metallurgy/ASIImplementationOutlined/24';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import IconDeleteMinusOutlined24 from '@components/Icon/IconsDirectory/System/DeleteMinusOutlined/24';
+import IconFullScreenOpenOutlined24 from '@components/Icon/IconsDirectory/System/FullScreenOpenOutlined/24';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 

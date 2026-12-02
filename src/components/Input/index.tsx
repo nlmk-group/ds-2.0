@@ -1,7 +1,9 @@
 import React, { FC, Ref, useId, useRef } from 'react';
 
 import { customInputColors, sizesMappingInput } from '@components/declaration';
-import { Icon, PseudoInput, Typography } from '@components/index';
+import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { PseudoInput, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { TInputProps } from './types';
@@ -182,7 +184,7 @@ const Input: FC<TInputProps> = ({
           data-testid="RESET_ICON"
           onClick={onReset}
         >
-          {<Icon htmlColor="var(--steel-70)" containerSize={24} name="IconCloseOutlined16" />}
+          {<StaticIcon htmlColor="var(--steel-70)" containerSize={24} glyph={IconCloseOutlined16} />}
         </div>
       )}
       {isCustomIconVisible && (

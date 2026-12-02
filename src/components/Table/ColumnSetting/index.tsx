@@ -1,18 +1,15 @@
 import React, { FC } from 'react';
 
 import { ELocaleMapping } from '@components/declaration';
-import {
-  Button,
-  IconChevronArrowRightOutlined24,
-  IconDragIndicatorDotsFilled24,
-  IconEyeFilled24,
-  IconEyeOffFilled24,
-  IconPushPinFilled24,
-  IconPushPinOutlined24,
-  IconRightColumnArrowFilled24,
-  IconRightColumnArrowOutlined24,
-  Typography
-} from '@components/index';
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import IconDragIndicatorDotsFilled24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsFilled/24';
+import IconEyeFilled24 from '@components/Icon/IconsDirectory/System/EyeFilled/24';
+import IconEyeOffFilled24 from '@components/Icon/IconsDirectory/System/EyeOffFilled/24';
+import IconPushPinFilled24 from '@components/Icon/IconsDirectory/System/PushPinFilled/24';
+import IconPushPinOutlined24 from '@components/Icon/IconsDirectory/System/PushPinOutlined/24';
+import IconRightColumnArrowFilled24 from '@components/Icon/IconsDirectory/System/RightColumnArrowFilled/24';
+import IconRightColumnArrowOutlined24 from '@components/Icon/IconsDirectory/System/RightColumnArrowOutlined/24';
+import { Button, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IColumnSettingProps } from './types';

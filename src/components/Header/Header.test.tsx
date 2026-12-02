@@ -14,7 +14,7 @@ describe('src/components/Header', () => {
 
   test('It should render a Header with correct title', () => {
     render(<Header title={testTitle} />);
-    const headerComponent = screen.getByTestId('HEADER_TITLE');
+    const headerComponent = screen.getByRole('heading', { level: 1, name: testTitle });
     expect(headerComponent).toHaveTextContent(testTitle);
   });
 

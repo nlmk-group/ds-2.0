@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Icon } from '@components/index';
+import IconResizingOutlined16 from '@components/Icon/IconsDirectory/System/ResizingOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
 
 import { IResizableGripProps } from './types';
 
@@ -59,7 +60,7 @@ const ResizableGrip = ({ minWidth, minHeight, containerRef }: IResizableGripProp
 
   return (
     <div className={styles.resizable} onMouseDown={handleResize}>
-      <Icon color="primary" name="IconResizingOutlined16" />
+      <StaticIcon color="primary" glyph={IconResizingOutlined16} />
     </div>
   );
 };

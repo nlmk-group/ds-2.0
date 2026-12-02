@@ -1,6 +1,6 @@
 import React, { FC, useContext } from 'react';
 
-import { IconArticleOutlined24 } from '@components/.';
+import IconArticleOutlined24 from '@components/Icon/IconsDirectory/System/ArticleOutlined/24';
 import { clsx } from 'clsx';
 
 import styles from '../ToggleButton.module.scss';

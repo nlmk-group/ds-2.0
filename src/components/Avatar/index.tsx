@@ -1,8 +1,11 @@
 import React, { useMemo, useState } from 'react';
 
-import Icon from '@components/Icon';
-import { IconBirthday16, IconDoneCheckFilled16, IconDoneCheckFilled32 } from '@components/Icon/IconsDirectory';
+import IconBirthday16 from '@components/Icon/IconsDirectory/NLMKONE/Birthday/16';
 import IconBirthday32 from '@components/Icon/IconsDirectory/NLMKONE/Birthday/32';
+import IconDoneCheckFilled16 from '@components/Icon/IconsDirectory/System/DoneCheckFilled/16';
+import IconDoneCheckFilled32 from '@components/Icon/IconsDirectory/System/DoneCheckFilled/32';
+import IconPersonFilled32 from '@components/Icon/IconsDirectory/System/PersonFilled/32';
+import StaticIcon from '@components/Icon/StaticIcon';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 
@@ -145,8 +148,8 @@ const Avatar: IAvatarComponent = ({
           {size === EAvatarSize.xxxl ? (
             <IconPersonFilled110 htmlColor="var(--unique-white)" data-ui-avatar-icon-xxxl />
           ) : (
-            <Icon
-              name="IconPersonFilled32"
+            <StaticIcon
+              glyph={IconPersonFilled32}
               containerSize={iconSize}
               htmlColor="var(--unique-white)"
               data-ui-avatar-icon-default

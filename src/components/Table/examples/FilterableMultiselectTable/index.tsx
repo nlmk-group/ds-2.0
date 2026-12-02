@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
-import { Cell, Filter, IconMultipleChoice24, Row, Table, Tbody, Thead, Top } from '@components/index';
+import IconMultipleChoice24 from '@components/Icon/IconsDirectory/Filters/MultipleChoice/24';
+import { Cell, Filter, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import {
   ColumnDef,

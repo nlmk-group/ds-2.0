@@ -1,7 +1,11 @@
 import React, { FC } from 'react';
 import * as ReactIs from 'react-is';
 
-import { Button, Icon, Typography } from '@components/index';
+import IconUploadFile32 from '@components/Icon/IconsDirectory/Custom/UploadFile/32';
+import IconUploadImage32 from '@components/Icon/IconsDirectory/Custom/UploadImage/32';
+import IconUploadVideo32 from '@components/Icon/IconsDirectory/Custom/UploadVideo/32';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button, Typography } from '@components/index';
 import { clsx } from 'clsx';
 
 import styles from '../DragAndDrop.module.scss';
@@ -9,6 +13,8 @@ import styles from '../DragAndDrop.module.scss';
 import { EDnDDescriptionSizeHelper, EDnDIconType, EDnDSizes, EDnDTitleSizeHelper } from '../enums';
 import { IDefaultDnDProps } from '../types';
 import UploadIcon from './UploadIcon';
+
+const uploadIcons = { file: IconUploadFile32, image: IconUploadImage32, video: IconUploadVideo32 };
 
 const getButtonStyle = (loading: boolean) =>
   loading ? ({ variant: 'secondary', color: 'grey' } as const) : ({ variant: 'primary' } as const);
@@ -35,7 +41,7 @@ const DefaultDragAndDrop: FC<IDefaultDnDProps> = ({
           data-testid={`ICON_TYPE_${EDnDIconType[fileType]}`}
           className={clsx(styles['icon-wrapper'], styles[`icon-${size}`])}
         >
-          {customIcon || <Icon name={EDnDIconType[fileType]} data-ui-dnd-icon />}
+          {customIcon || <StaticIcon glyph={uploadIcons[fileType]} data-ui-dnd-icon />}
         </div>
       )}
 

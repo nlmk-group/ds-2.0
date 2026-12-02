@@ -1,7 +1,9 @@
 import React, { ChangeEvent, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import { customInputColors } from '@components/declaration';
-import { Icon, Input } from '@components/index';
+import IconSearchOutlined24 from '@components/Icon/IconsDirectory/System/SearchOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Input } from '@components/index';
 import clsx from 'clsx';
 
 import { IAutocompleteProps, IAutocompleteValue } from './types';
@@ -360,8 +362,8 @@ const Autocomplete = ({
           value={inputValue}
           onKeyDown={handleKeyDown}
           icon={
-            <Icon
-              name="IconSearchOutlined24"
+            <StaticIcon
+              glyph={IconSearchOutlined24}
               color={(disabled && 'disabled') || (error && 'error') || 'primary'}
               data-ui-autocomplete-search
             />

@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 
-import { Button, Icon } from '@components/index';
+import IconArticleOutlined24 from '@components/Icon/IconsDirectory/System/ArticleOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button } from '@components/index';
 
 import { IBtnGroup } from './types';
 
@@ -13,8 +15,8 @@ const BtnGroup: FC<IBtnGroup> = ({ primaryButton, secondaryButton }) => {
             type="button"
             startIcon={
               primaryButton.startIcon || (
-                <Icon
-                  name="IconArticleOutlined24"
+                <StaticIcon
+                  glyph={IconArticleOutlined24}
                   containerSize={24}
                   htmlColor={'var(--assigned-colors-button-main-text)'}
                 />

@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 
-import { IconDeleteMinusFilled16, IconDoneCheckFilled16 } from '@components/Icon/IconsDirectory';
+import IconDeleteMinusFilled16 from '@components/Icon/IconsDirectory/System/DeleteMinusFilled/16';
+import IconDoneCheckFilled16 from '@components/Icon/IconsDirectory/System/DoneCheckFilled/16';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 

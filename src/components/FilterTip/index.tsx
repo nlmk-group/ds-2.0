@@ -1,7 +1,8 @@
 import React, { FC, MouseEventHandler, useCallback } from 'react';
 
 import Button from '@components/Button';
-import Icon from '@components/Icon';
+import IconCancelFilled24 from '@components/Icon/IconsDirectory/System/CancelFilled/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 
@@ -106,7 +107,7 @@ const FilterTip: FC<IFilterTipProps> = ({
           data-testid={`${id}_filter_tip_cancel`}
           disabled={isDisabled}
           onClick={isDisabled ? undefined : onClickCancel}
-          iconButton={<Icon name="IconCancelFilled24" htmlColor={htmlColorIcon} />}
+          iconButton={<StaticIcon glyph={IconCancelFilled24} htmlColor={htmlColorIcon} />}
           data-ui-filter-tip-cancel
         />
       )}

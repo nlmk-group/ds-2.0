@@ -2,7 +2,9 @@ import React, { FC, MouseEventHandler, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
 import { EButtonSize, EButtonVariant } from '@components/Button/enums';
-import { Button, IconChevronArrowDownOutlined16, IconChevronArrowDownOutlined24 } from '@components/index';
+import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import { Button } from '@components/index';
 import clsx from 'clsx';
 
 import { IDropdownProps } from './types';

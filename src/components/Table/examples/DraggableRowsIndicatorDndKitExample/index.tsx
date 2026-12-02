@@ -1,7 +1,9 @@
 import React, { FC, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Cell, Icon, Row, Table, Tbody, Thead, Top } from '@components/index';
+import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import {
   DndContext,
@@ -58,7 +60,7 @@ const DraggableRow: FC<IDraggableRowProps> = ({ row, isActive, rowRefs }) => {
     <Row ref={composedRef} className={clsx(styles.row, isActive && styles.ghost)}>
       <Cell>
         <span {...listeners} {...attributes} className={styles.handle}>
-          <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+          <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
         </span>
       </Cell>
       {row.getVisibleCells().map((cell, colIdx) => (
@@ -86,7 +88,7 @@ const DragOverlayPreview: FC<IDragOverlayPreviewProps> = ({ row, width, height }
         <Row>
           <Cell>
             <span className={styles.handle}>
-              <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+              <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
             </span>
           </Cell>
           {row.getVisibleCells().map((cell, colIdx) => (

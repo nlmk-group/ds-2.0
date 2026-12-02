@@ -1,10 +1,10 @@
-import { name, version } from '../package.json';
+const metadata = document.querySelector<HTMLMetaElement>('meta[name="ds-package"]')!;
 
 const label = document.createElement('code');
 label.className = 'ds-package-label';
 const release = document.createElement('span');
-release.textContent = `v${version}`;
-label.append(`${name} — `, release);
+release.textContent = `v${metadata.dataset.version}`;
+label.append(`${metadata.content} — `, release);
 
 function mountPackageLabel() {
   if (label.isConnected) return;

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
-import { Box, Button, IconDeleteBinFilled24, Typography } from '@components/index';
+import IconDeleteBinFilled24 from '@components/Icon/IconsDirectory/System/DeleteBinFilled/24';
+import { Box, Button, Typography } from '@components/index';
 import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { ColumnResizeMode, ColumnSizingState, getCoreRowModel, useReactTable } from '@tanstack/react-table';

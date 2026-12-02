@@ -1,16 +1,7 @@
 import React, { Fragment, useId, useState } from 'react';
 
-import {
-  Badge,
-  Cell,
-  IconChevronArrowRightOutlined16,
-  Row,
-  Table,
-  Tbody,
-  Thead,
-  Top,
-  Typography
-} from '@components/index';
+import IconChevronArrowRightOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/16';
+import { Badge, Cell, Row, Table, Tbody, Thead, Top, Typography } from '@components/index';
 import Scrollbar from '@components/Scrollbar';
 import { ECellStatus } from '@components/Table/Cell/types';
 import { ExpandedState, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table';

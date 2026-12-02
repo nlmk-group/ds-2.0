@@ -12,7 +12,8 @@ import React, {
 } from 'react';
 import { useIMask } from 'react-imask';
 
-import { IconScheduleTimeWatchOutlined24, Input } from '@components/index';
+import IconScheduleTimeWatchOutlined24 from '@components/Icon/IconsDirectory/System/ScheduleTimeWatchOutlined/24';
+import { Input } from '@components/index';
 import {
   SIMPLE_TIME_MASK,
   SIMPLE_TIME_WITH_SECONDS_MASK,

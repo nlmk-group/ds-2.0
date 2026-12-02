@@ -1,6 +1,9 @@
 import React, { Children, FC } from 'react';
 
-import { Avatar, Button, Icon, Typography } from '@components/index';
+import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
+import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Avatar, Button, Typography } from '@components/index';
 
 import styles from './UserControl.module.scss';
 
@@ -19,7 +22,7 @@ const UserControl: FC<IUserControlProps> = ({
 }) => {
   const fullName = [userName, userSurname].filter(Boolean).join(' ');
   const avatar = Children.count(children) > 0 ? children : <Avatar size="s" />;
-  const icon = isLoggedIn ? 'IconExitOutlined24' : 'IconEnterOutlined24';
+  const icon = isLoggedIn ? IconExitOutlined24 : IconEnterOutlined24;
   const title = isLoggedIn ? 'Выйти' : 'Войти';
   const handler = isLoggedIn ? onLogout : onLogin;
 
@@ -45,7 +48,7 @@ const UserControl: FC<IUserControlProps> = ({
           variant="secondary"
           onClick={handler}
           className={styles['action-button']}
-          iconButton={<Icon name={icon} htmlColor="var(--unique-white)" />}
+          iconButton={<StaticIcon glyph={icon} htmlColor="var(--unique-white)" />}
           title={title}
         />
       )}

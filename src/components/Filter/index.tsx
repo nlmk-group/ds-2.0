@@ -2,16 +2,9 @@ import React, { CSSProperties, FC, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
-import {
-  Box,
-  Checkbox,
-  ClickAwayListener,
-  IconDoneCheckOutlined16,
-  IconSelectionContains24,
-  List,
-  ListItem,
-  Typography
-} from '@components/index';
+import IconSelectionContains24 from '@components/Icon/IconsDirectory/Filters/SelectionContains/24';
+import IconDoneCheckOutlined16 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/16';
+import { Box, Checkbox, ClickAwayListener, List, ListItem, Typography } from '@components/index';
 import { autoUpdate, flip, limitShift, offset, shift, size, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 

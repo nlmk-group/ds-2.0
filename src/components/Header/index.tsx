@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { DateTime, Typography } from '@components/index';
+import { DateTime } from '@components/index';
 import { clsx } from 'clsx';
 
 import { IHeaderProps } from './types';
@@ -97,9 +97,9 @@ const Header: FC<IHeaderProps> = ({
           >
             {showBack && <ButtonBack onClick={onBackClick} />}
             <div className={styles['title-container']}>
-              <Typography data-testid="HEADER_TITLE" className={styles.title} variant="Heading2">
+              <h1 data-testid="HEADER_TITLE" className={styles.title}>
                 {title}
-              </Typography>
+              </h1>
               {children}
             </div>
             {!breadcrumbs && RightBlock}

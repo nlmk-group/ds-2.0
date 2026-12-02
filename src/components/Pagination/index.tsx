@@ -1,13 +1,8 @@
 import React, { FC, useCallback } from 'react';
 
-import {
-  Button,
-  IconChevronArrowLeftOutlined16,
-  IconChevronArrowRightOutlined16,
-  OptionItem,
-  SimpleSelect,
-  Typography
-} from '@components/index';
+import IconChevronArrowLeftOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/16';
+import IconChevronArrowRightOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/16';
+import { Button, OptionItem, SimpleSelect, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IPaginationProps } from './types';

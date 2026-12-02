@@ -2,7 +2,9 @@ import React, { CSSProperties, FC, RefObject, useContext, useEffect, useState } 
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
-import { Box, ClickAwayListener, Icon, Spinner, Typography } from '@components/index';
+import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, ClickAwayListener, Spinner, Typography } from '@components/index';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 
@@ -157,7 +159,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
                     alignItems="center"
                     data-ui-autocomplete-no-results
                   >
-                    <Icon color="error" name="IconCancelOutlined16" containerSize={16} />
+                    <StaticIcon color="error" glyph={IconCancelOutlined16} containerSize={16} />
                     <Typography variant="Body1-Medium" color="var(--steel-90)">
                       {noResultsText ?? 'Ничего не найдено'}
                     </Typography>

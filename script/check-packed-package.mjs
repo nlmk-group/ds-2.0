@@ -3,6 +3,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { checkIconBundle } from './check-icon-bundle.mjs';
+
 const directory = mkdtempSync(join(tmpdir(), 'nlmk-package-test-'));
 const compiler = resolve('node_modules/typescript/bin/tsc');
 const run = (program, args) => execFileSync(program, args, { cwd: directory, stdio: 'inherit' });
@@ -20,6 +22,17 @@ try {
   writeFileSync(join(directory, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
   run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', './' + archive.filename,
     'react@18.3.1', 'react-dom@18.3.1', '@types/react@18', '@types/react-dom@18']);
+  await checkIconBundle(directory);
+  writeFileSync(join(directory, 'catalogue.mjs'), `import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Icon from '@nlmk/ds-2.0/Icon';
+import Search from '@nlmk/ds-2.0/lib/Icon/IconsDirectory/System/SearchOutlined/24';
+const render = component => renderToStaticMarkup(React.createElement(component, { htmlColor: '#123456' }));
+const byName = renderToStaticMarkup(React.createElement(Icon, { name: 'IconSearchOutlined24', htmlColor: '#123456' }));
+assert.ok(byName.includes(render(Search)), 'Icon by name must render the same complete SVG as the direct import');
+assert.throws(() => renderToStaticMarkup(React.createElement(Icon, { name: 'UnknownIcon' })), /does not exist/);`);
+  run(process.execPath, ['--conditions=nlmk-single-file', 'catalogue.mjs']);
   const consumer = `import { Table, Row, Cell } from '@nlmk/ds-2.0/Table';
 import { TreeList } from '@nlmk/ds-2.0/TreeList';
 if (![Table, Row, Cell, TreeList].every(Boolean)) throw new Error('Missing public component');`;

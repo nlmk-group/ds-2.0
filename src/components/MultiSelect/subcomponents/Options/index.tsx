@@ -2,7 +2,9 @@ import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefOb
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
-import { Box, Checkbox, ClickAwayListener, Icon, List, Typography } from '@components/index';
+import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, Checkbox, ClickAwayListener, List, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
@@ -129,7 +131,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
             flexDirection="row"
             data-ui-multi-select-no-options
           >
-            <Icon name="IconCancelOutlined16" containerSize={16} color="error" />
+            <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
             <Typography variant="Body1-Medium" color="var(--steel-90)">
               {noOptionsText ?? 'Ничего не найдено'}
             </Typography>

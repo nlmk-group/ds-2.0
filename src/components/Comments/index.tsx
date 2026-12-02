@@ -10,7 +10,10 @@ import {
   ICommentProps,
   ICommentsProps
 } from '@components/Comments/types';
-import { Box, Button, Icon, IconAutoRenewReloadOutlined24, Spinner, Typography } from '@components/index';
+import IconAutoRenewReloadOutlined24 from '@components/Icon/IconsDirectory/System/AutoRenewReloadOutlined/24';
+import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, Button, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import s from './Comments.module.scss';
@@ -128,7 +131,7 @@ const CommentsRoot = <TData,>({
     return (
       <Box width="100%" height="100%" justifyContent="center" alignItems="center" data-ui-comments-empty>
         <Box gap={0} alignItems="center" height={120}>
-          <Icon name="IconCancelOutlined16" htmlColor="var(--steel-70)" />
+          <StaticIcon glyph={IconCancelOutlined16} htmlColor="var(--steel-70)" />
           <Typography variant="Body1-Medium" color="var(--steel-70)">
             Комментариев пока нет
           </Typography>

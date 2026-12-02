@@ -93,6 +93,7 @@
   --brand-sapphire-40: #4889eeff;
   --brand-sapphire-50: #2864ceff;
   --brand-sapphire-60: #1952b6ff;
+  --calendar-selected-hover: var(--brand-sapphire-40);
   --unique-black: #111111ff;
   --unique-background: #edeeefff;
   --unique-white: #ffffffff;

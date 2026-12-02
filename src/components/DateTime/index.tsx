@@ -45,7 +45,7 @@ const DateTime = ({ locale = ELocaleMapping.ru }: IDateTimeProps): React.JSX.Ele
   }, []);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center' }} data-testid="DATETIME_WRAPPER">
+    <div className={styles.wrapper} data-testid="DATETIME_WRAPPER">
       <Typography variant="Body2-Medium" className={styles['date-wrapper']} data-testid="DATETIME_DATE">
         {getDate(currentDate, locale)}
       </Typography>

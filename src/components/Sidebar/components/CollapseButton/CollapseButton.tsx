@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 
 import { ELocaleMapping } from '@components/declaration';
-import { Icon, Typography } from '@components/index';
+import IconChevronArrowRightOutlined32 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/32';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Typography } from '@components/index';
 import { ICollapseButtonProps } from '@components/Sidebar/types';
 
 import styles from './CollapseButton.module.scss';
@@ -25,7 +27,7 @@ const CollapseButton = forwardRef<HTMLButtonElement, ICollapseButtonProps>(
         data-ui-sidebar-collapse-button
       >
         <div className={styles.arrow} data-expanded={isExpanded}>
-          <Icon name="IconChevronArrowRightOutlined32" containerSize={32} htmlColor="var(--unique-white)" />
+          <StaticIcon glyph={IconChevronArrowRightOutlined32} containerSize={32} htmlColor="var(--unique-white)" />
         </div>
 
         {isExpanded && (

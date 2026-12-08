@@ -5,6 +5,7 @@ import React, {
   KeyboardEvent,
   MouseEventHandler,
   ReactElement,
+  useEffect,
   useMemo,
   useRef,
   useState
@@ -13,6 +14,7 @@ import React, {
 import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
 import { ArrowButton, Input } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
 import clsx from 'clsx';
 
 import { IMultiSelectProps } from './types';
@@ -72,9 +74,39 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   selectAllLabel = 'Выбрать все',
   showSelectAll = false,
   clearSearchOnSelect = false,
+  loading = false,
   ...props
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { mobile } = useSelectViewport();
+  const [draft, setDraft] = useState<Array<string | number>>(value);
+  const restoringFocus = useRef(false);
+  const activeValue = mobile && isOpen ? draft : value;
+  const previousMobile = useRef(mobile);
+  useEffect(() => {
+    if (previousMobile.current !== mobile) {
+      setDraft(value);
+      previousMobile.current = mobile;
+    }
+  }, [mobile, value]);
+  const openMenu = () => {
+    if (disabled || props.readOnly || restoringFocus.current) return;
+    if (!isOpen) setDraft(value);
+    setIsOpen(true);
+  };
+  const closeSheet = () => {
+    setIsOpen(false);
+    setFocusedIndex(-1);
+    restoringFocus.current = true;
+    requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+      restoringFocus.current = false;
+    });
+  };
+  const updateSelection = (next: Array<string | number>) => {
+    if (mobile) setDraft(next);
+    else onChange?.(next);
+  };
   const [searchTerm, setSearchTerm] = useState('');
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
 
@@ -99,7 +131,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
     }));
   }, [options]);
 
-  const selectedValues = new Set(value);
+  const selectedValues = new Set(activeValue);
   const selectedCount = allOptions.filter(option => selectedValues.has(option.value)).length;
   const isAllSelected = allOptions.length > 0 && selectedCount === allOptions.length;
 
@@ -111,7 +143,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   }, [value, allOptions]);
 
   const handleFocus = () => {
-    setIsOpen(true);
+    openMenu();
     onFocus?.();
   };
 
@@ -122,31 +154,32 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || props.readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
       onBlur?.();
       inputRef.current?.blur();
     } else {
-      setIsOpen(true);
+      openMenu();
       onFocus?.();
       inputRef.current?.focus();
     }
   };
 
   const toggleOption = (optionValue: string | number, _optionLabel: string) => {
-    if (disabled) return;
+    if (disabled || props.readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
-    if (value.includes(optionValue)) {
-      newValue = value.filter(val => val !== optionValue);
+    if (activeValue.includes(optionValue)) {
+      newValue = activeValue.filter(val => val !== optionValue);
     } else {
-      newValue = [...value, optionValue];
+      newValue = [...activeValue, optionValue];
     }
 
-    onChange?.(newValue);
-    if (onEnterPress && isOpen) {
+    updateSelection(newValue);
+    if (onEnterPress && isOpen && !mobile) {
       onEnterPress(newValue);
     }
 
@@ -154,11 +187,11 @@ const MultiSelect: FC<IMultiSelectProps> = ({
       setSearchTerm('');
     }
 
-    inputRef.current?.focus();
+    if (!mobile) inputRef.current?.focus();
   };
 
   const selectAll = () => {
-    if (disabled) return;
+    if (disabled || props.readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
@@ -168,9 +201,9 @@ const MultiSelect: FC<IMultiSelectProps> = ({
       newValue = allOptions.map(opt => opt.value);
     }
 
-    onChange?.(newValue);
+    updateSelection(newValue);
 
-    inputRef.current?.focus();
+    if (!mobile) inputRef.current?.focus();
   };
 
   const clearAll = () => {
@@ -191,10 +224,16 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
   const optionsCount = filteredChildren.length;
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement | HTMLDivElement>) => {
+    if (disabled || props.readOnly) return;
+    if (event.key === 'Escape' && mobile) {
+      closeSheet();
+      event.preventDefault();
+      return;
+    }
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        setIsOpen(true);
+        openMenu();
         event.preventDefault();
       }
       return;
@@ -202,6 +241,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex + 1;
           return newIndex >= optionsCount ? 0 : newIndex;
@@ -209,6 +249,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -257,7 +298,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
       value={{
         isOpen,
         setIsOpen,
-        selectedOptions: value,
+        selectedOptions: activeValue,
         toggleOption,
         selectedOptionsWithLabels,
         setSelectedOptionsWithLabels: onChange,
@@ -284,7 +325,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         size
       }}
     >
-      <div className={clsx(styles.multiSelect, className)} style={style} data-ui-multi-select>
+      <div className={clsx(styles.multiSelect, className)} style={style} data-ui-multi-select data-size={size}>
         <Input
           id={id}
           helperText={helperText}
@@ -297,7 +338,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={props.readOnly || mobile || !searchable || !isOpen}
           pseudo={pseudo}
           color={color}
           onFocus={handleFocus}
@@ -315,7 +356,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
             />
           }
           className={clsx(selectedOptionsWithLabels.length > 0 && styles.hasSelection)}
-          reset={reset && selectedOptionsWithLabels.length > 0}
+          reset={!props.readOnly && reset && selectedOptionsWithLabels.length > 0}
           onReset={() => {
             if (onReset) {
               onReset();
@@ -326,8 +367,40 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           }}
           data-ui-multi-select-input
           {...props}
+          onClick={openMenu}
+          role="combobox"
+          aria-controls={isOpen ? `${id}-listbox` : undefined}
+          aria-activedescendant={isOpen && focusedIndex >= 0 ? `${id}-option-${focusedIndex}` : undefined}
+          aria-expanded={isOpen}
+          aria-haspopup={mobile ? 'dialog' : 'listbox'}
         />
-        <Options data-ui-multi-select-options>{filteredChildren}</Options>
+        <div className={styles.displayValue} aria-hidden="true">
+          <span>{inputDisplayValue}</span>
+        </div>
+        <Options
+          loading={loading}
+          sheet={{
+            listId: `${id}-listbox`,
+            activeId: focusedIndex >= 0 ? `${id}-option-${focusedIndex}` : undefined,
+            title: label,
+            searchable,
+            search: searchTerm,
+            onSearch: setSearchTerm,
+            onClose: closeSheet,
+            onKeyDown: handleKeyDown,
+            count: draft.length,
+            onApply: () => {
+              if (!loading) {
+                onChange?.(draft);
+                onEnterPress?.(draft);
+                closeSheet();
+              }
+            }
+          }}
+          data-ui-multi-select-options
+        >
+          {filteredChildren}
+        </Options>
       </div>
     </MultiSelectContext.Provider>
   );

@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, RefObject } from 'react';
 
 /**
  * Интерфейс свойств компонента Modal.
@@ -16,12 +16,16 @@ export interface IModalProps {
   isDraggable?: boolean;
   /** Возможность изменения размеров модального окна */
   isResizable?: boolean;
+  /** Мобильное представление до 600px. По умолчанию bottom-sheet; на desktop не влияет. */
+  mobileVariant?: 'center' | 'bottom-sheet';
   /** Функция для обработки нажатия клавиши Escape */
   onEscapeDown?: () => void;
   /** Дополнительные CSS классы для модального окна */
   className?: string;
   /** Отключает закрытие модального окна по клику вне его области */
   disableBackdropClick?: boolean;
+  /** Элемент начального фокуса внутри диалога. По умолчанию сам диалог. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }
 
 /**

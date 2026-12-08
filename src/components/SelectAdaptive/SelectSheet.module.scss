@@ -1,0 +1,136 @@
+@use "../heading";
+
+:global([data-ui-modal]):has(.sheet) {
+  align-items: flex-end;
+  --modal-side-gap: 0px;
+  --modal-vertical-gap: 0px;
+  > [role="dialog"] {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.sheet.sheet.sheet {
+  width: 100%;
+  min-width: 100%;
+  padding: 0;
+  max-height: 90dvh;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  color: var(--steel-90);
+  background-color: var(--steel-10);
+  font-family: var(--font-families-pt-root-ui);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 16px 56px 16px 16px;
+}
+.header h2 {
+  @include heading.wrap;
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+.search {
+  flex: none;
+  padding: 0 16px 16px;
+}
+.search [data-ui-input] {
+  width: 100%;
+}
+.list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0 calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.content:has(.footer) .list {
+  padding-bottom: 16px;
+}
+.list > span {
+  display: block;
+  padding-inline: 16px;
+}
+.list [data-ui-option-item] {
+  min-height: 48px !important;
+  height: auto;
+  padding: 0 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.list[aria-multiselectable='true'] [data-ui-option-item] {
+  padding-inline-start: 8px;
+}
+.list[aria-multiselectable='true'] [data-ui-option-item] > span > [data-ui-checkbox] [data-ui-checkbox-wrapper] {
+  // Align the visible mark with the 16px content edge without shrinking its hit area.
+  justify-content: flex-start;
+  padding-inline-start: 8px;
+
+  [data-ui-checkbox-input] {
+    flex-shrink: 0;
+  }
+
+  [data-ui-checkbox-checkmark] {
+    inset-inline-start: 8px;
+    inset-inline-end: auto;
+  }
+}
+.list [data-ui-option-item][data-size='s'] {
+  min-height: 44px !important;
+}
+.list [data-ui-option-item][data-size='xs'] {
+  min-height: 40px !important;
+}
+.list [data-ui-option-item] [data-ui-checkbox-wrapper] {
+  min-height: 0;
+  height: 32px;
+}
+.list [data-ui-option-item] > * {
+  white-space: normal;
+}
+.list [data-ui-option-item]:first-child {
+  margin-top: 0;
+}
+.list [data-ui-option-item] > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 0;
+}
+// The sheet owns the selection mark; keep custom content without duplicating its checkbox.
+.list [data-ui-select-option-content] [data-ui-checkbox] {
+  display: none;
+}
+
+// Keep unchecked options clearly visible before the first selection, in both themes.
+.list [data-ui-option-item] > span > [data-ui-checkbox] [data-ui-checkbox-input]:not(:checked):not(:indeterminate) {
+  border-color: var(--steel-70);
+}
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  background-color: var(--steel-10);
+}
+.footer button {
+  width: 100%;
+}
+.sheet ~ button {
+  top: 10px !important;
+  right: 4px !important;
+  bottom: auto !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+}

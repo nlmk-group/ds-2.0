@@ -1,5 +1,10 @@
 .wrapper {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
+  > * {
+    min-width: 0;
+  }
   gap: 16px;
   @media (max-width: 650px) {
     flex-direction: column;
@@ -48,6 +53,8 @@
 
 .title-button-wrapper {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
@@ -67,6 +74,8 @@
 }
 .title-container {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   gap: 8px;
 }
 .title {
@@ -97,6 +106,16 @@
 }
 
 @media (max-width: 650px) {
+  .title {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
   .title-button-wrapper,
   .title-button-wrapper-with-crumbs,
   .title-container {

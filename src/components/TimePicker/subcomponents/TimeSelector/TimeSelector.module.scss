@@ -1,3 +1,8 @@
+.selectors {
+  display: flex;
+  gap: 12px;
+}
+
 .selector {
   display: grid;
   box-sizing: border-box;
@@ -15,7 +20,7 @@
   border-radius: 4px;
   background-color: var(--steel-10);
   width: 100px;
-  grid-template-columns: repeat(3, 40px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   &-single {
     padding: 0 8px 0 8px;
@@ -23,6 +28,7 @@
 
   &-with-seconds {
     width: 140px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   &-column {
@@ -53,36 +59,42 @@
   }
 }
 
-.title-start-period {
-  position: absolute;
-  color: var(--steel-90);
-  top: 12px;
-  left: 24px;
-  z-index: var(--z-raised);
+@media (max-width: 767px) {
+  .selectors {
+    width: 100%;
+    gap: 8px;
+  }
 
-  &-with-seconds {
-    position: absolute;
-    color: var(--steel-90);
-    top: 12px;
-    left: 44px;
-    z-index: var(--z-raised);
+  .selector {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: min(368px, 42dvh);
+    margin: 0;
+    box-shadow: none;
+    padding-inline: 0;
+
+    &-column {
+      min-width: 0;
+      overscroll-behavior: contain;
+
+      &-title {
+        width: 100%;
+      }
+    }
   }
 }
 
-.title-end-period {
+.title-start-period,
+.title-start-period-with-seconds,
+.title-end-period,
+.title-end-period-with-seconds {
   position: absolute;
   color: var(--steel-90);
   top: 12px;
-  left: 10px;
+  inset-inline: 0;
+  text-align: center;
   z-index: var(--z-raised);
-
-  &-with-seconds {
-    position: absolute;
-    color: var(--steel-90);
-    top: 12px;
-    left: 30px;
-    z-index: var(--z-raised);
-  }
 }
 
 .blur {

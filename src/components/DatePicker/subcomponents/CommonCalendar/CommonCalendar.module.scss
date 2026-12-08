@@ -43,6 +43,45 @@
   grid-row: 1/3;
   position: relative;
 }
+
+.viewSwitcher {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 16px;
+  background-color: var(--steel-10);
+
+  [role="tablist"] {
+    width: 100%;
+    gap: 0;
+  }
+
+  [role="tab"] {
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .calendarContent[data-mobile-view] {
+    display: block;
+  }
+
+  .calendarContent[data-mobile-view="date"] > .timePanel,
+  .calendarContent[data-mobile-view="time"] > :not(.timePanel) {
+    display: none;
+  }
+
+  .calendarContent[data-mobile-view="time"] > .timePanel {
+    min-height: 280px;
+  }
+}
 .footer {
   margin: 0 -16px;
 }
@@ -65,4 +104,38 @@
   align-items: center;
   gap: 10px;
   color: var(--steel-90);
+}
+
+@media (max-width: 600px) {
+  .root {
+    width: min(400px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    max-height: var(--datepicker-available-height, calc(100dvh - 16px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px 8px;
+  }
+
+  .calendarPanel {
+    min-width: 0;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .withTimeSlot,
+  .withSecondsSlot {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+  }
+
+  .timePanel {
+    grid-row: 3;
+    min-height: 240px;
+  }
+
+  .footer,
+  .period-wrapper {
+    margin-inline: -16px;
+  }
 }

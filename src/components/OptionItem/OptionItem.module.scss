@@ -52,3 +52,10 @@
 .item-size-xs {
   padding: 4px 12px 4px 8px;
 }
+@media (max-width: 991px), (any-pointer: coarse) {
+  [data-ui-select-options] [data-ui-option-item],
+  [data-ui-multi-select-options] [data-ui-option-item] {
+    min-height: 48px !important;
+    padding: 12px;
+  }
+}

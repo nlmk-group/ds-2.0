@@ -13,6 +13,7 @@ export enum sizesMappingOptionItem {
 export type TOptionItemSize = `${sizesMappingOptionItem}`;
 
 export interface IOptionItemProps {
+  id?: string;
   value: string | number;
   label: string;
   children?: ReactNode;

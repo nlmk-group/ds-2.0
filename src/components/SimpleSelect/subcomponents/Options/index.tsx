@@ -3,10 +3,14 @@ import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Box, ClickAwayListener, List, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
-import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
+import { SelectSheet, SelectSheetProps } from '@components/SelectAdaptive/SelectSheet';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
+import Spinner from '@components/Spinner';
+import { autoUpdate, flip, size as floatingSize, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
 import { IOptionsProps } from './types';
 
@@ -22,7 +26,12 @@ const OPTION_ITEM_HEIGHT_MAP = {
 };
 const MENU_PADDING = 16;
 
-const Options: FC<IOptionsProps> = ({ children }) => {
+const Options: FC<IOptionsProps & { sheet: Omit<SelectSheetProps, 'children'>; loading?: boolean }> = ({
+  children,
+  sheet,
+  loading
+}) => {
+  const { mobile, touch } = useSelectViewport();
   const {
     isOpen,
     inputRef,
@@ -53,7 +62,14 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     middleware: [
       offset(MENU_OFFSET),
       flip({ fallbackPlacements: ['top-start'] }),
-      shift({ limiter: limitShift(), padding: MENU_OFFSET })
+      shift({ limiter: limitShift(), padding: MENU_OFFSET }),
+      floatingSize({
+        padding: MENU_OFFSET,
+        apply: ({ availableHeight, elements }) => {
+          const rowHeight = touch ? 48 : OPTION_ITEM_HEIGHT_MAP[size];
+          elements.floating.style.maxHeight = `${Math.max(0, Math.min(availableHeight, rowHeight * scrollingItems + MENU_PADDING))}px`;
+        }
+      })
     ],
     whileElementsMounted: autoUpdate
   });
@@ -70,15 +86,26 @@ const Options: FC<IOptionsProps> = ({ children }) => {
   };
 
   const childrenWithProps =
-    Children.map(children, (child, index) => {
+    Children.map(loading ? null : children, (child, index) => {
       if (isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string') {
         const label = child.props.label || (typeof child.props.children === 'string' ? child.props.children : '');
         const isSelected = selectedOption === child.props.value;
 
         return cloneElement(child, {
+          id: `${inputRef.current?.id}-option-${index}`,
           isFocused: index === focusedIndex,
           isSelected,
           size,
+          ...(mobile
+            ? {
+                children: (
+                  <>
+                    <span style={{ flex: 1, minWidth: 0 }}>{child.props.children ?? label}</span>
+                    {isSelected && <IconDoneCheckOutlined24 />}
+                  </>
+                )
+              }
+            : {}),
           onSelect: () => {
             setSelectedOption(child.props.value);
             setSelectedLabel(label);
@@ -93,7 +120,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     }) || [];
 
   const getMenuStyles = () => {
-    const optionHeight = OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || 40;
+    const optionHeight = touch ? 48 : OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || 40;
     const baseStyles = {
       width: withPortal ? menuWidth || inputRef.current?.offsetWidth : '100%',
       maxHeight: `${optionHeight * scrollingItems + MENU_PADDING}px`,
@@ -102,6 +129,14 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     };
     return baseStyles;
   };
+
+  const loadingContent = (
+    <div className={styles.loading} role="status" aria-label="Загрузка">
+      <Spinner />
+    </div>
+  );
+  const sheetContent = childrenWithProps.length ? childrenWithProps : <Typography>{noOptionsText}</Typography>;
+  if (mobile) return <SelectSheet {...sheet}>{loading ? loadingContent : sheetContent}</SelectSheet>;
 
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={[inputRef, arrowButtonRef, resetIconRef]}>
@@ -118,23 +153,27 @@ const Options: FC<IOptionsProps> = ({ children }) => {
         className={styles.options}
         data-popper-placement={placement}
         data-ui-select-options
+        role="listbox"
+        id={sheet.listId}
       >
-        {childrenWithProps.length > 0 ? (
-          childrenWithProps
-        ) : (
-          <Box
-            className={styles['not-found-item']}
-            alignItems="center"
-            gap={8}
-            flexDirection="row"
-            data-ui-select-no-options
-          >
-            <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-            <Typography variant="Body1-Medium" color="var(--steel-90)">
-              {noOptionsText}
-            </Typography>
-          </Box>
-        )}
+        {loading && loadingContent}
+        {!loading &&
+          (childrenWithProps.length > 0 ? (
+            childrenWithProps
+          ) : (
+            <Box
+              className={styles['not-found-item']}
+              alignItems="center"
+              gap={8}
+              flexDirection="row"
+              data-ui-select-no-options
+            >
+              <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+              <Typography variant="Body1-Medium" color="var(--steel-90)">
+                {noOptionsText}
+              </Typography>
+            </Box>
+          ))}
       </List>
     </ClickAwayListener>
   );

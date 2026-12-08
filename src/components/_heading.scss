@@ -1,0 +1,7 @@
+// Let a heading shrink beside actions, then wrap instead of hiding its text.
+@mixin wrap {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

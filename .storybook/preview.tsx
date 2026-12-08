@@ -6,6 +6,7 @@ import type { ArgTypesEnhancer } from 'storybook/internal/types';
 import '../public/css/main.css';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { defaultDevice, devices } from './devices';
 import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
@@ -27,12 +28,15 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     Object.fromEntries(
       Object.entries(argTypes).map(([key, arg]) => [
         key,
-        isStyleProp(key, arg, title.split('/')[1]) ? { ...arg, control: false, table: { ...arg.table, disable: true } } : arg
+        isStyleProp(key, arg, title.split('/')[1])
+          ? { ...arg, control: false, table: { ...arg.table, disable: true } }
+          : arg
       ])
     )
 ];
 
 export const parameters = {
+  viewport: { options: devices },
   actions: { argTypesRegex: '^on[A-Z].*' },
   controls: {
     expanded: false,
@@ -95,6 +99,7 @@ export const decorators = [
 export const tags = ['autodocs'];
 
 export const initialGlobals = {
+  viewport: { value: defaultDevice, isRotated: false },
   backgrounds: {
     value: 'default'
   }

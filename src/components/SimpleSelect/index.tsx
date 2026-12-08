@@ -14,6 +14,7 @@ import React, {
 import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
 import { ArrowButton, Input } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
 import clsx from 'clsx';
 
 import { ISelectProps } from './types';
@@ -89,9 +90,21 @@ const SimpleSelect: FC<ISelectProps> = ({
   className,
   style,
   inputStyle,
+  loading = false,
   ...inputProps
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { mobile } = useSelectViewport();
+  const restoringFocus = useRef(false);
+  const closeSheet = () => {
+    setIsOpen(false);
+    setFocusedIndex(-1);
+    restoringFocus.current = true;
+    requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+      restoringFocus.current = false;
+    });
+  };
   const [selectedLabel, setSelectedLabel] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
@@ -118,6 +131,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   }, [value, children]);
 
   const handleFocus = () => {
+    if (restoringFocus.current || disabled || inputProps.readOnly) return;
     setIsOpen(true);
     onFocus?.();
   };
@@ -129,6 +143,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || inputProps.readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
@@ -142,6 +157,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   };
 
   const handleOptionChange = (optionValue: string | number) => {
+    if (loading || disabled || inputProps.readOnly) return;
     setSelectedLabel(findOptionLabel(optionValue));
 
     if (clearSearchOnSelect) {
@@ -150,7 +166,8 @@ const SimpleSelect: FC<ISelectProps> = ({
 
     setIsOpen(false);
     setFocusedIndex(-1);
-    inputRef.current?.blur();
+    if (mobile) closeSheet();
+    else inputRef.current?.blur();
     onChange?.(optionValue);
   };
 
@@ -176,7 +193,13 @@ const SimpleSelect: FC<ISelectProps> = ({
 
   const optionsCount = filteredChildren.length;
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement | HTMLDivElement>) => {
+    if (disabled || inputProps.readOnly) return;
+    if (event.key === 'Escape' && mobile) {
+      closeSheet();
+      event.preventDefault();
+      return;
+    }
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         setIsOpen(true);
@@ -187,10 +210,12 @@ const SimpleSelect: FC<ISelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount) return;
         setFocusedIndex(prevIndex => (prevIndex + 1) % optionsCount);
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -256,12 +281,12 @@ const SimpleSelect: FC<ISelectProps> = ({
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={inputProps.readOnly || mobile || !searchable || !isOpen}
           pseudo={pseudo}
           color={color}
           colored={colored}
           resetIconRef={resetIconRef}
-          reset={canReset}
+          reset={!inputProps.readOnly && canReset}
           onReset={() => {
             setSearchTerm('');
             if (onReset) {
@@ -284,13 +309,35 @@ const SimpleSelect: FC<ISelectProps> = ({
           onChange={e => searchable && setSearchTerm(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={handleFocus}
+          onClick={() => {
+            if (!disabled && !inputProps.readOnly) setIsOpen(true);
+          }}
           onBlur={handleBlur}
           className={styles['input-helper']}
           style={inputStyle}
           data-ui-select-input
+          role="combobox"
+          aria-controls={isOpen ? `${id}-listbox` : undefined}
+          aria-activedescendant={isOpen && focusedIndex >= 0 ? `${id}-option-${focusedIndex}` : undefined}
+          aria-expanded={isOpen}
+          aria-haspopup={mobile ? 'dialog' : 'listbox'}
           data-testid="select-input"
         />
-        <Options menuStyle={{ maxWidth: inputRef.current?.offsetWidth }} data-ui-select-options>
+        <Options
+          loading={loading}
+          sheet={{
+            listId: `${id}-listbox`,
+            activeId: focusedIndex >= 0 ? `${id}-option-${focusedIndex}` : undefined,
+            title: label,
+            searchable,
+            search: searchTerm,
+            onSearch: setSearchTerm,
+            onClose: closeSheet,
+            onKeyDown: handleKeyDown
+          }}
+          menuStyle={{ maxWidth: inputRef.current?.offsetWidth }}
+          data-ui-select-options
+        >
           {filteredChildren}
         </Options>
       </div>

@@ -1,4 +1,5 @@
 @use "adaptive" as *;
+@use "../../../heading";
 
 @mixin padding($top-bottom, $left-right) {
   .header {
@@ -58,6 +59,10 @@ $disclosure-transition: 300ms ease-out;
     gap: 16px;
     justify-content: space-between;
     align-items: center;
+
+    [data-ui-accordion-title] {
+      @include heading.wrap;
+    }
 
     .icon {
       flex: 0 0 auto;

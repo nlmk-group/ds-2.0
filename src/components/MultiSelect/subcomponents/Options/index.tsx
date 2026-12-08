@@ -5,8 +5,12 @@ import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Box, Checkbox, ClickAwayListener, List, Typography } from '@components/index';
+import OptionItem from '@components/OptionItem';
 import { IOptionItemProps } from '@components/OptionItem/types';
-import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
+import { SelectSheet, SelectSheetProps } from '@components/SelectAdaptive/SelectSheet';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
+import Spinner from '@components/Spinner';
+import { autoUpdate, flip, size as floatingSize, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
 import { IOptionsProps } from './types';
 
@@ -21,7 +25,13 @@ const OPTION_ITEM_HEIGHT_MAP = {
 };
 const MENU_PADDING = 16;
 
-const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
+const Options: FC<IOptionsProps & { sheet: Omit<SelectSheetProps, 'children'>; loading?: boolean }> = ({
+  children,
+  menuStyle,
+  sheet,
+  loading
+}) => {
+  const { mobile, touch } = useSelectViewport();
   const {
     isOpen,
     inputRef,
@@ -50,7 +60,18 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
 
   const { refs, floatingStyles, placement } = useFloating({
     placement: 'bottom-start',
-    middleware: [offset(4), flip({ fallbackPlacements: ['top-start'] }), shift({ limiter: limitShift(), padding: 8 })],
+    middleware: [
+      offset(4),
+      flip({ fallbackPlacements: ['top-start'] }),
+      shift({ limiter: limitShift(), padding: 8 }),
+      floatingSize({
+        padding: 8,
+        apply: ({ availableHeight, elements }) => {
+          const rowHeight = touch ? 48 : OPTION_ITEM_HEIGHT_MAP[size];
+          elements.floating.style.maxHeight = `${Math.max(0, Math.min(availableHeight, rowHeight * scrollingItems + MENU_PADDING))}px`;
+        }
+      })
+    ],
     whileElementsMounted: autoUpdate
   });
 
@@ -66,15 +87,28 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
   };
 
   const childrenWithProps =
-    Children.map(children, (child, index) => {
+    Children.map(loading ? null : children, (child, index) => {
       if (isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string') {
         const label = child.props.label || (typeof child.props.children === 'string' ? child.props.children : '');
         const isSelected = selectedOptions.includes(child.props.value);
 
         return cloneElement(child, {
+          id: `${inputRef.current?.id}-option-${index}`,
           isFocused: index === focusedIndex,
           isSelected,
           size,
+          ...(mobile
+            ? {
+                children: (
+                  <>
+                    <span aria-hidden="true" style={{ pointerEvents: 'none', flexShrink: 0 }}>
+                      <Checkbox checked={isSelected} onChange={() => {}} tabIndex={-1} />
+                    </span>
+                    <span data-ui-select-option-content>{child.props.children ?? label}</span>
+                  </>
+                )
+              }
+            : {}),
           onSelect: () => toggleOption(child.props.value, label)
         });
       }
@@ -82,7 +116,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
     }) || [];
 
   const getMenuStyles = () => {
-    const optionHeight = OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || 40;
+    const optionHeight = touch ? 48 : OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || 40;
     const baseStyles = {
       width: withPortal ? menuWidth || inputRef.current?.offsetWidth : '100%',
       maxHeight: `${optionHeight * scrollingItems + MENU_PADDING}px`,
@@ -93,6 +127,33 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
 
     return baseStyles as CSSProperties;
   };
+
+  const loadingContent = (
+    <div role="status" aria-label="Загрузка">
+      <Spinner />
+    </div>
+  );
+  const sheetContent = childrenWithProps.length ? childrenWithProps : <Typography>{noOptionsText}</Typography>;
+  if (mobile)
+    return (
+      <SelectSheet {...sheet}>
+        {showSelectAll && !loading && (
+          <OptionItem
+            value="__select-all__"
+            label={selectAllLabel}
+            isSelected={isAllSelected}
+            onSelect={selectAll}
+            size={size}
+          >
+            <span aria-hidden="true" style={{ pointerEvents: 'none', flexShrink: 0 }}>
+              <Checkbox checked={isAllSelected} indeterminate={isPartiallySelected} onChange={() => {}} tabIndex={-1} />
+            </span>
+            <span data-ui-select-option-content>{selectAllLabel}</span>
+          </OptionItem>
+        )}
+        {loading ? loadingContent : sheetContent}
+      </SelectSheet>
+    );
 
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={[inputRef, arrowButtonRef]}>
@@ -108,8 +169,11 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
         className={styles.options}
         data-popper-placement={placement}
         data-ui-multi-select-options
+        role="listbox"
+        id={sheet.listId}
+        aria-multiselectable="true"
       >
-        {showSelectAll && (
+        {showSelectAll && !loading && (
           <Checkbox
             className={styles.selectAll}
             label={selectAllLabel}
@@ -121,22 +185,24 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
           />
         )}
 
-        {childrenWithProps.length > 0 ? (
-          childrenWithProps
-        ) : (
-          <Box
-            className={styles['not-found-item']}
-            alignItems="center"
-            gap={8}
-            flexDirection="row"
-            data-ui-multi-select-no-options
-          >
-            <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-            <Typography variant="Body1-Medium" color="var(--steel-90)">
-              {noOptionsText ?? 'Ничего не найдено'}
-            </Typography>
-          </Box>
-        )}
+        {loading && loadingContent}
+        {!loading &&
+          (childrenWithProps.length > 0 ? (
+            childrenWithProps
+          ) : (
+            <Box
+              className={styles['not-found-item']}
+              alignItems="center"
+              gap={8}
+              flexDirection="row"
+              data-ui-multi-select-no-options
+            >
+              <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+              <Typography variant="Body1-Medium" color="var(--steel-90)">
+                {noOptionsText ?? 'Ничего не найдено'}
+              </Typography>
+            </Box>
+          ))}
       </List>
     </ClickAwayListener>
   );

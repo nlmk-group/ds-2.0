@@ -1,4 +1,9 @@
 .autocomplete {
+  width: 100%;
+  max-width: 100%;
+  @media (min-width: 600px) {
+    width: 400px;
+  }
   position: relative;
 }
 

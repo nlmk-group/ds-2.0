@@ -1,7 +1,8 @@
-import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { FC, KeyboardEvent, useCallback, useEffect, useId, useMemo, useState } from 'react';
 
 import { hours, minutes, seconds } from '@components/DatePicker/helpers';
 import { Day, InfiniteContainer } from '@components/DatePicker/subcomponents';
+import { useLocale } from '@components/DatePicker/utils';
 import { Typography } from '@components/index';
 import { set } from 'date-fns';
 
@@ -22,6 +23,8 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
   innerValue,
   infiniteTimeScroll
 }) => {
+  const language = useLocale();
+  const id = useId();
   const referenceDate = innerValue || value || new Date();
   const hoursFrom: number = enabledHourFrom ? enabledHourFrom(referenceDate) : 0;
   const hoursTo: number = enabledHourTo ? enabledHourTo(referenceDate) : 23;
@@ -59,20 +62,63 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
   const [secondsContainerRef, setSecondsContainerRef] = useContainerRef();
 
   useEffect(() => {
-    if (!value) return;
-
-    const scrollContainers = [
-      { ref: hoursContainerRef, getValue: () => value.getHours() },
-      { ref: minutesContainerRef, getValue: () => value.getMinutes() },
-      { ref: secondsContainerRef, getValue: () => value.getSeconds() }
-    ];
-
-    scrollContainers.forEach(({ ref, getValue }) => {
-      if (ref) {
-        ref.scrollTop = getValue() * 40;
-      }
+    const containers = [hoursContainerRef, minutesContainerRef, secondsContainerRef].filter(
+      (element): element is HTMLDivElement => Boolean(element)
+    );
+    const revealSelection = () => {
+      containers.forEach(container => {
+        if (!container.clientHeight) return;
+        const matches = container.querySelectorAll<HTMLElement>('[aria-selected="true"]');
+        const selected = matches[Math.floor(matches.length / 2)];
+        if (!selected) return;
+        container.setAttribute('aria-activedescendant', selected.id);
+        const top = selected.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+        container.scrollTop = top - (container.clientHeight - selected.offsetHeight) / 2;
+      });
+    };
+    revealSelection();
+    // Tabs initially hide the time panel; recalculate once its real height is known.
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(revealSelection) : undefined;
+    const mutation = new MutationObserver(revealSelection);
+    containers.forEach(container => {
+      resize?.observe(container);
+      mutation.observe(container, { childList: true, subtree: true });
     });
-  }, [value, hoursContainerRef, minutesContainerRef, secondsContainerRef]);
+    return () => {
+      resize?.disconnect();
+      mutation.disconnect();
+    };
+  }, [selectedTime, hoursContainerRef, minutesContainerRef, secondsContainerRef]);
+
+  const handleColumnKeyDown =
+    (unit: 'hours' | 'minutes' | 'seconds', values: typeof hours) => (event: KeyboardEvent<HTMLDivElement>) => {
+      if (disabled || !values.length) return;
+      const current = {
+        hours: selectedTime?.getHours(),
+        minutes: selectedTime?.getMinutes(),
+        seconds: selectedTime?.getSeconds()
+      }[unit];
+      const index = values.findIndex(item => item.value === current);
+      let next: number;
+      switch (event.key) {
+        case 'ArrowDown':
+          next = (index + 1) % values.length;
+          break;
+        case 'ArrowUp':
+          next = (Math.max(index, 0) - 1 + values.length) % values.length;
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = values.length - 1;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      handleTimeChange(unit)(values[next].value);
+    };
 
   const checkSelectedTime = useCallback(
     (unit: 'Hours' | 'Minutes' | 'Seconds') => (value: number, selectedTime?: Date) =>
@@ -85,8 +131,16 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
   const getSelectedSeconds = useMemo(() => checkSelectedTime('Seconds'), [checkSelectedTime]);
 
   return (
-    <div className={styles.root}>
-      <div className={styles.column} ref={setHoursContainerRef}>
+    <div className={styles.root} data-with-seconds={withSeconds || undefined}>
+      <div
+        className={styles.column}
+        ref={setHoursContainerRef}
+        role="listbox"
+        aria-label={language === 'ru' ? 'Часы' : 'Hours'}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : 0}
+        onKeyDown={handleColumnKeyDown('hours', enabledHours)}
+      >
         <div className={styles.columnTitle}>
           <Typography variant="Body1-Medium">чч</Typography>
         </div>
@@ -94,6 +148,10 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
           enabledHours.map(hour => (
             <Day
               key={hour.value}
+              id={`${id}-hours-${hour.value}`}
+              role="option"
+              aria-selected={getSelectedHour(hour.value, selectedTime)}
+              aria-disabled={disabled || undefined}
               disabled={disabled}
               selected={getSelectedHour(hour.value, selectedTime)}
               onClick={() => handleTimeChange('hours')(hour.value)}
@@ -112,7 +170,15 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
           />
         )}
       </div>
-      <div className={styles.column} ref={setMinutesContainerRef}>
+      <div
+        className={styles.column}
+        ref={setMinutesContainerRef}
+        role="listbox"
+        aria-label={language === 'ru' ? 'Минуты' : 'Minutes'}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : 0}
+        onKeyDown={handleColumnKeyDown('minutes', enabledMinutes)}
+      >
         <div className={styles.columnTitle}>
           <Typography variant="Body1-Medium">мм</Typography>
         </div>
@@ -130,6 +196,10 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
           enabledMinutes.map(minute => (
             <Day
               key={minute.value}
+              id={`${id}-minutes-${minute.value}`}
+              role="option"
+              aria-selected={getSelectedMinutes(minute.value, selectedTime)}
+              aria-disabled={disabled || undefined}
               disabled={disabled}
               selected={getSelectedMinutes(minute.value, selectedTime)}
               onClick={() => handleTimeChange('minutes')(minute.value)}
@@ -139,7 +209,15 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
           ))}
       </div>
       {withSeconds && (
-        <div className={styles.column} ref={setSecondsContainerRef}>
+        <div
+          className={styles.column}
+          ref={setSecondsContainerRef}
+          role="listbox"
+          aria-label={language === 'ru' ? 'Секунды' : 'Seconds'}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : 0}
+          onKeyDown={handleColumnKeyDown('seconds', seconds)}
+        >
           <div className={styles.columnTitle}>
             <Typography variant="Body1-Medium">сс</Typography>
           </div>
@@ -147,6 +225,10 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
             seconds.map(second => (
               <Day
                 key={second.value}
+                id={`${id}-seconds-${second.value}`}
+                role="option"
+                aria-selected={getSelectedSeconds(second.value, selectedTime)}
+                aria-disabled={disabled || undefined}
                 disabled={disabled}
                 selected={getSelectedSeconds(second.value, selectedTime)}
                 onClick={() => handleTimeChange('seconds')(second.value)}

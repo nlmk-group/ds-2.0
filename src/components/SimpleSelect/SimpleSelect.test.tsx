@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { customInputColors, sizesMappingInput } from '@components/declaration';
+import { mockMatchMedia } from '@components/declaration/mocks/matchMediaMock';
 import { OptionItem, SimpleSelect, Typography } from '@components/index';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 describe('SimpleSelect Component', () => {
+  beforeEach(() => mockMatchMedia(false));
   const options = [
     { value: 'steel', label: 'High-Strength Low-Alloy Steel' },
     { value: 'aluminum', label: 'Aluminum' },
@@ -23,7 +25,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toBeInTheDocument();
   });
 
@@ -38,7 +40,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -60,7 +62,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -82,7 +84,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('High-Strength Low-Alloy Steel');
   });
 
@@ -149,7 +151,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toBeDisabled();
   });
 
@@ -160,7 +162,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -179,7 +181,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'steel' } });
 
@@ -200,7 +202,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'steel' } });
 
@@ -223,7 +225,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
 
     rerender(
       <SimpleSelect value="" onChange={jest.fn()} label="Test SimpleSelect" color={customInputColors.error}>
@@ -235,7 +237,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
   test('renders with different sizes', () => {
@@ -250,7 +252,7 @@ describe('SimpleSelect Component', () => {
         </SimpleSelect>
       );
 
-      expect(screen.getByRole('textbox')).toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toBeInTheDocument();
       unmount();
     });
   });
@@ -281,7 +283,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -301,7 +303,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.placeholder).toBe(placeholder);
   });
 
@@ -317,7 +319,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    let input = screen.getByRole('textbox') as HTMLInputElement;
+    let input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('High-Strength Low-Alloy Steel');
 
     fireEvent.focus(input);
@@ -340,7 +342,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    input = screen.getByRole('textbox') as HTMLInputElement;
+    input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('Aluminum');
   });
 
@@ -377,7 +379,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toBeInTheDocument();
   });
 
@@ -392,7 +394,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toHaveAttribute('readonly');
   });
 
@@ -407,7 +409,7 @@ describe('SimpleSelect Component', () => {
       </SimpleSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'st' } });
 

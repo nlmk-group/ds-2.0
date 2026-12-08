@@ -1,4 +1,10 @@
 export const argsTypes = {
+  mobileVariant: {
+    description: 'Представление на экранах до 600px; на desktop не влияет',
+    control: { type: 'select' },
+    options: ['center', 'bottom-sheet'],
+    table: { defaultValue: { summary: 'bottom-sheet' } }
+  },
   isOpen: {
     description: 'Определяет, открыто ли модальное окно',
     control: { type: 'boolean' },

@@ -1,8 +1,12 @@
 .root {
+  max-width: 100%;
   font-family: var(--font-families-pt-root-ui);
   user-select: none;
   transition: 0.2s;
   width: 100%;
+  @media (min-width: 600px) {
+    width: 400px;
+  }
   position: relative;
 }
 
@@ -16,4 +20,36 @@
 
 .isOpen {
   z-index: var(--z-portal);
+}
+
+.sheetContent {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  min-height: 0;
+}
+
+.sheetCalendar {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  [data-ui-datepicker-calendar-panel] {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    overflow: visible;
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  [data-ui-datepicker-footer] {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-bottom: 8px;
+    background-color: var(--steel-10);
+  }
 }

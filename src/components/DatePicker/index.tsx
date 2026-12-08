@@ -5,12 +5,15 @@ import { useUpdatedValues } from '@components/declaration';
 import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { ClickAwayListener, PseudoInput } from '@components/index';
-import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
+import Modal from '@components/Modal';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
+import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 import { isEqual, isSameMinute, isSameSecond } from 'date-fns';
 
 import { TDatePickerProps, TDateValues, TShiftValues } from './types';
 
+import sheetStyles from '../SelectAdaptive/SelectSheet.module.scss';
 import styles from './Datepicker.module.scss';
 
 import { defaultShiftLength, isEqualDatesAfterLevel, locale as localeStrings } from './helpers';
@@ -108,9 +111,18 @@ export const DatePicker: TDatePickerProps = ({
   const withSeconds = useMemo(() => type === 'seconds', [type]);
   const withShift = useMemo(() => type === 'shift', [type]);
   const [isOpen, setOpen] = useState(false);
+  const { mobile } = useSelectViewport();
   const [inputRef, setInputRef] = useState<null | HTMLInputElement>(null);
   const [calendarElement, setCalendarElement] = useState<null | HTMLDivElement>(null);
   const calendarRef = useRef<null | HTMLDivElement>(null);
+  const restoringFocus = useRef(false);
+  const focusFrame = useRef<number | undefined>(undefined);
+  useEffect(
+    () => () => {
+      if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current);
+    },
+    []
+  );
   const [syncCount, setSyncCount] = useState(0);
 
   id = useMemo(() => `DatePicker-${id?.toString() ?? performance.now().toString().split('.').join('')}`, [id]);
@@ -180,12 +192,20 @@ export const DatePicker: TDatePickerProps = ({
 
   const handleClose = useCallback(() => {
     setOpen(false);
-  }, []);
+    if (mobile) {
+      restoringFocus.current = true;
+      if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current);
+      focusFrame.current = requestAnimationFrame(() => {
+        inputRef?.focus({ preventScroll: true });
+        restoringFocus.current = false;
+      });
+    }
+  }, [mobile, inputRef]);
 
   const handleReset = useCallback(() => {
     setSyncCount(count => count + 1);
-    setOpen(false);
-  }, []);
+    handleClose();
+  }, [handleClose]);
 
   useEffect(() => {
     if (pseudo) {
@@ -197,7 +217,18 @@ export const DatePicker: TDatePickerProps = ({
 
   const { refs, floatingStyles, placement } = useFloating({
     placement: 'bottom-start',
-    middleware: [offset(4), flip(), shift()],
+    middleware: [
+      offset(4),
+      flip(),
+      shift(() => ({ padding: window.matchMedia?.('(max-width: 600px)')?.matches ? 8 : 0 })),
+      size({
+        padding: 8,
+        apply: ({ availableHeight, elements }) => {
+          // CSS consumes this only on mobile; desktop geometry is unchanged.
+          elements.floating.style.setProperty('--datepicker-available-height', `${Math.max(0, availableHeight)}px`);
+        }
+      })
+    ],
     whileElementsMounted: autoUpdate
   });
 
@@ -232,12 +263,13 @@ export const DatePicker: TDatePickerProps = ({
           outerOnChange(undefined as any);
         }
       }
-      setOpen(false);
+      handleClose();
     },
-    [inputRef, onPeriodChange, withPeriod, withShift, disableChangesOnBlur, innerOnChange, outerOnChange]
+    [inputRef, onPeriodChange, withPeriod, withShift, disableChangesOnBlur, innerOnChange, outerOnChange, handleClose]
   );
 
   const handleFocus = useCallback(() => {
+    if (restoringFocus.current) return;
     restInputProps.onFocus?.();
     setOpen(true);
   }, [restInputProps.onFocus]);
@@ -272,6 +304,9 @@ export const DatePicker: TDatePickerProps = ({
     (date?: Date | null, date2?: Date | null, newShiftFrom?: number, newShiftTo?: number) => {
       restInputProps.onBlur?.();
 
+      // The mobile dialog moves focus away from the field; this is not a commit.
+      if (mobile && isOpen) return;
+
       if (!disableChangesOnBlur && isSameValue(date, date2, newShiftFrom, newShiftTo)) {
         inputRef?.blur();
         setSyncCount(count => count + 1);
@@ -281,7 +316,7 @@ export const DatePicker: TDatePickerProps = ({
 
       handleSetValues(true)(date, date2, newShiftFrom, newShiftTo);
     },
-    [restInputProps.onBlur, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
+    [restInputProps.onBlur, disableChangesOnBlur, isSameValue, inputRef, handleSetValues, mobile, isOpen]
   );
 
   const renderCalendarPanel = () => (
@@ -309,7 +344,11 @@ export const DatePicker: TDatePickerProps = ({
       withTime={withTime}
       enabledTo={enabledTo}
       enabledFrom={enabledFrom}
-      style={{ ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }}
+      style={
+        mobile
+          ? undefined
+          : { ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }
+      }
       withShift={withShift}
       withSeconds={withSeconds}
       isOpenOnFocus={isOpenOnFocus}
@@ -325,9 +364,42 @@ export const DatePicker: TDatePickerProps = ({
 
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
 
+  const renderOpenCalendar = () => {
+    if (mobile) {
+      return ReactDOM.createPortal(
+        <Modal
+          isOpen
+          onClose={handleClose}
+          disablePageScroll
+          aria-labelledby={`${id}-sheet-title`}
+          className={sheetStyles.sheet}
+        >
+          <div className={styles.sheetContent}>
+            <header className={sheetStyles.header}>
+              <h2 id={`${id}-sheet-title`}>
+                {restInputProps.label || (withPeriod ? 'Выберите период' : 'Выберите дату')}
+              </h2>
+            </header>
+            <div className={styles.sheetCalendar} data-ui-datepicker-scroll-area>
+              {renderCalendarPanel()}
+            </div>
+          </div>
+        </Modal>,
+        document.body
+      );
+    }
+    if (withPortal) return ReactDOM.createPortal(renderCalendarPanel(), portalContainer);
+    return renderCalendarPanel();
+  };
+
   const renderDatepicker = () => (
     <div
-      className={clsx(styles.root, className, restInputProps.disabled && styles.disabled, isOpen && styles.isOpen)}
+      className={clsx(
+        styles.root,
+        className,
+        restInputProps.disabled && styles.disabled,
+        isOpen && !mobile && styles.isOpen
+      )}
       id={id as any}
     >
       {name && ['date', 'time', 'seconds'].includes(type) && (
@@ -380,12 +452,7 @@ export const DatePicker: TDatePickerProps = ({
         onBlur={handleBlur}
         data-ui-datepicker-input
       />
-      {isOpen &&
-        (!withPortal ? (
-          <>{renderCalendarPanel()}</>
-        ) : (
-          ReactDOM.createPortal(<>{renderCalendarPanel()}</>, portalContainer)
-        ))}
+      {isOpen && renderOpenCalendar()}
     </div>
   );
 
@@ -397,7 +464,7 @@ export const DatePicker: TDatePickerProps = ({
       {pseudo ? (
         <PseudoInput label={pseudoLabel}>{pseudoChildren}</PseudoInput>
       ) : (
-        (isOpenOnFocus && (
+        (isOpenOnFocus && !mobile && (
           <ClickAwayListener excludeRef={calendarRef} onClickAway={handleClose}>
             {renderDatepicker()}
           </ClickAwayListener>

@@ -184,7 +184,9 @@ const Input: FC<TInputProps> = ({
           data-testid="RESET_ICON"
           onClick={onReset}
         >
-          {<StaticIcon htmlColor="var(--steel-70)" containerSize={24} glyph={IconCloseOutlined16} />}
+          <button type="button" className={styles.resetButton} aria-label="Очистить поле">
+            <StaticIcon htmlColor="var(--steel-70)" containerSize={24} glyph={IconCloseOutlined16} />
+          </button>
         </div>
       )}
       {isCustomIconVisible && (

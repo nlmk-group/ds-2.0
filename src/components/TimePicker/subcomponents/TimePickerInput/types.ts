@@ -10,6 +10,8 @@ export interface ITimePickerInputProps extends Pick<
 > {
   /** Дополнительный CSS класс */
   className?: string;
+  /** Мобильная панель вместо экранной клавиатуры. */
+  mobilePicker?: boolean;
   /** Выбранное значение времени */
   value?: Date;
   /** Начальное значение времени для периода */

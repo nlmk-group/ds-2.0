@@ -51,7 +51,15 @@ export const PeriodPicker: FC<IPeriodPickerProps & PropsWithChildren> = ({
           <Button
             type="button"
             className={styles['btn-icon-middle']}
-            onClick={onLeftClick}
+            onClick={event => {
+              if (window.matchMedia?.('(max-width: 600px)')?.matches) {
+                // The chevron changes level, not the displayed month/year.
+                event.stopPropagation();
+                handleClick?.();
+              } else {
+                onLeftClick?.();
+              }
+            }}
             color="ghost"
             variant="secondary"
             iconButton={<IconChevronArrowDownOutlined24 data-testid="middle-panel-icon" />}

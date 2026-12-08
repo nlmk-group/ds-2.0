@@ -1,10 +1,12 @@
 import React from 'react';
 
 import { customInputColors, sizesMappingInput } from '@components/declaration';
+import { mockMatchMedia } from '@components/declaration/mocks/matchMediaMock';
 import { MultiSelect, OptionItem, Typography } from '@components/index';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 describe('MultiSelect Component', () => {
+  beforeEach(() => mockMatchMedia(false));
   const options = [
     { value: 'steel', label: 'High-Strength Low-Alloy Steel' },
     { value: 'aluminum', label: 'Aluminum' },
@@ -23,7 +25,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toBeInTheDocument();
   });
 
@@ -38,7 +40,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -60,7 +62,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -89,7 +91,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toContain('High-Strength Low-Alloy Steel');
     expect(input.value).toContain('Aluminum');
   });
@@ -144,7 +146,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input).toBeDisabled();
   });
 
@@ -155,7 +157,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {
@@ -174,7 +176,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'steel' } });
 
@@ -195,7 +197,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'steel' } });
 
@@ -219,7 +221,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
 
     rerender(
       <MultiSelect value={[]} onChange={jest.fn()} label="Test MultiSelect" color={customInputColors.error}>
@@ -231,7 +233,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
   test('renders with different sizes', () => {
@@ -246,7 +248,7 @@ describe('MultiSelect Component', () => {
         </MultiSelect>
       );
 
-      expect(screen.getByRole('textbox')).toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toBeInTheDocument();
       unmount();
     });
   });
@@ -267,7 +269,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('Все');
   });
 
@@ -281,7 +283,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
     const { rerender } = render(select([0, 1, 99]));
-    fireEvent.focus(screen.getByRole('textbox'));
+    fireEvent.focus(screen.getByRole('combobox'));
     const all = screen.getByRole('checkbox', { name: 'Выбрать все' });
     expect(screen.getByText('0')).toHaveClass('selected');
     expect(all).toBePartiallyChecked();
@@ -311,7 +313,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toContain('|');
   });
 
@@ -341,7 +343,7 @@ describe('MultiSelect Component', () => {
       </MultiSelect>
     );
 
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     fireEvent.focus(input);
 
     await waitFor(() => {

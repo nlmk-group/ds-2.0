@@ -22,12 +22,14 @@ export const Day: FC<IDayProps & PropsWithChildren> = ({
   children,
   disableTimeChange,
   date,
-  infiniteTimeScroll
+  infiniteTimeScroll,
+  ...accessibilityProps
 }) => {
   const dateId = date ? format(date, 'dd-MM-yyyy') : undefined;
   return (
     <div
       id={`${dateId ?? ''}${id ?? ''}`}
+      data-ui-datepicker-cell={type}
       onClick={!disabled ? (onClick as MouseEventHandler<HTMLDivElement> | undefined) : undefined}
       className={clsx(styles.root, {
         [styles.selected]: selected,
@@ -43,6 +45,7 @@ export const Day: FC<IDayProps & PropsWithChildren> = ({
       })}
       onMouseOver={!disabled ? onHover : undefined}
       {...{ 'data-testid': selected ? 'selected' : undefined }}
+      {...accessibilityProps}
     >
       <div className={styles.wrapper}>
         <Typography variant="Body1-Medium">{children}</Typography>

@@ -32,6 +32,8 @@ export type TOverrideInputProps = {
 };
 
 export interface ISelectSpecificProps {
+  /** Показывать загрузку вместо вариантов выбора. */
+  loading?: boolean;
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 

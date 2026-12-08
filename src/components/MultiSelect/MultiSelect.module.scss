@@ -1,8 +1,102 @@
 @use "../Input/select-cursor" as select;
 
 .multiSelect {
+  width: 100%;
+  max-width: 100%;
+  @media (min-width: 600px) {
+    width: 400px;
+  }
   position: relative;
   > [data-ui-input] {
     @include select.field;
+  }
+
+  input[data-ui-multi-select-input] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:has(input[readonly]) {
+    input[data-ui-multi-select-input]:not(:placeholder-shown) {
+      -webkit-text-fill-color: transparent;
+    }
+
+    .displayValue {
+      display: flex;
+    }
+  }
+}
+
+// Native inputs suppress ellipsis while focused, including readonly inputs.
+.displayValue {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 13px;
+  right: 32px;
+  height: 40px;
+  align-items: center;
+  pointer-events: none;
+  color: var(--steel-90);
+  font: 500 16px/24px var(--font-families-pt-root-ui);
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  [data-size="s"] > & {
+    height: 32px;
+  }
+  [data-size="xs"] > & {
+    height: 28px;
+  }
+  :has(> [data-ui-input] input:disabled) > & {
+    color: var(--steel-70);
+  }
+  :has(> [data-ui-input] [data-ui-input-reset-icon]) > & {
+    right: 60px;
+  }
+}
+
+@media (max-width: 959px), (any-pointer: coarse) {
+  .multiSelect > .displayValue {
+    right: 60px;
+    height: 48px;
+  }
+
+  .multiSelect[data-size="s"] > .displayValue {
+    height: 44px;
+  }
+  .multiSelect[data-size="xs"] > .displayValue {
+    height: 40px;
+  }
+  .multiSelect:has([data-ui-input-reset-icon]) > .displayValue {
+    right: 96px;
+  }
+
+  .multiSelect input[data-ui-multi-select-input] {
+    // Reserve the 44px touch target, 8px right inset and 8px text gap.
+    padding-right: 60px;
+  }
+
+  .multiSelect [data-ui-input]:has([data-ui-input-reset-icon]) input[data-ui-multi-select-input] {
+    padding-right: 96px;
+  }
+}
+
+@media (max-width: 767px) {
+  .multiSelect {
+    width: 100%;
+  }
+  .multiSelect > [data-ui-input] {
+    width: 100%;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px), (any-pointer: coarse) {
+  .multiSelect input[data-ui-textfield] {
+    min-height: 48px;
   }
 }

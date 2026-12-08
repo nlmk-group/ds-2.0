@@ -15,3 +15,24 @@
   flex-direction: column;
   gap: 12px;
 }
+
+// Let the Storybook preview body grow when an Input story is taller than the viewport.
+:global(body.sb-show-main.sb-main-centered) {
+  height: auto;
+  min-height: 100vh;
+}
+
+@media (max-width: 600px) {
+  :global(body.sb-show-main.sb-main-centered) {
+    align-items: flex-start;
+  }
+
+  .wrapper {
+    width: 100%;
+    padding: 8px;
+
+    button {
+      width: 100%;
+    }
+  }
+}

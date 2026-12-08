@@ -27,9 +27,14 @@
 }
 .actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
   gap: 8px;
-  margin-top: 4px;
+}
+.dialog .actions > button {
+  flex: 1;
+  min-width: 0;
+  width: auto;
 }
 .steps {
   padding-inline-start: 24px;

@@ -3,4 +3,5 @@ export interface IFooterProps {
   onDecline?: () => void;
   className?: string;
   disable?: boolean;
+  acceptLabel?: string;
 }

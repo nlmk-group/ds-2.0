@@ -94,6 +94,19 @@ const Modal: FC<IModalProps> = ({
   };
 
   useEffect(() => {
+    if (!isOpen || !window.matchMedia('(max-width: 600px)').matches) return;
+    const panel = modalRef.current?.firstElementChild;
+    if (!panel) return;
+    const previous = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = getComputedStyle(panel).backgroundColor;
+    // Safari uses the first matching theme-color entry.
+    document.head.insertBefore(meta, previous || document.head.firstChild);
+    return () => meta.remove();
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isOpen || !disablePageScroll) return;
     scrollLocks += 1;
     document.body.classList.add(styles['no-scroll']);
@@ -153,13 +166,13 @@ const Modal: FC<IModalProps> = ({
             </div>
             <Button
               type="button"
-              iconButton={<IconCloseOutlined24 htmlColor="var(--unique-white)" />}
+              iconButton={<IconCloseOutlined24 htmlColor="var(--steel-60)" />}
               color="ghost"
               variant="secondary"
               className={styles.modalClose}
               aria-label="Закрыть окно"
               onClick={e => onClose(e)}
-              size={EButtonSize.s}
+              size={EButtonSize.xs}
               data-ui-modal-button
             />
           </div>

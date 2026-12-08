@@ -79,19 +79,66 @@
 }
 
 @media (max-width: 600px) {
+  // Match Safari's bottom overscroll/toolbar sampling area to the open sheet.
+  :global(html):has(.modalWrapper),
+  :global(body):has(.modalWrapper) {
+    background-color: var(--steel-10);
+  }
+
   .modalWrapper {
     --modal-side-gap: 12px;
     --modal-vertical-gap: 48px;
   }
 
-  .modal {
-    padding-inline: 16px;
+  .modalInner {
+    width: 100vw;
+    max-width: 100vw;
   }
 
-  .modalClose {
-    top: auto;
-    bottom: calc(100% + 4px);
-    right: 0;
+  .modal {
+    padding-inline: 16px;
+    padding-top: 16px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 8px 8px 0 0;
+    width: 100%;
+    min-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .modal.topPadding {
+    padding-top: 16px;
+  }
+
+  .dragHandle {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    &.draggable {
+      display: none;
+    }
+  }
+
+  .modalInner > button.modalClose {
+    top: 14px;
+    right: 16px;
+    bottom: auto;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 4px;
+  }
+
+  .modalInner > button.modalClose svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .modalClose svg path {
+    fill: var(--steel-60) !important;
   }
 }
 

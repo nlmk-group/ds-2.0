@@ -371,15 +371,35 @@
 }
 
 @include touch {
-  .compact,
-  .extra-compact {
-    min-height: $touch-target;
+  .button:not(.compact):not(.extra-compact) {
+    height: 48px;
   }
 
-  .icon-button-compact,
-  .icon-button-extra-compact {
-    @include touch-target;
+  .icon-button {
+    @include iconButtonSize(48px);
   }
+
+  .compact,
+  .extra-compact {
+    min-height: 40px;
+  }
+
+  .compact {
+    height: 44px;
+  }
+
+  .icon-button-compact {
+    @include iconButtonSize(44px);
+  }
+
+  .extra-compact {
+    height: 40px;
+  }
+
+  .icon-button-extra-compact {
+    @include iconButtonSize(40px);
+  }
+
 }
 
 .loading {

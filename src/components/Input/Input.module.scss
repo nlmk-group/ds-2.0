@@ -64,6 +64,13 @@
 }
 
 .input {
+  width: 100%;
+  max-width: 100%;
+
+  @media (min-width: 600px) {
+    width: 400px;
+  }
+
   font-family: var(--font-families-pt-root-ui);
   // Стиль для textarea чтобы убрать пробелы снизу для helperText
   font-size: 0;
@@ -231,7 +238,7 @@
   display: inline-block;
   overflow: auto;
   resize: none;
-  padding-top: 8px;
+  padding-top: 12px;
   padding-bottom: 8px;
 
   &--with-reset {
@@ -338,6 +345,18 @@
 }
 
 @include touch {
+  .textfield:not(.compact):not(.extra-compact) {
+    height: 48px;
+  }
+
+  .textfield.compact {
+    height: 44px;
+  }
+
+  .textfield.extra-compact {
+    height: 40px;
+  }
+
   .reset,
   .icon,
   .start-icon {

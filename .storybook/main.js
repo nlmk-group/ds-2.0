@@ -51,7 +51,12 @@ export default {
         sourcemap: false,
         rollupOptions: {
           cache: false,
-          external: [/sb-preview\/runtime.js$/]
+          external: [/sb-preview\/runtime.js$/],
+          output: {
+            manualChunks(id) {
+              if (id.includes('/src/components/Icon/IconsDirectory/')) return 'icons';
+            }
+          }
         }
       },
       resolve: {

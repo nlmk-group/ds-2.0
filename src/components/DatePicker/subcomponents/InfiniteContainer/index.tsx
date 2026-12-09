@@ -71,7 +71,10 @@ export const InfiniteContainer: FC<IInfiniteContainerProps> = ({
           <Day
             {...otherProps}
             id={value.id}
-            key={value.value}
+            key={value.id}
+            role="option"
+            aria-selected={selected}
+            aria-disabled={otherProps.disabled || undefined}
             selected={selected}
             onClick={() => handleTimeClick(value.value)}
             infiniteTimeScroll

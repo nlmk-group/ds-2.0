@@ -33,6 +33,8 @@ export type TOverrideInputProps = {
  * Специфичные для MultiSelect свойства
  */
 export interface IMultiSelectSpecificProps {
+  /** Показывать загрузку вместо вариантов выбора. */
+  loading?: boolean;
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 

@@ -1,5 +1,7 @@
 .wrapper {
   width: 1100px;
+  max-width: 100%;
+  min-width: 0;
   background-color: var(--unique-background);
   border-radius: 10px;
   display: flex;

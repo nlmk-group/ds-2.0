@@ -1,3 +1,5 @@
+@use "../heading";
+
 .drawerOverlay {
   position: fixed;
   top: 0;
@@ -102,6 +104,9 @@
 }
 
 .drawerContent {
+  :is(h1, h2, h3, [role="heading"]) {
+    @include heading.wrap;
+  }
   overflow-y: auto;
 
   &.left,

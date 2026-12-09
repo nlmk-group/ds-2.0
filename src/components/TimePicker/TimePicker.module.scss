@@ -1,7 +1,11 @@
 .root {
+  max-width: 100%;
   user-select: none;
   transition: 0.2s;
   width: 100%;
+  @media (min-width: 600px) {
+    width: 400px;
+  }
   position: relative;
 }
 
@@ -11,4 +15,32 @@
 
 .opened {
   z-index: 10;
+}
+
+.sheetContent {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  min-height: 0;
+}
+
+.sheetSelector {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px;
+}
+
+.sheetActions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  background-color: var(--steel-10);
+
+  > button {
+    flex: 1 0 120px;
+  }
 }

@@ -5,6 +5,50 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Modal from './index';
 
 describe('src/components/Modal', () => {
+  beforeEach(() => {
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: jest.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: jest.fn(),
+        removeListener: jest.fn(),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+        dispatchEvent: jest.fn()
+      }))
+    });
+  });
+
+  it('keeps bottom-sheet as the default mobile variant', () => {
+    const { container } = render(
+      <Modal isOpen onClose={jest.fn()}>
+        Content
+      </Modal>
+    );
+    expect(container.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'bottom-sheet');
+  });
+
+  it('switches mobile presentation without enabling sheet swipe for a centered dialog', () => {
+    const { container, rerender } = render(
+      <Modal isOpen isDraggable mobileVariant="center" onClose={jest.fn()}>
+        Content
+      </Modal>
+    );
+    const wrapper = container.querySelector('[data-ui-modal]');
+    expect(wrapper).toHaveClass('centered');
+    expect(wrapper).not.toHaveClass('swipeable');
+    rerender(
+      <Modal isOpen isDraggable mobileVariant="bottom-sheet" onClose={jest.fn()}>
+        Content
+      </Modal>
+    );
+    expect(wrapper).not.toHaveClass('centered');
+    expect(wrapper).toHaveClass('swipeable');
+  });
+
   it('returns focus to the opener when a child uses autoFocus', async () => {
     function Example() {
       const [open, setOpen] = React.useState(false);
@@ -31,6 +75,20 @@ describe('src/components/Modal', () => {
     await waitFor(() => expect(screen.getByRole('textbox')).toHaveFocus());
     fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
     await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('focuses the supplied initial target inside the dialog', async () => {
+    function Example() {
+      const initialFocusRef = React.useRef<HTMLDivElement>(null);
+      return (
+        <Modal isOpen onClose={jest.fn()} initialFocusRef={initialFocusRef}>
+          <div ref={initialFocusRef} role="listbox" tabIndex={0} aria-label="Варианты" />
+          <button>Применить</button>
+        </Modal>
+      );
+    }
+    render(<Example />);
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Варианты' })).toHaveFocus());
   });
 
   it('It should renders and closes on onClose', () => {

@@ -11,3 +11,15 @@
   align-items: center;
   justify-content: center;
 }
+
+@media (max-width: 600px) {
+  .root {
+    width: 100%;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .weekday {
+    width: 100%;
+    height: 32px;
+  }
+}

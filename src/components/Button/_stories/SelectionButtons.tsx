@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 
 import { Box, Button, IconAddPlusOutlined24 } from '@components/index';
 
+import styles from './SelectionButtons.module.scss';
+
 export default function SelectionButtons() {
   const [count, setCount] = useState(0);
   return (
-    <Box gap={8} flexWrap="wrap">
+    <Box className={styles.actions} gap={8} flexWrap="wrap">
       <Button
         type="button"
         startIcon={<IconAddPlusOutlined24 />}

@@ -9,6 +9,7 @@ import { IOptionItemProps, sizesMappingOptionItem } from './types';
 import styles from './OptionItem.module.scss';
 
 const OptionItem: FC<IOptionItemProps> = ({
+  id,
   label,
   children,
   disabled = false,
@@ -57,9 +58,12 @@ const OptionItem: FC<IOptionItemProps> = ({
 
   return (
     <ListItem
+      id={id}
       ref={itemRef}
       title=""
       aria-disabled={disabled || undefined}
+      role="option"
+      aria-selected={isSelected}
       className={clsx(
         styles.item,
         {

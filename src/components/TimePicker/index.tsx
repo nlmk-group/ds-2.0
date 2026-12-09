@@ -1,15 +1,19 @@
 import React, { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
+import Button from '@components/Button';
 import { generateUUID, TWO_DIGIT_FORMAT, useUpdatedValues } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { ClickAwayListener, PseudoInput } from '@components/index';
+import Modal from '@components/Modal';
+import { useSelectViewport } from '@components/SelectAdaptive/useSelectViewport';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 import { isAfter, isEqual, set } from 'date-fns';
 
 import { ETimePickerType, TDateValues, TTimePickerType } from './types';
 
+import sheetStyles from '../SelectAdaptive/SelectSheet.module.scss';
 import styles from './TimePicker.module.scss';
 
 import { TimePickerInput, TimeSelector } from './subcomponents';
@@ -78,6 +82,15 @@ const TimePicker: FC<TTimePickerType> = ({
 
   const [isOpenOnInputFocus, setOpenOnFocus] = useState<boolean>(isOpenOnFocus);
   const [isOpen, setOpen] = useState(false);
+  const { mobile } = useSelectViewport();
+  const restoringFocus = useRef(false);
+  const focusFrame = useRef<number | undefined>(undefined);
+  useEffect(
+    () => () => {
+      if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current);
+    },
+    []
+  );
   const [inputRef, setInputRef] = useState<null | HTMLInputElement>(null);
   const [calendarRef, setCalendarRef] = useState<null | HTMLDivElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
@@ -109,7 +122,7 @@ const TimePicker: FC<TTimePickerType> = ({
       : { hours: undefined, minutes: undefined, seconds: undefined }
   );
 
-  const { onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
+  const { value: committedPeriod, onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
     useMemo(() => ({ valueFrom: outerValueFrom, valueTo: outerValueTo }), [outerValueFrom, outerValueTo]),
     useCallback((a: TDateValues, b: TDateValues) => {
       if (!a.valueFrom || !b.valueFrom) {
@@ -214,11 +227,52 @@ const TimePicker: FC<TTimePickerType> = ({
 
   const handleClose = useCallback(() => {
     setOpen(false);
-  }, []);
+    if (mobile) {
+      restoringFocus.current = true;
+      if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current);
+      focusFrame.current = requestAnimationFrame(() => {
+        inputRef?.focus({ preventScroll: true });
+        restoringFocus.current = false;
+      });
+    }
+  }, [mobile, inputRef]);
+
+  const restoreDraft = useCallback(() => {
+    const parts = (date?: Date) => ({
+      hours: date?.getHours(),
+      minutes: date?.getMinutes(),
+      seconds: date?.getSeconds()
+    });
+    setSelectedTime(value);
+    setSelectedParts(parts(value));
+    setSelectedTimeFirst(committedPeriod.valueFrom);
+    setSelectedTimeSecond(committedPeriod.valueTo);
+    setSelectedPartsFirst(parts(committedPeriod.valueFrom));
+    setSelectedPartsSecond(parts(committedPeriod.valueTo));
+  }, [value, committedPeriod]);
+
+  const handleCancel = useCallback(() => {
+    restoreDraft();
+    handleClose();
+  }, [restoreDraft, handleClose]);
+
+  useEffect(() => {
+    if (!isOpen || mobile) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        handleCancel();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, mobile, handleCancel]);
 
   const handleFocus = useCallback(() => {
+    if (restoringFocus.current || isOpen || !withPicker || restInputProps.disabled) return;
+    restoreDraft();
     setOpen(true);
-  }, []);
+  }, [restoreDraft, isOpen, withPicker, restInputProps.disabled]);
 
   const pseudoTime = useMemo(() => {
     if (!value) return '';
@@ -310,15 +364,15 @@ const TimePicker: FC<TTimePickerType> = ({
     if (isOpen) {
       handleAccept();
     } else {
-      setOpen(true);
+      handleFocus();
     }
-  }, [isOpen, handleAccept]);
+  }, [isOpen, handleAccept, handleFocus]);
 
   const renderTimePickerPanel = () => (
     <ClickAwayListener
       excludeRef={[{ current: inputRef }, iconRef]}
       onClickAway={() => {
-        if (!isOpenOnInputFocus) {
+        if (!mobile && !isOpenOnInputFocus) {
           handleAccept();
         }
       }}
@@ -326,7 +380,11 @@ const TimePicker: FC<TTimePickerType> = ({
       <div
         className={styles.opened}
         ref={setCalendarRef}
-        style={{ ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }}
+        style={
+          mobile
+            ? undefined
+            : { ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }
+        }
         data-popper-placement={placement}
       >
         <TimeSelector
@@ -357,6 +415,50 @@ const TimePicker: FC<TTimePickerType> = ({
     </ClickAwayListener>
   );
 
+  const renderOpenPicker = () => {
+    if (mobile) {
+      return ReactDOM.createPortal(
+        <Modal
+          isOpen
+          onClose={handleCancel}
+          disablePageScroll
+          aria-labelledby={`${componentId}-sheet-title`}
+          className={sheetStyles.sheet}
+        >
+          <div className={styles.sheetContent}>
+            <header className={sheetStyles.header}>
+              <h2 id={`${componentId}-sheet-title`}>
+                {label ||
+                  (isTimePeriodType || isTimePeriodWithSecondsType ? 'Выберите период времени' : 'Выберите время')}
+              </h2>
+            </header>
+            <div className={styles.sheetSelector}>{renderTimePickerPanel()}</div>
+            <div className={styles.sheetActions}>
+              <Button
+                onClick={handleAccept}
+                disabled={
+                  disabledPanel ||
+                  (isTimePeriodType || isTimePeriodWithSecondsType
+                    ? !selectedTimeFirst || !selectedTimeSecond
+                    : !selectedTime)
+                }
+              >
+                Применить
+              </Button>
+              <Button variant="secondary" onClick={handleCancel}>
+                Отмена
+              </Button>
+            </div>
+          </div>
+        </Modal>,
+        document.body
+      );
+    }
+    const panel = renderTimePickerPanel();
+    const container = withPortal ? document.getElementById(portalContainerId) : null;
+    return container ? ReactDOM.createPortal(panel, container) : panel;
+  };
+
   const renderTimepicker = () => (
     <div
       className={clsx(styles.root, className, restInputProps.disabled && styles.disabled, isOpen && styles.opened)}
@@ -369,8 +471,8 @@ const TimePicker: FC<TTimePickerType> = ({
       <TimePickerInput
         ref={setInputRef}
         value={value}
-        valueFrom={selectedTimeFirst}
-        valueTo={selectedTimeSecond}
+        valueFrom={mobile ? committedPeriod.valueFrom : selectedTimeFirst}
+        valueTo={mobile ? committedPeriod.valueTo : selectedTimeSecond}
         onChangeFirst={setSelectedTimeFirst}
         onChangeSecond={setSelectedTimeSecond}
         isTimeType={isTimeType}
@@ -382,11 +484,11 @@ const TimePicker: FC<TTimePickerType> = ({
         enabledHourTo={enabledHourTo}
         enabledMinuteFrom={enabledMinuteFrom}
         enabledMinuteTo={enabledMinuteTo}
-        isOpenOnFocus={isOpenOnInputFocus}
+        isOpenOnFocus={mobile || isOpenOnInputFocus}
+        mobilePicker={mobile && withPicker}
         onEnterKeyDown={handleSetValues(false)}
         onTabKeyDown={handleSetValues(false)}
         onBlur={handleSetValues(true)}
-        onFocus={handleFocus}
         colored={colored}
         withIcon={withIcon}
         withPicker={withPicker}
@@ -398,12 +500,12 @@ const TimePicker: FC<TTimePickerType> = ({
         }
         onReset={onReset}
         {...restInputProps}
+        onFocus={handleFocus}
+        aria-haspopup={withPicker ? 'dialog' : undefined}
+        aria-expanded={withPicker ? isOpen : undefined}
         data-ui-time-picker-input
       />
-      {isOpen &&
-        (!withPortal
-          ? renderTimePickerPanel()
-          : ReactDOM.createPortal(renderTimePickerPanel(), document.getElementById(portalContainerId) as HTMLElement))}
+      {isOpen && withPicker && renderOpenPicker()}
     </div>
   );
 
@@ -411,7 +513,7 @@ const TimePicker: FC<TTimePickerType> = ({
     return <PseudoInput label={label}>{pseudoTime}</PseudoInput>;
   }
 
-  if (isOpenOnInputFocus) {
+  if (isOpenOnInputFocus && !mobile) {
     return <ClickAwayListener onClickAway={handleAccept}>{renderTimepicker()}</ClickAwayListener>;
   }
 

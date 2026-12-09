@@ -371,14 +371,33 @@
 }
 
 @include touch {
-  .compact,
-  .extra-compact {
-    min-height: $touch-target;
+  .button:not(.compact):not(.extra-compact) {
+    height: 48px;
   }
 
-  .icon-button-compact,
+  .icon-button {
+    @include iconButtonSize(48px);
+  }
+
+  .compact,
+  .extra-compact {
+    min-height: 40px;
+  }
+
+  .compact {
+    height: 44px;
+  }
+
+  .icon-button-compact {
+    @include iconButtonSize(44px);
+  }
+
+  .extra-compact {
+    height: 40px;
+  }
+
   .icon-button-extra-compact {
-    @include touch-target;
+    @include iconButtonSize(40px);
   }
 }
 
@@ -396,4 +415,83 @@
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+// Adaptive Kit geometry: keep responsive sizing in the component, not in stories.
+@media (max-width: 959px) {
+  .button[data-ui-button] {
+    height: 48px;
+    min-height: 48px;
+    padding: 11px 24px;
+
+    &.compact {
+      height: 44px;
+      min-height: 44px;
+      padding: 9px 16px;
+    }
+
+    &.extra-compact {
+      height: 40px;
+      min-height: 40px;
+      padding: 7px 16px;
+    }
+
+    [data-ui-button-badge-left] [data-ui-badge],
+    [data-ui-button-badge-right] [data-ui-badge] {
+      min-width: 24px;
+      padding: 4px 8px;
+      outline-width: 2px;
+      outline-offset: -2px;
+    }
+
+    [data-ui-button-badge-left] [data-ui-badge-content],
+    [data-ui-button-badge-right] [data-ui-badge-content] {
+      font-family: var(--caption-bold-12-fontFamily);
+      font-size: var(--caption-bold-12-fontSize);
+      font-weight: var(--caption-bold-12-fontWeight);
+      line-height: var(--caption-bold-12-lineHeight);
+      letter-spacing: var(--caption-bold-12-letterSpacing);
+    }
+  }
+
+  .icon-button {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+
+    &.icon-button-compact {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+    }
+
+    &.icon-button-extra-compact {
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      min-height: 40px;
+    }
+  }
+}
+
+@media (min-width: 960px) {
+  .button.extra-compact > .icon:has(> svg) {
+    flex: 0 0 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: visible;
+
+    > svg {
+      display: block;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin-inline: -4px;
+      transform: scale(0.666667);
+      transform-origin: center;
+    }
+  }
 }

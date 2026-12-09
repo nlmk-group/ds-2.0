@@ -4,3 +4,10 @@
   grid-row-gap: 4px;
   padding-bottom: 8px;
 }
+
+@media (max-width: 600px) {
+  .root {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

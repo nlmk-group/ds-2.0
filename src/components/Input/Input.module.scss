@@ -64,6 +64,13 @@
 }
 
 .input {
+  width: 100%;
+  max-width: 100%;
+
+  @media (min-width: 600px) {
+    width: 400px;
+  }
+
   font-family: var(--font-families-pt-root-ui);
   // Стиль для textarea чтобы убрать пробелы снизу для helperText
   font-size: 0;
@@ -226,12 +233,53 @@
   }
 }
 
+// Match the responsive touch geometry used by Button across all Input consumers.
+@media (max-width: 959px) {
+  .textfield:not(.textarea):not(.compact):not(.extra-compact) {
+    height: 48px;
+
+    &:placeholder-shown:not(:focus) ~ .label {
+      padding: 14px 0;
+    }
+  }
+
+  .textfield.compact {
+    height: 44px;
+
+    &:placeholder-shown:not(:focus) ~ .label {
+      padding: 12px 0;
+    }
+  }
+
+  .textfield.extra-compact {
+    height: 40px;
+
+    &:placeholder-shown:not(:focus) ~ .label {
+      padding: 10px 0;
+    }
+  }
+
+  .textfield.textarea {
+    padding-top: 12px;
+
+    &:placeholder-shown:not(:focus) ~ .label {
+      padding: 12px 0;
+    }
+  }
+
+  .textfield:not(.textarea) ~ .icon,
+  .textfield:not(.textarea) ~ .start-icon {
+    top: var(--input-action-center, 24px);
+    transform: translateY(-50%);
+  }
+}
+
 .textarea {
   min-height: 80px;
   display: inline-block;
   overflow: auto;
   resize: none;
-  padding-top: 8px;
+  padding-top: 12px;
   padding-bottom: 8px;
 
   &--with-reset {
@@ -319,6 +367,65 @@
   }
 }
 
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 959px), (any-pointer: coarse) {
+  .input {
+    .icon,
+    .start-icon {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .reset--with-icon {
+      right: 52px;
+
+      .resetButton > * {
+        transform: translateX(10px);
+      }
+    }
+
+    .textfield--with-icon,
+    .textfield--with-reset,
+    .textarea--with-reset {
+      padding-right: 60px;
+    }
+
+    .textfield--with-icons {
+      padding-right: 96px;
+    }
+
+    .textfield--with-start-icon {
+      padding-left: 64px;
+    }
+
+    .label--with-start-icon {
+      left: 64px;
+    }
+
+    &:has([data-ui-input-reset-icon]):has([data-ui-input-custom-icon]) .label {
+      max-width: calc(100% - 112px);
+    }
+  }
+}
+
 .helper {
   display: flex;
   margin: 0;
@@ -338,11 +445,44 @@
 }
 
 @include touch {
+  .textfield:not(.compact):not(.extra-compact) {
+    height: 48px;
+  }
+
+  .textfield.compact {
+    height: 44px;
+  }
+
+  .textfield.extra-compact {
+    height: 40px;
+  }
+
   .reset,
   .icon,
   .start-icon {
     @include touch-target;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@media (max-width: 959px), (any-pointer: coarse) {
+  .input .textfield:not(.textarea) ~ .icon,
+  .input .textfield:not(.textarea) ~ .start-icon {
+    top: 24px;
+    height: 44px;
+    padding-top: 0;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+  }
+
+  .input .textfield.compact ~ .icon,
+  .input .textfield.compact ~ .start-icon {
+    top: 22px;
+  }
+
+  .input .textfield.extra-compact ~ .icon,
+  .input .textfield.extra-compact ~ .start-icon {
+    top: 20px;
   }
 }

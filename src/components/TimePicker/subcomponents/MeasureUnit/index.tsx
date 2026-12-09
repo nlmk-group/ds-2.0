@@ -27,6 +27,16 @@ const MeasureUnit: FC<IMeasureUnitProps> = ({ onHover, onClick, selected, disabl
 
   return (
     <div
+      role="button"
+      tabIndex={disabled ? -1 : 0}
+      aria-pressed={selected}
+      aria-disabled={disabled}
+      onKeyDown={event => {
+        if (!disabled && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          event.currentTarget.click();
+        }
+      }}
       onClick={handleClick}
       className={classNames}
       onMouseOver={handleMouseOver}

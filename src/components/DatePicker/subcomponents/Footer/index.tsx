@@ -9,15 +9,15 @@ import { IFooterProps } from './types';
 
 import styles from './Footer.module.scss';
 
-export const Footer: FC<IFooterProps> = ({ className, onAccept, onDecline, disable }) => {
+export const Footer: FC<IFooterProps> = ({ className, onAccept, onDecline, disable, acceptLabel }) => {
   const language = useLocale();
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div className={clsx(styles.root, className)} data-ui-datepicker-footer>
       <Divider />
       <div className={styles['btn-collection']}>
         <Button type="button" onClick={onAccept} disabled={disable}>
-          {locale[language].buttons.accept}
+          {acceptLabel ?? locale[language].buttons.accept}
         </Button>
         <Button type="button" onClick={onDecline} variant="secondary">
           {locale[language].buttons.decline}

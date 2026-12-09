@@ -103,7 +103,14 @@ export const Button = forwardRef<HTMLButtonElement, IButtonProps>(
     }
 
     return (
-      <button ref={ref} className={classes} style={style} {...buttonProps} data-ui-button>
+      <button
+        ref={ref}
+        className={classes}
+        style={style}
+        {...buttonProps}
+        data-ui-button
+        data-ui-button-variant={variant}
+      >
         {indicator}
         {startBadge != null && (
           <span className={getIconClass(EButtonNodesPosition.left)} data-ui-button-badge-left>

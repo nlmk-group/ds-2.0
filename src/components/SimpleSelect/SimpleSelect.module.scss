@@ -1,6 +1,11 @@
 @use "../Input/select-cursor" as select;
 
 .select {
+  width: 100%;
+  max-width: 100%;
+  @media (min-width: 600px) {
+    width: 400px;
+  }
   position: relative;
   > [data-ui-input] {
     @include select.field;
@@ -9,4 +14,18 @@
 
 .input-helper input {
   text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  .select {
+    width: 100%;
+  }
+  .select > [data-ui-input] {
+    width: 100%;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px), (any-pointer: coarse) {
+  .select input[data-ui-textfield] {
+    min-height: 48px;
+  }
 }

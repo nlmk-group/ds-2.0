@@ -10,6 +10,13 @@
   width: 100%;
 }
 
+@media (max-width: 767px) {
+  .periodInput [data-ui-textfield] {
+    font-size: 14px;
+    letter-spacing: -0.2px;
+  }
+}
+
 .icon-xs {
   height: 24px;
   width: 24px;

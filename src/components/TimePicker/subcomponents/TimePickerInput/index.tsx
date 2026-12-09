@@ -34,6 +34,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
   (
     {
       className,
+      mobilePicker = false,
       disabled,
       onFocus,
       onBlur,
@@ -86,6 +87,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
 
     const handleBlur = () => {
       setFocused(false);
+      if (mobilePicker) return;
 
       if (!withPeriod) {
         handleBlurRegular();
@@ -650,6 +652,17 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
       return withIcon && withPicker ? (
         <div
           ref={iconRef}
+          role="button"
+          tabIndex={disabled ? -1 : 0}
+          aria-label="Выбрать время"
+          aria-disabled={disabled}
+          onKeyDown={e => {
+            if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggle?.();
+            }
+          }}
           onClick={e => {
             e.preventDefault();
             e.stopPropagation();
@@ -665,7 +678,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
           <IconScheduleTimeWatchOutlined24 />
         </div>
       ) : null;
-    }, [onFocus, onToggle, withIcon, withPicker, iconRef]);
+    }, [onFocus, onToggle, withIcon, withPicker, iconRef, disabled]);
 
     const isValueMatchesTheMask = (mask: string, value: string) => {
       const maskPattern = mask.replace(/[HMS]/gi, '_');
@@ -891,6 +904,8 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
         reset={shouldShowReset}
         onReset={handleResetInput}
         {...props}
+        readOnly={mobilePicker}
+        onClick={mobilePicker ? onFocus : undefined}
       />
     );
   }

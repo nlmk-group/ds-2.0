@@ -4,6 +4,20 @@
   justify-content: center;
   cursor: pointer;
   padding-right: 4px;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-sapphire-50);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 991px), (any-pointer: coarse) {
+  .clock {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
 }
 
 .cursor {

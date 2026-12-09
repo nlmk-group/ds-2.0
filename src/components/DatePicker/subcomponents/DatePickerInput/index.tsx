@@ -780,7 +780,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             onEnterKeyDown(...appliedDate);
           }
         }}
-        className={clsx(className, styles.input)}
+        className={clsx(className, styles.input, withPeriod && styles.periodInput)}
         disabled={disabled}
         label={locale[language].label[showTime ? 'showtime' : 'default']}
         icon={

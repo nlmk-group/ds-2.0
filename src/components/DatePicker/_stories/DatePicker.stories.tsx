@@ -37,6 +37,15 @@ export const DatePickerDefault = (argTypes: any): JSX.Element => {
 DatePickerDefault.storyName = 'Выбор даты · DatePicker';
 DatePickerDefault.args = {};
 
+DatePickerDefault.parameters = {
+  docs: {
+    description: {
+      story:
+        'Для мобильной проверки выберите viewport 320, 360, 375, 390 или 430 px. Откройте календарь и нажимайте заголовок: день → месяц → год. Выбор года возвращает к месяцам, выбор месяца — к дням. На 320 px семь колонок имеют ширину около 41 px при высоте 44 px; на остальных ширинах — не менее 44×44 px. Используется тот же DatePicker, без отдельной мобильной реализации.'
+    }
+  }
+};
+
 export const DatePickerDefaultWithError = (argTypes: any): JSX.Element => {
   const [value, onChange] = useState<Date | undefined>(new Date());
   const helperText = 'Helper text';

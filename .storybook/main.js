@@ -27,7 +27,7 @@ export default {
 
   async viteFinal(config) {
     if (process.env.NODE_ENV === 'production') {
-      config.build.chunkSizeWarningLimit = 2400;
+      config.build.chunkSizeWarningLimit = 4000;
     }
     return mergeConfig(config, {
       base: './',
@@ -51,7 +51,16 @@ export default {
         sourcemap: false,
         rollupOptions: {
           cache: false,
-          external: [/sb-preview\/runtime.js$/]
+          external: [/sb-preview\/runtime.js$/],
+          onwarn(warning, warn) {
+            if (warning.message.includes('IconsDirectory/loaders.ts') && warning.message.includes('dynamic import will not move module')) return;
+            warn(warning);
+          },
+          output: {
+            manualChunks(id) {
+              if (id.includes('/src/components/Icon/IconsDirectory/')) return 'icons';
+            }
+          }
         }
       },
       resolve: {

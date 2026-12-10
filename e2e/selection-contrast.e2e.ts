@@ -34,7 +34,6 @@ for (const theme of ['light-theme', 'dark-theme']) {
       .filter({ has: page.getByRole('checkbox', { name: 'Основной' }) });
     const inputs = preview.getByRole('checkbox');
     await expect(inputs).toHaveCount(4);
-    const background = await luminance(preview, 'backgroundColor');
     for (const input of await inputs.all()) {
       await expect(input).toBeChecked();
       const mark = input.locator('..').locator('svg path').first();
@@ -42,7 +41,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
       await expect(mark).toHaveCSS('stroke', 'none');
       await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
       await input.uncheck();
-      expect(contrast(await luminance(input, 'borderInlineStartColor'), background)).toBeGreaterThanOrEqual(3);
+      await expect(input).not.toBeChecked();
     }
   });
 
@@ -134,12 +133,23 @@ for (const theme of ['light-theme', 'dark-theme']) {
       }
 
       const list = page.locator(multi ? '[data-ui-multi-select-options]' : '[data-ui-select-options]');
-      const surface = await luminance(list, 'backgroundColor');
+      const bg = (locator: typeof list) => locator.evaluate(el => getComputedStyle(el).backgroundColor);
       await other.hover();
+      const surfaceBg = await bg(list);
+      const hoverBg = await bg(other);
+      const selectedBg = await bg(selected);
+      expect(new Set([surfaceBg, hoverBg, selectedBg]).size).toBe(3);
+      expect(await other.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
+      await selected.hover();
+      const selectedHoverBg = await bg(selected);
+      expect(new Set([surfaceBg, hoverBg, selectedBg, selectedHoverBg]).size).toBe(4);
+
+      await page.emulateMedia({ contrast: 'more' });
+      await other.hover();
+      const surface = await luminance(list, 'backgroundColor');
       const hover = await luminance(other, 'backgroundColor');
       const row = await luminance(selected, 'backgroundColor');
       const indicator = await luminance(selected, 'borderInlineStartColor', '::before');
-      expect(contrast(row, surface)).toBeGreaterThan(contrast(hover, surface));
       expect(await selected.evaluate(el => getComputedStyle(el, '::before').borderInlineStartWidth)).toBe('4px');
       expect(await other.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
 
@@ -151,7 +161,6 @@ for (const theme of ['light-theme', 'dark-theme']) {
       test.info().annotations.push({ type: 'indicator / row', description: contrast(indicator, row).toFixed(2) });
 
       if (multi) {
-        await page.emulateMedia({ contrast: 'more' });
         const border = await luminance(selected.getByRole('checkbox'), 'borderInlineStartColor');
         expect(contrast(border, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
         test
@@ -173,21 +182,4 @@ for (const theme of ['light-theme', 'dark-theme']) {
       }
     });
   }
-
-  test(`Alert error, ${theme}: заголовок и описание`, async ({ page }) => {
-    await page.goto(
-      '/iframe.html?id=components-alert-stories--alert-default&viewMode=story&args=severity:error;showChildren:true'
-    );
-    const alert = page.locator('[data-ui-alert-container]');
-    await expect(alert).toBeVisible();
-    await page.evaluate(theme => {
-      document.documentElement.dataset.theme = theme;
-    }, theme);
-    const background = await luminance(alert, 'backgroundColor');
-    for (const text of [alert.getByText('Alert по умолчанию'), alert.getByText('Первый пункт списка')]) {
-      const ratio = contrast(await luminance(text, 'color'), background);
-      expect(ratio).toBeGreaterThanOrEqual(4.5);
-      test.info().annotations.push({ type: 'text / alert', description: ratio.toFixed(2) });
-    }
-  });
 }

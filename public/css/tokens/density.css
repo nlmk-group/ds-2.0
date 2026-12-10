@@ -10,6 +10,7 @@
   --ds-option-height-xs: 28px;
 
   --ds-touch-target: 32px;
+  --ds-compact-icon-target: 24px;
   --ds-switch-height: 30px;
 
   --ds-toggle-button-height-m: auto;
@@ -35,6 +36,7 @@
   --ds-option-height-xs: 40px;
 
   --ds-touch-target: 44px;
+  --ds-compact-icon-target: 44px;
   --ds-switch-height: 44px;
 
   --ds-toggle-button-height-m: 48px;
@@ -57,6 +59,7 @@
     --ds-option-height-xs: 40px;
 
     --ds-touch-target: 44px;
+    --ds-compact-icon-target: 44px;
     --ds-switch-height: 44px;
 
     --ds-toggle-button-height-m: 48px;

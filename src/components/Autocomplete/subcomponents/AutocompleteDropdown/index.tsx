@@ -2,6 +2,7 @@ import React, { CSSProperties, FC, RefObject, useContext, useEffect, useState } 
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Box, ClickAwayListener, Spinner, Typography } from '@components/index';
@@ -42,6 +43,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
     handleClickAway
   } = useContext(AutocompleteContext);
 
+  const contextDensity = useDensityContext();
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null);
   const [isPositioned, setIsPositioned] = useState(false);
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
@@ -78,6 +80,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
   };
 
   const hasItems = (currentItems ?? []).length > 0;
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef?.current ?? null) : undefined;
 
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={inputRef}>
@@ -92,6 +95,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
         }}
         className={clsx(styles.card, className)}
         style={{ ...getMenuStyles(), ...style }}
+        data-density={portalDensity}
         data-popper-placement={placement}
         data-ui-autocomplete-dropdown
       >

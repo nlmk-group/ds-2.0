@@ -52,10 +52,10 @@
     margin-left: auto;
 
     .close {
-      height: 24px;
-      width: 24px;
+      height: var(--ds-compact-icon-target, 24px);
+      width: var(--ds-compact-icon-target, 24px);
       padding: 2px;
-      min-width: 24px;
+      min-width: var(--ds-compact-icon-target, 24px);
 
       &:hover {
         background-color: unset;
@@ -73,6 +73,7 @@
 
 @include touch {
   .content .action-wrapper .close {
-    @include touch-target;
+    min-width: max(var(--ds-compact-icon-target, 24px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: max(var(--ds-compact-icon-target, 24px), var(--ds-legacy-touch-target, #{$touch-target}));
   }
 }

@@ -4,6 +4,7 @@ import { LEVEL_MAPPING_ENUM } from '@components/DatePicker/helpers/levelMappingE
 import { ELocaleMapping } from '@components/declaration';
 import { ENABLED_HOURS_VALUES } from '@components/declaration/constants/enabledHours';
 import { TInputProps } from '@components/Input/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 /**
  * Тип уровня детализации выбора даты (день, месяц, квартал, год)
@@ -68,6 +69,8 @@ interface IDatePickerSpecificProps {
   infiniteTimeScroll?: boolean;
   /** Флаг ошибки, влияет на стиль компонента */
   error?: boolean;
+  /** Способ отображения календаря ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  presentation?: TOverlayPresentation;
 }
 
 /**

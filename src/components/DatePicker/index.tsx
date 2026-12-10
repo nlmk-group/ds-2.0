@@ -6,6 +6,7 @@ import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import { ClickAwayListener, PseudoInput } from '@components/index';
+import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 import { isEqual, isSameMinute, isSameSecond } from 'date-fns';
@@ -102,8 +103,10 @@ export const DatePicker: TDatePickerProps = ({
   onReset,
   error,
   helperText,
+  presentation = 'popover',
   ...restInputProps
 }) => {
+  const isSheet = useIsSheetPresentation(presentation);
   const withPeriod = useMemo(() => ['period', 'shift'].includes(type), [type]);
   const withTime = useMemo(() => ['time', 'seconds'].includes(type), [type]);
   const withSeconds = useMemo(() => type === 'seconds', [type]);
@@ -113,6 +116,7 @@ export const DatePicker: TDatePickerProps = ({
   const [inputRef, setInputRef] = useState<null | HTMLInputElement>(null);
   const [calendarElement, setCalendarElement] = useState<null | HTMLDivElement>(null);
   const calendarRef = useRef<null | HTMLDivElement>(null);
+  const suppressFocusOpenRef = useRef(false);
   const [syncCount, setSyncCount] = useState(0);
 
   id = useMemo(() => `DatePicker-${id?.toString() ?? performance.now().toString().split('.').join('')}`, [id]);
@@ -181,13 +185,19 @@ export const DatePicker: TDatePickerProps = ({
   const inputValueTo = useMemo(() => (valueTo ? new Date(valueTo) : undefined), [valueTo, syncCount]);
 
   const handleClose = useCallback(() => {
+    if (isSheet) {
+      suppressFocusOpenRef.current = true;
+      window.setTimeout(() => {
+        suppressFocusOpenRef.current = false;
+      }, 0);
+    }
     setOpen(false);
-  }, []);
+  }, [isSheet]);
 
   const handleReset = useCallback(() => {
     setSyncCount(count => count + 1);
-    setOpen(false);
-  }, []);
+    handleClose();
+  }, [handleClose]);
 
   useEffect(() => {
     if (pseudo) {
@@ -240,6 +250,10 @@ export const DatePicker: TDatePickerProps = ({
   );
 
   const handleFocus = useCallback(() => {
+    if (suppressFocusOpenRef.current) {
+      suppressFocusOpenRef.current = false;
+      return;
+    }
     restInputProps.onFocus?.();
     setOpen(true);
   }, [restInputProps.onFocus]);
@@ -286,13 +300,13 @@ export const DatePicker: TDatePickerProps = ({
     [restInputProps.onBlur, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
   );
 
-  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef) : undefined;
+  const portalDensity = withPortal || isSheet ? resolvePortalDensity(contextDensity, inputRef) : undefined;
 
-  const renderCalendarPanel = () => (
+  const renderCalendarPanel = (inSheet = false) => (
     <CalendarPanel
       type={type}
       level={level}
-      ref={setCalendarElement}
+      ref={inSheet ? undefined : setCalendarElement}
       withPeriod={withPeriod}
       valueFrom={valueFrom}
       valueTo={valueTo}
@@ -313,22 +327,48 @@ export const DatePicker: TDatePickerProps = ({
       withTime={withTime}
       enabledTo={enabledTo}
       enabledFrom={enabledFrom}
-      style={{ ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }}
+      style={
+        inSheet
+          ? { position: 'static', boxShadow: 'none', marginTop: 0 }
+          : { ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }
+      }
       withShift={withShift}
       withSeconds={withSeconds}
-      isOpenOnFocus={isOpenOnFocus}
+      isOpenOnFocus={inSheet ? true : isOpenOnFocus}
       isHideYear={isHideYear}
       withoutWeekdays={withoutWeekdays}
       onPanelChange={onPanelChange}
       onSelect={onSelect}
       infiniteTimeScroll={infiniteTimeScroll}
-      data-density={portalDensity}
-      data-popper-placement={placement}
+      data-density={inSheet ? undefined : portalDensity}
+      data-popper-placement={inSheet ? undefined : placement}
       data-ui-datepicker-calendar-panel
     />
   );
 
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
+
+  const renderOpenPanel = () => {
+    if (!isOpen) return null;
+    if (isSheet) {
+      return (
+        <OverlaySheet
+          isOpen={isOpen}
+          title={restInputProps.label || 'Выбор даты'}
+          onClose={handleClose}
+          density={portalDensity}
+          portalContainerId={portalContainerId}
+          bodyClassName={styles.sheetBody}
+        >
+          {renderCalendarPanel(true)}
+        </OverlaySheet>
+      );
+    }
+    if (withPortal) {
+      return ReactDOM.createPortal(<>{renderCalendarPanel()}</>, portalContainer ?? document.body);
+    }
+    return <>{renderCalendarPanel()}</>;
+  };
 
   const renderDatepicker = () => (
     <div
@@ -385,12 +425,7 @@ export const DatePicker: TDatePickerProps = ({
         onBlur={handleBlur}
         data-ui-datepicker-input
       />
-      {isOpen &&
-        (!withPortal ? (
-          <>{renderCalendarPanel()}</>
-        ) : (
-          ReactDOM.createPortal(<>{renderCalendarPanel()}</>, portalContainer)
-        ))}
+      {renderOpenPanel()}
     </div>
   );
 

@@ -1,5 +1,6 @@
 import { ENABLED_HOURS_VALUES } from '@components/declaration';
 import { IInputAdditionalProps } from '@components/Input/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 export type TEnabledHour = (typeof ENABLED_HOURS_VALUES)[number] | undefined;
 
@@ -52,6 +53,8 @@ export interface TTimePickerType extends Omit<
   className?: string;
   /** Обработчик сброса значения */
   onReset?: () => void;
+  /** Способ отображения панели выбора времени ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  presentation?: TOverlayPresentation;
 }
 
 /** Тип для значений дат в периоде */

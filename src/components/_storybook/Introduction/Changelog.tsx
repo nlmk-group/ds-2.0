@@ -56,7 +56,7 @@ export const Changelog = () => {
                 </>
               }
             >
-              <li>Добавлен проп loading для отображения индикатора загрузки вместо списка вариантов.</li>
+              <li>Добавлено свойство loading для отображения индикатора загрузки вместо списка вариантов.</li>
               <li>Усилена защита от открытия списка, выбора и сброса в состояниях readOnly и loading.</li>
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Input" />}>
@@ -67,13 +67,13 @@ export const Changelog = () => {
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Modal" />}>
               <li>
-                Добавлен необязательный проп initialFocusRef для управления начальным фокусом внутри окна (по умолчанию
-                поведение прежнее).
+                Добавлено необязательное свойство initialFocusRef для управления начальным фокусом внутри окна (по
+                умолчанию поведение прежнее).
               </li>
               <li>Добавлена поддержка prefers-reduced-motion.</li>
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Tabs" />}>
-              <li>Тип пропа label у Tab расширен со string до ReactNode.</li>
+              <li>Тип свойства label у Tab расширен со string до ReactNode.</li>
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="TimePicker" />}>
               <li>Прокрутка к выбранному времени рассчитывается по реальной высоте элементов вместо константы 40px.</li>

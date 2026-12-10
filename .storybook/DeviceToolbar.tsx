@@ -24,8 +24,6 @@ function DeviceToolbar() {
   return <DeviceSegments selected={selected} locked={locked} onChange={handleChange} />;
 }
 
-// Заменяем стандартный выпадающий список viewport на сегменты Desktop / Tablet / Mobile;
-// размерами iframe, URL-состоянием и блокировкой историй управляет ядро Storybook.
 addons.register('nlmk/devices', () => {
   addons.add(TOOL_ID, {
     title: 'Устройство просмотра',

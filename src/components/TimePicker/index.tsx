@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 
 import { generateUUID, TWO_DIGIT_FORMAT, useUpdatedValues } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import { ClickAwayListener, PseudoInput } from '@components/index';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -76,6 +77,7 @@ const TimePicker: FC<TTimePickerType> = ({
   const isTimePeriodType = useMemo(() => type === ETimePickerType.period, [type]);
   const isTimePeriodWithSecondsType = useMemo(() => type === ETimePickerType.periodWithSeconds, [type]);
 
+  const contextDensity = useDensityContext();
   const [isOpenOnInputFocus, setOpenOnFocus] = useState<boolean>(isOpenOnFocus);
   const [isOpen, setOpen] = useState(false);
   const [inputRef, setInputRef] = useState<null | HTMLInputElement>(null);
@@ -314,6 +316,8 @@ const TimePicker: FC<TTimePickerType> = ({
     }
   }, [isOpen, handleAccept]);
 
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef) : undefined;
+
   const renderTimePickerPanel = () => (
     <ClickAwayListener
       excludeRef={[{ current: inputRef }, iconRef]}
@@ -327,6 +331,7 @@ const TimePicker: FC<TTimePickerType> = ({
         className={styles.opened}
         ref={setCalendarRef}
         style={{ ...floatingStyles, visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility'] }}
+        data-density={portalDensity}
         data-popper-placement={placement}
       >
         <TimeSelector

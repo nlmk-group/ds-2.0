@@ -1,6 +1,6 @@
 .root {
   display: grid;
-  grid-template-columns: repeat(3, 40px);
+  grid-template-columns: repeat(3, var(--ds-control-height-m, 40px));
   border-left: 1px solid var(--unique-divider);
   padding-top: 20px;
   padding-left: 18px;
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  width: var(--ds-control-height-m, 40px);
   height: 48px;
   z-index: 100;
 }

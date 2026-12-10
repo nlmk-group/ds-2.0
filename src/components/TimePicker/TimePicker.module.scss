@@ -12,3 +12,9 @@
 .opened {
   z-index: 10;
 }
+
+.sheetBody {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+}

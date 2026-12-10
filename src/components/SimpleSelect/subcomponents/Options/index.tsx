@@ -5,8 +5,9 @@ import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, ClickAwayListener, List, Typography } from '@components/index';
+import { Box, ClickAwayListener, Input, List, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
 import { IOptionsProps } from './types';
@@ -42,10 +43,16 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     setSelectedLabel,
     size,
     clearSearchOnSelect,
+    searchTerm,
     setSearchTerm,
-    noOptionsText
+    noOptionsText,
+    label,
+    searchable,
+    presentation,
+    closeMenu
   } = useSelectContext();
 
+  const isSheet = useIsSheetPresentation(presentation);
   const contextDensity = useDensityContext();
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null);
   const [isPositioned, setIsPositioned] = useState(false);
@@ -87,12 +94,52 @@ const Options: FC<IOptionsProps> = ({ children }) => {
             if (clearSearchOnSelect) {
               setSearchTerm('');
             }
-            setIsOpen(false);
+            closeMenu();
           }
         });
       }
       return child;
     }) || [];
+
+  const optionsContent =
+    childrenWithProps.length > 0 ? (
+      childrenWithProps
+    ) : (
+      <Box
+        className={styles['not-found-item']}
+        alignItems="center"
+        gap={8}
+        flexDirection="row"
+        data-ui-select-no-options
+      >
+        <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+        <Typography variant="Body1-Medium" color="var(--steel-90)">
+          {noOptionsText}
+        </Typography>
+      </Box>
+    );
+
+  if (isSheet) {
+    const sheetDensity = resolvePortalDensity(contextDensity, inputRef.current);
+    return (
+      <OverlaySheet
+        isOpen={isOpen}
+        title={label || 'Выберите значение'}
+        onClose={closeMenu}
+        density={sheetDensity}
+        portalContainerId={portalContainerId}
+      >
+        {searchable && (
+          <div className={styles['sheet-search']}>
+            <Input label="Поиск" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+          </div>
+        )}
+        <div role="listbox" className={styles['sheet-list']} data-ui-select-options>
+          {optionsContent}
+        </div>
+      </OverlaySheet>
+    );
+  }
 
   const getMenuStyles = () => {
     const optionHeight =
@@ -125,22 +172,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
         data-popper-placement={placement}
         data-ui-select-options
       >
-        {childrenWithProps.length > 0 ? (
-          childrenWithProps
-        ) : (
-          <Box
-            className={styles['not-found-item']}
-            alignItems="center"
-            gap={8}
-            flexDirection="row"
-            data-ui-select-no-options
-          >
-            <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-            <Typography variant="Body1-Medium" color="var(--steel-90)">
-              {noOptionsText}
-            </Typography>
-          </Box>
-        )}
+        {optionsContent}
       </List>
     </ClickAwayListener>
   );

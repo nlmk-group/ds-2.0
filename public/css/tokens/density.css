@@ -15,6 +15,10 @@
 
   --ds-toggle-button-height-m: auto;
   --ds-toggle-button-height-s: auto;
+
+  --ds-table-row-height-m: 56px;
+  --ds-table-row-height-s: 40px;
+  --ds-table-row-height-xs: 32px;
 }
 
 [data-density] {
@@ -36,6 +40,10 @@
 
   --ds-toggle-button-height-m: 48px;
   --ds-toggle-button-height-s: 44px;
+
+  --ds-table-row-height-m: 64px;
+  --ds-table-row-height-s: 48px;
+  --ds-table-row-height-xs: 44px;
 }
 
 @media (pointer: coarse) {
@@ -54,5 +62,9 @@
 
     --ds-toggle-button-height-m: 48px;
     --ds-toggle-button-height-s: 44px;
+
+    --ds-table-row-height-m: 64px;
+    --ds-table-row-height-s: 48px;
+    --ds-table-row-height-xs: 44px;
   }
 }

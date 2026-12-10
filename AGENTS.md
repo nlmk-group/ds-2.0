@@ -15,7 +15,7 @@ React 19 + TypeScript компонентная библиотека (`@nlmk/ds-2
 - Типы — в `types.ts`, enum'ы — в `enums.ts` рядом с компонентом
 - `forwardRef` для всех компонентов, пробрасывающих DOM-элемент
 - Комментарии и JSDoc — на русском
-- Цвета — только токенами из `public/css/tokens/` через `var(--…)`, hex/rgb в компонентах запрещены. Отступы, радиусы и тени пока задаются в px напрямую
+- Цвета — только токенами из `public/css/tokens/` через `var(--…)`, hex/rgb в компонентах запрещены. Высоты контролов и зоны нажатия — через семантические density-токены из `public/css/tokens/density.css` с px-fallback (`var(--ds-control-height-m, 40px)`). Остальные отступы, радиусы и тени пока задаются в px напрямую
 
 ## Структура компонента
 
@@ -182,9 +182,10 @@ StatusColors.storyName = 'Status с разными цветами';
 ## Токены и темы
 
 - Исходники: `tokens.json`, `typographyTokens.json` (генерируются, в git не лежат)
-- CSS: `public/css/tokens/` — light, dark, typography, shadows, radius
+- CSS: `public/css/tokens/` — light, dark, typography, shadows, radius, `density.css`
 - Генерация: `yarn token:generate`
 - Тема переключается компонентом `<Theme>` и хуком `useThemeSwitcher`
+- Плотность контролов (`default` / `touch` / `auto`) переключается атрибутом `data-density`, компонентом `<DensityProvider>` или хуком `useDensity`
 
 ## Команды
 

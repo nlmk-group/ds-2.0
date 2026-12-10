@@ -266,6 +266,7 @@ export default defineConfig({
               return (
                 !chunk.fileName.includes('utils/') &&
                 !chunk.fileName.includes('declaration/') &&
+                !chunk.fileName.includes('Density/') &&
                 !chunk.fileName.includes('Theme/')
               );
             }

@@ -1,3 +1,5 @@
+import './DensityToolbar';
+
 const metadata = document.querySelector<HTMLMetaElement>('meta[name="ds-package"]')!;
 
 const label = document.createElement('code');

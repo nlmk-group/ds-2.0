@@ -1,12 +1,12 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import { EBadgeColors } from '@components/Badge/enums';
 
 import { ETabsIndicatorPosition, ETabsOrientation } from '../../enums';
 
 export interface ITabProps extends PropsWithChildren<any> {
-  /** Текстовая метка вкладки */
-  label: string;
+  /** Метка вкладки */
+  label: ReactNode;
 
   /** Флаг, указывающий, является ли вкладка активной */
   active?: boolean;

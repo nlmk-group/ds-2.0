@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, RefObject } from 'react';
 
 /**
  * Интерфейс свойств компонента Modal.
@@ -22,6 +22,8 @@ export interface IModalProps {
   className?: string;
   /** Отключает закрытие модального окна по клику вне его области */
   disableBackdropClick?: boolean;
+  /** Элемент начального фокуса внутри диалога */
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }
 
 /**

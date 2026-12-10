@@ -4,6 +4,21 @@
 <link rel="shortcut icon" href="img/favicon.ico" />
 
 <style>
+    /* Плавный переход ширины Canvas при переключении устройств без масштабирования самих компонентов. */
+    #storybook-preview-wrapper [data-dragging][data-scale] {
+        align-self: safe center;
+    }
+
+    #storybook-preview-wrapper [data-dragging="none"][data-scale] {
+        transition: width 220ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #storybook-preview-wrapper [data-dragging="none"][data-scale] {
+            transition: none;
+        }
+    }
+
     :root {
         --border-bar-color: #D6DADD;
     }

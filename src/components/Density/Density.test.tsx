@@ -2,6 +2,8 @@ import React from 'react';
 
 import {
   DensityProvider,
+  Dropdown,
+  DropdownMenuItem,
   EDensity,
   isDensity,
   MultiSelect,
@@ -161,6 +163,23 @@ describe('src/components/Density', () => {
     await waitFor(() => {
       const options = document.querySelector('[data-ui-multi-select-options]');
       expect(options).toHaveAttribute('data-density', 'touch');
+    });
+  });
+
+  test('Dropdown propagates local DensityProvider density into portal menu', async () => {
+    render(
+      <DensityProvider density="touch">
+        <Dropdown buttonChildren="Меню" withPortal>
+          <DropdownMenuItem value="a">Пункт A</DropdownMenuItem>
+        </Dropdown>
+      </DensityProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Меню' }));
+
+    await waitFor(() => {
+      const menu = document.querySelector('[data-ui-dropdown-menu-portal]');
+      expect(menu).toHaveAttribute('data-density', 'touch');
     });
   });
 });

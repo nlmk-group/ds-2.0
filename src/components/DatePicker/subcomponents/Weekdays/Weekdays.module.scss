@@ -5,8 +5,8 @@
 }
 
 .weekday {
-  width: 40px;
-  height: 40px;
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
   display: flex;
   align-items: center;
   justify-content: center;

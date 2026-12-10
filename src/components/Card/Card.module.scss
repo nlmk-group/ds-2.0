@@ -22,14 +22,20 @@
   width: 385px;
 }
 
-@include down($bp-lg) {
+@include down($ds-bp-md) {
   .card-vertical {
     width: 100%;
     max-width: 385px;
   }
 }
 
-@include down($bp-md) {
+@include down($ds-bp-sm) {
+  .wrapper-horizontal {
+    flex-direction: column;
+  }
+}
+
+@include container-down($ds-bp-sm) {
   .wrapper-horizontal {
     flex-direction: column;
   }

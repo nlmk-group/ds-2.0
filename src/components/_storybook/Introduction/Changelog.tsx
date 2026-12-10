@@ -46,6 +46,53 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.34.0 - <span className={styles.date}>10.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="SimpleSelect" /> и <ComponentLink name="MultiSelect" />
+                </>
+              }
+            >
+              <li>Добавлен проп loading для отображения индикатора загрузки вместо списка вариантов.</li>
+              <li>Усилена защита от открытия списка, выбора и сброса в состояниях readOnly и loading.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Input" />}>
+              <li>
+                Кнопка сброса выводится элементом button с aria-label и фокусом по клавиатуре, без изменения визуального
+                вида.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Modal" />}>
+              <li>
+                Добавлен необязательный проп initialFocusRef для управления начальным фокусом внутри окна (по умолчанию
+                поведение прежнее).
+              </li>
+              <li>Добавлена поддержка prefers-reduced-motion.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Tabs" />}>
+              <li>Тип пропа label у Tab расширен со string до ReactNode.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="TimePicker" />}>
+              <li>Прокрутка к выбранному времени рассчитывается по реальной высоте элементов вместо константы 40px.</li>
+              <li>Добавлено закрытие открытой панели по клавише Escape с откатом несохранённого выбора.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Accordion" /> и <ComponentLink name="Header" />
+                </>
+              }
+            >
+              <li>Добавлены min-width: 0 и max-width: 100%, чтобы длинные заголовки не распирали flex-контейнер.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Button" />}>
+              <li>Исправлена высота кнопки размера m на сенсорных устройствах (теперь не меньше s и xs).</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.4 - <span className={styles.date}>02.12.26</span>
           </Typography>
           <ul className={styles.list}>

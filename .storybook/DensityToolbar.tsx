@@ -2,16 +2,16 @@ import React from 'react';
 
 import { addons, types, useGlobals } from 'storybook/manager-api';
 
-import { EDensity, isDensity, TDensity } from '../src/components/Density';
-import DensitySegments from '../src/components/_storybook/DensitySegments';
+import { EDensity } from '../src/components/Density';
+import DensitySegments, { TToolbarDensity } from '../src/components/_storybook/DensitySegments';
 
 const TOOL_ID = 'nlmk/density/tool';
 
 function DensityToolbar() {
   const [globals, updateGlobals] = useGlobals();
-  const selected: TDensity = isDensity(globals.density) ? globals.density : EDensity.default;
+  const selected: TToolbarDensity = globals.density === EDensity.touch ? EDensity.touch : EDensity.default;
 
-  const handleChange = (density: TDensity) => {
+  const handleChange = (density: TToolbarDensity) => {
     updateGlobals({ density });
   };
 

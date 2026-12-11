@@ -22,6 +22,8 @@ export interface IModalProps {
   className?: string;
   /** Отключает закрытие модального окна по клику вне его области */
   disableBackdropClick?: boolean;
+  /** Вариант отображения на узких экранах (< 600px): по центру или нижней шторкой */
+  mobileVariant?: 'center' | 'bottom-sheet';
 }
 
 /**

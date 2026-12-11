@@ -1,13 +1,15 @@
 import React from 'react';
 
-import { PointerDefaultIcon, PointerHandIcon, WandIcon } from '@storybook/icons';
+import { PointerDefaultIcon, PointerHandIcon } from '@storybook/icons';
 import { Button } from 'storybook/internal/components';
 import { styled } from 'storybook/theming';
 
-import { EDensity, TDensity } from '../Density';
+import { EDensity } from '../Density';
+
+export type TToolbarDensity = EDensity.default | EDensity.touch;
 
 const options: Array<{
-  id: TDensity;
+  id: TToolbarDensity;
   name: string;
   tooltip: string;
   icon: React.ComponentType<{ 'aria-hidden'?: boolean }>;
@@ -18,8 +20,7 @@ const options: Array<{
     tooltip: 'Плотность по умолчанию (40 / 32 / 28px)',
     icon: PointerDefaultIcon
   },
-  { id: EDensity.touch, name: 'Touch', tooltip: 'Сенсорная плотность (48 / 44 / 40px)', icon: PointerHandIcon },
-  { id: EDensity.auto, name: 'Auto', tooltip: 'Автоматически по pointer: coarse', icon: WandIcon }
+  { id: EDensity.touch, name: 'Touch', tooltip: 'Сенсорная плотность (48 / 44 / 40px)', icon: PointerHandIcon }
 ];
 
 const Segments = styled.div(({ theme }) => ({
@@ -39,8 +40,8 @@ export default function DensitySegments({
   selected = EDensity.default,
   onChange
 }: {
-  selected?: TDensity;
-  onChange: (density: TDensity) => void;
+  selected?: TToolbarDensity;
+  onChange: (density: TToolbarDensity) => void;
 }) {
   return (
     <Segments role="group" aria-label="Плотность контролов">

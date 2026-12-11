@@ -18,7 +18,13 @@ function DeviceToolbar() {
 
   const handleChange = (id: TDeviceId) => {
     const nextValue = selected === id ? undefined : id;
-    updateGlobals({ viewport: { value: nextValue, isRotated: false } });
+    const nextGlobals: Record<string, unknown> = {
+      viewport: { value: nextValue, isRotated: false }
+    };
+    if ('density' in globals) {
+      nextGlobals.density = nextValue === 'tablet' || nextValue === 'mobile' ? 'touch' : 'default';
+    }
+    updateGlobals(nextGlobals);
   };
 
   return <DeviceSegments selected={selected} locked={locked} onChange={handleChange} />;

@@ -39,6 +39,7 @@ const Modal: FC<IModalProps> = ({
   isResizable = false,
   disableBackdropClick = false,
   disablePageScroll = false,
+  initialFocusRef,
   className
 }) => {
   const {
@@ -135,7 +136,7 @@ const Modal: FC<IModalProps> = ({
     <>
       <div className={styles.backdrop} onClick={handleBackdropClick} data-ui-modal-backdrop />
       <div className={styles.modalWrapper} data-ui-modal>
-        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus>
+        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus initialFocus={initialFocusRef}>
           <div
             role="dialog"
             tabIndex={-1}

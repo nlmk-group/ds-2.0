@@ -3,7 +3,7 @@
 .wrapper {
   display: flex;
   gap: 16px;
-  @include down($ds-bp-sm) {
+  @media (max-width: 650px) {
     flex-direction: column;
   }
   @include container-down($ds-bp-sm) {
@@ -110,7 +110,7 @@
   }
 }
 
-@include down($ds-bp-sm) {
+@media (max-width: 650px) {
   @include header-compact-layout;
 }
 

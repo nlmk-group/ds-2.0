@@ -14,15 +14,15 @@
   left: 0;
   border-radius: 4px;
   background-color: var(--steel-10);
-  width: 100px;
-  grid-template-columns: repeat(3, 40px);
+  width: calc(var(--ds-control-height-m, 40px) * 2 + 20px);
+  grid-template-columns: repeat(3, var(--ds-control-height-m, 40px));
 
   &-single {
     padding: 0 8px 0 8px;
   }
 
   &-with-seconds {
-    width: 140px;
+    width: calc(var(--ds-control-height-m, 40px) * 3 + 20px);
   }
 
   &-column {
@@ -46,7 +46,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
+      width: var(--ds-control-height-m, 40px);
       height: 48px;
       z-index: 1;
     }

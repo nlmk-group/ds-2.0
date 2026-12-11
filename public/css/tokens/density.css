@@ -1,0 +1,70 @@
+:root,
+[data-density='default'],
+[data-density='auto'] {
+  --ds-control-height-m: 40px;
+  --ds-control-height-s: 32px;
+  --ds-control-height-xs: 28px;
+
+  --ds-option-height-m: 40px;
+  --ds-option-height-s: 32px;
+  --ds-option-height-xs: 28px;
+
+  --ds-touch-target: 32px;
+  --ds-compact-icon-target: 24px;
+  --ds-switch-height: 30px;
+
+  --ds-toggle-button-height-m: auto;
+  --ds-toggle-button-height-s: auto;
+
+  --ds-table-row-height-m: 56px;
+  --ds-table-row-height-s: 40px;
+  --ds-table-row-height-xs: 32px;
+}
+
+[data-density] {
+  --ds-legacy-touch-target: 0px;
+}
+
+[data-density='touch'] {
+  --ds-control-height-m: 48px;
+  --ds-control-height-s: 44px;
+  --ds-control-height-xs: 40px;
+
+  --ds-option-height-m: 48px;
+  --ds-option-height-s: 44px;
+  --ds-option-height-xs: 40px;
+
+  --ds-touch-target: 44px;
+  --ds-compact-icon-target: 44px;
+  --ds-switch-height: 44px;
+
+  --ds-toggle-button-height-m: 48px;
+  --ds-toggle-button-height-s: 44px;
+
+  --ds-table-row-height-m: 64px;
+  --ds-table-row-height-s: 48px;
+  --ds-table-row-height-xs: 44px;
+}
+
+@media (pointer: coarse) {
+  [data-density='auto'] {
+    --ds-control-height-m: 48px;
+    --ds-control-height-s: 44px;
+    --ds-control-height-xs: 40px;
+
+    --ds-option-height-m: 48px;
+    --ds-option-height-s: 44px;
+    --ds-option-height-xs: 40px;
+
+    --ds-touch-target: 44px;
+    --ds-compact-icon-target: 44px;
+    --ds-switch-height: 44px;
+
+    --ds-toggle-button-height-m: 48px;
+    --ds-toggle-button-height-s: 44px;
+
+    --ds-table-row-height-m: 64px;
+    --ds-table-row-height-s: 48px;
+    --ds-table-row-height-xs: 44px;
+  }
+}

@@ -1,5 +1,7 @@
 import { ReactNode, RefObject, SyntheticEvent } from 'react';
 
+export type TModalMobileVariant = 'center' | 'bottom-sheet';
+
 export interface IModalProps {
   'isOpen': boolean;
   'aria-label'?: string;
@@ -8,6 +10,8 @@ export interface IModalProps {
   'children': ReactNode;
   'isDraggable'?: boolean;
   'isResizable'?: boolean;
+  /** Вариант отображения окна на узких экранах (< 600px). По умолчанию 'center'. */
+  'mobileVariant'?: TModalMobileVariant;
   'onEscapeDown'?: () => void;
   'className'?: string;
   'disableBackdropClick'?: boolean;

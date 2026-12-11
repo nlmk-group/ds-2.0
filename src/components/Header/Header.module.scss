@@ -1,3 +1,5 @@
+@use "adaptive" as *;
+
 .wrapper {
   display: flex;
   min-width: 0;
@@ -7,6 +9,9 @@
     min-width: 0;
   }
   @media (max-width: 650px) {
+    flex-direction: column;
+  }
+  @include container-down($ds-bp-sm) {
     flex-direction: column;
   }
 }
@@ -68,8 +73,8 @@
   border-radius: 50%;
 }
 .button-wrapper {
-  width: 40px;
-  height: 40px;
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
   padding: 8px;
 }
 .title-container {
@@ -105,11 +110,19 @@
   }
 }
 
-@media (max-width: 650px) {
+@mixin header-compact-layout {
   .title-button-wrapper,
   .title-button-wrapper-with-crumbs,
   .title-container {
     flex-wrap: wrap;
     max-width: 100%;
   }
+}
+
+@media (max-width: 650px) {
+  @include header-compact-layout;
+}
+
+@include container-down($ds-bp-sm) {
+  @include header-compact-layout;
 }

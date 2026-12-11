@@ -146,7 +146,7 @@
 
 .textfield {
   width: 100%;
-  height: 40px;
+  height: var(--ds-control-height-m, 40px);
   color: var(--steel-90);
   box-sizing: border-box;
   font-family: inherit;
@@ -184,29 +184,28 @@
   }
 
   &.compact {
-    height: 32px;
+    height: var(--ds-control-height-s, 32px);
 
     ~ label {
-      padding: 6px 0;
+      padding: calc((var(--ds-control-height-s, 32px) - 20px) / 2) 0;
     }
 
     ~ .icon,
     ~ .start-icon {
-      height: 24px;
+      height: calc(var(--ds-control-height-s, 32px) - 8px);
     }
   }
 
   &.extra-compact {
-    height: 28px;
+    height: var(--ds-control-height-xs, 28px);
 
     ~ label {
-      padding: 4px 0;
+      padding: calc((var(--ds-control-height-xs, 28px) - 20px) / 2) 0;
     }
 
     ~ .icon,
     ~ .start-icon {
-      height: 16px;
-      padding-top: 2px;
+      height: calc(var(--ds-control-height-xs, 28px) - 8px);
     }
   }
 
@@ -249,7 +248,7 @@
 
 .label {
   position: absolute;
-  padding: 10px 0;
+  padding: calc((var(--ds-control-height-m, 40px) - 20px) / 2) 0;
   left: 16px;
   top: 1px;
   color: var(--steel-70);
@@ -279,7 +278,7 @@
 .icon {
   position: absolute;
   top: 4px;
-  height: 32px;
+  height: calc(var(--ds-control-height-m, 40px) - 8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,7 +299,7 @@
   position: absolute;
   top: 4px;
   left: 12px;
-  height: 32px;
+  height: calc(var(--ds-control-height-m, 40px) - 8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -360,7 +359,8 @@
   .reset,
   .icon,
   .start-icon {
-    @include touch-target;
+    min-width: var(--ds-legacy-touch-target, #{$touch-target});
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
     align-items: center;
     justify-content: center;
   }

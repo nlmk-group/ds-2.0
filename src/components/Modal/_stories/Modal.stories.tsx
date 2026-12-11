@@ -165,3 +165,16 @@ export const ResizableModal = (args: IModalProps) => (
 );
 ResizableModal.storyName = 'Изменение размера окна';
 ResizableModal.args = { isResizable: true };
+
+export const ModalBottomSheet = (args: IModalProps) => (
+  <Details
+    args={args}
+    trigger="Открыть параметры смены"
+    title="Параметры смены"
+    description="На экранах меньше 600px окно открывается нижней шторкой и закрывается свайпом вниз."
+  >
+    <Typography>Цех №2 · Смена Б · 16:00–00:00</Typography>
+  </Details>
+);
+ModalBottomSheet.storyName = 'Нижняя шторка на мобильных';
+ModalBottomSheet.args = { mobileVariant: 'bottom-sheet', isDraggable: true };

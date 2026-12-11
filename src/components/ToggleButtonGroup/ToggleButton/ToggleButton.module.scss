@@ -24,6 +24,8 @@
 .button-wrapper {
   cursor: pointer;
   display: flex;
+  align-items: center;
+  box-sizing: border-box;
   gap: 4px;
   border-radius: 3px;
   transition: all 0.03s ease-out;
@@ -62,10 +64,12 @@
 
 .button-size-m {
   padding: 8px;
+  min-height: var(--ds-toggle-button-height-m, auto);
 }
 
 .button-size-s {
   padding: 3px 8px;
+  min-height: var(--ds-toggle-button-height-s, auto);
 }
 
 .button-default {

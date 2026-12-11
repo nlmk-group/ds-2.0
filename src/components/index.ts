@@ -42,6 +42,8 @@ export * from './DatePicker/types';
 
 export { default as DateTime } from './DateTime';
 
+export * from './Density';
+
 export { default as Divider } from './Divider';
 
 export { default as DragAndDrop } from './DragAndDrop';

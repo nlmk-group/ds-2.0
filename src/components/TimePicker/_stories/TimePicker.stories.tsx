@@ -395,3 +395,35 @@ export const TimePickerPeriodWithSeconds = (argTypes: any): JSX.Element => {
 
 TimePickerPeriodWithSeconds.storyName = 'TimePicker с возможностью выбора периода времени с секундами';
 TimePickerPeriodWithSeconds.parameters = timepickerStoriesParams;
+
+export const TimePickerSheet = (argTypes: any): JSX.Element => {
+  const [value, setValue] = useState<Date | undefined>(new Date(2026, 5, 15, 10, 30));
+
+  const handleValueChange = (newValue: Date) => {
+    setValue(newValue);
+    if (argTypes.onChange) {
+      argTypes.onChange(newValue);
+    }
+  };
+
+  const handleReset = () => {
+    setValue(undefined);
+    if (argTypes?.onReset) {
+      argTypes.onReset();
+    }
+  };
+
+  return (
+    <TimePicker
+      {...argTypes}
+      label="Время смены"
+      value={value}
+      presentation="sheet"
+      reset
+      onChange={handleValueChange}
+      onReset={handleReset}
+    />
+  );
+};
+TimePickerSheet.storyName = 'TimePicker в виде шторки';
+TimePickerSheet.parameters = timepickerStoriesParams;

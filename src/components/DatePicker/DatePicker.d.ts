@@ -78,6 +78,8 @@ export interface IDatePickerSpecificProps {
   reset?: boolean;
   /** Обработчик сброса значения */
   onReset?: () => void;
+  /** Способ отображения панели выбора: поповер, шторка или автоматически (< 600px) */
+  presentation?: 'popover' | 'sheet' | 'auto';
 }
 
 /**

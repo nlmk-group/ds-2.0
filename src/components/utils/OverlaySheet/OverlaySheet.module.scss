@@ -43,13 +43,37 @@
   }
 }
 
+.dragArea {
+  flex: none;
+  touch-action: pan-x;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.dragHandle {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+
+  &::after {
+    content: "";
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--steel-50);
+  }
+}
+
 .header {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 12px 12px 16px;
+  padding: 8px 12px 12px 16px;
   border-bottom: 1px solid var(--unique-divider);
 }
 

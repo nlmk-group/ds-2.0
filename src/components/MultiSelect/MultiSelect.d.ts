@@ -83,6 +83,9 @@ export interface IMultiSelectSpecificProps {
 
   /** Очищать поле поиска при выборе значения */
   clearSearchOnSelect?: boolean;
+
+  /** Способ отображения списка: поповер, шторка или автоматически (< 600px) */
+  presentation?: 'popover' | 'sheet' | 'auto';
 }
 
 /**

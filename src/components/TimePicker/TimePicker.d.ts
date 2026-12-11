@@ -68,6 +68,8 @@ export interface ITimePickerProps {
   reset?: boolean;
   /** Обработчик сброса значения */
   onReset?: () => void;
+  /** Способ отображения панели выбора: поповер, шторка или автоматически (< 600px) */
+  presentation?: 'popover' | 'sheet' | 'auto';
 }
 
 declare const TimePicker: FC<ITimePickerProps>;

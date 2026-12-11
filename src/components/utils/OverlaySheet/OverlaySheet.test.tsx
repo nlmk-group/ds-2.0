@@ -11,6 +11,7 @@ import {
 } from '@components/index';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 
+import OverlaySheet from './OverlaySheet';
 import { useIsSheetPresentation } from './usePresentation';
 
 describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
@@ -162,5 +163,27 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     expect(result.current).toBe(true);
 
     window.matchMedia = originalMatchMedia;
+  });
+
+  test('OverlaySheet closes on downward swipe of drag area', async () => {
+    const onClose = jest.fn();
+
+    render(
+      <OverlaySheet isOpen title="Фильтр" onClose={onClose}>
+        <div>Контент</div>
+      </OverlaySheet>
+    );
+
+    const dragArea = document.querySelector('[data-ui-overlay-sheet-drag-area]') as HTMLElement;
+    expect(dragArea).toBeInTheDocument();
+    expect(document.querySelector('[data-ui-overlay-sheet-handle]')).toBeInTheDocument();
+
+    fireEvent(dragArea, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(dragArea, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(dragArea, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
+
+    await waitFor(() => {
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
   });
 });

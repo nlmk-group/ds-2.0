@@ -3,6 +3,7 @@ import React, { FC, SyntheticEvent, useCallback, useEffect, useRef, useState } f
 import { EButtonSize } from '@components/Button/enums';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
 import { Button } from '@components/index';
+import { useSwipeToClose } from '@components/utils/OverlaySheet';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -55,91 +56,16 @@ const Modal: FC<IModalProps> = ({
   const dragHandleRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
-  const swipe = useRef<
-    { id: number; start: number; offset: number; last: number; time: number; velocity: number } | undefined
-  >(undefined);
-  const stopSettling = useRef<(() => void) | undefined>(undefined);
   const [isDragging, setIsDragging] = useState(false);
 
-  useEffect(() => () => stopSettling.current?.(), [isOpen]);
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (
-      mobileVariant !== 'bottom-sheet' ||
-      !isDraggable ||
-      !event.isPrimary ||
-      event.button !== 0 ||
-      typeof window === 'undefined' ||
-      !window.matchMedia?.('(max-width: 599px)').matches
-    ) {
-      return;
-    }
-    if (
-      (event.target as HTMLElement).closest(
-        'button, input, textarea, select, a, [contenteditable="true"], [role="button"], [data-no-drag]'
-      )
-    ) {
-      return;
-    }
-    const panel = modalRef.current;
-    if (!panel) return;
-    const offset =
-      typeof DOMMatrixReadOnly !== 'undefined' ? new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42 : 0;
-    stopSettling.current?.();
-    panel.style.transition = 'none';
-    if (backdropRef.current) backdropRef.current.style.transition = 'none';
-    panel.style.transform = `translateY(${offset}px)`;
-    swipe.current = {
-      id: event.pointerId,
-      start: event.clientY - offset,
-      offset,
-      last: event.clientY,
-      time: event.timeStamp,
-      velocity: 0
-    };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const gesture = swipe.current;
-    const panel = modalRef.current;
-    if (!gesture || gesture.id !== event.pointerId || !panel) return;
-    const delta = event.clientY - gesture.start;
-    gesture.offset = delta < 0 ? delta * 0.2 : delta;
-    gesture.velocity = (event.clientY - gesture.last) / Math.max(1, event.timeStamp - gesture.time);
-    gesture.last = event.clientY;
-    gesture.time = event.timeStamp;
-    panel.style.transform = `translateY(${gesture.offset}px)`;
-    if (backdropRef.current && panel.offsetHeight > 0) {
-      backdropRef.current.style.opacity = `${0.6 * (1 - Math.min(1, Math.max(0, gesture.offset) / panel.offsetHeight))}`;
-    }
-  };
-
-  const finishSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
-    const gesture = swipe.current;
-    const panel = modalRef.current;
-    if (!gesture || gesture.id !== event.pointerId || !panel) return;
-    swipe.current = undefined;
-    const dismiss = gesture.offset > Math.min(120, panel.offsetHeight * 0.3) || gesture.velocity > 0.5;
-    panel.style.transition = 'transform 200ms cubic-bezier(0, 0, 0.2, 1)';
-    if (backdropRef.current) backdropRef.current.style.transition = 'opacity 200ms ease-out';
-
-    if (dismiss) {
-      panel.style.transform = `translateY(${panel.offsetHeight}px)`;
-      if (backdropRef.current) backdropRef.current.style.opacity = '0';
-      const timer = window.setTimeout(() => onClose(), 200);
-      stopSettling.current = () => window.clearTimeout(timer);
-      return;
-    }
-
-    panel.style.transform = '';
-    if (backdropRef.current) backdropRef.current.style.opacity = '';
-    const timer = window.setTimeout(() => {
-      panel.style.transition = '';
-      if (backdropRef.current) backdropRef.current.style.transition = '';
-    }, 200);
-    stopSettling.current = () => window.clearTimeout(timer);
-  };
+  const swipeHandlers = useSwipeToClose({
+    isOpen,
+    enabled: mobileVariant === 'bottom-sheet' && isDraggable,
+    panelRef: modalRef,
+    backdropRef,
+    onClose,
+    onlyMobile: true
+  });
 
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
@@ -247,10 +173,7 @@ const Modal: FC<IModalProps> = ({
             ref={setPanel}
             onFocusCapture={onFocusCapture}
             onMouseDown={handleMouseDown}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={finishSwipe}
-            onPointerCancel={finishSwipe}
+            {...swipeHandlers}
           >
             <div className={modalClasses}>
               {isDraggable && <div ref={dragHandleRef} className={dragHandleClasses} />}

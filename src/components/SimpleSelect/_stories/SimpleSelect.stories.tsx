@@ -426,3 +426,29 @@ SelectWithDisplayValue.parameters = {
   previewTabs: { controls: { hidden: true } }
 };
 SelectWithDisplayValue.storyName = 'Select с кастомным displayValue';
+
+export const SimpleSelectSheet = (args: ISelectProps): JSX.Element => {
+  const [value, setValue] = useState(args.value || '');
+  return (
+    <SimpleSelect
+      {...args}
+      value={value}
+      onChange={newValue => {
+        setValue(newValue);
+        args.onChange && args.onChange(newValue);
+      }}
+    >
+      {options.map(({ value: optionValue, label, disabled }) => (
+        <OptionItem key={optionValue} value={optionValue} label={label} disabled={disabled}>
+          <Typography variant="Body1-Medium">{label}</Typography>
+        </OptionItem>
+      ))}
+    </SimpleSelect>
+  );
+};
+SimpleSelectSheet.args = {
+  label: 'Материал',
+  searchable: true,
+  presentation: 'sheet'
+};
+SimpleSelectSheet.storyName = 'SimpleSelect в виде шторки';

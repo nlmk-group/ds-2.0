@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useEffect, useId, useState } from 'react';
+import React, { FC, ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { EButtonSize } from '@components/Button/enums';
@@ -10,6 +10,8 @@ import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';
 
 import styles from './OverlaySheet.module.scss';
+
+import { useSwipeToClose } from './useSwipeToClose';
 
 export interface IOverlaySheetProps {
   isOpen: boolean;
@@ -35,8 +37,16 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
   bodyClassName
 }) => {
   const titleId = useId();
+  const backdropRef = useRef<HTMLDivElement>(null);
   const [viewportStyle, setViewportStyle] = useState<{ top: number; height: number } | null>(null);
-  const { setPanel, context, opener, onFocusCapture } = useDialogFocus(isOpen, onClose);
+  const { panel: sheetRef, setPanel, context, opener, onFocusCapture } = useDialogFocus(isOpen, onClose);
+  const swipeHandlers = useSwipeToClose({
+    isOpen,
+    enabled: true,
+    panelRef: sheetRef,
+    backdropRef,
+    onClose
+  });
 
   useEffect(() => {
     if (!isOpen || typeof document === 'undefined') return;
@@ -70,7 +80,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
 
   return createPortal(
     <div data-density={density} data-ui-overlay-sheet>
-      <div className={styles.backdrop} onClick={onClose} data-ui-overlay-sheet-backdrop />
+      <div ref={backdropRef} className={styles.backdrop} onClick={onClose} data-ui-overlay-sheet-backdrop />
       <div
         className={styles.wrapper}
         style={viewportStyle ? { top: `${viewportStyle.top}px`, height: `${viewportStyle.height}px` } : undefined}
@@ -88,24 +98,27 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
             style={viewportStyle ? { maxHeight: `${Math.round(viewportStyle.height * 0.9)}px` } : undefined}
             data-ui-overlay-sheet-dialog
           >
-            <header className={styles.header}>
-              {title && (
-                <h2 id={titleId} className={styles.title}>
-                  {title}
-                </h2>
-              )}
-              <Button
-                type="button"
-                iconButton={<IconCloseOutlined24 htmlColor="var(--steel-90)" />}
-                color="ghost"
-                variant="secondary"
-                size={EButtonSize.s}
-                aria-label="Закрыть"
-                onClick={onClose}
-                className={styles.close}
-                data-ui-overlay-sheet-close
-              />
-            </header>
+            <div className={styles.dragArea} {...swipeHandlers} data-ui-overlay-sheet-drag-area>
+              <div className={styles.dragHandle} aria-hidden="true" data-ui-overlay-sheet-handle />
+              <header className={styles.header}>
+                {title && (
+                  <h2 id={titleId} className={styles.title}>
+                    {title}
+                  </h2>
+                )}
+                <Button
+                  type="button"
+                  iconButton={<IconCloseOutlined24 htmlColor="var(--steel-90)" />}
+                  color="ghost"
+                  variant="secondary"
+                  size={EButtonSize.s}
+                  aria-label="Закрыть"
+                  onClick={onClose}
+                  className={styles.close}
+                  data-ui-overlay-sheet-close
+                />
+              </header>
+            </div>
             <div className={clsx(styles.body, bodyClassName)} data-ui-overlay-sheet-body>
               {children}
             </div>

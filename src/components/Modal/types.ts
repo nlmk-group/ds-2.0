@@ -1,4 +1,4 @@
-import { ReactNode, SyntheticEvent } from 'react';
+import { ReactNode, RefObject, SyntheticEvent } from 'react';
 
 export interface IModalProps {
   'isOpen': boolean;
@@ -12,4 +12,6 @@ export interface IModalProps {
   'className'?: string;
   'disableBackdropClick'?: boolean;
   'disablePageScroll'?: boolean;
+  /** Элемент начального фокуса внутри диалога (по умолчанию — первый фокусируемый элемент). */
+  'initialFocusRef'?: RefObject<HTMLElement | null>;
 }

@@ -197,7 +197,7 @@ InputPseudoDefaultChecking.parameters = {
 
 InputPseudoDefaultChecking.play = async ({ args, canvasElement }: { args: any; canvasElement: HTMLElement }) => {
   const canvas = within(canvasElement);
-  await userEvent.click(canvas.getByRole('button'));
+  await userEvent.click(canvas.getByRole('button', { name: 'Переключить' }));
   args.onChange();
   await waitFor(() => expect(args.onChange).toHaveBeenCalled());
 };

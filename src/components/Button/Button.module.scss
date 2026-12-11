@@ -371,11 +371,13 @@
 }
 
 @include touch {
+  .button,
   .compact,
   .extra-compact {
     min-height: $touch-target;
   }
 
+  .icon-button,
   .icon-button-compact,
   .icon-button-extra-compact {
     @include touch-target;

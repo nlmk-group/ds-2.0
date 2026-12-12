@@ -423,9 +423,14 @@ const TimePicker: FC<TTimePickerType> = ({
           portalContainerId={portalContainerId}
           bodyClassName={styles.sheetBody}
           footer={
-            <Button type="button" onClick={handleAccept}>
-              Применить
-            </Button>
+            <div className={styles.sheetFooter}>
+              <Button type="button" variant="secondary" onClick={handleCancel}>
+                Отмена
+              </Button>
+              <Button type="button" variant="primary" onClick={handleAccept}>
+                Применить
+              </Button>
+            </div>
           }
         >
           {renderTimeSelector()}

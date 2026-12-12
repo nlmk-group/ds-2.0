@@ -36,7 +36,7 @@ test('Строки Table масштабируются при data-density="touch
     ['xs', '32px', '44px']
   ]) {
     await openStory(page, 'table-stories--cell-states', `size:${size}`);
-    const cell = page.locator('tbody td').first();
+    const cell = page.getByRole('table', { name: 'Состояния ячеек' }).locator('tbody td').first();
     await expect(cell).toHaveCSS('height', defaultHeight);
 
     await page.evaluate(() => {
@@ -60,7 +60,8 @@ test('SimpleSelect в режиме шторки блокирует скролл,
   const dialog = page.locator('[data-ui-overlay-sheet-dialog]');
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAttribute('role', 'dialog');
-  await expect(dialog.locator('[data-ui-overlay-sheet-handle]')).toBeVisible();
+  await expect(dialog.locator('[data-ui-overlay-sheet-handle]')).toHaveCount(0);
+  await expect(dialog.getByLabel('Поиск')).not.toBeFocused();
   await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
   await page.keyboard.press('Escape');
@@ -83,12 +84,18 @@ test('MultiSelect в режиме шторки выбирает нескольк
   await page.locator('[data-ui-select-arrow-button]').click();
   const dialog = page.locator('[data-ui-overlay-sheet-dialog]');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel('Поиск')).not.toBeFocused();
 
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Aluminum' }).click();
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Nickel' }).click();
   await expect(dialog.locator('[data-ui-overlay-sheet-footer]')).toContainText('Выбрано: 2');
 
-  await dialog.getByRole('button', { name: 'Готово' }).click();
+  const doneButton = dialog.getByRole('button', { name: 'Готово' });
+  const dialogBox = (await dialog.boundingBox())!;
+  const doneBox = (await doneButton.boundingBox())!;
+  expect(doneBox.width).toBeGreaterThanOrEqual(dialogBox.width - 36);
+
+  await doneButton.click();
   await expect(dialog).toHaveCount(0);
   await expect(input).toHaveValue(/Aluminum/);
   await expect(input).toHaveValue(/Nickel/);
@@ -107,8 +114,21 @@ test('DatePicker и TimePicker открываются шторкой и корр
   await page.locator('[class*="clock"]').first().click();
   const timeDialog = page.locator('[data-ui-overlay-sheet-dialog]');
   await expect(timeDialog).toBeVisible();
-  await expect(timeDialog.locator('[data-ui-time-selector]')).toBeVisible();
-  await timeDialog.getByRole('button', { name: 'Применить' }).click();
+  const selector = timeDialog.locator('[data-ui-time-selector]').first();
+  await expect(selector).toBeVisible();
+  const timeDialogBox = (await timeDialog.boundingBox())!;
+  const selectorBox = (await selector.boundingBox())!;
+  expect(selectorBox.width).toBeGreaterThanOrEqual(timeDialogBox.width - 36);
+
+  const cancelButton = timeDialog.getByRole('button', { name: 'Отмена' });
+  const applyButton = timeDialog.getByRole('button', { name: 'Применить' });
+  await expect(cancelButton).toBeVisible();
+  await expect(applyButton).toBeVisible();
+  const cancelBox = (await cancelButton.boundingBox())!;
+  const applyBox = (await applyButton.boundingBox())!;
+  expect(cancelBox.x).toBeLessThan(applyBox.x);
+
+  await applyButton.click();
   await expect(timeDialog).toHaveCount(0);
 });
 

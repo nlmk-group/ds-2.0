@@ -9,10 +9,28 @@
 }
 
 .sheet-search {
-  padding: 12px 16px 4px;
+  padding: 12px 16px 8px;
 }
 
 .sheet-list {
   display: flex;
   flex-direction: column;
+
+  .not-found-item {
+    padding: 12px 16px;
+  }
+
+  [data-ui-option-item] {
+    min-height: var(--ds-control-height-m, 40px);
+    margin: 0;
+    padding: 8px 16px;
+
+    &[data-size="s"] {
+      min-height: var(--ds-control-height-s, 32px);
+    }
+
+    &[data-size="xs"] {
+      min-height: var(--ds-control-height-xs, 28px);
+    }
+  }
 }

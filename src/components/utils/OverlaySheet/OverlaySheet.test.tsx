@@ -61,8 +61,11 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     await waitFor(() => {
       expect(document.querySelector('[data-ui-overlay-sheet]')).toHaveAttribute('data-density', 'touch');
       expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toHaveFocus();
       expect(screen.getByText('Марка стали', { selector: 'h2' })).toBeInTheDocument();
     });
+
+    expect(screen.getByLabelText('Поиск')).not.toHaveFocus();
 
     fireEvent.click(screen.getByText('Сталь B'));
     expect(handleChange).toHaveBeenCalledWith('b');
@@ -129,12 +132,26 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     await waitFor(() => {
       expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
       expect(document.querySelector('[data-ui-time-selector]')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Отмена' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Применить' })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Отмена' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(icon as Element);
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Применить' }));
     await waitFor(() => {
       expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
     });
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   test('useIsSheetPresentation switches on 600px breakpoint in auto mode', () => {
@@ -176,7 +193,7 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
 
     const dragArea = document.querySelector('[data-ui-overlay-sheet-drag-area]') as HTMLElement;
     expect(dragArea).toBeInTheDocument();
-    expect(document.querySelector('[data-ui-overlay-sheet-handle]')).toBeInTheDocument();
+    expect(document.querySelector('[data-ui-overlay-sheet-handle]')).not.toBeInTheDocument();
 
     fireEvent(dragArea, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
     fireEvent(dragArea, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));

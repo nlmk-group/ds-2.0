@@ -123,14 +123,23 @@
     }
 
     .modalClose {
-      top: 12px;
-      right: 12px;
+      top: 8px;
+      right: 8px;
       bottom: auto;
-      color: var(--steel-90);
+      color: var(--steel-70);
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
 
       svg,
       path {
-        fill: var(--steel-90);
+        fill: currentColor;
+      }
+
+      &:hover {
+        color: var(--steel-90);
       }
     }
 

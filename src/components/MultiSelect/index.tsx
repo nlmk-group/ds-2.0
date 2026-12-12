@@ -271,7 +271,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const inputDisplayValue = useMemo(() => {
-    if (searchable && isOpen) {
+    if (searchable && isOpen && !isSheet) {
       return searchTerm;
     }
 
@@ -284,7 +284,16 @@ const MultiSelect: FC<IMultiSelectProps> = ({
     }
 
     return selectedOptionsWithLabels.map(opt => opt.label).join(valueSeparator);
-  }, [selectedOptionsWithLabels, searchable, isOpen, searchTerm, isAllSelected, allSelectedText, valueSeparator]);
+  }, [
+    selectedOptionsWithLabels,
+    searchable,
+    isOpen,
+    isSheet,
+    searchTerm,
+    isAllSelected,
+    allSelectedText,
+    valueSeparator
+  ]);
 
   useEffect(() => {
     if (!isOpen && inputRef.current) {

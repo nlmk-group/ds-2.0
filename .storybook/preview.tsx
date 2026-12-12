@@ -4,8 +4,10 @@ import { BrowserRouter } from 'react-router-dom';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
 import '../public/css/main.css';
+import { isDensity } from '../src/components/Density/context';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { devices } from './devices';
 import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
@@ -33,6 +35,7 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
 ];
 
 export const parameters = {
+  viewport: { options: devices },
   actions: { argTypesRegex: '^on[A-Z].*' },
   controls: {
     expanded: false,
@@ -85,11 +88,30 @@ export const parameters = {
   chromatic: { disableSnapshot: true }
 };
 
+const DensityDecorator = ({ density, children }: { density?: unknown; children: React.ReactNode }) => {
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (typeof density === 'string' && isDensity(density) && density !== 'default') {
+      root.dataset.density = density;
+    } else {
+      root.removeAttribute('data-density');
+    }
+
+    return () => {
+      root.removeAttribute('data-density');
+    };
+  }, [density]);
+
+  return <>{children}</>;
+};
+
 export const decorators = [
-  (Story: React.ComponentType) => (
-    <BrowserRouter>
-      <Story />
-    </BrowserRouter>
+  (Story: React.ComponentType, context: { globals?: { density?: unknown } }) => (
+    <DensityDecorator density={context.globals?.density}>
+      <BrowserRouter>
+        <Story />
+      </BrowserRouter>
+    </DensityDecorator>
   )
 ];
 export const tags = ['autodocs'];
@@ -97,5 +119,6 @@ export const tags = ['autodocs'];
 export const initialGlobals = {
   backgrounds: {
     value: 'default'
-  }
+  },
+  density: 'default'
 };

@@ -3,11 +3,11 @@
   --filter-icon-size: 24px;
 }
 .s {
-  --filter-height: 40px;
+  --filter-height: max(40px, var(--ds-control-height-s, 32px));
   --filter-icon-size: 20px;
 }
 .xs {
-  --filter-height: 32px;
+  --filter-height: max(32px, var(--ds-control-height-xs, 28px));
   --filter-icon-size: 16px;
 }
 

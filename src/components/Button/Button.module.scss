@@ -12,7 +12,7 @@
     background-color 0.1s ease-in-out,
     color 0.1s ease-in-out;
   width: max-content;
-  height: 40px;
+  height: var(--ds-control-height-m, 40px);
   box-sizing: border-box;
 
   &:focus-visible {
@@ -54,16 +54,16 @@
 
   &-button {
     @include buttonBase;
-    @include iconButtonSize(40px);
+    @include iconButtonSize(var(--ds-control-height-m, 40px));
     padding: 4px;
   }
 
   &-button-compact {
-    @include iconButtonSize(32px);
+    @include iconButtonSize(var(--ds-control-height-s, 32px));
   }
 
   &-button-extra-compact {
-    @include iconButtonSize(28px);
+    @include iconButtonSize(var(--ds-control-height-xs, 28px));
   }
 
   &--left {
@@ -101,7 +101,7 @@
 
 .compact {
   padding: 4px;
-  height: 32px;
+  height: var(--ds-control-height-s, 32px);
 
   &.outline {
     outline-width: 1px;
@@ -111,7 +111,7 @@
 
 .extra-compact {
   padding: 4px;
-  height: 28px;
+  height: var(--ds-control-height-xs, 28px);
 
   &.outline {
     outline-width: 1px;
@@ -371,14 +371,25 @@
 }
 
 @include touch {
+  .button,
   .compact,
   .extra-compact {
-    min-height: $touch-target;
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
 
-  .icon-button-compact,
+  .icon-button {
+    min-width: max(var(--ds-control-height-m, 40px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+  }
+
+  .icon-button-compact {
+    min-width: max(var(--ds-control-height-s, 32px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+  }
+
   .icon-button-extra-compact {
-    @include touch-target;
+    min-width: max(var(--ds-control-height-xs, 28px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
 }
 

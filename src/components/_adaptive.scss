@@ -2,10 +2,21 @@ $bp-sm: 576px;
 $bp-md: 768px;
 $bp-lg: 992px;
 
+$ds-bp-sm: 600px;
+$ds-bp-md: 960px;
+$ds-bp-lg: 1280px;
+$ds-bp-xl: 1920px;
+
 $touch-target: 44px;
 
 @mixin down($bp) {
   @media (max-width: #{$bp - 1px}) {
+    @content;
+  }
+}
+
+@mixin container-down($bp) {
+  @container (max-width: #{$bp - 1px}) {
     @content;
   }
 }

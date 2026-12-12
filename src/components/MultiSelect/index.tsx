@@ -5,6 +5,7 @@ import React, {
   KeyboardEvent,
   MouseEventHandler,
   ReactElement,
+  useEffect,
   useMemo,
   useRef,
   useState
@@ -13,6 +14,7 @@ import React, {
 import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
 import { ArrowButton, Input } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import clsx from 'clsx';
 
 import { IMultiSelectProps } from './types';
@@ -72,8 +74,12 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   selectAllLabel = 'Выбрать все',
   showSelectAll = false,
   clearSearchOnSelect = false,
+  loading = false,
+  readOnly = false,
+  presentation = 'popover',
   ...props
 }) => {
+  const isSheet = useIsSheetPresentation(presentation);
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
@@ -81,6 +87,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const arrowButtonRef = useRef<HTMLButtonElement>(null);
+  const suppressFocusOpenRef = useRef(false);
   id = useMemo(() => `MultiSelect-${(id && id.toString()) || generateUUID()}`, [id]);
 
   if (scrollingItems < 1) {
@@ -110,18 +117,45 @@ const MultiSelect: FC<IMultiSelectProps> = ({
     });
   }, [value, allOptions]);
 
+  const closeMenu = () => {
+    if (isSheet) {
+      suppressFocusOpenRef.current = true;
+      window.setTimeout(() => {
+        suppressFocusOpenRef.current = false;
+      }, 0);
+    }
+    setIsOpen(false);
+    setFocusedIndex(-1);
+  };
+
   const handleFocus = () => {
+    if (disabled || readOnly) return;
+    if (suppressFocusOpenRef.current) {
+      suppressFocusOpenRef.current = false;
+      return;
+    }
     setIsOpen(true);
     onFocus?.();
   };
 
+  const handleInputClick = () => {
+    if (isSheet && !disabled && !readOnly && !isOpen) {
+      setIsOpen(true);
+      onFocus?.();
+    }
+  };
+
   const handleBlur = () => {
+    if (inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+    }
     onBlur?.();
   };
 
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
@@ -135,7 +169,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const toggleOption = (optionValue: string | number, _optionLabel: string) => {
-    if (disabled) return;
+    if (disabled || readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
@@ -154,11 +188,13 @@ const MultiSelect: FC<IMultiSelectProps> = ({
       setSearchTerm('');
     }
 
-    inputRef.current?.focus();
+    if (!isSheet) {
+      inputRef.current?.focus();
+    }
   };
 
   const selectAll = () => {
-    if (disabled) return;
+    if (disabled || readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
@@ -170,11 +206,13 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     onChange?.(newValue);
 
-    inputRef.current?.focus();
+    if (!isSheet) {
+      inputRef.current?.focus();
+    }
   };
 
   const clearAll = () => {
-    if (disabled) return;
+    if (disabled || readOnly) return;
 
     onChange?.([]);
     setIsOpen(false);
@@ -192,6 +230,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const optionsCount = filteredChildren.length;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (disabled || readOnly) return;
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         setIsOpen(true);
@@ -202,6 +241,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex + 1;
           return newIndex >= optionsCount ? 0 : newIndex;
@@ -209,6 +249,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -237,7 +278,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const inputDisplayValue = useMemo(() => {
-    if (searchable && isOpen) {
+    if (searchable && isOpen && !isSheet) {
       return searchTerm;
     }
 
@@ -250,7 +291,25 @@ const MultiSelect: FC<IMultiSelectProps> = ({
     }
 
     return selectedOptionsWithLabels.map(opt => opt.label).join(valueSeparator);
-  }, [selectedOptionsWithLabels, searchable, isOpen, searchTerm, isAllSelected, allSelectedText, valueSeparator]);
+  }, [
+    selectedOptionsWithLabels,
+    searchable,
+    isOpen,
+    isSheet,
+    searchTerm,
+    isAllSelected,
+    allSelectedText,
+    valueSeparator
+  ]);
+
+  useEffect(() => {
+    if (!isOpen && inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+      if (document.activeElement === inputRef.current && inputRef.current.type === 'text') {
+        inputRef.current.setSelectionRange(0, 0);
+      }
+    }
+  }, [isOpen, inputDisplayValue]);
 
   return (
     <MultiSelectContext.Provider
@@ -281,7 +340,11 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         isAllSelected,
         isPartiallySelected: selectedCount > 0 && !isAllSelected,
         noOptionsText,
-        size
+        size,
+        label,
+        searchable,
+        presentation,
+        closeMenu
       }}
     >
       <div className={clsx(styles.multiSelect, className)} style={style} data-ui-multi-select>
@@ -293,11 +356,12 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           inputRef={inputRef}
           value={inputDisplayValue}
           onChange={e => searchable && setSearchTerm(e.target.value)}
+          onClick={handleInputClick}
           onKeyDown={handleKeyDown}
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={readOnly || !searchable || !isOpen || isSheet}
           pseudo={pseudo}
           color={color}
           onFocus={handleFocus}
@@ -315,7 +379,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
             />
           }
           className={clsx(selectedOptionsWithLabels.length > 0 && styles.hasSelection)}
-          reset={reset && selectedOptionsWithLabels.length > 0}
+          reset={!readOnly && reset && selectedOptionsWithLabels.length > 0}
           onReset={() => {
             if (onReset) {
               onReset();
@@ -327,7 +391,9 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           data-ui-multi-select-input
           {...props}
         />
-        <Options data-ui-multi-select-options>{filteredChildren}</Options>
+        <Options loading={loading} data-ui-multi-select-options>
+          {filteredChildren}
+        </Options>
       </div>
     </MultiSelectContext.Provider>
   );

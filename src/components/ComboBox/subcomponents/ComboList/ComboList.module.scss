@@ -7,7 +7,7 @@
 }
 
 .listItem {
-  min-height: 40px;
+  min-height: var(--ds-option-height-m, 40px);
   padding: 8px;
   padding-left: 12px;
   box-sizing: border-box;

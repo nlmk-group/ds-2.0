@@ -29,8 +29,8 @@
 .segmentButton {
   display: flex;
   box-sizing: border-box;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--ds-control-height-m, 40px);
+  min-height: var(--ds-control-height-m, 40px);
   padding: 0 6px;
   border: 1px solid var(--unique-divider);
   margin: 0px;
@@ -43,8 +43,18 @@
   font-weight: 700;
   color: var(--steel-90);
   background: var(--steel-10);
+
+  @include touch {
+    min-width: max(var(--ds-control-height-m, 40px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: max(var(--ds-control-height-m, 40px), var(--ds-legacy-touch-target, #{$touch-target}));
+  }
+
   &-s {
-    min-height: 28px;
+    min-height: var(--ds-control-height-xs, 28px);
+
+    @include touch {
+      min-height: max(var(--ds-control-height-xs, 28px), var(--ds-legacy-touch-target, #{$touch-target}));
+    }
   }
 
   &.active {
@@ -61,10 +71,6 @@
     .content {
       opacity: 0.5;
     }
-  }
-
-  @include touch {
-    @include touch-target;
   }
 }
 

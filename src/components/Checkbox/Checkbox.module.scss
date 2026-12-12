@@ -58,8 +58,8 @@ $checkbox-colors: (
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: $checkbox-focus-size;
-      height: $checkbox-focus-size;
+      width: var(--ds-touch-target, #{$checkbox-focus-size});
+      height: var(--ds-touch-target, #{$checkbox-focus-size});
       border-radius: 50%;
       opacity: 0;
       transition: opacity 0.15s ease-in-out;
@@ -75,8 +75,8 @@ $checkbox-colors: (
 }
 
 .wrapper {
-  width: $checkbox-focus-size;
-  height: $checkbox-focus-size;
+  width: var(--ds-touch-target, #{$checkbox-focus-size});
+  height: var(--ds-touch-target, #{$checkbox-focus-size});
   padding: 4px;
   display: flex;
   align-items: center;
@@ -85,7 +85,8 @@ $checkbox-colors: (
   box-sizing: border-box;
 
   @include touch {
-    @include touch-target;
+    min-width: var(--ds-legacy-touch-target, #{$touch-target});
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
     align-items: center;
     justify-content: center;
   }
@@ -179,4 +180,8 @@ $checkbox-colors: (
 
 .text {
   padding: 5px;
+}
+
+:global([data-ui-overlay-sheet]) .label:not(:has(input:disabled)):hover .wrapper::after {
+  opacity: 0;
 }

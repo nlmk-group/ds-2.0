@@ -14,6 +14,7 @@ import React, {
 import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
 import { ArrowButton, Input } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import clsx from 'clsx';
 
 import { ISelectProps } from './types';
@@ -86,11 +87,15 @@ const SimpleSelect: FC<ISelectProps> = ({
   onReset,
   displayValue,
   clearSearchOnSelect = false,
+  presentation = 'popover',
   className,
   style,
   inputStyle,
+  loading = false,
+  readOnly = false,
   ...inputProps
 }) => {
+  const isSheet = useIsSheetPresentation(presentation);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
@@ -99,6 +104,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   const menuRef = useRef<HTMLDivElement>(null);
   const arrowButtonRef = useRef<HTMLButtonElement>(null);
   const resetIconRef = useRef<HTMLDivElement>(null);
+  const suppressFocusOpenRef = useRef(false);
   const canResetSelected = value !== undefined && value !== null && value !== '';
   const canResetSearch = searchable && isOpen && searchTerm.length > 0;
   const canReset = reset && (canResetSelected || canResetSearch);
@@ -117,18 +123,54 @@ const SimpleSelect: FC<ISelectProps> = ({
     setSelectedLabel(findOptionLabel(value));
   }, [value, children]);
 
+  useEffect(() => {
+    if (!isOpen && inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+      if (document.activeElement === inputRef.current && inputRef.current.type === 'text') {
+        inputRef.current.setSelectionRange(0, 0);
+      }
+    }
+  }, [isOpen, selectedLabel, displayValue]);
+
+  const closeMenu = () => {
+    if (isSheet) {
+      suppressFocusOpenRef.current = true;
+      window.setTimeout(() => {
+        suppressFocusOpenRef.current = false;
+      }, 0);
+    }
+    setIsOpen(false);
+    setFocusedIndex(-1);
+  };
+
   const handleFocus = () => {
+    if (disabled || readOnly) return;
+    if (suppressFocusOpenRef.current) {
+      suppressFocusOpenRef.current = false;
+      return;
+    }
     setIsOpen(true);
     onFocus?.();
   };
 
+  const handleInputClick = () => {
+    if (isSheet && !disabled && !readOnly && !isOpen) {
+      setIsOpen(true);
+      onFocus?.();
+    }
+  };
+
   const handleBlur = () => {
+    if (inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+    }
     onBlur?.();
   };
 
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
@@ -142,14 +184,14 @@ const SimpleSelect: FC<ISelectProps> = ({
   };
 
   const handleOptionChange = (optionValue: string | number) => {
+    if (loading || disabled || readOnly) return;
     setSelectedLabel(findOptionLabel(optionValue));
 
     if (clearSearchOnSelect) {
       setSearchTerm('');
     }
 
-    setIsOpen(false);
-    setFocusedIndex(-1);
+    closeMenu();
     inputRef.current?.blur();
     onChange?.(optionValue);
   };
@@ -177,6 +219,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   const optionsCount = filteredChildren.length;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (disabled || readOnly) return;
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         setIsOpen(true);
@@ -187,10 +230,12 @@ const SimpleSelect: FC<ISelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => (prevIndex + 1) % optionsCount);
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -241,7 +286,11 @@ const SimpleSelect: FC<ISelectProps> = ({
         onChange,
         size,
         clearSearchOnSelect,
-        noOptionsText
+        noOptionsText,
+        label,
+        searchable,
+        presentation,
+        closeMenu
       }}
     >
       <div className={clsx(styles.select, className)} style={style} data-ui-select>
@@ -252,16 +301,16 @@ const SimpleSelect: FC<ISelectProps> = ({
           name={name}
           size={size}
           inputRef={inputRef}
-          value={searchable && isOpen ? searchTerm : displayValue || selectedLabel}
+          value={searchable && isOpen && !isSheet ? searchTerm : displayValue || selectedLabel}
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={readOnly || !searchable || !isOpen || isSheet}
           pseudo={pseudo}
           color={color}
           colored={colored}
           resetIconRef={resetIconRef}
-          reset={canReset}
+          reset={!readOnly && canReset}
           onReset={() => {
             setSearchTerm('');
             if (onReset) {
@@ -282,6 +331,7 @@ const SimpleSelect: FC<ISelectProps> = ({
             />
           }
           onChange={e => searchable && setSearchTerm(e.target.value)}
+          onClick={handleInputClick}
           onKeyDown={handleKeyDown}
           onFocus={handleFocus}
           onBlur={handleBlur}
@@ -290,7 +340,7 @@ const SimpleSelect: FC<ISelectProps> = ({
           data-ui-select-input
           data-testid="select-input"
         />
-        <Options menuStyle={{ maxWidth: inputRef.current?.offsetWidth }} data-ui-select-options>
+        <Options loading={loading} menuStyle={{ maxWidth: inputRef.current?.offsetWidth }} data-ui-select-options>
           {filteredChildren}
         </Options>
       </div>

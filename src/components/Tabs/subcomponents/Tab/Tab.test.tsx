@@ -67,4 +67,9 @@ describe('src/components/Tab', () => {
     const tabComponent = container.getElementsByTagName('div')[0];
     expect(tabComponent.className).toContain('indicator--right');
   });
+
+  test('It should render a Tab with ReactNode label', () => {
+    const { getByTestId } = render(<Tab label={<span data-testid="custom-tab-label">Custom</span>} />);
+    expect(getByTestId('custom-tab-label')).toHaveTextContent('Custom');
+  });
 });

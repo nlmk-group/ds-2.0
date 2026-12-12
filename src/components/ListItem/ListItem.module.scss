@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   padding: 8px 24px 8px 12px;
-  min-height: 40px;
+  min-height: var(--_list-item-min-height, var(--ds-option-height-m, 40px));
   box-sizing: border-box;
   color: var(--steel-90);
 
@@ -20,6 +20,13 @@
   }
 
   @include touch {
-    min-height: $touch-target;
+    min-height: max(
+      var(--_list-item-min-height, var(--ds-option-height-m, 40px)),
+      var(--ds-legacy-touch-target, #{$touch-target})
+    );
   }
+}
+
+:global([data-ui-overlay-sheet]) .item:hover {
+  background-color: transparent;
 }

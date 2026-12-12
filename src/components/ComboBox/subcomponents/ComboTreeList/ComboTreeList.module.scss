@@ -11,6 +11,8 @@
     &-expanded {
       display: flex;
       align-items: center;
+      min-height: var(--ds-option-height-m, 40px);
+      box-sizing: border-box;
       padding: 8px;
       cursor: pointer;
 

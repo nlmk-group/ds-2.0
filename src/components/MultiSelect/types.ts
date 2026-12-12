@@ -2,6 +2,7 @@ import { CSSProperties, ReactNode } from 'react';
 
 import { customInputColors } from '@components/declaration';
 import { TInputProps } from '@components/Input/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 type TOverrideInputProps = {
   /** Массив выбранных значений */
@@ -18,6 +19,9 @@ type TOverrideInputProps = {
 };
 
 interface IMultiSelectSpecificProps {
+  /** Показывать индикатор загрузки вместо вариантов выбора */
+  loading?: boolean;
+
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 
@@ -71,6 +75,9 @@ interface IMultiSelectSpecificProps {
 
   /** Цвет компонента */
   color?: customInputColors;
+
+  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  presentation?: TOverlayPresentation;
 }
 
 export type IMultiSelectProps = Omit<TInputProps, keyof TOverrideInputProps | 'color'> &

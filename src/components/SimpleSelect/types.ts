@@ -1,6 +1,7 @@
 import { CSSProperties, ReactNode } from 'react';
 
 import { TInputProps } from '@components/Input/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 type TOverrideInputProps = {
   /** Текущее значение селекта */
@@ -17,6 +18,9 @@ type TOverrideInputProps = {
 };
 
 interface ISelectSpecificProps {
+  /** Показывать индикатор загрузки вместо вариантов выбора */
+  loading?: boolean;
+
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 
@@ -52,6 +56,9 @@ interface ISelectSpecificProps {
 
   /** Кастомные стили для внутреннего Input компонента */
   inputStyle?: CSSProperties;
+
+  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  presentation?: TOverlayPresentation;
 }
 
 export type ISelectProps = Omit<TInputProps, keyof TOverrideInputProps | 'style'> &

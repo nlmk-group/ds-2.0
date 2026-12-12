@@ -8,17 +8,33 @@
   padding: 12px;
 }
 
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 12px;
+}
+
 .options .selectAll {
   box-sizing: border-box;
   width: 100%;
-  min-height: 40px;
+  min-height: var(--ds-option-height-m, 40px);
   margin-top: 8px;
   padding-inline: 12px;
   border-radius: 0;
 
-  &:has(input[data-size="s"]),
+  &:has(input[data-size="s"]) {
+    min-height: var(--ds-option-height-s, 32px);
+    padding-inline: 8px;
+  }
+
   &:has(input[data-size="xs"]) {
-    min-height: 32px;
+    min-height: var(--ds-option-height-xs, 28px);
     padding-inline: 8px;
   }
 
@@ -26,4 +42,73 @@
   &:focus-within {
     background-color: var(--steel-30);
   }
+}
+
+.sheet-search {
+  padding: 12px 16px 8px;
+}
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+
+  .not-found-item {
+    padding: 12px 16px;
+  }
+
+  .selectAll {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--ds-control-height-m, 40px);
+    margin: 0;
+    padding: 8px 16px;
+    gap: 8px;
+    border-radius: 0;
+
+    &:has(input[data-size="s"]) {
+      min-height: var(--ds-control-height-s, 32px);
+    }
+
+    &:has(input[data-size="xs"]) {
+      min-height: var(--ds-control-height-xs, 28px);
+    }
+
+    &:focus-within {
+      background-color: var(--steel-30);
+    }
+  }
+
+  [data-ui-option-item] {
+    min-height: var(--ds-control-height-m, 40px);
+    margin: 0;
+    padding: 8px 16px;
+
+    &[data-size="s"] {
+      min-height: var(--ds-control-height-s, 32px);
+    }
+
+    &[data-size="xs"] {
+      min-height: var(--ds-control-height-xs, 28px);
+    }
+  }
+
+  [data-ui-checkbox-wrapper] {
+    width: 18px;
+    height: 18px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  [data-ui-checkbox-label] {
+    padding: 0;
+  }
+}
+
+.sheet-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }

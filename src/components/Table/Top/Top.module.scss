@@ -38,17 +38,17 @@ $default-padding: 4px 8px;
 }
 
 .m {
-  height: 56px;
+  height: var(--ds-table-row-height-m, 56px);
   padding: $default-padding;
 }
 
 .s {
-  height: 40px;
+  height: var(--ds-table-row-height-s, 40px);
   padding: $default-padding;
 }
 
 .xs {
-  height: 32px;
+  height: var(--ds-table-row-height-xs, 32px);
   padding: 2px 8px;
 }
 

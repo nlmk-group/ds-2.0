@@ -1,6 +1,6 @@
 .root {
-  width: 40px;
-  height: 40px;
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
   cursor: pointer;
 }
 
@@ -39,4 +39,27 @@
   cursor: not-allowed;
   pointer-events: none;
   opacity: 0.5;
+}
+
+:global([data-ui-overlay-sheet]) {
+  .root {
+    width: 100%;
+    min-width: var(--ds-control-height-m, 40px);
+    height: var(--ds-control-height-m, 40px);
+  }
+
+  .wrapper {
+    &:hover {
+      background-color: var(--steel-10);
+    }
+  }
+
+  .selected {
+    .wrapper {
+      &:hover {
+        background-color: var(--brand-sapphire-50);
+        opacity: 1;
+      }
+    }
+  }
 }

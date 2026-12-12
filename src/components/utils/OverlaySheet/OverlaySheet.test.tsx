@@ -1,0 +1,206 @@
+import React from 'react';
+
+import {
+  DatePicker,
+  DensityProvider,
+  Modal,
+  MultiSelect,
+  OptionItem,
+  SimpleSelect,
+  TimePicker
+} from '@components/index';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+
+import OverlaySheet from './OverlaySheet';
+import { useIsSheetPresentation } from './usePresentation';
+
+describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
+  beforeAll(() => {
+    if (!Element.prototype.scrollTo) {
+      Element.prototype.scrollTo = jest.fn();
+    }
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test('Modal defaults to center mobileVariant and opts into bottom-sheet', () => {
+    const { rerender } = render(
+      <Modal isOpen onClose={jest.fn()} aria-label="Диалог">
+        <div>Контент</div>
+      </Modal>
+    );
+
+    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'center');
+
+    rerender(
+      <Modal isOpen onClose={jest.fn()} aria-label="Диалог" mobileVariant="bottom-sheet" isDraggable>
+        <div>Контент</div>
+      </Modal>
+    );
+
+    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'bottom-sheet');
+  });
+
+  test('SimpleSelect stays popover by default and opens OverlaySheet with presentation="sheet"', async () => {
+    const handleChange = jest.fn();
+    render(
+      <DensityProvider density="touch">
+        <SimpleSelect value="" onChange={handleChange} label="Марка стали" presentation="sheet" searchable>
+          <OptionItem value="a" label="Сталь A" />
+          <OptionItem value="b" label="Сталь B" />
+        </SimpleSelect>
+      </DensityProvider>
+    );
+
+    const input = screen.getByRole('textbox');
+    expect(input).toBeInTheDocument();
+    fireEvent.focus(input);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toHaveAttribute('data-density', 'touch');
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toHaveFocus();
+      expect(screen.getByText('Марка стали', { selector: 'h2' })).toBeInTheDocument();
+    });
+
+    expect(screen.getByLabelText('Поиск')).not.toHaveFocus();
+
+    fireEvent.click(screen.getByText('Сталь B'));
+    expect(handleChange).toHaveBeenCalledWith('b');
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+  });
+
+  test('MultiSelect opens OverlaySheet with counter and Готово button when presentation="sheet"', async () => {
+    const handleChange = jest.fn();
+    render(
+      <MultiSelect value={['a']} onChange={handleChange} label="Металлы" presentation="sheet">
+        <OptionItem value="a" label="Сталь" />
+        <OptionItem value="b" label="Алюминий" />
+      </MultiSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByText('Выбрано: 1')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByText('Алюминий'));
+    expect(handleChange).toHaveBeenCalledWith(['a', 'b']);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Готово' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+  });
+
+  test('DatePicker opens calendar inside OverlaySheet when presentation="sheet"', async () => {
+    render(
+      <DensityProvider density="touch">
+        <DatePicker value={new Date(2026, 4, 15)} onChange={jest.fn()} label="Дата отгрузки" presentation="sheet" />
+      </DensityProvider>
+    );
+
+    const calendarIcon = document.querySelector('.calendar svg');
+    expect(calendarIcon).toBeInTheDocument();
+    fireEvent.click(calendarIcon as Element);
+
+    await waitFor(() => {
+      const sheet = document.querySelector('[data-ui-overlay-sheet]');
+      expect(sheet).toBeInTheDocument();
+      expect(sheet).toHaveAttribute('data-density', 'touch');
+      expect(document.querySelector('[data-ui-datepicker-calendar-panel]')).toBeInTheDocument();
+    });
+  });
+
+  test('TimePicker opens TimeSelector inside OverlaySheet when presentation="sheet"', async () => {
+    const onChange = jest.fn();
+    render(
+      <TimePicker value={new Date(2026, 4, 15, 10, 30)} onChange={onChange} label="Время смены" presentation="sheet" />
+    );
+
+    const icon = document.querySelector('[class*="clock"]');
+    expect(icon).toBeInTheDocument();
+    fireEvent.click(icon as Element);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+      expect(document.querySelector('[data-ui-time-selector]')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Отмена' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Применить' })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Отмена' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(icon as Element);
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Применить' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  test('useIsSheetPresentation switches on 600px breakpoint in auto mode', () => {
+    const originalMatchMedia = window.matchMedia;
+    let listener: (() => void) | undefined;
+    let matches = false;
+
+    window.matchMedia = jest.fn().mockImplementation(() => ({
+      get matches() {
+        return matches;
+      },
+      addEventListener: (_: string, cb: () => void) => {
+        listener = cb;
+      },
+      removeEventListener: jest.fn()
+    }));
+
+    const { result } = renderHook(() => useIsSheetPresentation('auto'));
+    expect(result.current).toBe(false);
+
+    act(() => {
+      matches = true;
+      listener?.();
+    });
+
+    expect(result.current).toBe(true);
+
+    window.matchMedia = originalMatchMedia;
+  });
+
+  test('OverlaySheet closes on downward swipe of drag area', async () => {
+    const onClose = jest.fn();
+
+    render(
+      <OverlaySheet isOpen title="Фильтр" onClose={onClose}>
+        <div>Контент</div>
+      </OverlaySheet>
+    );
+
+    const dragArea = document.querySelector('[data-ui-overlay-sheet-drag-area]') as HTMLElement;
+    expect(dragArea).toBeInTheDocument();
+    expect(document.querySelector('[data-ui-overlay-sheet-handle]')).not.toBeInTheDocument();
+
+    fireEvent(dragArea, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(dragArea, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(dragArea, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
+
+    await waitFor(() => {
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+  });
+});

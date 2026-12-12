@@ -1,4 +1,6 @@
-import { ReactNode, SyntheticEvent } from 'react';
+import { ReactNode, RefObject, SyntheticEvent } from 'react';
+
+export type TModalMobileVariant = 'center' | 'bottom-sheet';
 
 export interface IModalProps {
   'isOpen': boolean;
@@ -8,8 +10,12 @@ export interface IModalProps {
   'children': ReactNode;
   'isDraggable'?: boolean;
   'isResizable'?: boolean;
+  /** Вариант отображения окна на узких экранах (< 600px). По умолчанию 'center'. */
+  'mobileVariant'?: TModalMobileVariant;
   'onEscapeDown'?: () => void;
   'className'?: string;
   'disableBackdropClick'?: boolean;
   'disablePageScroll'?: boolean;
+  /** Элемент начального фокуса внутри диалога (по умолчанию — первый фокусируемый элемент). */
+  'initialFocusRef'?: RefObject<HTMLElement | null>;
 }

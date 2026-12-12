@@ -3,6 +3,7 @@ import React, { FC, SyntheticEvent, useCallback, useEffect, useRef, useState } f
 import { EButtonSize } from '@components/Button/enums';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
 import { Button } from '@components/index';
+import { useSwipeToClose } from '@components/utils/OverlaySheet';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -37,8 +38,10 @@ const Modal: FC<IModalProps> = ({
   onEscapeDown,
   isDraggable = false,
   isResizable = false,
+  mobileVariant = 'center',
   disableBackdropClick = false,
   disablePageScroll = false,
+  initialFocusRef,
   className
 }) => {
   const {
@@ -52,8 +55,18 @@ const Modal: FC<IModalProps> = ({
     onClose();
   });
   const dragHandleRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+
+  const swipeHandlers = useSwipeToClose({
+    isOpen,
+    enabled: mobileVariant === 'bottom-sheet' && isDraggable,
+    panelRef: modalRef,
+    backdropRef,
+    onClose,
+    onlyMobile: true
+  });
 
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
@@ -131,11 +144,26 @@ const Modal: FC<IModalProps> = ({
     [styles.draggable]: isDraggable
   });
 
+  const isBottomSheet = mobileVariant === 'bottom-sheet';
+
   return (
     <>
-      <div className={styles.backdrop} onClick={handleBackdropClick} data-ui-modal-backdrop />
-      <div className={styles.modalWrapper} data-ui-modal>
-        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus>
+      <div
+        ref={backdropRef}
+        className={clsx(styles.backdrop, isBottomSheet && styles.bottomSheetBackdrop)}
+        onClick={handleBackdropClick}
+        data-ui-modal-backdrop
+      />
+      <div
+        className={clsx(
+          styles.modalWrapper,
+          isBottomSheet && styles.bottomSheet,
+          isBottomSheet && isDraggable && styles.swipeable
+        )}
+        data-ui-modal
+        data-mobile-variant={mobileVariant}
+      >
+        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus initialFocus={initialFocusRef}>
           <div
             role="dialog"
             tabIndex={-1}
@@ -146,6 +174,7 @@ const Modal: FC<IModalProps> = ({
             ref={setPanel}
             onFocusCapture={onFocusCapture}
             onMouseDown={handleMouseDown}
+            {...swipeHandlers}
           >
             <div className={modalClasses}>
               {isDraggable && <div ref={dragHandleRef} className={dragHandleClasses} />}

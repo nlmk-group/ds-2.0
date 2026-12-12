@@ -258,5 +258,15 @@ export const argsTypes = {
         summary: false
       }
     }
+  },
+  presentation: {
+    description: 'Режим отображения календаря: поповер, нижняя шторка или автоматически (< 600px)',
+    options: ['popover', 'sheet', 'auto'],
+    control: { type: 'select' },
+    table: {
+      defaultValue: {
+        summary: 'popover'
+      }
+    }
   }
 };

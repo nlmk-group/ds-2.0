@@ -135,7 +135,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
             <Typography variant="Body2-Medium" color="var(--steel-70)">
               Выбрано: {selectedOptions.length}
             </Typography>
-            <Button type="button" onClick={closeMenu}>
+            <Button type="button" style={{ width: '100%' }} onClick={closeMenu}>
               Готово
             </Button>
           </div>

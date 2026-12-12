@@ -120,13 +120,18 @@
       &.topPadding {
         padding-top: 16px;
       }
+
+      > :is(h1, h2, h3, [role="heading"]),
+      > :is(div, form, section) > :is(h1, h2, h3, [role="heading"]):first-child {
+        padding-right: 40px;
+      }
     }
 
     .modalClose {
       top: 8px;
       right: 8px;
       bottom: auto;
-      color: var(--steel-70);
+      color: var(--steel-60);
 
       svg {
         width: 20px;
@@ -145,7 +150,7 @@
 
     &.swipeable {
       .modal {
-        padding-top: 24px;
+        padding-top: 16px;
         touch-action: pan-x;
       }
 
@@ -154,25 +159,7 @@
       }
 
       .dragHandle.draggable {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 24px;
-        touch-action: pan-x;
-        cursor: grab;
-
-        &::after {
-          content: "";
-          position: absolute;
-          top: 10px;
-          left: 50%;
-          width: 40px;
-          height: 4px;
-          border-radius: 4px;
-          background: var(--steel-50);
-          transform: translateX(-50%);
-          pointer-events: none;
-        }
+        display: none;
       }
     }
   }

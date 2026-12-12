@@ -2,6 +2,7 @@ import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefOb
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Box, ClickAwayListener, List, Typography } from '@components/index';
@@ -16,10 +17,10 @@ import { MENU_OFFSET } from '../../constants';
 import { useSelectContext } from '../../context';
 
 const OPTION_ITEM_HEIGHT_MAP = {
-  m: 40,
-  s: 32,
-  xs: 32
-};
+  m: 'var(--ds-option-height-m, 40px)',
+  s: 'var(--ds-option-height-s, 32px)',
+  xs: 'var(--ds-option-height-xs, 28px)'
+} as const;
 const MENU_PADDING = 16;
 
 const Options: FC<IOptionsProps> = ({ children }) => {
@@ -45,6 +46,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     noOptionsText
   } = useSelectContext();
 
+  const contextDensity = useDensityContext();
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null);
   const [isPositioned, setIsPositioned] = useState(false);
 
@@ -93,15 +95,18 @@ const Options: FC<IOptionsProps> = ({ children }) => {
     }) || [];
 
   const getMenuStyles = () => {
-    const optionHeight = OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || 40;
+    const optionHeight =
+      OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || OPTION_ITEM_HEIGHT_MAP.m;
     const baseStyles = {
       width: withPortal ? menuWidth || inputRef.current?.offsetWidth : '100%',
-      maxHeight: `${optionHeight * scrollingItems + MENU_PADDING}px`,
+      maxHeight: `calc(${optionHeight} * ${scrollingItems} + ${MENU_PADDING}px)`,
       ...floatingStyles,
       visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility']
     };
     return baseStyles;
   };
+
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef.current) : undefined;
 
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={[inputRef, arrowButtonRef, resetIconRef]}>
@@ -116,6 +121,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
         }}
         style={getMenuStyles() as CSSProperties}
         className={styles.options}
+        data-density={portalDensity}
         data-popper-placement={placement}
         data-ui-select-options
       >

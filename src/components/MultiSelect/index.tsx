@@ -5,6 +5,7 @@ import React, {
   KeyboardEvent,
   MouseEventHandler,
   ReactElement,
+  useEffect,
   useMemo,
   useRef,
   useState
@@ -145,6 +146,9 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const handleBlur = () => {
+    if (inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+    }
     onBlur?.();
   };
 
@@ -288,6 +292,15 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     return selectedOptionsWithLabels.map(opt => opt.label).join(valueSeparator);
   }, [selectedOptionsWithLabels, searchable, isOpen, searchTerm, isAllSelected, allSelectedText, valueSeparator]);
+
+  useEffect(() => {
+    if (!isOpen && inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+      if (document.activeElement === inputRef.current && inputRef.current.type === 'text') {
+        inputRef.current.setSelectionRange(0, 0);
+      }
+    }
+  }, [isOpen, inputDisplayValue]);
 
   return (
     <MultiSelectContext.Provider

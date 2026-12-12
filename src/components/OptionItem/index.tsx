@@ -36,15 +36,8 @@ const OptionItem: FC<IOptionItemProps> = ({
     }
   };
 
-  const heightMap: Record<(typeof sizesMappingOptionItem)[keyof typeof sizesMappingOptionItem], number> = {
-    [sizesMappingOptionItem.m]: 40,
-    [sizesMappingOptionItem.s]: 32,
-    [sizesMappingOptionItem.xs]: 28
-  };
-
   const itemStyles = {
     cursor: disabled ? 'default' : 'pointer',
-    minHeight: `${heightMap[size]}px`,
     ...style
   };
 

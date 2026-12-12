@@ -1,0 +1,19 @@
+import { ComponentReference } from '@components/_storybook/ArgumentsTable/ComponentReference';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { DensityProvider } from '..';
+import Stories from './Stories';
+
+<Meta
+  title="Components/Density/Info"
+  component={DensityProvider}
+  parameters={{
+    jest: ['Density.test.tsx']
+  }}
+/>
+
+<Unstyled>
+  <ComponentReference.Provider value={DensityProvider}>
+    <Stories />
+  </ComponentReference.Provider>
+</Unstyled>

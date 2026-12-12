@@ -1,0 +1,148 @@
+@use "../../adaptive" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--brand-jeans-30);
+  opacity: 0.6;
+  z-index: var(--z-modal);
+  animation: sheet-backdrop-enter 200ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.wrapper {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: var(--z-modal);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  background-color: var(--steel-10);
+  color: var(--steel-90);
+  font-family: var(--font-families-pt-root-ui);
+  box-shadow: 0 -4px 24px rgba(0, 23, 41, 0.2);
+  overflow: hidden;
+  outline: none;
+  pointer-events: auto;
+  animation: sheet-enter 225ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@include down($ds-bp-sm) {
+  .sheet {
+    max-width: 100%;
+  }
+}
+
+.dragArea {
+  flex: none;
+  touch-action: pan-x;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--unique-divider);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--steel-90);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex-shrink: 0;
+  color: var(--steel-70);
+  margin-right: calc((var(--ds-control-height-s, 32px) - 20px) / -2);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  svg,
+  path {
+    fill: currentColor;
+  }
+
+  &:hover {
+    color: var(--steel-90);
+  }
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.sheet:has(.footer) .body {
+  padding-bottom: 8px;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--unique-divider);
+  background-color: var(--steel-10);
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+@keyframes sheet-enter {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .backdrop {
+    animation-duration: 1ms;
+  }
+}

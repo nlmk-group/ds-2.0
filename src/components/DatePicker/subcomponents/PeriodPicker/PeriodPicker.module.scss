@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   background-color: var(--steel-10);
-  width: 280px;
+  width: calc(var(--ds-control-height-m, 40px) * 7);
 }
 
 .disableContent {
@@ -50,8 +50,8 @@
 
 .btn-icon-arrow {
   border-radius: var(--circle-radius);
-  height: 32px;
-  min-width: 32px;
+  height: var(--ds-touch-target, 32px);
+  min-width: var(--ds-touch-target, 32px);
 
   &:hover {
     background-color: var(--steel-30) !important;
@@ -60,8 +60,8 @@
 
 .btn-icon-middle {
   border-radius: var(--circle-radius);
-  height: 32px;
-  min-width: 32px;
+  height: var(--ds-touch-target, 32px);
+  min-width: var(--ds-touch-target, 32px);
 
   &:hover {
     background: transparent !important;

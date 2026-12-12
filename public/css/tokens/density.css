@@ -16,6 +16,10 @@
   --ds-toggle-button-height-m: auto;
   --ds-toggle-button-height-s: auto;
 
+  --ds-button-padding-m: 8px;
+  --ds-button-padding-s: 4px;
+  --ds-button-padding-xs: 4px;
+
   --ds-input-icon-width: auto;
   --ds-input-reset-with-icon-right: 42px;
   --ds-input-with-icon-padding-right: 36px;
@@ -46,6 +50,10 @@
   --ds-toggle-button-height-m: 48px;
   --ds-toggle-button-height-s: 44px;
 
+  --ds-button-padding-m: 11px 24px;
+  --ds-button-padding-s: 9px 16px;
+  --ds-button-padding-xs: 7px 16px;
+
   --ds-input-icon-width: 36px;
   --ds-input-reset-with-icon-right: 46px;
   --ds-input-with-icon-padding-right: 48px;
@@ -72,6 +80,10 @@
 
     --ds-toggle-button-height-m: 48px;
     --ds-toggle-button-height-s: 44px;
+
+    --ds-button-padding-m: 11px 24px;
+    --ds-button-padding-s: 9px 16px;
+    --ds-button-padding-xs: 7px 16px;
 
     --ds-input-icon-width: 36px;
     --ds-input-reset-with-icon-right: 46px;

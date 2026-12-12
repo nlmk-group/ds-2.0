@@ -46,7 +46,7 @@
 .button {
   @include buttonBase;
   border-radius: 4px;
-  padding: 8px;
+  padding: var(--ds-button-padding-m, 8px);
 }
 
 .icon {
@@ -100,7 +100,7 @@
 }
 
 .compact {
-  padding: 4px;
+  padding: var(--ds-button-padding-s, 4px);
   height: var(--ds-control-height-s, 32px);
 
   &.outline {
@@ -110,13 +110,18 @@
 }
 
 .extra-compact {
-  padding: 4px;
+  padding: var(--ds-button-padding-xs, 4px);
   height: var(--ds-control-height-xs, 28px);
 
   &.outline {
     outline-width: 1px;
     outline-offset: -1px;
   }
+}
+
+.icon-button-compact,
+.icon-button-extra-compact {
+  padding: 4px;
 }
 
 /* BRAND */

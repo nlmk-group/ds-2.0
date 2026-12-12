@@ -424,10 +424,20 @@ const TimePicker: FC<TTimePickerType> = ({
           bodyClassName={styles.sheetBody}
           footer={
             <div className={styles.sheetFooter}>
-              <Button type="button" variant="secondary" onClick={handleCancel}>
+              <Button
+                type="button"
+                variant="secondary"
+                style={{ flex: '1 1 120px', width: 'auto', minWidth: 0 }}
+                onClick={handleCancel}
+              >
                 Отмена
               </Button>
-              <Button type="button" variant="primary" onClick={handleAccept}>
+              <Button
+                type="button"
+                variant="primary"
+                style={{ flex: '1 1 120px', width: 'auto', minWidth: 0 }}
+                onClick={handleAccept}
+              >
                 Применить
               </Button>
             </div>

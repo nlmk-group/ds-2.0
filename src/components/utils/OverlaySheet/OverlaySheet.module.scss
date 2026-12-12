@@ -114,10 +114,6 @@
   padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--unique-divider);
   background-color: var(--steel-10);
-
-  > [data-ui-button] {
-    width: 100%;
-  }
 }
 
 .no-scroll {

@@ -228,6 +228,40 @@ const TimePicker: FC<TTimePickerType> = ({
     setOpen(false);
   }, [isSheet]);
 
+  const handleCancel = useCallback(() => {
+    setSelectedTime(value);
+    setSelectedParts({
+      hours: value?.getHours(),
+      minutes: value?.getMinutes(),
+      seconds: value?.getSeconds()
+    });
+
+    if (isTimePeriodType || isTimePeriodWithSecondsType) {
+      setSelectedTimeFirst(outerValueFrom);
+      setSelectedTimeSecond(outerValueTo);
+      setSelectedPartsFirst(
+        outerValueFrom
+          ? {
+              hours: outerValueFrom.getHours(),
+              minutes: outerValueFrom.getMinutes(),
+              seconds: outerValueFrom.getSeconds()
+            }
+          : { hours: undefined, minutes: undefined, seconds: undefined }
+      );
+      setSelectedPartsSecond(
+        outerValueTo
+          ? {
+              hours: outerValueTo.getHours(),
+              minutes: outerValueTo.getMinutes(),
+              seconds: outerValueTo.getSeconds()
+            }
+          : { hours: undefined, minutes: undefined, seconds: undefined }
+      );
+    }
+
+    handleClose();
+  }, [value, isTimePeriodType, isTimePeriodWithSecondsType, outerValueFrom, outerValueTo, handleClose]);
+
   const handleFocus = useCallback(() => {
     if (suppressFocusOpenRef.current) {
       suppressFocusOpenRef.current = false;
@@ -387,14 +421,19 @@ const TimePicker: FC<TTimePickerType> = ({
         <OverlaySheet
           isOpen={isOpen}
           title={label || 'Выбор времени'}
-          onClose={handleClose}
+          onClose={handleCancel}
           density={portalDensity}
           portalContainerId={portalContainerId}
           bodyClassName={styles.sheetBody}
           footer={
-            <Button type="button" onClick={handleAccept}>
-              Применить
-            </Button>
+            <div className={styles.sheetFooter}>
+              <Button type="button" variant="secondary" onClick={handleCancel}>
+                Отмена
+              </Button>
+              <Button type="button" variant="primary" onClick={handleAccept}>
+                Применить
+              </Button>
+            </div>
           }
         >
           {renderTimeSelector()}

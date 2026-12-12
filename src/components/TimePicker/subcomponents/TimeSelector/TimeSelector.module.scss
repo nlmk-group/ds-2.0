@@ -1,3 +1,8 @@
+.selectors {
+  display: flex;
+  gap: 12px;
+}
+
 .selector {
   display: grid;
   box-sizing: border-box;
@@ -94,4 +99,53 @@
   width: 100%;
   height: 10%;
   z-index: 0;
+}
+
+:global([data-ui-overlay-sheet]) {
+  .selectors {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .selector {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    height: min(368px, 42dvh);
+    margin-top: 0;
+    box-shadow: none;
+    padding-inline: 0;
+    border-radius: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    &-single {
+      padding: 0;
+    }
+
+    &-with-seconds {
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &-column {
+      min-width: 0;
+      overscroll-behavior: contain;
+
+      &-title {
+        width: 100%;
+        height: var(--ds-control-height-m, 40px);
+      }
+    }
+  }
+
+  .title-start-period,
+  .title-start-period-with-seconds,
+  .title-end-period,
+  .title-end-period-with-seconds {
+    top: 4px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
 }

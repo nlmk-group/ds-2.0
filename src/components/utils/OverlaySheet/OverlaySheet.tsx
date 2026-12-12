@@ -85,7 +85,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
         className={styles.wrapper}
         style={viewportStyle ? { top: `${viewportStyle.top}px`, height: `${viewportStyle.height}px` } : undefined}
       >
-        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus>
+        <FloatingFocusManager context={context} initialFocus={sheetRef} returnFocus={opener} restoreFocus>
           <div
             role="dialog"
             aria-modal="true"
@@ -99,7 +99,6 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
             data-ui-overlay-sheet-dialog
           >
             <div className={styles.dragArea} {...swipeHandlers} data-ui-overlay-sheet-drag-area>
-              <div className={styles.dragHandle} aria-hidden="true" data-ui-overlay-sheet-handle />
               <header className={styles.header}>
                 {title && (
                   <h2 id={titleId} className={styles.title}>
@@ -108,7 +107,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
                 )}
                 <Button
                   type="button"
-                  iconButton={<IconCloseOutlined24 htmlColor="var(--steel-90)" />}
+                  iconButton={<IconCloseOutlined24 />}
                   color="ghost"
                   variant="secondary"
                   size={EButtonSize.s}

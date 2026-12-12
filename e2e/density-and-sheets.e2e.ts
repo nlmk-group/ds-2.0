@@ -8,25 +8,26 @@ async function openStory(page: Page, id: string, args?: string) {
 }
 
 test('Density меняет размеры контролов в touch и поддерживает вложенное переопределение', async ({ page }) => {
-  await openStory(page, 'components-density-stories--density-touch');
+  await openStory(page, 'introduction-density--density-touch');
 
   const defaultArea = page.locator('[data-density="default"]');
   const touchArea = page.locator('[data-density="touch"]');
 
-  await expect(defaultArea.getByRole('button', { name: 'Кнопка M' })).toHaveCSS('height', '40px');
-  await expect(defaultArea.getByRole('button', { name: 'Кнопка S' })).toHaveCSS('height', '32px');
-  await expect(defaultArea.getByRole('button', { name: 'Кнопка XS' })).toHaveCSS('height', '28px');
+  await expect(defaultArea.getByRole('button', { name: 'Подтвердить' })).toHaveCSS('height', '40px');
+  await expect(defaultArea.getByRole('button', { name: 'Черновик' })).toHaveCSS('height', '32px');
+  await expect(defaultArea.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '28px');
   await expect(defaultArea.locator('input').first()).toHaveCSS('height', '40px');
 
-  await expect(touchArea.getByRole('button', { name: 'Кнопка M' })).toHaveCSS('height', '48px');
-  await expect(touchArea.getByRole('button', { name: 'Кнопка S' })).toHaveCSS('height', '44px');
-  await expect(touchArea.getByRole('button', { name: 'Кнопка XS' })).toHaveCSS('height', '40px');
+  await expect(touchArea.getByRole('button', { name: 'Подтвердить' })).toHaveCSS('height', '48px');
+  await expect(touchArea.getByRole('button', { name: 'Черновик' })).toHaveCSS('height', '44px');
+  await expect(touchArea.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '40px');
   await expect(touchArea.locator('input').first()).toHaveCSS('height', '48px');
+  await expect(touchArea.locator('[data-ui-checkbox]').first()).toHaveCSS('min-height', '44px');
 
-  await openStory(page, 'components-density-stories--density-nested');
+  await openStory(page, 'introduction-density--density-nested');
   await expect(page.getByRole('button', { name: 'Запустить линию' })).toHaveCSS('height', '48px');
-  await expect(page.getByRole('button', { name: 'Кнопка 40px' })).toHaveCSS('height', '40px');
-  await expect(page.getByRole('button', { name: 'Кнопка 32px' })).toHaveCSS('height', '32px');
+  await expect(page.getByRole('button', { name: 'Применить' })).toHaveCSS('height', '40px');
+  await expect(page.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '32px');
 });
 
 test('Строки Table масштабируются при data-density="touch"', async ({ page }) => {

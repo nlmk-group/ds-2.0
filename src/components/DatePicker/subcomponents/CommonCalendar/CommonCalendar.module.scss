@@ -6,7 +6,7 @@
 }
 
 .root {
-  width: 312px;
+  width: calc(var(--ds-control-height-m, 40px) * 7 + 32px);
   box-sizing: border-box;
   background: var(--steel-10);
   padding: 8px 16px 10px;
@@ -21,16 +21,16 @@
   z-index: var(--z-portal);
 }
 .withTime {
-  width: 460px;
+  width: calc(var(--ds-control-height-m, 40px) * 9 + 100px);
 }
 .withSeconds {
-  width: 504px;
+  width: calc(var(--ds-control-height-m, 40px) * 10 + 104px);
 }
 .withTimeSlot {
-  @include grid-mixin(116px);
+  @include grid-mixin(calc(var(--ds-control-height-m, 40px) * 2 + 36px));
 }
 .withSecondsSlot {
-  @include grid-mixin(152px);
+  @include grid-mixin(calc(var(--ds-control-height-m, 40px) * 3 + 32px));
 }
 .calendarPanel {
   grid-column: 1/2;

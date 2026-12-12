@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom';
 import { useUpdatedValues } from '@components/declaration';
 import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import { ClickAwayListener, PseudoInput } from '@components/index';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -107,6 +108,7 @@ export const DatePicker: TDatePickerProps = ({
   const withTime = useMemo(() => ['time', 'seconds'].includes(type), [type]);
   const withSeconds = useMemo(() => type === 'seconds', [type]);
   const withShift = useMemo(() => type === 'shift', [type]);
+  const contextDensity = useDensityContext();
   const [isOpen, setOpen] = useState(false);
   const [inputRef, setInputRef] = useState<null | HTMLInputElement>(null);
   const [calendarElement, setCalendarElement] = useState<null | HTMLDivElement>(null);
@@ -284,6 +286,8 @@ export const DatePicker: TDatePickerProps = ({
     [restInputProps.onBlur, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
   );
 
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef) : undefined;
+
   const renderCalendarPanel = () => (
     <CalendarPanel
       type={type}
@@ -318,6 +322,7 @@ export const DatePicker: TDatePickerProps = ({
       onPanelChange={onPanelChange}
       onSelect={onSelect}
       infiniteTimeScroll={infiniteTimeScroll}
+      data-density={portalDensity}
       data-popper-placement={placement}
       data-ui-datepicker-calendar-panel
     />

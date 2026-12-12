@@ -35,6 +35,12 @@
   }
 }
 
+@include container-down($ds-bp-sm) {
+  .wrapper-horizontal {
+    flex-direction: column;
+  }
+}
+
 .card-horizontal {
   gap: 24px;
 }

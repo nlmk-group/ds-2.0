@@ -48,7 +48,12 @@
   }
 }
 
-.item-size-s,
+.item-size-s {
+  --_list-item-min-height: var(--ds-option-height-s, 32px);
+  padding: 4px 12px 4px 8px;
+}
+
 .item-size-xs {
+  --_list-item-min-height: var(--ds-option-height-xs, 28px);
   padding: 4px 12px 4px 8px;
 }

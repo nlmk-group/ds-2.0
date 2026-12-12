@@ -158,6 +158,8 @@
   background: var(--steel-10);
   font-variant-numeric: tabular-nums lining-nums;
   padding: 0 8px 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   @include input-border-color-states;
 
   &::placeholder {
@@ -166,15 +168,15 @@
   }
 
   &--with-icon {
-    padding-right: 32px; // 24px + 8px
+    padding-right: var(--ds-input-with-icon-padding-right, 36px);
   }
 
   &--with-reset {
-    padding-right: 32px; // 24px + 8px
+    padding-right: var(--ds-input-with-icon-padding-right, 36px);
   }
 
   &--with-icons {
-    padding-right: 60px; // 24px + 8px + 24px + 4px
+    padding-right: var(--ds-input-with-icons-padding-right, 72px);
   }
 
   &--with-start-icon {
@@ -229,12 +231,13 @@
   min-height: 80px;
   display: inline-block;
   overflow: auto;
+  text-overflow: clip;
   resize: none;
-  padding-top: 8px;
+  padding-top: calc((var(--ds-control-height-m, 40px) - 20px) / 2);
   padding-bottom: 8px;
 
   &--with-reset {
-    padding-right: 32px;
+    padding-right: var(--ds-input-with-icon-padding-right, 36px);
   }
 
   &.resize {
@@ -267,7 +270,7 @@
   }
 
   &--with-icon {
-    max-width: calc(100% - 56px); // 32px icon area + 24px right offset
+    max-width: calc(100% - var(--ds-input-with-icon-padding-right, 36px) - 20px);
   }
 
   &--with-start-icon {
@@ -278,6 +281,7 @@
 .icon {
   position: absolute;
   top: 4px;
+  min-width: var(--ds-input-icon-width, auto);
   height: calc(var(--ds-control-height-m, 40px) - 8px);
   display: flex;
   align-items: center;
@@ -314,7 +318,7 @@
   right: 8px;
 
   &--with-icon {
-    right: 36px;
+    right: var(--ds-input-reset-with-icon-right, 42px);
   }
 }
 
@@ -324,6 +328,10 @@
   padding: 4px 0 0 12px;
   color: var(--steel-70);
   @include input-color-states;
+
+  svg {
+    flex-shrink: 0;
+  }
 }
 
 .colored {

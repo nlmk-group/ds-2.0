@@ -117,12 +117,24 @@ const SimpleSelect: FC<ISelectProps> = ({
     setSelectedLabel(findOptionLabel(value));
   }, [value, children]);
 
+  useEffect(() => {
+    if (!isOpen && inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+      if (document.activeElement === inputRef.current && inputRef.current.type === 'text') {
+        inputRef.current.setSelectionRange(0, 0);
+      }
+    }
+  }, [isOpen, selectedLabel, displayValue]);
+
   const handleFocus = () => {
     setIsOpen(true);
     onFocus?.();
   };
 
   const handleBlur = () => {
+    if (inputRef.current) {
+      inputRef.current.scrollLeft = 0;
+    }
     onBlur?.();
   };
 

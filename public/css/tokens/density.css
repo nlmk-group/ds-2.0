@@ -14,6 +14,11 @@
 
   --ds-toggle-button-height-m: auto;
   --ds-toggle-button-height-s: auto;
+
+  --ds-input-icon-width: auto;
+  --ds-input-reset-with-icon-right: 42px;
+  --ds-input-with-icon-padding-right: 36px;
+  --ds-input-with-icons-padding-right: 72px;
 }
 
 [data-density] {
@@ -34,6 +39,11 @@
 
   --ds-toggle-button-height-m: 48px;
   --ds-toggle-button-height-s: 44px;
+
+  --ds-input-icon-width: 36px;
+  --ds-input-reset-with-icon-right: 46px;
+  --ds-input-with-icon-padding-right: 48px;
+  --ds-input-with-icons-padding-right: 84px;
 }
 
 @media (pointer: coarse) {
@@ -51,5 +61,10 @@
 
     --ds-toggle-button-height-m: 48px;
     --ds-toggle-button-height-s: 44px;
+
+    --ds-input-icon-width: 36px;
+    --ds-input-reset-with-icon-right: 46px;
+    --ds-input-with-icon-padding-right: 48px;
+    --ds-input-with-icons-padding-right: 84px;
   }
 }

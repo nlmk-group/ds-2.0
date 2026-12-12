@@ -30,9 +30,11 @@ $radio-colors: (
 
 .radio {
   display: flex;
+  align-items: center;
+  min-height: var(--ds-touch-target, #{$radio-wrapper-size});
 
   @include touch {
-    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+    min-height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
     align-items: center;
 
     input[type="radio"] {
@@ -51,7 +53,7 @@ $radio-colors: (
 
   // Базовые стили для input[type="radio"]
   input[type="radio"] {
-    @include radio-circle(var(--ds-touch-target, #{$radio-wrapper-size}));
+    @include radio-circle($radio-wrapper-size);
     appearance: none;
     padding: 4px;
     margin: 0;
@@ -61,6 +63,7 @@ $radio-colors: (
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 
     // Внешний круг радио-кнопки (граница)
     &:before {
@@ -111,6 +114,10 @@ $radio-colors: (
         }
       }
     }
+  }
+
+  &:not(:has(.label)) input[type="radio"] {
+    @include radio-circle(var(--ds-touch-target, #{$radio-wrapper-size}));
   }
 }
 

@@ -1,0 +1,45 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as DensityStories from './Density.stories';
+
+<Meta of={DensityStories} />
+
+# Плотность интерфейса (Density)
+
+`DensityProvider` и хук `useDensity()` переключают размерные CSS-токены контролов через атрибут `data-density` на корне документа или отдельной области экрана. По умолчанию поведение существующих экранов не меняется.
+
+| Режим | Контролы `m / s / xs` | Строки `Table` `m / s / xs` | Зона нажатия | Когда использовать |
+| --- | --- | --- | --- | --- |
+| `default` | `40 / 32 / 28 px` | `56 / 40 / 32 px` | `32 px` | Стандартные десктопные рабочие места с мышью |
+| `touch` | `48 / 44 / 40 px` | `64 / 48 / 44 px` | `44 px` | Сенсорные терминалы на производстве и планшеты |
+| `auto` | `40 → 48 px` | `56 → 64 px` | `32 → 44 px` | Включает `touch` автоматически при `@media (pointer: coarse)` |
+
+## Сравнение `default` и `touch`
+
+Две одинаковые формы рядом на общей оси: видно изменение высот, отступов кнопок и зон нажатия без поломки выравнивания.
+
+<Canvas of={DensityStories.DensityTouch} />
+
+## Вложенное переопределение
+
+Плотность наследуется каскадом CSS и переносится в порталы (`SimpleSelect`, `MultiSelect`, `DatePicker`, `TimePicker`, `Dropdown`). Внутри сенсорной панели можно выделить компактный блок `default`.
+
+<Canvas of={DensityStories.DensityNested} />
+
+## Интерактивное переключение
+
+Переключайте `default`, `touch` и `auto` в шапке карточки или через Controls. Для переключения плотности всего приложения используйте хук `useDensity()`.
+
+<Canvas of={DensityStories.DensityDefault} sourceState="shown" />
+
+```tsx
+import { DensityProvider, useDensity } from '@nlmk/ds-2.0';
+
+// 1. Локально для части экрана или формы
+<DensityProvider density="touch">
+  <TerminalPanel />
+</DensityProvider>
+
+// 2. Глобально на document.documentElement
+const { density, setDensity } = useDensity();
+```

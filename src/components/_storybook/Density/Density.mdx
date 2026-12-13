@@ -45,3 +45,13 @@ import { DensityProvider, useDensity } from '@nlmk/ds-2.0';
 // 2. Глобально на document.documentElement
 const { density, setDensity } = useDensity();
 ```
+
+## Адаптация раскладки по ширине контейнера (`@container`)
+
+Компоненты `Card`, `Header` и `Pagination` поддерживают CSS Container Queries (`@container (max-width: 599px)`). По умолчанию они не задают `container-type` сами, чтобы не влиять на раскладку существующих экранов. Чтобы включить перестройку по ширине родительского блока (например, внутри колонки или боковой панели), добавьте обёртке `container-type: inline-size`:
+
+```tsx
+<div style={{ containerType: 'inline-size' }}>
+  <Card orientation="horizontal">…</Card>
+</div>
+```

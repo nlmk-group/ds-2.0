@@ -27,7 +27,7 @@ $touch-target: 44px;
   }
 }
 
-@mixin touch-target($size: $touch-target) {
-  min-width: $size;
-  min-height: $size;
+@mixin touch-target($size: $touch-target, $min: 0px) {
+  min-width: max($min, var(--ds-legacy-touch-target, #{$size}));
+  min-height: max($min, var(--ds-legacy-touch-target, #{$size}));
 }

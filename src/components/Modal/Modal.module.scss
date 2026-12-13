@@ -148,6 +148,10 @@
       }
     }
 
+    .dragHandle.draggable {
+      display: none;
+    }
+
     &.swipeable {
       .modal {
         padding-top: 16px;
@@ -156,10 +160,6 @@
 
       .modal :is(button, input, textarea, select, a, [contenteditable="true"], [role="button"], [data-no-drag]) {
         touch-action: auto;
-      }
-
-      .dragHandle.draggable {
-        display: none;
       }
     }
   }

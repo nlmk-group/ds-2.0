@@ -177,4 +177,4 @@ export const ModalBottomSheet = (args: IModalProps) => (
   </Details>
 );
 ModalBottomSheet.storyName = 'Нижняя шторка на мобильных';
-ModalBottomSheet.args = { mobileVariant: 'bottom-sheet', isDraggable: true };
+ModalBottomSheet.args = { mobileVariant: 'bottom-sheet' };

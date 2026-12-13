@@ -227,4 +227,96 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     window.matchMedia = originalMatchMedia;
   });
+
+  test('DatePicker with presentation="sheet" and isOpenOnFocus stays open on blur and clicks inside sheet', async () => {
+    render(
+      <DatePicker
+        value={new Date(2026, 4, 15)}
+        onChange={jest.fn()}
+        label="Дата отгрузки"
+        presentation="sheet"
+        isOpenOnFocus
+      />
+    );
+
+    const input = screen.getByRole('textbox');
+    fireEvent.focus(input);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+    });
+
+    fireEvent.blur(input);
+    const panel = document.querySelector('[data-ui-datepicker-calendar-panel]') as HTMLElement;
+    expect(panel).toBeInTheDocument();
+    fireEvent.mouseDown(panel);
+    fireEvent.click(panel);
+
+    expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+  });
+
+  test('TimePicker with presentation="sheet" and isOpenOnFocus stays open on blur and clicks inside sheet', async () => {
+    const onChange = jest.fn();
+    render(
+      <TimePicker
+        value={new Date(2026, 4, 15, 10, 30)}
+        onChange={onChange}
+        label="Время смены"
+        presentation="sheet"
+        isOpenOnFocus
+      />
+    );
+
+    const input = screen.getByRole('textbox');
+    fireEvent.focus(input);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+    });
+
+    fireEvent.blur(input);
+    const selector = document.querySelector('[data-ui-time-selector]') as HTMLElement;
+    expect(selector).toBeInTheDocument();
+    fireEvent.mouseDown(selector);
+    fireEvent.click(selector);
+
+    expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+  });
+
+  test('Modal with mobileVariant="bottom-sheet" supports swipe without isDraggable and respects disableBackdropClick', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query === '(max-width: 599px)' || query === '(prefers-reduced-motion: reduce)',
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn()
+    }));
+
+    const onClose = jest.fn();
+    const { rerender } = render(
+      <Modal isOpen onClose={onClose} aria-label="Шторка" mobileVariant="bottom-sheet">
+        <div>Контент</div>
+      </Modal>
+    );
+
+    const dialog = screen.getByRole('dialog');
+    fireEvent(dialog, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(dialog, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(dialog, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    onClose.mockClear();
+    rerender(
+      <Modal isOpen onClose={onClose} aria-label="Шторка" mobileVariant="bottom-sheet" disableBackdropClick>
+        <div>Контент</div>
+      </Modal>
+    );
+
+    const lockedDialog = screen.getByRole('dialog');
+    fireEvent(lockedDialog, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(lockedDialog, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(lockedDialog, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
+    expect(onClose).not.toHaveBeenCalled();
+
+    window.matchMedia = originalMatchMedia;
+  });
 });

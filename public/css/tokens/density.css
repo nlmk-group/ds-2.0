@@ -19,7 +19,7 @@
   --ds-button-padding-s: 4px;
   --ds-button-padding-xs: 4px;
 
-  --ds-input-icon-width: auto;
+  --ds-input-icon-width: 0px;
   --ds-input-reset-with-icon-right: 36px;
   --ds-input-with-icon-padding-right: 32px;
   --ds-input-with-icons-padding-right: 60px;

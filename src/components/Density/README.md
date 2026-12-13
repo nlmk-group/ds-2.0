@@ -20,7 +20,7 @@
 <html data-density="touch">
 ```
 
-Через хук `useDensity`:
+Через хук `useDensity` (вызывайте один раз на корневом уровне приложения — при размонтировании хук восстанавливает предыдущий атрибут `data-density` на `<html>`):
 
 ```tsx
 import { useDensity } from '@nlmk/ds-2.0';

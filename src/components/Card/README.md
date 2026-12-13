@@ -71,3 +71,13 @@ import {Card} from @'nlmk-ds2.0';
   /* Ваши стили */
 }
 ```
+
+## Адаптация по ширине контейнера (`@container`)
+
+По умолчанию горизонтальная карточка (`orientation="horizontal"`) переходит в вертикальный вид при ширине экрана меньше `768px`. Чтобы карточка перестраивалась ещё и по ширине родительского блока (меньше `600px`), задайте контейнеру `container-type: inline-size`:
+
+```jsx
+<div style={{ containerType: 'inline-size' }}>
+  <Card orientation="horizontal">…</Card>
+</div>
+```

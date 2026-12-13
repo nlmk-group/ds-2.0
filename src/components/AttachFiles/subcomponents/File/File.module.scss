@@ -81,7 +81,7 @@
 
   .control-btn {
     button {
-      @include touch-target;
+      @include touch-target($min: 32px);
     }
   }
 }

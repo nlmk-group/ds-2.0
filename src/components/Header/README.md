@@ -119,3 +119,13 @@ import { Header } from '@nlmk/ds-2.0';
 
 <Header title="Заголовок страницы" style={{ backgroundColor: '#custom-color', padding: '8px' }} />;
 ```
+
+## Адаптация по ширине контейнера (`@container`)
+
+По умолчанию шапка переходит в компактный режим при ширине экрана `<= 650px`. Чтобы она перестраивалась ещё и по ширине родительского блока (меньше `600px`, например внутри панели или сплиттера), задайте контейнеру `container-type: inline-size`:
+
+```jsx
+<div style={{ containerType: 'inline-size' }}>
+  <Header title="Заголовок страницы" showDate showNotification />
+</div>
+```

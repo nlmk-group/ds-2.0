@@ -121,6 +121,20 @@ const Modal: FC<IModalProps> = ({
   }, [isOpen, disablePageScroll]);
 
   useEffect(() => {
+    if (!isOpen || !isBottomSheet || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(max-width: 599px)');
+    const resetOffset = () => {
+      if (media.matches && modalRef.current) {
+        modalRef.current.style.left = '';
+        modalRef.current.style.top = '';
+      }
+    };
+    resetOffset();
+    media.addEventListener('change', resetOffset);
+    return () => media.removeEventListener('change', resetOffset);
+  }, [isOpen, isBottomSheet]);
+
+  useEffect(() => {
     if (!isOpen) return;
     if (isDraggable) {
       window.addEventListener('mousemove', handleMouseMove);

@@ -30,7 +30,7 @@ import * as DensityStories from './Density.stories';
 
 ## Интерактивное переключение
 
-Переключайте `default`, `touch` и `auto` в шапке карточки или через Controls. Для переключения плотности всего приложения используйте хук `useDensity()`.
+Переключайте `default`, `touch` и `auto` в шапке карточки или через Controls. Для переключения плотности всего приложения используйте хук `useDensity()` один раз на корневом уровне (при размонтировании хук восстанавливает предыдущее значение `data-density` на `<html>`).
 
 <Canvas of={DensityStories.DensityDefault} sourceState="shown" />
 

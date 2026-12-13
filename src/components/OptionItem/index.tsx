@@ -23,7 +23,7 @@ const OptionItem: FC<IOptionItemProps> = ({
 
   useEffect(() => {
     if (isFocused && itemRef.current) {
-      itemRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      itemRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
   }, [isFocused]);
 
@@ -51,6 +51,8 @@ const OptionItem: FC<IOptionItemProps> = ({
   return (
     <ListItem
       ref={itemRef}
+      role="option"
+      aria-selected={isSelected}
       title=""
       aria-disabled={disabled || undefined}
       className={clsx(

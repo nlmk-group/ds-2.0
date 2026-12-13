@@ -221,9 +221,14 @@ const TimePicker: FC<TTimePickerType> = ({
   const handleClose = useCallback(() => {
     if (isSheet) {
       suppressFocusOpenRef.current = true;
-      window.setTimeout(() => {
+      const clear = () => {
         suppressFocusOpenRef.current = false;
-      }, 0);
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(clear);
+      } else {
+        window.setTimeout(clear, 0);
+      }
     }
     setOpen(false);
   }, [isSheet]);
@@ -259,13 +264,33 @@ const TimePicker: FC<TTimePickerType> = ({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [isOpen, isSheet, handleCancel]);
 
+  const {
+    onFocus: outerOnFocus,
+    onClick: outerOnClick,
+    ...safeRestInputProps
+  } = restInputProps as typeof restInputProps & {
+    onFocus?: () => void;
+    onClick?: React.MouseEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  };
+
   const handleFocus = useCallback(() => {
     if (suppressFocusOpenRef.current) {
       suppressFocusOpenRef.current = false;
       return;
     }
+    outerOnFocus?.();
     setOpen(true);
-  }, []);
+  }, [outerOnFocus]);
+
+  const handleInputClick: React.MouseEventHandler<HTMLInputElement | HTMLTextAreaElement> = useCallback(
+    event => {
+      outerOnClick?.(event);
+      if (isSheet && isOpenOnInputFocus && !isOpen && !safeRestInputProps.disabled) {
+        setOpen(true);
+      }
+    },
+    [outerOnClick, isSheet, isOpenOnInputFocus, isOpen, safeRestInputProps.disabled]
+  );
 
   const pseudoTime = useMemo(() => {
     if (!value) return '';
@@ -447,6 +472,7 @@ const TimePicker: FC<TTimePickerType> = ({
               <Button
                 type="button"
                 variant="primary"
+                disabled={disabledPanel}
                 style={{ flex: '1 1 120px', width: 'auto', minWidth: 0 }}
                 onClick={handleAccept}
               >
@@ -470,7 +496,12 @@ const TimePicker: FC<TTimePickerType> = ({
 
   const renderTimepicker = () => (
     <div
-      className={clsx(styles.root, className, restInputProps.disabled && styles.disabled, isOpen && styles.opened)}
+      className={clsx(
+        styles.root,
+        className,
+        restInputProps.disabled && styles.disabled,
+        isOpen && !isSheet && styles.opened
+      )}
       id={String(componentId)}
       data-ui-timepicker
     >
@@ -478,6 +509,7 @@ const TimePicker: FC<TTimePickerType> = ({
         <input type="hidden" name={name} value={value?.toISOString()} />
       )}
       <TimePickerInput
+        {...safeRestInputProps}
         ref={setInputRef}
         value={value}
         valueFrom={selectedTimeFirst}
@@ -494,10 +526,12 @@ const TimePicker: FC<TTimePickerType> = ({
         enabledMinuteFrom={enabledMinuteFrom}
         enabledMinuteTo={enabledMinuteTo}
         isOpenOnFocus={isOpenOnInputFocus}
+        suppressBlurCommit={isSheet && isOpen}
         onEnterKeyDown={handleSetValues(false)}
         onTabKeyDown={handleSetValues(false)}
         onBlur={handleSetValues(true)}
         onFocus={handleFocus}
+        onClick={handleInputClick}
         colored={colored}
         withIcon={withIcon}
         withPicker={withPicker}
@@ -508,7 +542,6 @@ const TimePicker: FC<TTimePickerType> = ({
           reset && (isTimePeriodType || isTimePeriodWithSecondsType ? !!(outerValueFrom || outerValueTo) : !!value)
         }
         onReset={onReset}
-        {...restInputProps}
         data-ui-time-picker-input
       />
       {renderOpenPanel()}

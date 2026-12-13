@@ -1,7 +1,19 @@
 import React, { RefObject, useEffect, useRef } from 'react';
 
 const INTERACTIVE_SELECTOR =
-  'button, input, textarea, select, a, [contenteditable="true"], [role="button"], [data-no-drag]';
+  'button, input, textarea, select, a, label, summary, [contenteditable="true"], [role="button"], [role="tab"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], [role="slider"], [data-no-drag]';
+const DRAG_THRESHOLD_PX = 8;
+
+const hasScrolledAncestor = (target: EventTarget | null, boundary: HTMLElement): boolean => {
+  let node = target instanceof HTMLElement ? target : null;
+  while (node && node !== boundary) {
+    if (node.scrollTop > 0 && node.scrollHeight > node.clientHeight) {
+      return true;
+    }
+    node = node.parentElement;
+  }
+  return boundary.scrollTop > 0 && boundary.scrollHeight > boundary.clientHeight;
+};
 
 export interface IUseSwipeToCloseOptions {
   isOpen: boolean;
@@ -21,7 +33,19 @@ export const useSwipeToClose = ({
   onlyMobile = false
 }: IUseSwipeToCloseOptions) => {
   const swipe = useRef<
-    { id: number; start: number; offset: number; last: number; time: number; velocity: number } | undefined
+    | {
+        id: number;
+        target: HTMLDivElement;
+        startX: number;
+        startY: number;
+        start: number;
+        offset: number;
+        last: number;
+        time: number;
+        velocity: number;
+        active: boolean;
+      }
+    | undefined
   >(undefined);
   const stopSettling = useRef<(() => void) | undefined>(undefined);
 
@@ -38,24 +62,21 @@ export const useSwipeToClose = ({
       return;
     }
     const panel = panelRef.current;
-    if (!panel) return;
+    if (!panel || hasScrolledAncestor(event.target, panel)) return;
 
     const pointerId = event.pointerId ?? 0;
-    const offset =
-      typeof DOMMatrixReadOnly !== 'undefined' ? new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42 : 0;
-    stopSettling.current?.();
-    panel.style.transition = 'none';
-    if (backdropRef.current) backdropRef.current.style.transition = 'none';
-    panel.style.transform = `translateY(${offset}px)`;
     swipe.current = {
       id: pointerId,
-      start: event.clientY - offset,
-      offset,
+      target: event.currentTarget,
+      startX: event.clientX,
+      startY: event.clientY,
+      start: event.clientY,
+      offset: 0,
       last: event.clientY,
       time: event.timeStamp,
-      velocity: 0
+      velocity: 0,
+      active: false
     };
-    event.currentTarget.setPointerCapture?.(pointerId);
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -63,6 +84,35 @@ export const useSwipeToClose = ({
     const panel = panelRef.current;
     const pointerId = event.pointerId ?? 0;
     if (!gesture || gesture.id !== pointerId || !panel) return;
+
+    if (!gesture.active) {
+      const dx = event.clientX - gesture.startX;
+      const dy = event.clientY - gesture.startY;
+      if (dy <= DRAG_THRESHOLD_PX) {
+        if (dy < -DRAG_THRESHOLD_PX || Math.abs(dx) > DRAG_THRESHOLD_PX) {
+          swipe.current = undefined;
+        }
+        return;
+      }
+      if (Math.abs(dx) > dy || hasScrolledAncestor(event.target, panel)) {
+        swipe.current = undefined;
+        return;
+      }
+
+      const initialOffset =
+        typeof DOMMatrixReadOnly !== 'undefined' ? new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42 : 0;
+      stopSettling.current?.();
+      panel.style.animation = 'none';
+      panel.style.transition = 'none';
+      if (backdropRef.current) {
+        backdropRef.current.style.animation = 'none';
+        backdropRef.current.style.transition = 'none';
+      }
+      gesture.active = true;
+      gesture.start = gesture.startY - initialOffset;
+      gesture.target.setPointerCapture?.(pointerId);
+    }
+
     const delta = event.clientY - gesture.start;
     gesture.offset = delta < 0 ? delta * 0.2 : delta;
     gesture.velocity = (event.clientY - gesture.last) / Math.max(1, event.timeStamp - gesture.time);
@@ -74,13 +124,19 @@ export const useSwipeToClose = ({
     }
   };
 
-  const finishSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
+  const finishSwipe = (event: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
     const gesture = swipe.current;
     const panel = panelRef.current;
     const pointerId = event.pointerId ?? 0;
     if (!gesture || gesture.id !== pointerId || !panel) return;
     swipe.current = undefined;
-    const dismiss = gesture.offset > Math.min(120, Math.max(panel.offsetHeight * 0.3, 60)) || gesture.velocity > 0.5;
+    if (!gesture.active) return;
+
+    const recentVelocity = event.timeStamp - gesture.time < 100 ? gesture.velocity : 0;
+    const dismiss =
+      !cancelled &&
+      (gesture.offset > Math.min(120, Math.max(panel.offsetHeight * 0.3, 60)) ||
+        (gesture.offset > 0 && recentVelocity > 0.5));
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const duration = reducedMotion ? 0 : 200;
 
@@ -119,7 +175,7 @@ export const useSwipeToClose = ({
   return {
     onPointerDown,
     onPointerMove,
-    onPointerUp: finishSwipe,
-    onPointerCancel: finishSwipe
+    onPointerUp: (event: React.PointerEvent<HTMLDivElement>) => finishSwipe(event, false),
+    onPointerCancel: (event: React.PointerEvent<HTMLDivElement>) => finishSwipe(event, true)
   };
 };

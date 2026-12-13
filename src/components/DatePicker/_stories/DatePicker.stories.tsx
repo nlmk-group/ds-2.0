@@ -734,11 +734,12 @@ export const DatePickerSheet = (argTypes?: any): JSX.Element => {
 
   return (
     <DatePicker
-      label="Дата отгрузки"
+      {...argTypes}
+      label={argTypes?.label ?? 'Дата отгрузки'}
       value={value}
       onChange={onChange}
-      presentation="sheet"
-      reset
+      presentation={argTypes?.presentation ?? 'sheet'}
+      reset={argTypes?.reset ?? true}
       onReset={handleReset}
     />
   );

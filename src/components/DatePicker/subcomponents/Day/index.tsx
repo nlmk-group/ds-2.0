@@ -42,6 +42,7 @@ export const Day: FC<IDayProps & PropsWithChildren> = ({
         [styles.infiniteTimeScroll]: infiniteTimeScroll
       })}
       onMouseOver={!disabled ? onHover : undefined}
+      data-ui-datepicker-day
       {...{ 'data-testid': selected ? 'selected' : undefined }}
     >
       <div className={styles.wrapper}>

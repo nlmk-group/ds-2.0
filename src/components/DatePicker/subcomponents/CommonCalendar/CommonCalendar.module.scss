@@ -66,3 +66,30 @@
   gap: 10px;
   color: var(--steel-90);
 }
+
+:global([data-ui-overlay-sheet]) {
+  .root {
+    --_dp-cell: min(var(--ds-control-height-m, 40px), calc((100vw - 32px) / 7));
+    width: min(100%, calc(var(--_dp-cell) * 7 + 32px));
+    max-width: 100%;
+  }
+
+  .withTime,
+  .withSeconds {
+    width: min(100%, calc(var(--_dp-cell) * 7 + 32px));
+  }
+
+  .withTimeSlot,
+  .withSecondsSlot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .timePanel {
+    grid-row: auto;
+    position: relative;
+    height: 200px;
+    width: 100%;
+  }
+}

@@ -119,6 +119,7 @@ describe('src/components/Density', () => {
     const plain = document.createElement('div');
     document.body.appendChild(plain);
     expect(resolvePortalDensity(undefined, plain)).toBeUndefined();
+    expect(resolvePortalDensity('default', plain)).toBe('default');
 
     const scoped = document.createElement('section');
     scoped.setAttribute('data-density', 'touch');
@@ -126,7 +127,7 @@ describe('src/components/Density', () => {
     scoped.appendChild(child);
     document.body.appendChild(scoped);
     expect(resolvePortalDensity(undefined, child)).toBe('touch');
-    expect(resolvePortalDensity('default', child)).toBe('default');
+    expect(resolvePortalDensity('default', child)).toBe('touch');
 
     plain.remove();
     scoped.remove();

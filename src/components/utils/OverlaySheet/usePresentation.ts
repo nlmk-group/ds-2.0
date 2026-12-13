@@ -5,11 +5,7 @@ import { TOverlayPresentation } from './types';
 const MOBILE_SHEET_MEDIA_QUERY = '(max-width: 599px)';
 
 export const useIsSheetPresentation = (presentation: TOverlayPresentation = 'popover'): boolean => {
-  const [isNarrow, setIsNarrow] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia(MOBILE_SHEET_MEDIA_QUERY).matches
-      : false
-  );
+  const [isNarrow, setIsNarrow] = useState(false);
 
   useEffect(() => {
     if (presentation !== 'auto' || typeof window === 'undefined' || typeof window.matchMedia !== 'function') {

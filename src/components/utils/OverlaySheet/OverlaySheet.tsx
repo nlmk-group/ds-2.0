@@ -22,6 +22,7 @@ export interface IOverlaySheetProps {
   density?: TDensity;
   portalContainerId?: string;
   bodyClassName?: string;
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
 }
 
 let sheetScrollLocks = 0;
@@ -34,7 +35,8 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
   footer,
   density,
   portalContainerId,
-  bodyClassName
+  bodyClassName,
+  onKeyDown
 }) => {
   const titleId = useId();
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -62,7 +64,11 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen || typeof window === 'undefined' || !window.visualViewport) return;
+    if (!isOpen) {
+      setViewportStyle(null);
+      return;
+    }
+    if (typeof window === 'undefined' || !window.visualViewport) return;
     const visual = window.visualViewport;
     const sync = () => setViewportStyle({ top: visual.offsetTop, height: visual.height });
     sync();
@@ -94,6 +100,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
             tabIndex={-1}
             ref={setPanel}
             onFocusCapture={onFocusCapture}
+            onKeyDown={onKeyDown}
             className={styles.sheet}
             style={viewportStyle ? { maxHeight: `${Math.round(viewportStyle.height * 0.9)}px` } : undefined}
             data-ui-overlay-sheet-dialog

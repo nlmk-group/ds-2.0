@@ -129,6 +129,35 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
     optionsContent = childrenWithProps;
   }
 
+  const optionElements = Children.toArray(loading ? null : children).filter(
+    (child): child is React.ReactElement<IOptionItemProps> =>
+      isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string'
+  );
+
+  const handleSheetKeyDown: React.KeyboardEventHandler<HTMLDivElement> = event => {
+    if (loading || !optionElements.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setFocusedIndex(prev => (prev + 1) % optionElements.length);
+      return;
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setFocusedIndex(prev => (prev <= 0 ? optionElements.length - 1 : prev - 1));
+      return;
+    }
+    if (event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) {
+      const targetOption = optionElements[focusedIndex];
+      if (targetOption && !targetOption.props.disabled) {
+        event.preventDefault();
+        const optionLabel =
+          targetOption.props.label ||
+          (typeof targetOption.props.children === 'string' ? targetOption.props.children : '');
+        toggleOption(targetOption.props.value, optionLabel);
+      }
+    }
+  };
+
   if (isSheet) {
     const sheetDensity = resolvePortalDensity(contextDensity, inputRef.current);
     return (
@@ -138,6 +167,7 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
         onClose={closeMenu}
         density={sheetDensity}
         portalContainerId={portalContainerId}
+        onKeyDown={handleSheetKeyDown}
         footer={
           <div className={styles['sheet-footer']}>
             <Typography variant="Body2-Medium" color="var(--steel-70)">
@@ -151,12 +181,27 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
       >
         {searchable && (
           <div className={styles['sheet-search']}>
-            <Input label="Поиск" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <Input
+              label="Поиск"
+              value={searchTerm}
+              reset={Boolean(searchTerm)}
+              onReset={() => setSearchTerm('')}
+              onChange={e => {
+                setSearchTerm(e.target.value);
+                setFocusedIndex(-1);
+              }}
+            />
           </div>
         )}
-        <div role="listbox" aria-multiselectable="true" className={styles['sheet-list']} data-ui-multi-select-options>
+        <div className={styles['sheet-list']} data-ui-multi-select-options>
           {selectAllNode}
-          {optionsContent}
+          {loading ? (
+            optionsContent
+          ) : (
+            <div role="listbox" aria-multiselectable="true">
+              {optionsContent}
+            </div>
+          )}
         </div>
       </OverlaySheet>
     );

@@ -49,6 +49,7 @@ $track-bg-colors-off: (
   gap: 5px;
   position: relative;
   align-items: center;
+  max-width: 100%;
 
   &.disabled {
     pointer-events: none;
@@ -138,6 +139,8 @@ $track-bg-colors-off: (
   align-items: center;
   cursor: pointer;
   color: var(--steel-90);
+  min-width: 0;
+  overflow-wrap: anywhere;
 
   &-disabled {
     color: var(--steel-90);
@@ -151,4 +154,33 @@ $track-bg-colors-off: (
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@include touch {
+  .switch {
+    width: 100%;
+    min-height: $touch-target;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .controller {
+    @include touch-target;
+    height: $touch-target;
+    justify-content: center;
+  }
+
+  .touch {
+    top: 12px;
+  }
+
+  .focus {
+    top: 6px;
+  }
+
+  .label {
+    flex: 1 1 auto;
+    align-self: flex-start;
+    padding: 11px 0;
+  }
 }

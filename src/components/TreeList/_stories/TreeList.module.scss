@@ -2,6 +2,15 @@
   background-color: var(--steel-10);
   padding: clamp(12px, 3vw, 30px);
   border-radius: 10px;
-  width: 900px;
+  width: min(900px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: 350px;
+}
+
+@media (max-width: 991px) {
+  .wrapper {
+    width: 100%;
+  }
 }

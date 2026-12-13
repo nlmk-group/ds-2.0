@@ -38,6 +38,7 @@ $checkbox-colors: (
   cursor: pointer;
   position: relative;
   width: fit-content;
+  max-width: 100%;
   z-index: 1;
   border-radius: 4px;
 
@@ -179,4 +180,18 @@ $checkbox-colors: (
 
 .text {
   padding: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@include touch {
+  .label {
+    width: 100%;
+    min-height: $touch-target;
+    align-items: flex-start;
+  }
+
+  .text {
+    padding: 11px 5px;
+  }
 }

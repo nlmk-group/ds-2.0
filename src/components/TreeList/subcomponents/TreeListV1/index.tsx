@@ -1,6 +1,9 @@
-import React, { Key, useEffect, useState } from 'react';
+import React, { Key, useEffect, useMemo, useRef, useState } from 'react';
 
+import Button from '@components/Button';
 import Checkbox from '@components/Checkbox';
+import Icon from '@components/Icon';
+import { useIsAdaptive } from '@components/Sidebar/hooks';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 import Tree from 'rc-tree';
@@ -12,8 +15,10 @@ import { ROW_PX_HEIGHTS, TITLE_VARIANT_BY_ROW_HEIGHT } from '../../constants';
 import { ERowHeight, TCheckedKeys, TDragEvent, TDropEvent, TNodeItem, TTreeListProps } from '../../types';
 import { addNodeAtKey, findAndRemoveNode, getNodeLevel, updateParentKeys } from './utils';
 
+type TNodeTitleRenderer = (data: { key: Key; title: TNodeTitleRenderer }) => React.ReactNode;
+
 export const TreeListV1 = ({
-  data,
+  data: propsData,
   draggable,
   checkable,
   checkableSimple,
@@ -27,20 +32,179 @@ export const TreeListV1 = ({
   initialCheckedKeys = [],
   initialExpandedKeys = []
 }: TTreeListProps) => {
-  const [treeData, setTreeData] = useState(data);
+  const [draggedTreeData, setDraggedTreeData] = useState<{ source: TNodeItem[]; data: TNodeItem[] } | null>(null);
+  const treeData = draggedTreeData?.source === propsData ? draggedTreeData.data : propsData;
+  const normalizedNodes = useRef(new WeakMap<TNodeItem, { normalized: TNodeItem; title: TNodeItem['title'] }>());
+  const titleRenderers = useRef(new WeakMap<TNodeItem, TNodeTitleRenderer>());
+  const normalizeNode = (node: TNodeItem): TNodeItem => {
+    const originalTitle = node.title;
+    const cached = normalizedNodes.current.get(node);
+    if (cached && cached.title === originalTitle) return cached.normalized;
+
+    const normalizedNode: TNodeItem = {
+      ...node,
+      ...(node.children ? { children: node.children.map(normalizeNode) } : {})
+    };
+    if (typeof originalTitle === 'function') {
+      titleRenderers.current.set(normalizedNode, originalTitle as TNodeTitleRenderer);
+      normalizedNode.title = '';
+    } else {
+      titleRenderers.current.delete(normalizedNode);
+    }
+
+    normalizedNodes.current.set(node, { normalized: normalizedNode, title: originalTitle });
+    return normalizedNode;
+  };
+  const rcTreeData = useMemo(() => treeData.map(normalizeNode), [treeData]);
   const selectable = false;
   const [checkedKeys, setCheckedKeys] = useState<TCheckedKeys>(initialCheckedKeys);
-  const keys = Array.isArray(checkedKeys) ? checkedKeys : checkedKeys.checked;
   const [dragging, setDragging] = useState<string | null>(null);
   const [expandedKeys, setExpandedKeys] = useState<Key[]>(initialExpandedKeys);
+  const isAdaptive = useIsAdaptive(992);
+  const [navigationPath, setNavigationPath] = useState<Key[]>([]);
+  const pendingNavigationFocus = useRef(false);
+  const treeContainerRef = useRef<HTMLDivElement>(null);
+  const activeTreeKey = useRef<Key | null>(null);
+  const treeHasFocus = useRef(false);
 
-  const handleExpand = (key: Key) => {
-    setExpandedKeys(prev => (prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]));
-  };
+  function filterCheckedKeys(value: TCheckedKeys, validKeys: Set<Key>): TCheckedKeys {
+    const filterKeys = (keysToFilter: Key[]) => keysToFilter.filter(key => validKeys.has(key));
+
+    if (Array.isArray(value)) {
+      const filtered = filterKeys(value);
+      return filtered.length === value.length ? value : filtered;
+    }
+
+    const checked = filterKeys(value.checked);
+    const halfChecked = filterKeys(value.halfChecked);
+    return checked.length === value.checked.length && halfChecked.length === value.halfChecked.length
+      ? value
+      : { checked, halfChecked };
+  }
+
+  function collectTreeKeys(nodes: TNodeItem[]): Set<Key> {
+    const validKeys = new Set<Key>();
+    const collect = (items: TNodeItem[]) => {
+      items.forEach(node => {
+        validKeys.add(node.key);
+        if (node.children) collect(node.children);
+      });
+    };
+
+    collect(nodes);
+    return validKeys;
+  }
+
+  const validTreeKeys = useMemo(() => collectTreeKeys(treeData), [treeData]);
+  const reconciledCheckedKeys = filterCheckedKeys(checkedKeys, validTreeKeys);
+  const keys = Array.isArray(reconciledCheckedKeys) ? reconciledCheckedKeys : reconciledCheckedKeys.checked;
 
   useEffect(() => {
-    setTreeData(data);
-  }, [data]);
+    setCheckedKeys(current => filterCheckedKeys(current, validTreeKeys));
+  }, [validTreeKeys]);
+
+  useEffect(() => {
+    setDraggedTreeData(current => (current && current.source !== propsData ? null : current));
+  }, [propsData]);
+
+  function updateCheckedKeys(next: TCheckedKeys) {
+    setCheckedKeys(filterCheckedKeys(next, validTreeKeys));
+  }
+
+  function handleExpand(key: Key) {
+    setExpandedKeys(prev => (prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]));
+  }
+
+  function isInteractiveClickTarget(target: EventTarget | null): boolean {
+    if (!(target instanceof Element)) return false;
+
+    const interactiveSelector = [
+      'a[href]',
+      'area[href]',
+      'button',
+      'input:not([type="hidden"])',
+      'select',
+      'textarea',
+      'summary',
+      '[contenteditable="true"]',
+      '[tabindex]:not([tabindex="-1"])',
+      '[role="button"]',
+      '[role="link"]',
+      '[role="checkbox"]',
+      '[role="switch"]',
+      '[role="menuitem"]',
+      '[role="option"]',
+      '[role="radio"]',
+      '[role="slider"]',
+      '[role="textbox"]',
+      '[data-tree-node-action]'
+    ].join(',');
+    return Boolean(target.closest(interactiveSelector));
+  }
+
+  function resolveNavigationPath(nodes: TNodeItem[], path: Key[]): TNodeItem[] {
+    const resolved: TNodeItem[] = [];
+    let currentNodes = nodes;
+
+    for (const key of path) {
+      const node = currentNodes.find(item => item.key === key);
+      if (!node) break;
+      resolved.push(node);
+      currentNodes = node.children || [];
+    }
+
+    return resolved;
+  }
+
+  const activePath = useMemo(() => resolveNavigationPath(treeData, navigationPath), [treeData, navigationPath]);
+  const effectiveNavigationPath = activePath.map(node => node.key);
+  const activeNode = activePath[activePath.length - 1];
+  const navigationPathIsValid =
+    effectiveNavigationPath.length === navigationPath.length &&
+    effectiveNavigationPath.every((key, index) => key === navigationPath[index]);
+  const activeNodeHasChildren = Boolean(activeNode?.children?.length);
+  const validPathLength = activePath.reduce((length, node, index) => (node.children?.length ? index + 1 : length), 0);
+  const deepestNavigablePathLength = navigationPathIsValid ? validPathLength : effectiveNavigationPath.length;
+
+  useEffect(() => {
+    if (navigationPath.length !== deepestNavigablePathLength) {
+      setNavigationPath(effectiveNavigationPath.slice(0, deepestNavigablePathLength));
+    }
+  }, [deepestNavigablePathLength, effectiveNavigationPath, navigationPath.length, navigationPathIsValid]);
+
+  const visibleTreeData =
+    isAdaptive && navigationPathIsValid && activeNodeHasChildren ? activeNode.children!.map(normalizeNode) : rcTreeData;
+
+  useEffect(() => {
+    if (!isAdaptive || !pendingNavigationFocus.current) return;
+    pendingNavigationFocus.current = false;
+    treeContainerRef.current?.querySelector<HTMLInputElement>('input[aria-label="for screen reader"]')?.focus();
+  }, [isAdaptive, navigationPath, visibleTreeData]);
+  function renderNodeLabel(node: TNodeItem | undefined): React.ReactNode {
+    if (!node) return null;
+    if (typeof node.title === 'function') {
+      const titleRenderer = node.title;
+      return titleRenderer({ key: node.key, title: titleRenderer });
+    }
+    return node.title;
+  }
+
+  function navigateToNode(key: Key) {
+    setNavigationPath(current => [...resolveNavigationPath(treeData, current).map(node => node.key), key]);
+  }
+
+  function navigateToNodeFromKeyboard(key: Key) {
+    pendingNavigationFocus.current = true;
+    navigateToNode(key);
+  }
+
+  function goToParent() {
+    setNavigationPath(current =>
+      resolveNavigationPath(treeData, current)
+        .slice(0, -1)
+        .map(node => node.key)
+    );
+  }
 
   const handleDrop = (info: any) => {
     const dropKey = info.node.key;
@@ -93,7 +257,12 @@ export const TreeListV1 = ({
       onDrop(dropEvent);
     }
 
-    const data = [...treeData];
+    const cloneTree = (nodes: TNodeItem[]): TNodeItem[] =>
+      nodes.map(node => ({
+        ...node,
+        ...(node.children ? { children: cloneTree(node.children) } : {})
+      }));
+    const data = cloneTree(treeData);
 
     const findSiblingIndex = (
       nodes: TNodeItem[],
@@ -184,7 +353,7 @@ export const TreeListV1 = ({
     const originalDragIndex = siblingInfo?.dragIndex ?? -1;
     addNodeAtKey(data, actualDropKey, dragNode, relativeDropPosition, actualDropToGap, originalDragIndex);
 
-    setTreeData(data);
+    setDraggedTreeData({ source: propsData, data });
     if (onDataAfterDrag) onDataAfterDrag(data);
   };
 
@@ -216,7 +385,9 @@ export const TreeListV1 = ({
       ? updateSimpleKeys(nodeKey, checked)
       : updateParentKeys(nodeKey, keys, treeData, checked);
 
-    setCheckedKeys(updatedKeys);
+    updatedKeys = updatedKeys.filter(key => validTreeKeys.has(key));
+
+    updateCheckedKeys(updatedKeys);
 
     onSelectedNode?.({
       currentKey: nodeKey,
@@ -233,7 +404,7 @@ export const TreeListV1 = ({
       <span
         onClick={e => {
           e.stopPropagation();
-          handleExpand(node.key);
+          if (!isAdaptive) handleExpand(node.key);
         }}
         className={clsx(styles.switcher, isExpanded && styles['switcher-open'])}
       >
@@ -270,6 +441,7 @@ export const TreeListV1 = ({
   };
 
   const renderTitle = (node: TNodeItem) => {
+    const originalTitleRenderer = titleRenderers.current.get(node);
     let isMultiple: boolean, isChecked: boolean;
 
     if (checkableSimple) {
@@ -286,6 +458,8 @@ export const TreeListV1 = ({
       isChecked = isDirectlyChecked || nodeCheckState === true || isMultiple;
     }
 
+    const hasChildren = Boolean(node.children?.length);
+
     return (
       <div
         className={clsx(
@@ -298,6 +472,12 @@ export const TreeListV1 = ({
         data-checked={isChecked}
         data-disabled={node.disabled}
         data-disable-draggable={node.disableDraggable}
+        data-has-children={isAdaptive && hasChildren}
+        onClick={event => {
+          if (!isAdaptive || !hasChildren || node.disabled || isInteractiveClickTarget(event.target)) return;
+          activeTreeKey.current = node.key;
+          navigateToNode(node.key);
+        }}
       >
         <div
           className={clsx(styles['node-title'], node.styles?.nodeTitleClassName)}
@@ -306,12 +486,6 @@ export const TreeListV1 = ({
           {node.icon ? (
             <span
               className={styles['custom-icon']}
-              onClick={e => {
-                if (node.children && node.children.length > 0) {
-                  e.stopPropagation();
-                  handleExpand(node.key);
-                }
-              }}
               style={{
                 cursor: node.children && node.children.length > 0 ? 'pointer' : 'default'
               }}
@@ -319,10 +493,12 @@ export const TreeListV1 = ({
               {node.icon}
             </span>
           ) : (
-            renderSwitcherIcon(node)
+            !isAdaptive && renderSwitcherIcon(node)
           )}
           {(checkable || checkableSimple) && (
             <Checkbox
+              className={styles['node-checkbox']}
+              data-tree-node-action
               checked={isChecked}
               multiple={isMultiple}
               disabled={node.disabled}
@@ -336,30 +512,100 @@ export const TreeListV1 = ({
             />
           )}
           <span>
-            {typeof node.title === 'function' ? (
-              node.title({ key: node.key, title: node.title })
+            {originalTitleRenderer ? (
+              originalTitleRenderer({ key: node.key, title: originalTitleRenderer })
             ) : (
               <Typography color={'var(--steel-90)'} variant={TITLE_VARIANT_BY_ROW_HEIGHT[rowHeight]}>
-                {node.title}
+                {typeof node.title === 'function' ? null : node.title}
               </Typography>
             )}
           </span>
         </div>
-        {node?.rightSideControls && <span>{node.rightSideControls}</span>}
+        {((isAdaptive && hasChildren && !node.icon) || node?.rightSideControls) && (
+          <div className={styles['node-actions']}>
+            {node?.rightSideControls && (
+              <span className={styles['right-side-controls']} data-tree-node-action>
+                {node.rightSideControls}
+              </span>
+            )}
+            {isAdaptive && hasChildren && !node.icon && (
+              <span className={styles['drilldown-chevron']} aria-hidden="true">
+                <Icon name="IconChevronArrowRightOutlined24" containerSize={24} />
+              </span>
+            )}
+          </div>
+        )}
       </div>
     );
   };
 
   return (
     <div
+      ref={treeContainerRef}
       className={clsx(styles['custom-rc-tree'], {
         [styles['not-selectable']]: !selectable,
         [styles['is-dragging']]: dragging !== null
       })}
-      style={{ ['--row-height' as string]: ROW_PX_HEIGHTS[rowHeight] }}
+      style={{ ['--row-height' as string]: isAdaptive ? '48px' : ROW_PX_HEIGHTS[rowHeight] }}
     >
+      {isAdaptive && navigationPathIsValid && navigationPath.length > 0 && (
+        <div className={styles['drilldown-header']}>
+          <Button
+            type="button"
+            className={styles['drilldown-back']}
+            variant="secondary"
+            color="grey"
+            size="m"
+            iconButton={<Icon name="IconArrowLeftOutlined24" containerSize={24} />}
+            onClick={goToParent}
+            onKeyDown={event => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              goToParent();
+            }}
+            aria-label="Назад"
+          />
+          {activeNode && (
+            <Typography className={styles['drilldown-heading']} variant="Heading4" color="var(--steel-70)">
+              {renderNodeLabel(activeNode)}
+            </Typography>
+          )}
+        </div>
+      )}
       <Tree<TNodeItem>
-        treeData={treeData}
+        className={styles['rc-tree']}
+        treeData={visibleTreeData}
+        onKeyDown={event => {
+          const focusedTreeItem = (event.target as HTMLElement).closest('[role="treeitem"]');
+          const treeInput = treeContainerRef.current?.querySelector('input[aria-label="for screen reader"]');
+          if (
+            !isAdaptive ||
+            (event.key !== 'Enter' && event.key !== ' ') ||
+            (isInteractiveClickTarget(event.target) && !focusedTreeItem && event.target !== treeInput) ||
+            (!focusedTreeItem && !treeHasFocus.current)
+          ) {
+            return;
+          }
+
+          const activeNode =
+            visibleTreeData.find(node => node.key === activeTreeKey.current) ??
+            (event.target === treeInput ? visibleTreeData[0] : undefined);
+          if (!activeNode?.children?.length || activeNode.disabled) return;
+
+          event.preventDefault();
+          event.stopPropagation();
+          navigateToNodeFromKeyboard(activeNode.key);
+        }}
+        onActiveChange={key => {
+          activeTreeKey.current = key;
+        }}
+        onFocus={() => {
+          treeHasFocus.current = true;
+        }}
+        onBlur={() => {
+          treeHasFocus.current = false;
+          activeTreeKey.current = null;
+        }}
         draggable={
           draggable
             ? (node: any) => {
@@ -369,14 +615,14 @@ export const TreeListV1 = ({
             : false
         }
         onDrop={handleDrop}
-        checkedKeys={checkedKeys}
+        checkedKeys={reconciledCheckedKeys}
         titleRender={renderTitle}
         switcherIcon={() => null}
         checkable={false}
         selectable={false}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
-        expandedKeys={expandedKeys}
+        expandedKeys={isAdaptive ? [] : expandedKeys}
         allowDrop={({ dragNode, dropNode, dropPosition }) => {
           const dropNodeData = dropNode as any as TNodeItem;
 

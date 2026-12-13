@@ -1,4 +1,4 @@
-import React, { FC, isValidElement, useEffect, useRef, useState } from 'react';
+import React, { FC, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Button from '@components/Button';
 import Icon from '@components/Icon';
@@ -47,7 +47,28 @@ const Tabs: FC<ITabsProps> &
   const isVertical = orientation === ETabsOrientation.vertical;
   const hasFixedWidth = isVertical && typeof maxTabWidth === 'number';
 
-  const resolvedIndicatorPosition = indicatorPosition || getDefaultIndicatorPosition(orientation, tabPosition);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+
+  useLayoutEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const media = window.matchMedia('(max-width: 1024px)');
+    const updateViewport = () => setIsCompactViewport(media.matches);
+
+    updateViewport();
+    if (media.addEventListener) {
+      media.addEventListener('change', updateViewport);
+      return () => media.removeEventListener('change', updateViewport);
+    }
+
+    media.addListener(updateViewport);
+    return () => media.removeListener(updateViewport);
+  }, []);
+
+  const isResponsiveVertical = isVertical && isCompactViewport;
+  const effectiveOrientation = isResponsiveVertical ? ETabsOrientation.horizontal : orientation;
+  const effectiveHasFixedWidth = hasFixedWidth && !isResponsiveVertical;
+
+  const resolvedIndicatorPosition = indicatorPosition || getDefaultIndicatorPosition(effectiveOrientation, tabPosition);
   const isTopIndicator = resolvedIndicatorPosition === ETabsIndicatorPosition.top;
 
   const tabsContainerRef = useRef<HTMLDivElement>(null);
@@ -83,7 +104,7 @@ const Tabs: FC<ITabsProps> &
   };
 
   useEffect(() => {
-    if (isVertical) return;
+    if (isVertical && !isResponsiveVertical) return;
 
     updateScrollState();
 
@@ -96,11 +117,11 @@ const Tabs: FC<ITabsProps> &
     observer.observe(wrapper);
 
     return () => observer.disconnect();
-  }, [isVertical, children]);
+  }, [isVertical, isResponsiveVertical, children]);
 
   // Горизонтальный скролл включается автоматически при переполнении,
   // либо принудительно через prop scrollable (для обратной совместимости).
-  const showHorizontalScroll = !isVertical && (isOverflowing || scrollable === true);
+  const showHorizontalScroll = (!isVertical || isResponsiveVertical) && (isOverflowing || scrollable === true);
 
   const tabs = React.Children.toArray(children).filter(
     child => isValidElement<ITabProps>(child) && child.type === Tab
@@ -115,8 +136,8 @@ const Tabs: FC<ITabsProps> &
     );
     const current = items.indexOf(event.target as HTMLElement);
     if (current < 0) return;
-    const previous = isVertical ? 'ArrowUp' : 'ArrowLeft';
-    const next = isVertical ? 'ArrowDown' : 'ArrowRight';
+    const previous = effectiveOrientation === ETabsOrientation.vertical ? 'ArrowUp' : 'ArrowLeft';
+    const next = effectiveOrientation === ETabsOrientation.vertical ? 'ArrowDown' : 'ArrowRight';
     let index: number;
     switch (event.key) {
       case previous:
@@ -147,15 +168,15 @@ const Tabs: FC<ITabsProps> &
     if (isValidElement<ITabProps>(child) && child.type === Tab) {
       return React.cloneElement(child, {
         tabIndex: tabs[tabIndex++] === entry ? 0 : -1,
-        orientation,
+        orientation: effectiveOrientation,
         indicatorPosition: resolvedIndicatorPosition,
-        fixedWidth: hasFixedWidth
+        fixedWidth: effectiveHasFixedWidth
       });
     }
     return child;
   });
 
-  const containerStyle = hasFixedWidth
+  const containerStyle = effectiveHasFixedWidth
     ? ({ '--tabs-max-tab-width': `${maxTabWidth}px` } as React.CSSProperties)
     : undefined;
 
@@ -164,7 +185,8 @@ const Tabs: FC<ITabsProps> &
       className={clsx(
         styles['tabs-container'],
         {
-          [styles['tabs-container--vertical']]: isVertical,
+          [styles['tabs-container--vertical']]: isVertical && !isResponsiveVertical,
+          [styles['tabs-container--responsive-vertical']]: isResponsiveVertical,
           [styles[`tabs-container--position-${tabPosition}`]]: isVertical
         },
         className
@@ -186,22 +208,22 @@ const Tabs: FC<ITabsProps> &
       )}
       <div
         className={clsx({
-          [styles.scrollable]: !isVertical,
-          [styles['scrollable--vertical']]: isVertical && scrollable
+          [styles.scrollable]: !isVertical || isResponsiveVertical,
+          [styles['scrollable--vertical']]: isVertical && !isResponsiveVertical && scrollable
         })}
-        onScroll={!isVertical ? updateScrollState : undefined}
-        ref={!isVertical ? tabsContainerRef : undefined}
+        onScroll={!isVertical || isResponsiveVertical ? updateScrollState : undefined}
+        ref={!isVertical || isResponsiveVertical ? tabsContainerRef : undefined}
         data-ui-tabs
       >
         <div
           role="tablist"
-          aria-orientation={orientation}
+          aria-orientation={effectiveOrientation}
           onKeyDown={handleNavigation}
-          ref={!isVertical ? tabsWrapperRef : undefined}
+          ref={!isVertical || isResponsiveVertical ? tabsWrapperRef : undefined}
           className={clsx(styles['tabs-wrapper'], {
-            [styles['tabs-wrapper__scrollable']]: !isVertical,
-            [styles['tabs-wrapper--vertical']]: isVertical,
-            [styles['tabs-wrapper--vertical-fixed']]: hasFixedWidth,
+            [styles['tabs-wrapper__scrollable']]: !isVertical || isResponsiveVertical,
+            [styles['tabs-wrapper--vertical']]: isVertical && !isResponsiveVertical,
+            [styles['tabs-wrapper--vertical-fixed']]: effectiveHasFixedWidth,
             [styles['tabs-wrapper--top']]: isTopIndicator
           })}
         >

@@ -42,16 +42,27 @@
   align-items: center;
   justify-content: center;
   position: absolute;
+  z-index: 1;
   top: 50%;
   transform: translateY(-50%);
 }
 
-.scroll-arrow-left {
+.tabs-container .scroll-arrow-left {
   left: -40px;
 }
 
-.scroll-arrow-right {
+.tabs-container .scroll-arrow-right {
   right: -40px;
+}
+
+@media (max-width: 1024px) {
+  .tabs-container--responsive-vertical .scroll-arrow-left {
+    left: 0;
+  }
+
+  .tabs-container--responsive-vertical .scroll-arrow-right {
+    right: 0;
+  }
 }
 
 .tabs-wrapper {
@@ -90,4 +101,48 @@
   width: var(--tabs-max-tab-width);
   min-width: var(--tabs-max-tab-width);
   max-width: var(--tabs-max-tab-width);
+}
+
+@media (max-width: 1024px) {
+  .tabs-container--responsive-vertical {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .tabs-container--responsive-vertical > .scrollable {
+    width: min(100%, calc(100% - 88px));
+    max-width: min(100%, calc(100% - 88px));
+    min-width: 0;
+    margin-inline: 44px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tabs-container--responsive-vertical .tabs-wrapper__scrollable {
+    gap: 24px;
+  }
+
+  .tabs-container--responsive-vertical .tabs-wrapper--top {
+    border-bottom: none;
+    border-top: 1px solid var(--steel-50);
+  }
+
+  .tabs-container--responsive-vertical .tabs-wrapper--vertical {
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--steel-50);
+  }
+
+  .tabs-container--responsive-vertical .tabs-wrapper--vertical-fixed {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
 }

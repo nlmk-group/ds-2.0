@@ -59,9 +59,12 @@ const Modal: FC<IModalProps> = ({
   const pointer = useRef({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
+  const isBottomSheet = mobileVariant === 'bottom-sheet';
+  const isSwipeableSheet = isBottomSheet && !disableBackdropClick;
+
   const swipeHandlers = useSwipeToClose({
     isOpen,
-    enabled: mobileVariant === 'bottom-sheet' && isDraggable,
+    enabled: isSwipeableSheet,
     panelRef: modalRef,
     backdropRef,
     onClose,
@@ -144,8 +147,6 @@ const Modal: FC<IModalProps> = ({
     [styles.draggable]: isDraggable
   });
 
-  const isBottomSheet = mobileVariant === 'bottom-sheet';
-
   return (
     <>
       <div
@@ -155,11 +156,7 @@ const Modal: FC<IModalProps> = ({
         data-ui-modal-backdrop
       />
       <div
-        className={clsx(
-          styles.modalWrapper,
-          isBottomSheet && styles.bottomSheet,
-          isBottomSheet && isDraggable && styles.swipeable
-        )}
+        className={clsx(styles.modalWrapper, isBottomSheet && styles.bottomSheet, isSwipeableSheet && styles.swipeable)}
         data-ui-modal
         data-mobile-variant={mobileVariant}
       >

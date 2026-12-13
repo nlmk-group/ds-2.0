@@ -248,7 +248,7 @@ const TimePicker: FC<TTimePickerType> = ({
   }, [restoreDraft, handleClose]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isSheet) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -257,7 +257,7 @@ const TimePicker: FC<TTimePickerType> = ({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, handleCancel]);
+  }, [isOpen, isSheet, handleCancel]);
 
   const handleFocus = useCallback(() => {
     if (suppressFocusOpenRef.current) {
@@ -289,6 +289,9 @@ const TimePicker: FC<TTimePickerType> = ({
 
   const handleSetValues = useCallback(
     (isBlur?: boolean) => (date: Date | null, date2?: Date | null) => {
+      if (isBlur && isSheet && isOpen) {
+        return;
+      }
       if (!isBlur) {
         inputRef?.blur();
         if ((isTimePeriodType || isTimePeriodWithSecondsType) && onPeriodChange) {
@@ -305,7 +308,16 @@ const TimePicker: FC<TTimePickerType> = ({
         setOpen(false);
       }
     },
-    [inputRef, onChange, onPeriodChange, isTimePeriodType, isTimePeriodWithSecondsType, isOpenOnInputFocus]
+    [
+      isSheet,
+      isOpen,
+      inputRef,
+      onChange,
+      onPeriodChange,
+      isTimePeriodType,
+      isTimePeriodWithSecondsType,
+      isOpenOnInputFocus
+    ]
   );
 
   const handleAccept = useCallback(() => {
@@ -507,7 +519,7 @@ const TimePicker: FC<TTimePickerType> = ({
     return <PseudoInput label={label}>{pseudoTime}</PseudoInput>;
   }
 
-  if (isOpenOnInputFocus) {
+  if (isOpenOnInputFocus && !isSheet) {
     return <ClickAwayListener onClickAway={handleAccept}>{renderTimepicker()}</ClickAwayListener>;
   }
 

@@ -288,6 +288,10 @@ export const DatePicker: TDatePickerProps = ({
     (date?: Date | null, date2?: Date | null, newShiftFrom?: number, newShiftTo?: number) => {
       restInputProps.onBlur?.();
 
+      if (isSheet && isOpen) {
+        return;
+      }
+
       if (!disableChangesOnBlur && isSameValue(date, date2, newShiftFrom, newShiftTo)) {
         inputRef?.blur();
         setSyncCount(count => count + 1);
@@ -297,7 +301,7 @@ export const DatePicker: TDatePickerProps = ({
 
       handleSetValues(true)(date, date2, newShiftFrom, newShiftTo);
     },
-    [restInputProps.onBlur, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
+    [restInputProps.onBlur, isSheet, isOpen, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
   );
 
   const portalDensity = withPortal || isSheet ? resolvePortalDensity(contextDensity, inputRef) : undefined;
@@ -437,7 +441,7 @@ export const DatePicker: TDatePickerProps = ({
       {pseudo ? (
         <PseudoInput label={pseudoLabel}>{pseudoChildren}</PseudoInput>
       ) : (
-        (isOpenOnFocus && (
+        (isOpenOnFocus && !isSheet && (
           <ClickAwayListener excludeRef={calendarRef} onClickAway={handleClose}>
             {renderDatepicker()}
           </ClickAwayListener>

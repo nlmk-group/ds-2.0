@@ -35,6 +35,7 @@
   display: flex;
   align-items: center;
   justify-self: flex-end;
+  min-width: 0;
   gap: 24px;
 
   &-with-margin {
@@ -106,6 +107,7 @@
   .title-button-wrapper-with-crumbs,
   .title-container {
     flex-wrap: wrap;
+    min-width: 0;
     max-width: 100%;
   }
 }

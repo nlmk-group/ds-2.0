@@ -81,13 +81,28 @@ export const useSwipeToClose = ({
     if (!gesture || gesture.id !== pointerId || !panel) return;
     swipe.current = undefined;
     const dismiss = gesture.offset > Math.min(120, Math.max(panel.offsetHeight * 0.3, 60)) || gesture.velocity > 0.5;
-    panel.style.transition = 'transform 200ms cubic-bezier(0, 0, 0.2, 1)';
-    if (backdropRef.current) backdropRef.current.style.transition = 'opacity 200ms ease-out';
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const duration = reducedMotion ? 0 : 200;
+
+    if (duration === 0) {
+      panel.style.transition = '';
+      if (backdropRef.current) backdropRef.current.style.transition = '';
+      if (dismiss) {
+        onClose();
+        return;
+      }
+      panel.style.transform = '';
+      if (backdropRef.current) backdropRef.current.style.opacity = '';
+      return;
+    }
+
+    panel.style.transition = `transform ${duration}ms cubic-bezier(0, 0, 0.2, 1)`;
+    if (backdropRef.current) backdropRef.current.style.transition = `opacity ${duration}ms ease-out`;
 
     if (dismiss) {
       panel.style.transform = `translateY(${panel.offsetHeight || 300}px)`;
       if (backdropRef.current) backdropRef.current.style.opacity = '0';
-      const timer = window.setTimeout(() => onClose(), 200);
+      const timer = window.setTimeout(() => onClose(), duration);
       stopSettling.current = () => window.clearTimeout(timer);
       return;
     }
@@ -97,7 +112,7 @@ export const useSwipeToClose = ({
     const timer = window.setTimeout(() => {
       panel.style.transition = '';
       if (backdropRef.current) backdropRef.current.style.transition = '';
-    }, 200);
+    }, duration);
     stopSettling.current = () => window.clearTimeout(timer);
   };
 

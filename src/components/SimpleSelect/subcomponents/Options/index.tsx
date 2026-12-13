@@ -119,6 +119,40 @@ const Options: FC<IOptionsProps> = ({ children }) => {
       </Box>
     );
 
+  const optionElements = Children.toArray(children).filter(
+    (child): child is React.ReactElement<IOptionItemProps> =>
+      isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string'
+  );
+
+  const handleSheetKeyDown: React.KeyboardEventHandler<HTMLDivElement> = event => {
+    if (!optionElements.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setFocusedIndex((focusedIndex + 1) % optionElements.length);
+      return;
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setFocusedIndex(focusedIndex <= 0 ? optionElements.length - 1 : focusedIndex - 1);
+      return;
+    }
+    if (event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) {
+      const targetOption = optionElements[focusedIndex];
+      if (targetOption && !targetOption.props.disabled) {
+        event.preventDefault();
+        const optionLabel =
+          targetOption.props.label ||
+          (typeof targetOption.props.children === 'string' ? targetOption.props.children : '');
+        setSelectedOption(targetOption.props.value);
+        setSelectedLabel(optionLabel);
+        if (clearSearchOnSelect) {
+          setSearchTerm('');
+        }
+        closeMenu();
+      }
+    }
+  };
+
   if (isSheet) {
     const sheetDensity = resolvePortalDensity(contextDensity, inputRef.current);
     return (
@@ -128,10 +162,20 @@ const Options: FC<IOptionsProps> = ({ children }) => {
         onClose={closeMenu}
         density={sheetDensity}
         portalContainerId={portalContainerId}
+        onKeyDown={handleSheetKeyDown}
       >
         {searchable && (
           <div className={styles['sheet-search']}>
-            <Input label="Поиск" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <Input
+              label="Поиск"
+              value={searchTerm}
+              reset={Boolean(searchTerm)}
+              onReset={() => setSearchTerm('')}
+              onChange={e => {
+                setSearchTerm(e.target.value);
+                setFocusedIndex(-1);
+              }}
+            />
           </div>
         )}
         <div role="listbox" className={styles['sheet-list']} data-ui-select-options>

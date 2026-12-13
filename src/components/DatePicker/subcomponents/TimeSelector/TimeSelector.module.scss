@@ -41,3 +41,23 @@
   height: 48px;
   z-index: 100;
 }
+
+:global([data-ui-overlay-sheet]) {
+  .root {
+    position: static;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    border-left: 0;
+    border-top: 1px solid var(--unique-divider);
+    padding: 8px 0 0;
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .column {
+    width: 100%;
+    justify-items: center;
+  }
+}

@@ -416,14 +416,13 @@ export const TimePickerSheet = (argTypes: any): JSX.Element => {
   return (
     <TimePicker
       {...argTypes}
-      label="Время смены"
+      label={argTypes?.label ?? 'Время смены'}
       value={value}
-      presentation="sheet"
-      reset
+      presentation={argTypes?.presentation ?? 'sheet'}
+      reset={argTypes?.reset ?? true}
       onChange={handleValueChange}
       onReset={handleReset}
     />
   );
 };
 TimePickerSheet.storyName = 'TimePicker в виде шторки';
-TimePickerSheet.parameters = timepickerStoriesParams;

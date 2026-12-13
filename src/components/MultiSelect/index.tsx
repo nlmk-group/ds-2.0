@@ -118,9 +118,15 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const closeMenu = () => {
     if (isSheet) {
       suppressFocusOpenRef.current = true;
-      window.setTimeout(() => {
+      setSearchTerm('');
+      const clear = () => {
         suppressFocusOpenRef.current = false;
-      }, 0);
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(clear);
+      } else {
+        window.setTimeout(clear, 0);
+      }
     }
     setIsOpen(false);
     setFocusedIndex(-1);

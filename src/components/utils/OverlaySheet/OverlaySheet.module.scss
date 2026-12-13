@@ -6,7 +6,7 @@
   background-color: var(--brand-jeans-30);
   opacity: 0.6;
   z-index: var(--z-modal);
-  animation: sheet-backdrop-enter 200ms cubic-bezier(0, 0, 0.2, 1) both;
+  animation: sheet-backdrop-enter 200ms cubic-bezier(0, 0, 0.2, 1) backwards;
 }
 
 .wrapper {
@@ -35,7 +35,7 @@
   overflow: hidden;
   outline: none;
   pointer-events: auto;
-  animation: sheet-enter 225ms cubic-bezier(0, 0, 0.2, 1) both;
+  animation: sheet-enter 225ms cubic-bezier(0, 0, 0.2, 1) backwards;
 }
 
 @include down($ds-bp-sm) {
@@ -76,6 +76,7 @@
 
 .close {
   flex-shrink: 0;
+  margin-left: auto;
   color: var(--steel-60);
   margin-right: calc((var(--ds-control-height-s, 32px) - 20px) / -2);
 

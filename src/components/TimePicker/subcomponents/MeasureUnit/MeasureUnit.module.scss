@@ -44,7 +44,7 @@
 :global([data-ui-overlay-sheet]) {
   .root {
     width: 100%;
-    min-width: var(--ds-control-height-m, 40px);
+    min-width: 0;
     height: var(--ds-control-height-m, 40px);
   }
 

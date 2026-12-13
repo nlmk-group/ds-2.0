@@ -187,9 +187,14 @@ export const DatePicker: TDatePickerProps = ({
   const handleClose = useCallback(() => {
     if (isSheet) {
       suppressFocusOpenRef.current = true;
-      window.setTimeout(() => {
+      const clear = () => {
         suppressFocusOpenRef.current = false;
-      }, 0);
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(clear);
+      } else {
+        window.setTimeout(clear, 0);
+      }
     }
     setOpen(false);
   }, [isSheet]);
@@ -286,11 +291,11 @@ export const DatePicker: TDatePickerProps = ({
 
   const handleBlur = useCallback(
     (date?: Date | null, date2?: Date | null, newShiftFrom?: number, newShiftTo?: number) => {
-      restInputProps.onBlur?.();
-
       if (isSheet && isOpen) {
         return;
       }
+
+      restInputProps.onBlur?.();
 
       if (!disableChangesOnBlur && isSameValue(date, date2, newShiftFrom, newShiftTo)) {
         inputRef?.blur();
@@ -302,6 +307,16 @@ export const DatePicker: TDatePickerProps = ({
       handleSetValues(true)(date, date2, newShiftFrom, newShiftTo);
     },
     [restInputProps.onBlur, isSheet, isOpen, disableChangesOnBlur, isSameValue, inputRef, handleSetValues]
+  );
+
+  const handleInputClick: React.MouseEventHandler<HTMLElement> = useCallback(
+    event => {
+      (restInputProps.onClick as React.MouseEventHandler<HTMLElement> | undefined)?.(event);
+      if (isSheet && isOpenOnFocus && !isOpen && !restInputProps.disabled) {
+        setOpen(true);
+      }
+    },
+    [restInputProps.onClick, restInputProps.disabled, isSheet, isOpenOnFocus, isOpen]
   );
 
   const portalDensity = withPortal || isSheet ? resolvePortalDensity(contextDensity, inputRef) : undefined;
@@ -376,7 +391,12 @@ export const DatePicker: TDatePickerProps = ({
 
   const renderDatepicker = () => (
     <div
-      className={clsx(styles.root, className, restInputProps.disabled && styles.disabled, isOpen && styles.isOpen)}
+      className={clsx(
+        styles.root,
+        className,
+        restInputProps.disabled && styles.disabled,
+        isOpen && !isSheet && styles.isOpen
+      )}
       id={id as any}
     >
       {name && ['date', 'time', 'seconds'].includes(type) && (
@@ -425,6 +445,7 @@ export const DatePicker: TDatePickerProps = ({
         error={error}
         helperText={helperText}
         {...restInputProps}
+        onClick={handleInputClick}
         onFocus={handleFocus}
         onBlur={handleBlur}
         data-ui-datepicker-input

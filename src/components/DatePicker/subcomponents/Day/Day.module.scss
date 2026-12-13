@@ -9,6 +9,11 @@
   height: var(--ds-control-height-m, 40px);
 }
 
+:global([data-ui-overlay-sheet]) .day {
+  width: var(--_dp-cell, var(--ds-control-height-m, 40px));
+  height: var(--_dp-cell, var(--ds-control-height-m, 40px));
+}
+
 .month {
   height: var(--ds-control-height-m, 40px);
   width: calc(var(--ds-control-height-m, 40px) * 2.25);

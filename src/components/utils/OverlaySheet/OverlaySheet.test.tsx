@@ -281,6 +281,100 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     fireEvent.click(selector);
 
     expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Отмена' }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  test('TimePicker disables Применить in sheet when disabledPanel is true', async () => {
+    const onChange = jest.fn();
+    render(
+      <TimePicker
+        value={new Date(2026, 4, 15, 10, 30)}
+        onChange={onChange}
+        label="Время смены"
+        presentation="sheet"
+        disabledPanel
+      />
+    );
+
+    const icon = document.querySelector('[class*="clock"]');
+    fireEvent.click(icon as Element);
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Применить' })).toBeDisabled();
+    });
+  });
+
+  test('SimpleSelect and MultiSelect support ArrowDown/Enter keyboard selection and reset search on close in sheet', async () => {
+    const onSimpleChange = jest.fn();
+    const { unmount } = render(
+      <SimpleSelect value="" onChange={onSimpleChange} label="Марка стали" presentation="sheet" searchable>
+        <OptionItem value="a" label="Сталь A" />
+        <OptionItem value="b" label="Сталь B" />
+      </SimpleSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
+
+    fireEvent.change(screen.getByLabelText('Поиск'), { target: { value: 'неизвестно' } });
+    expect(screen.getByText('Ничего не найдено')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    await waitFor(() => expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('textbox'));
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
+    expect(screen.getByLabelText('Поиск')).toHaveValue('');
+
+    const dialog = screen.getByRole('dialog');
+    fireEvent.keyDown(dialog, { key: 'ArrowDown' });
+    fireEvent.keyDown(dialog, { key: 'ArrowDown' });
+    fireEvent.keyDown(dialog, { key: 'Enter' });
+
+    expect(onSimpleChange).toHaveBeenCalledWith('b');
+    unmount();
+
+    const onMultiChange = jest.fn();
+    render(
+      <MultiSelect value={[]} onChange={onMultiChange} label="Металлы" presentation="sheet" searchable>
+        <OptionItem value="a" label="Сталь" />
+        <OptionItem value="b" label="Алюминий" />
+      </MultiSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
+
+    const multiDialog = screen.getByRole('dialog');
+    fireEvent.keyDown(multiDialog, { key: 'ArrowDown' });
+    fireEvent.keyDown(multiDialog, { key: 'Enter' });
+    expect(onMultiChange).toHaveBeenCalledWith(['a']);
+  });
+
+  test('OverlaySheet snaps back without closing on pointercancel', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn()
+    }));
+
+    const onClose = jest.fn();
+    render(
+      <OverlaySheet isOpen title="Фильтр" onClose={onClose}>
+        <div>Контент</div>
+      </OverlaySheet>
+    );
+
+    const dragArea = document.querySelector('[data-ui-overlay-sheet-drag-area]') as HTMLElement;
+    fireEvent(dragArea, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(dragArea, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(dragArea, new MouseEvent('pointercancel', { bubbles: true, button: 0, clientY: 260 }));
+
+    expect(onClose).not.toHaveBeenCalled();
+    window.matchMedia = originalMatchMedia;
   });
 
   test('Modal with mobileVariant="bottom-sheet" supports swipe without isDraggable and respects disableBackdropClick', () => {

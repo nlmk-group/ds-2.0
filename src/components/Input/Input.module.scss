@@ -168,15 +168,15 @@
   }
 
   &--with-icon {
-    padding-right: var(--ds-input-with-icon-padding-right, 36px);
+    padding-right: var(--ds-input-with-icon-padding-right, 32px);
   }
 
   &--with-reset {
-    padding-right: var(--ds-input-with-icon-padding-right, 36px);
+    padding-right: var(--ds-input-with-icon-padding-right, 32px);
   }
 
   &--with-icons {
-    padding-right: var(--ds-input-with-icons-padding-right, 72px);
+    padding-right: var(--ds-input-with-icons-padding-right, 60px);
   }
 
   &--with-start-icon {
@@ -237,7 +237,7 @@
   padding-bottom: 8px;
 
   &--with-reset {
-    padding-right: var(--ds-input-with-icon-padding-right, 36px);
+    padding-right: var(--ds-input-with-icon-padding-right, 32px);
   }
 
   &.resize {
@@ -270,7 +270,7 @@
   }
 
   &--with-icon {
-    max-width: calc(100% - var(--ds-input-with-icon-padding-right, 36px) - 20px);
+    max-width: calc(100% - var(--ds-input-with-icon-padding-right, 32px) - 24px);
   }
 
   &--with-start-icon {
@@ -318,7 +318,7 @@
   right: 8px;
 
   &--with-icon {
-    right: var(--ds-input-reset-with-icon-right, 42px);
+    right: var(--ds-input-reset-with-icon-right, 36px);
   }
 }
 

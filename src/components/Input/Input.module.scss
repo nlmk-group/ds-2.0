@@ -281,7 +281,7 @@
 .icon {
   position: absolute;
   top: 4px;
-  min-width: var(--ds-input-icon-width, auto);
+  min-width: var(--ds-input-icon-width, 0px);
   height: calc(var(--ds-control-height-m, 40px) - 8px);
   display: flex;
   align-items: center;
@@ -346,7 +346,13 @@
 
 @include touch {
   .reset,
-  .icon,
+  .icon {
+    min-width: max(var(--ds-input-icon-width, 0px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+    align-items: center;
+    justify-content: center;
+  }
+
   .start-icon {
     min-width: var(--ds-legacy-touch-target, #{$touch-target});
     min-height: var(--ds-legacy-touch-target, #{$touch-target});

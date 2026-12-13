@@ -68,9 +68,10 @@ export const TimeSelector: FC<ITimeSelectorProps> = ({
     ];
 
     scrollContainers.forEach(({ ref, getValue }) => {
-      if (ref) {
-        ref.scrollTop = getValue() * 40;
-      }
+      if (!ref) return;
+      const item = ref.querySelector('[data-ui-datepicker-day]') as HTMLElement | null;
+      const itemHeight = item?.getBoundingClientRect().height || item?.offsetHeight || 40;
+      ref.scrollTop = getValue() * itemHeight;
     });
   }, [value, hoursContainerRef, minutesContainerRef, secondsContainerRef]);
 

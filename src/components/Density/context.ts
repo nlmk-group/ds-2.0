@@ -24,12 +24,13 @@ export const resolvePortalDensity = (
   contextDensity: TDensity | undefined,
   anchorElement: Element | null
 ): TDensity | undefined => {
-  if (contextDensity) return contextDensity;
-  if (!anchorElement || typeof document === 'undefined') return undefined;
+  if (anchorElement && typeof document !== 'undefined') {
+    const container = anchorElement.closest('[data-density]');
+    if (container && container !== document.documentElement) {
+      const attr = container.getAttribute('data-density');
+      if (isDensity(attr)) return attr;
+    }
+  }
 
-  const container = anchorElement.closest('[data-density]');
-  if (!container || container === document.documentElement) return undefined;
-
-  const attr = container.getAttribute('data-density');
-  return isDensity(attr) ? attr : undefined;
+  return contextDensity;
 };

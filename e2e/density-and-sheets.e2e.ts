@@ -87,6 +87,16 @@ test('MultiSelect в режиме шторки выбирает нескольк
   await expect(dialog).toBeVisible();
   await expect(dialog.getByLabel('Поиск')).not.toBeFocused();
 
+  const selectAllBox = (await dialog
+    .locator('[data-ui-multi-select-options] > [data-ui-checkbox] [data-ui-checkbox-wrapper]')
+    .first()
+    .boundingBox())!;
+  const firstOptionBox = (await dialog
+    .locator('[data-ui-option-item] [data-ui-checkbox-wrapper]')
+    .first()
+    .boundingBox())!;
+  expect(Math.abs(selectAllBox.x - firstOptionBox.x)).toBeLessThanOrEqual(1);
+
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Aluminum' }).click();
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Nickel' }).click();
   await expect(dialog.locator('[data-ui-overlay-sheet-footer]')).toContainText('Выбрано: 2');

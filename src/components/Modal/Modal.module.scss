@@ -191,7 +191,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .modalWrapper,
-  .backdrop {
+  .modalWrapper.bottomSheet,
+  .backdrop,
+  .bottomSheetBackdrop {
     animation-duration: 1ms;
     transition-duration: 1ms;
   }

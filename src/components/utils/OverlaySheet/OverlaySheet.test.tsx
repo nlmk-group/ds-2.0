@@ -203,4 +203,28 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
   });
+
+  test('OverlaySheet closes immediately on swipe when prefers-reduced-motion is reduce', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn()
+    }));
+
+    const onClose = jest.fn();
+    render(
+      <OverlaySheet isOpen title="Фильтр" onClose={onClose}>
+        <div>Контент</div>
+      </OverlaySheet>
+    );
+
+    const dragArea = document.querySelector('[data-ui-overlay-sheet-drag-area]') as HTMLElement;
+    fireEvent(dragArea, new MouseEvent('pointerdown', { bubbles: true, button: 0, clientY: 100 }));
+    fireEvent(dragArea, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
+    fireEvent(dragArea, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    window.matchMedia = originalMatchMedia;
+  });
 });

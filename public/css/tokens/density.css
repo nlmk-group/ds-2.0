@@ -21,9 +21,9 @@
   --ds-button-padding-xs: 4px;
 
   --ds-input-icon-width: auto;
-  --ds-input-reset-with-icon-right: 42px;
-  --ds-input-with-icon-padding-right: 36px;
-  --ds-input-with-icons-padding-right: 72px;
+  --ds-input-reset-with-icon-right: 36px;
+  --ds-input-with-icon-padding-right: 32px;
+  --ds-input-with-icons-padding-right: 60px;
 }
 
 [data-density] {

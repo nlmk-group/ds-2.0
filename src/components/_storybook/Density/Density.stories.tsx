@@ -140,7 +140,7 @@ export const DensityDefault = (props: IDensityProviderProps): JSX.Element => {
         density={density}
         headerAction={
           <ToggleButtonGroup size="s">
-            {([EDensity.default, EDensity.touch, EDensity.auto] as TDensity[]).map(mode => (
+            {([EDensity.default, EDensity.touch] as TDensity[]).map(mode => (
               <ToggleButtonGroup.Button key={mode} active={density === mode} onClick={() => setDensity(mode)}>
                 {mode}
               </ToggleButtonGroup.Button>

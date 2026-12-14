@@ -197,7 +197,7 @@ export const DensityNested = (): JSX.Element => {
               <div className={styles.cardHeader}>
                 <Typography variant="Body1-Bold">Служебные настройки</Typography>
                 <Badge color="grey" variant="outline" size="s" className={styles.scaleBadge}>
-                  default · 40 / 32 px
+                  default · 40 px
                 </Badge>
               </div>
               <Switch
@@ -209,7 +209,7 @@ export const DensityNested = (): JSX.Element => {
                 <Button type="button" size="m">
                   Применить
                 </Button>
-                <Button type="button" size="s" variant="secondary">
+                <Button type="button" size="m" variant="secondary">
                   Сбросить
                 </Button>
               </div>

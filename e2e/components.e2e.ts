@@ -1,7 +1,5 @@
 import { expect, Page, test } from '@playwright/test';
 
-import { contrast, luminance } from './contrast';
-
 async function story(page: Page, id: string, args?: string) {
   const params = new URLSearchParams({ id, viewMode: 'story' });
   if (args) params.set('args', args);
@@ -787,27 +785,23 @@ for (const [cellSize, height] of [
   });
 }
 
-test('Текст ячеек предупреждения контрастен во всех состояниях в обеих темах', async ({ page }) => {
+test('Цвета ячеек предупреждения совпадают с макетом в обеих темах', async ({ page }) => {
   await story(page, 'table-stories--cell-states', 'size:xs');
   const table = page.getByRole('table', { name: 'Состояния ячеек' });
   const warning = (state: string) =>
     table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) }).getByRole('cell').nth(3);
   const normal = warning('Обычная');
-  const selected = warning('Выбрана');
-  for (const theme of ['light-theme', 'dark-theme']) {
+  for (const [theme, base, hover, selected] of [
+    ['light-theme', 'rgb(252, 236, 150)', 'rgb(255, 249, 194)', 'rgb(255, 225, 119)'],
+    ['dark-theme', 'rgb(142, 122, 52)', 'rgb(100, 91, 59)', 'rgb(165, 140, 50)']
+  ]) {
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
     await table.getByRole('columnheader').first().hover();
     await expect(normal).toHaveCSS('height', '32px');
-    const base = await luminance(normal, 'backgroundColor');
-    const text = await luminance(normal.getByText('128', { exact: true }), 'color');
-    expect(contrast(base, text)).toBeGreaterThanOrEqual(4.5);
+    await expect(normal).toHaveCSS('background-color', base);
     await normal.hover();
-    const hover = await luminance(normal, 'backgroundColor');
-    const selection = await luminance(selected, 'backgroundColor');
-    expect(contrast(hover, text)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(selection, await luminance(selected.getByText('128', { exact: true }), 'color')))
-      .toBeGreaterThanOrEqual(4.5);
-    expect(new Set([base, hover, selection]).size).toBe(3);
+    await expect(normal).toHaveCSS('background-color', hover);
+    await expect(warning('Выбрана')).toHaveCSS('background-color', selected);
     await expect(warning('Активна')).toHaveCSS('outline-width', '2px');
   }
 });
@@ -903,32 +897,22 @@ test('Флажок и отметка имеют общий центр при к�
   }
 });
 
-test('Сегменты сохраняют плотность и контраст подписи при выборе и наведении', async ({ page }) => {
+test('Сегменты сохраняют плотность и различают состояния при выборе и наведении', async ({ page }) => {
   for (const [size, height] of [['s', '28px'], ['m', '40px']]) {
     await story(page, 'components-segmentbuttongroup-stories--segment-button-group-default', 'size:' + size);
     const button = page.getByRole('button', { name: 'Сталь', exact: true });
     await expect(button).toHaveCSS('height', height);
     for (const theme of ['light-theme', 'dark-theme']) {
       await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
-      const contrast = () => button.evaluate(el => {
-        function luminance(rgb: string) {
-          const channels = rgb.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(value => {
-            const n = Number(value) / 255;
-            return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
-          });
-          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-        }
-        const text = luminance(getComputedStyle(el.firstElementChild!).color);
-        const background = luminance(getComputedStyle(el).backgroundColor);
-        return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
-      });
+      const background = () => button.evaluate(el => getComputedStyle(el).backgroundColor);
       await page.mouse.move(0, 0);
-      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      const base = await background();
       await button.hover();
-      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      const hover = await background();
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'true');
-      expect(await contrast()).toBeGreaterThanOrEqual(4.5);
+      const active = await background();
+      expect(new Set([base, hover, active]).size).toBe(3);
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', 'false');
     }

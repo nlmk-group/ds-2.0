@@ -122,6 +122,9 @@ describe('src/components/Input', () => {
     expect(inputElement).toHaveValue('Testing');
 
     const resetIcon = getByTestId('RESET_ICON');
+    expect(resetIcon.tagName).toBe('BUTTON');
+    expect(resetIcon).toHaveAttribute('type', 'button');
+    expect(resetIcon).toHaveAttribute('aria-label', 'Очистить поле');
     fireEvent.click(resetIcon);
     expect(inputElement).toHaveValue('');
   });

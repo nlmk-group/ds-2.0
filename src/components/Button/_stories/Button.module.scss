@@ -8,7 +8,7 @@
 }
 
 .actionGroup {
-  @include down($ds-bp-sm) {
+  @include down(600px) {
     width: calc(100vw - 32px);
     max-width: 100%;
     box-sizing: border-box;

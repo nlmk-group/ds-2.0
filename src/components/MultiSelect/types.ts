@@ -18,6 +18,9 @@ type TOverrideInputProps = {
 };
 
 interface IMultiSelectSpecificProps {
+  /** Показывать индикатор загрузки вместо вариантов выбора */
+  loading?: boolean;
+
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 

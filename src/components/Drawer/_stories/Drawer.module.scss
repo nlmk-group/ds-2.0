@@ -3,6 +3,9 @@
   padding: 30px;
   border-radius: 10px;
   width: 900px;
+  box-sizing: border-box;
+  max-width: 100%;
+  flex-wrap: wrap;
   min-height: 60vh;
 }
 

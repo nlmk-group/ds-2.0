@@ -12,3 +12,18 @@
 .opened {
   z-index: 10;
 }
+
+.sheetBody {
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sheetFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}

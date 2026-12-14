@@ -1,0 +1,103 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as DensityStories from './Density.stories';
+
+<Meta of={DensityStories} />
+
+# Плотность интерфейса (Density)
+
+Плотность задаёт размеры контролов, строк таблиц и зон нажатия. `default` подходит для работы мышью в MES и учётных системах, `touch` — для сенсорных терминалов, где нажимают пальцем.
+
+Плотность включается явно через `DensityProvider`, хук `useDensity()` или атрибут `data-density="default" | "touch" | "auto"`. Без них существующие экраны работают как прежде.
+
+## Режимы и размеры
+
+Размеры в таблице указаны в порядке `m / s / xs`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Режим</th>
+      <th>Контролы</th>
+      <th>Строки <code>Table</code></th>
+      <th>Зона нажатия</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>default</code></td>
+      <td><code>40 / 32 / 28 px</code></td>
+      <td><code>56 / 40 / 32 px</code></td>
+      <td><code>32 px</code></td>
+    </tr>
+    <tr>
+      <td><code>touch</code></td>
+      <td><code>48 / 44 / 40 px</code></td>
+      <td><code>64 / 48 / 44 px</code></td>
+      <td><code>44 px</code></td>
+    </tr>
+  </tbody>
+</table>
+
+Режим `auto` включает `touch`, если выполняется `@media (pointer: coarse)`. В остальных случаях он использует размеры `default`.
+
+### Что происходит на существующих экранах
+
+Без `data-density` действует прежнее правило `@include touch`: при `any-pointer: coarse` зона нажатия увеличивается до `44 px`.
+
+Если явно задать `data-density` — `default`, `touch` или `auto` — прежнее правило отключается. Это позволяет, например, сохранить компактный `default` на ноутбуке с тачскрином.
+
+## Сравнение `default` и `touch`
+
+Две одинаковые формы показывают, как меняются высота элементов, отступы кнопок и зоны нажатия.
+
+<Canvas of={DensityStories.DensityTouch} />
+
+## Плотность для части экрана
+
+`DensityProvider` задаёт плотность для всех компонентов внутри:
+
+```tsx
+import { DensityProvider } from '@nlmk/ds-2.0';
+
+<DensityProvider density="touch">
+  <TerminalPanel />
+</DensityProvider>
+```
+
+Плотность наследуется вниз по дереву и переносится в порталы: `SimpleSelect`, `MultiSelect`, `DatePicker`, `TimePicker`, `Dropdown` и `Filter`.
+
+Вложенный `DensityProvider` позволяет изменить режим для отдельного блока. Например, внутри `touch`-экрана можно сделать компактный блок `default`.
+
+<Canvas of={DensityStories.DensityNested} />
+
+## Плотность для всего приложения
+
+Хук `useDensity()` управляет атрибутом `data-density` на `<html>`. Вызывайте его один раз на корневом уровне приложения:
+
+```tsx
+import { useDensity } from '@nlmk/ds-2.0';
+
+// Внутри корневого компонента приложения
+const { density, setDensity } = useDensity();
+```
+
+`density` хранит текущий режим, а `setDensity` переключает его. При размонтировании хук восстанавливает прежнее значение `data-density` на `<html>`.
+
+Попробуйте переключить `default` и `touch` в шапке карточки.
+
+<Canvas of={DensityStories.DensityDefault} sourceState="shown" />
+
+## Перестройка по ширине контейнера
+
+`Card`, `Header` и `Pagination` перестраиваются при ширине контейнера `< 600 px` через `@container (max-width: 599px)`.
+
+Чтобы это работало, задайте родительскому блоку `container-type: inline-size`:
+
+```tsx
+<div style={{ containerType: 'inline-size' }}>
+  <Card orientation="horizontal">…</Card>
+</div>
+```
+
+По умолчанию `container-type` не задан, чтобы сохранить раскладку существующих экранов.

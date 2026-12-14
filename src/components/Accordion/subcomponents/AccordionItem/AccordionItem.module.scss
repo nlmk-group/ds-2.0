@@ -59,6 +59,13 @@ $disclosure-transition: 300ms ease-out;
     justify-content: space-between;
     align-items: center;
 
+    [data-ui-accordion-title] {
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
     .icon {
       flex: 0 0 auto;
       height: auto;
@@ -117,24 +124,35 @@ $disclosure-transition: 300ms ease-out;
   &.s {
     @include padding(8px, 16px);
 
+    .header {
+      min-height: var(--ds-control-height-s, 32px);
+    }
+
     .content {
       padding: 4px 16px 8px 16px;
+    }
+
+    @include touch {
+      .header {
+        min-height: max(var(--ds-control-height-s, 32px), var(--ds-legacy-touch-target, #{$touch-target}));
+      }
     }
   }
 
   &.xs {
     @include padding(4px, 16px);
 
+    .header {
+      min-height: var(--ds-control-height-xs, 28px);
+    }
+
     .content {
       padding: 2px 16px 4px 16px;
     }
-  }
 
-  &.s,
-  &.xs {
     @include touch {
       .header {
-        min-height: $touch-target;
+        min-height: max(var(--ds-control-height-xs, 28px), var(--ds-legacy-touch-target, #{$touch-target}));
       }
     }
   }

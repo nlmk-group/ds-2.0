@@ -23,7 +23,7 @@ const OptionItem: FC<IOptionItemProps> = ({
 
   useEffect(() => {
     if (isFocused && itemRef.current) {
-      itemRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      itemRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
   }, [isFocused]);
 
@@ -36,15 +36,8 @@ const OptionItem: FC<IOptionItemProps> = ({
     }
   };
 
-  const heightMap: Record<(typeof sizesMappingOptionItem)[keyof typeof sizesMappingOptionItem], number> = {
-    [sizesMappingOptionItem.m]: 40,
-    [sizesMappingOptionItem.s]: 32,
-    [sizesMappingOptionItem.xs]: 28
-  };
-
   const itemStyles = {
     cursor: disabled ? 'default' : 'pointer',
-    minHeight: `${heightMap[size]}px`,
     ...style
   };
 
@@ -58,6 +51,8 @@ const OptionItem: FC<IOptionItemProps> = ({
   return (
     <ListItem
       ref={itemRef}
+      role="option"
+      aria-selected={isSelected}
       title=""
       aria-disabled={disabled || undefined}
       className={clsx(

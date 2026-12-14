@@ -2,12 +2,18 @@
   background-color: var(--unique-background);
   padding: 30px;
   border-radius: 10px;
-  width: 200px;
+  width: min(360px, 100%);
+  box-sizing: border-box;
 }
 
 .helper-text-wrapper {
   display: flex;
+  align-items: flex-start;
   gap: 8px;
+
+  svg {
+    flex-shrink: 0;
+  }
 }
 
 .column-wrapper {

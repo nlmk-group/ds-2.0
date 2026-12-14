@@ -20,6 +20,7 @@ export interface ICommonCalendarProps extends IPeriodPickerProps, Omit<IFooterPr
   onChangeShiftFrom: (value: number) => void;
   onChangeShiftTo: (value: number) => void;
   isHideYear: boolean;
+  isSheet?: boolean;
   selectedPanel: TLevel;
 
   [key: string]: any;

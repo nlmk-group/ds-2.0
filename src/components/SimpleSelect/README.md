@@ -47,6 +47,11 @@ import { OptionItem, SimpleSelect } from '@nlmk/ds-2.0';
 | onEnterPress | function | - | Обработчик нажатия клавиши Enter |
 | style | CSSProperties | - | Кастомные стили для контейнера селекта |
 | inputStyle | CSSProperties | - | Кастомные стили для внутреннего Input |
+| presentation | `'popover' \| 'sheet' \| 'auto'` | `'auto'` | Способ отображения списка: поповер, нижняя шторка или автоматически (`< 600px`) |
+
+### Мобильное отображение (шторка)
+
+По умолчанию (`presentation="auto"`) на экранах меньше `600px` список открывается в нижней шторке `OverlaySheet` (с поддержкой свайпа вниз, клавиатурной навигации `ArrowUp`/`ArrowDown`/`Enter`/`Escape` и фиксированной высотой при `searchable`, чтобы окно не прыгало при фильтрации). Чтобы оставить поповер на мобильных, передайте `presentation="popover"`.
 
 ### Наследуемые пропсы от Input
 

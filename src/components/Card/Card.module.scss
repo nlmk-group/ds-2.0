@@ -35,6 +35,17 @@
   }
 }
 
+@include container-down($ds-bp-sm) {
+  .card-vertical {
+    width: 100%;
+    max-width: 385px;
+  }
+
+  .wrapper-horizontal {
+    flex-direction: column;
+  }
+}
+
 .card-horizontal {
   gap: 24px;
 }

@@ -46,6 +46,127 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.34.0 - <span className={styles.date}>14.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Density" page="introduction-density--docs" />}>
+              <li>
+                Добавлена плотность интерфейса: DensityProvider, хук useDensity и атрибут data-density со значениями
+                default, touch и auto. Размеры контролов задаются токенами --ds-*: 40 / 32 / 28 px в default и 48 / 44 /
+                40 px в touch. Описание есть в разделе Introduction/Density.
+              </li>
+              <li>
+                На токены переведены Button (добавлены также токены отступов --ds-button-padding-*), Input, Checkbox,
+                Radio, Switch, Tabs, SimpleSelect, MultiSelect, DatePicker, TimePicker, Autocomplete, ComboBox, Filter,
+                Dropdown, ToggleButtonGroup, SegmentButtonGroup, Accordion, Pagination, ListItem и OptionItem.
+              </li>
+              <li>
+                Без явного включения плотности всё выглядит как раньше. Если задать data-density, старое увеличение
+                контролов на сенсорных экранах отключается.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>Высоты строк вынесены в токены: 56 / 40 / 32 px в default и 64 / 48 / 44 px в touch.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="DatePicker" />, <ComponentLink name="TimePicker" />,{' '}
+                  <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" /> и{' '}
+                  <ComponentLink name="Modal" />
+                </>
+              }
+            >
+              <li>
+                На экранах меньше 600 px списки и пикеры открываются нижней шторкой, а Modal становится нижним листом.
+                Чтобы оставить прежний вид, задайте presentation=&quot;popover&quot; у селектов и пикеров или
+                mobileVariant=&quot;center&quot; у Modal.
+              </li>
+              <li>
+                Шторку можно закрыть свайпом вниз. Учитывается prefers-reduced-motion, цвет нижней области в iOS Safari
+                совпадает с шторкой, в селектах работает навигация с клавиатуры, а высота шторки с поиском не прыгает.
+              </li>
+              <li>
+                В DatePicker со временем шторка состоит из двух вкладок, «Календарь» и «Время», с кнопкой «Далее».
+                Заголовки шторки переведены на русский и английский.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="SimpleSelect" /> и <ComponentLink name="MultiSelect" />
+                </>
+              }
+            >
+              <li>Добавлено свойство loading для индикатора загрузки вместо списка вариантов.</li>
+              <li>Усилена защита от открытия списка, выбора и сброса в состояниях readOnly и loading.</li>
+              <li>В touch высота пунктов списка равна высоте поля. Длинное значение в закрытом поле обрезается «…».</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Input" /> и <ComponentLink name="Filter" />
+                </>
+              }
+            >
+              <li>
+                Кнопка сброса в Input выводится элементом button с aria-label и получает фокус по Tab. В тестах
+                getByRole(&apos;button&apos;) рядом с таким полем уточните селектор по имени.
+              </li>
+              <li>
+                Длинный текст в поле обрезается «…», между кнопкой сброса и правой иконкой в touch появился зазор,
+                отступы Textarea совпадают с Input, крестик в Filter больше не прилипает к краю.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Modal" />}>
+              <li>
+                Добавлено необязательное свойство initialFocusRef для управления начальным фокусом внутри окна (по
+                умолчанию поведение прежнее).
+              </li>
+              <li>Добавлена поддержка prefers-reduced-motion. Исправлен отступ кнопки закрытия на планшете в touch.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Card" />, <ComponentLink name="Header" />, <ComponentLink name="Pagination" /> и{' '}
+                  <ComponentLink name="Accordion" />
+                </>
+              }
+            >
+              <li>
+                Card, Header и Pagination адаптируются по ширине родителя через @container. Включается, если задать
+                родителю container-type: inline-size. Пороги @media остались прежними.
+              </li>
+              <li>
+                У Accordion и Header добавлены min-width: 0 и max-width: 100%, длинные заголовки не распирают контейнер,
+                а заголовок Header не сжимается до одной буквы на средней ширине.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Tabs" />, <ComponentLink name="TimePicker" /> и <ComponentLink name="Button" />
+                </>
+              }
+            >
+              <li>
+                Tabs: тип свойства label у Tab расширен со string до ReactNode, добавлена защита без ResizeObserver.
+              </li>
+              <li>
+                TimePicker: прокрутка к выбранному времени считается по реальной высоте элементов вместо 40px, открытая
+                панель закрывается по Escape с откатом несохранённого выбора.
+              </li>
+              <li>Button: исправлена высота размера m на сенсорных устройствах (теперь не меньше s и xs).</li>
+            </ReleaseItem>
+            <ReleaseItem title="Storybook и разработка">
+              <li>
+                В тулбар добавлены переключатель устройств (Desktop / Tablet / Mobile) и переключатель плотности
+                (default / touch). Tablet и Mobile сами включают touch.
+              </li>
+              <li>Jest работает на esbuild с лимитом памяти 512 МБ, полный прогон занимает около 25 секунд.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.33.4 - <span className={styles.date}>02.12.26</span>
           </Typography>
           <ul className={styles.list}>

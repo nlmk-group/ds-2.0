@@ -148,5 +148,15 @@ export const argsTypes = {
     table: { type: { summary: 'boolean' } },
     description: 'HTML атрибут required',
     control: { type: 'boolean' }
+  },
+  presentation: {
+    description: 'Режим отображения списка: выпадающий поповер, нижняя шторка или автоматически (< 600px)',
+    options: ['popover', 'sheet', 'auto'],
+    control: { type: 'select' },
+    table: {
+      defaultValue: {
+        summary: 'auto'
+      }
+    }
   }
 };

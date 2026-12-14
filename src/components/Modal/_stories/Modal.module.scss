@@ -1,3 +1,5 @@
+@use "../../adaptive" as *;
+
 .example,
 .content {
   display: grid;
@@ -30,6 +32,17 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 4px;
+
+  @include down($ds-bp-sm) {
+    width: 100%;
+    flex-direction: row-reverse;
+
+    > button {
+      flex: 1 1 120px;
+      width: auto;
+      min-width: 0;
+    }
+  }
 }
 .steps {
   padding-inline-start: 24px;

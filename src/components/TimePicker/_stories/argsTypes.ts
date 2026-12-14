@@ -200,5 +200,15 @@ export const argsTypes = {
     },
     options: Object.values(customInputColors),
     control: { type: 'select' }
+  },
+  presentation: {
+    description: 'Режим отображения выбора времени: поповер, нижняя шторка или автоматически (< 600px)',
+    options: ['popover', 'sheet', 'auto'],
+    control: { type: 'select' },
+    table: {
+      defaultValue: {
+        summary: 'auto'
+      }
+    }
   }
 };

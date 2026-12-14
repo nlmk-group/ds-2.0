@@ -41,7 +41,7 @@ export const SelectDefault = (args: ISelectProps): JSX.Element => {
   };
 
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -70,7 +70,7 @@ SelectDefault.storyName = 'Одиночный выбор · SimpleSelect';
 export const SelectWithSearch = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -102,7 +102,7 @@ SelectWithSearch.storyName = 'Select с поиском';
 export const SelectDisabled = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -134,7 +134,7 @@ SelectDisabled.storyName = 'Заблокированный Select';
 export const SelectWithSelectionCallback = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || 'apple');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -165,7 +165,7 @@ SelectWithSelectionCallback.storyName = 'Select с коллбэком при в�
 export const SelectCompact = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -196,7 +196,7 @@ SelectCompact.storyName = 'Select компактный';
 export const SelectScrollingItems = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -227,7 +227,7 @@ SelectScrollingItems.storyName = 'Select с настройкой скролла'
 export const SelectSuccess = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -258,7 +258,7 @@ SelectSuccess.storyName = 'Select в состоянии success';
 export const SelectWarning = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -289,7 +289,7 @@ SelectWarning.storyName = 'Select в состоянии warning';
 export const SelectError = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}
@@ -320,7 +320,7 @@ SelectError.storyName = 'Select в состоянии error';
 export const SelectEmpty = (args: ISelectProps): JSX.Element => {
   const [value, setValue] = useState(args.value || '');
   return (
-    <div style={{ padding: '50px' }}>
+    <div className={styles.example}>
       <SimpleSelect
         {...args}
         value={value}

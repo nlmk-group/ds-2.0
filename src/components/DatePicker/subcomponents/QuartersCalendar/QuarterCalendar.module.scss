@@ -4,3 +4,8 @@
   grid-row-gap: 4px;
   padding-bottom: 8px;
 }
+
+:global([data-ui-overlay-sheet]) .root {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

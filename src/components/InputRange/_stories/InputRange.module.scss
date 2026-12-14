@@ -2,6 +2,8 @@
   min-height: 20px;
   padding: clamp(20px, 8vw, 100px);
   width: 600px;
+  max-width: 100%;
+  box-sizing: border-box;
   background-color: var(--unique-background);
   border-radius: 10px;
 }

@@ -24,7 +24,7 @@
   }
 
   @include touch {
-    min-height: $touch-target;
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
     align-items: center;
   }
 }

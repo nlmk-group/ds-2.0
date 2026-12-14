@@ -23,6 +23,16 @@ export const argsTypes = {
     control: { type: 'boolean' },
     defaultValue: false
   },
+  mobileVariant: {
+    description: 'Вариант отображения на узких экранах (< 600px): по центру или нижней шторкой',
+    options: ['center', 'bottom-sheet'],
+    control: { type: 'select' },
+    table: {
+      defaultValue: {
+        summary: 'bottom-sheet'
+      }
+    }
+  },
   disableBackdropClick: {
     description: 'Игнорирует нажатие на фон. Окно по-прежнему можно закрыть крестиком или клавишей Escape.',
     control: { type: 'boolean' },

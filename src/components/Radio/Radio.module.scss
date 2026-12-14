@@ -33,6 +33,7 @@ $radio-colors: (
   align-items: flex-start;
   width: fit-content;
   max-width: 100%;
+  min-height: var(--ds-touch-target, #{$radio-wrapper-size});
   cursor: pointer;
 
   &.label-disabled {
@@ -42,7 +43,7 @@ $radio-colors: (
   }
 
   @include touch {
-    min-height: $touch-target;
+    min-height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
   }
 
   // Миксин для установки размеров круга радио-кнопки
@@ -74,6 +75,7 @@ $radio-colors: (
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 
     // Внешний круг радио-кнопки (граница)
     &:before {
@@ -124,6 +126,16 @@ $radio-colors: (
       }
     }
   }
+
+  &:not(:has(.label)) input[type="radio"] {
+    @include radio-circle(var(--ds-touch-target, #{$radio-wrapper-size}));
+    flex-basis: var(--ds-touch-target, #{$radio-wrapper-size});
+  }
+
+  &:not(:has(.label)) .control {
+    width: var(--ds-touch-target, #{$radio-wrapper-size});
+    flex-basis: var(--ds-touch-target, #{$radio-wrapper-size});
+  }
 }
 
 .label {
@@ -140,9 +152,9 @@ $radio-colors: (
     width: 100%;
   }
   .control {
-    width: $touch-target;
-    height: $touch-target;
-    flex-basis: $touch-target;
+    width: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
+    height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
+    flex-basis: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
   }
   .label {
     align-self: flex-start;

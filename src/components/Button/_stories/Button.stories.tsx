@@ -53,6 +53,10 @@ export const IconButtons = () => <FavoriteButton />;
 IconButtons.storyName = 'Кнопка-иконка в избранном';
 IconButtons.parameters = exampleParameters(favoriteSource);
 
-export const ButtonsWithElements = () => <SelectionButtons />;
-ButtonsWithElements.storyName = 'Действие с иконкой и счётчиком';
+export const ButtonsWithElements = () => (
+  <div className={styles.actionGroup}>
+    <SelectionButtons />
+  </div>
+);
+ButtonsWithElements.storyName = 'Группа действий с иконками и счётчиком';
 ButtonsWithElements.parameters = exampleParameters(selectionSource);

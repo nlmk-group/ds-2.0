@@ -84,13 +84,34 @@ test('Modal удерживает Tab и Shift+Tab и возвращает фок
 });
 
 for (const id of ['simpleselect-stories--select-default', 'multiselect-stories--multi-select-default']) {
-  test(`Стрелка селекта доступна без дополнительной остановки Tab · ${id}`, async ({ page }) => {
+  test(`Стрелка селекта доступна без дополнительной остановки Tab · ${id}`, async ({ page }, info) => {
     await story(page, 'components-' + id);
     const input = page.getByRole('textbox');
     const arrow = page.locator('[data-ui-select-arrow-button]');
     await expect(arrow).toHaveAccessibleName('Открыть список');
     await expect(arrow).toHaveAttribute('tabindex', '-1');
     await page.keyboard.press('Tab');
+
+    if (info.project.name === 'mobile-width') {
+      const dialog = page.locator('[data-ui-overlay-sheet-dialog]');
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await expect(input).toBeFocused();
+      await expect(arrow).toHaveAttribute('aria-expanded', 'false');
+      await input.press('ArrowDown');
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await page.keyboard.press('Tab');
+      await expect(arrow).not.toBeFocused();
+      await arrow.click();
+      await expect(dialog).toBeVisible();
+      await dialog.getByRole('button', { name: 'Закрыть' }).click();
+      await expect(dialog).toHaveCount(0);
+      return;
+    }
+
     await expect(input).toBeFocused();
     await expect(arrow).toHaveAccessibleName('Закрыть список');
     await input.press('Escape');
@@ -425,8 +446,8 @@ test('Длинная опция MultiSelect помещается в строку
   expect(content!.y).toBeGreaterThanOrEqual(line!.y);
   expect(content!.y + content!.height).toBeLessThanOrEqual(next!.y);
   await expect(aluminum).toHaveAttribute('title', '');
-  await field.press('ArrowDown');
-  await field.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
   await expect(steel.getByRole('checkbox')).toBeChecked();
   await expect(aluminum.getByRole('checkbox')).not.toBeChecked();
 });

@@ -17,3 +17,8 @@
 .isOpen {
   z-index: var(--z-portal);
 }
+
+.sheetBody {
+  display: block;
+  padding: 0 0 calc(8px + env(safe-area-inset-bottom, 0px));
+}

@@ -27,10 +27,14 @@
   }
 
   @include touch {
-    &-default,
+    &-default {
+      height: auto;
+      min-height: max(40px, var(--ds-legacy-touch-target, #{$touch-target}));
+    }
+
     &-compact {
       height: auto;
-      min-height: $touch-target;
+      min-height: max(30px, var(--ds-legacy-touch-target, #{$touch-target}));
     }
   }
 }

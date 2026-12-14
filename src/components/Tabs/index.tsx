@@ -110,7 +110,7 @@ const Tabs: FC<ITabsProps> &
 
     const container = tabsContainerRef.current;
     const wrapper = tabsWrapperRef.current;
-    if (!container || !wrapper) return;
+    if (!container || !wrapper || typeof ResizeObserver !== 'function') return;
 
     const observer = new ResizeObserver(updateScrollState);
     observer.observe(container);

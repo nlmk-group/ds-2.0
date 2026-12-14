@@ -12,12 +12,6 @@ import styles from './TimeSelector.module.scss';
 
 import MeasureUnit from '../MeasureUnit';
 
-/** Высота одного элемента времени в списке (px) */
-const ITEM_HEIGHT = 40;
-
-/** Смещение для центрирования выбранного элемента. */
-const CENTER_OFFSET = 3 * ITEM_HEIGHT;
-
 /** Минимальное значение часа */
 const MIN_HOUR = 0;
 
@@ -173,11 +167,17 @@ const TimeSelector = forwardRef<HTMLDivElement, ITimeSelectorProps>(
 
     const scrollToTime = useCallback(
       (time: Date | null | undefined, refs: [HTMLDivElement | null, HTMLDivElement | null, HTMLDivElement | null]) => {
-        if (time) {
-          refs[0]?.scrollTo(0, Math.max(0, time.getHours() * ITEM_HEIGHT - CENTER_OFFSET));
-          refs[1]?.scrollTo(0, Math.max(0, time.getMinutes() * ITEM_HEIGHT - CENTER_OFFSET));
-          refs[2]?.scrollTo(0, Math.max(0, time.getSeconds() * ITEM_HEIGHT - CENTER_OFFSET));
-        }
+        if (!time) return;
+        [time.getHours(), time.getMinutes(), time.getSeconds()].forEach((unitValue, index) => {
+          const column = refs[index];
+          if (!column || typeof column.scrollTo !== 'function') return;
+          const item = Array.from(column.querySelectorAll<HTMLElement>('[data-ui-time-unit]')).find(
+            el => el.textContent === String(unitValue).padStart(2, '0')
+          );
+          if (!item) return;
+          const top = item.getBoundingClientRect().top - column.getBoundingClientRect().top + column.scrollTop;
+          column.scrollTo(0, Math.max(0, top - (column.clientHeight - item.offsetHeight) / 2));
+        });
       },
       []
     );
@@ -235,7 +235,7 @@ const TimeSelector = forwardRef<HTMLDivElement, ITimeSelectorProps>(
     );
 
     return (
-      <div style={{ display: 'flex', gap: '12px' }}>
+      <div className={styles.selectors}>
         <div
           ref={ref}
           className={clsx(styles.selector, {

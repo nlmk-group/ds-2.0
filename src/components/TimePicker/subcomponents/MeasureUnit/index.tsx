@@ -30,6 +30,7 @@ const MeasureUnit: FC<IMeasureUnitProps> = ({ onHover, onClick, selected, disabl
       onClick={handleClick}
       className={classNames}
       onMouseOver={handleMouseOver}
+      data-ui-time-unit
       data-testid={selected ? 'selected' : undefined}
     >
       <div className={styles.wrapper}>

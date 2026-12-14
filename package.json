@@ -1,6 +1,6 @@
 {
   "name": "@nlmk/ds-2.0",
-  "version": "2.33.4",
+  "version": "2.34.0",
   "author": "NLMK IT",
   "public": false,
   "type": "module",
@@ -265,6 +265,10 @@
     "./DateTime": {
       "import": "./lib/DateTime/index.js",
       "types": "./lib/DateTime/index.d.ts"
+    },
+    "./Density": {
+      "import": "./lib/Density/index.js",
+      "types": "./lib/Density/index.d.ts"
     },
     "./Divider": {
       "import": "./lib/Divider/index.js",

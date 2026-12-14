@@ -1,8 +1,8 @@
-import { MouseEvent } from 'react';
+import { HTMLAttributes, MouseEvent } from 'react';
 
 import { TLevel } from '@components/DatePicker/types';
 
-export interface IDayProps {
+export interface IDayProps extends Pick<HTMLAttributes<HTMLDivElement>, 'role' | 'aria-selected' | 'aria-disabled'> {
   id?: string;
   selected?: boolean;
   disabled?: boolean;

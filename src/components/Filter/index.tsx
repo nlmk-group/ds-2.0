@@ -2,6 +2,7 @@ import React, { CSSProperties, FC, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconSelectionContains24 from '@components/Icon/IconsDirectory/Filters/SelectionContains/24';
 import IconDoneCheckOutlined16 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/16';
 import { Box, Checkbox, ClickAwayListener, List, ListItem, Typography } from '@components/index';
@@ -31,6 +32,7 @@ const Filter: FC<IFilterProps> = ({
   onSelectedValuesChange,
   ...inputProps
 }) => {
+  const contextDensity = useDensityContext();
   const [inputValue, setInputValue] = useState(defaultValue);
   const [filterType, setFilterType] = useState(defaultFilterType || filterTypeOptions[0]?.value || '');
 
@@ -228,6 +230,8 @@ const Filter: FC<IFilterProps> = ({
     return null;
   };
 
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, inputRef.current) : undefined;
+
   const menu = openedMenu && (
     <ClickAwayListener
       onClickAway={() => {
@@ -248,6 +252,7 @@ const Filter: FC<IFilterProps> = ({
           visibility: (isPositioned ? 'visible' : 'hidden') as CSSProperties['visibility']
         }}
         className={clsx(styles.menu, styles[cellSize])}
+        data-density={portalDensity}
         data-popper-placement={placement}
       >
         {renderMenuContent()}

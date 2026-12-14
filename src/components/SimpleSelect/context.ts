@@ -1,6 +1,7 @@
 import { createContext, RefObject, useContext } from 'react';
 
 import { TOptionItemSize } from '@components/OptionItem/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 interface SelectContextProps {
   /**
@@ -112,6 +113,26 @@ interface SelectContextProps {
    * Текст, отображаемый когда нет доступных опций
    */
   noOptionsText: string;
+
+  /**
+   * Заголовок для шторки выбора
+   */
+  label?: string;
+
+  /**
+   * Доступен ли поиск по опциям
+   */
+  searchable: boolean;
+
+  /**
+   * Способ отображения выпадающего списка
+   */
+  presentation: TOverlayPresentation;
+
+  /**
+   * Закрытие списка с защитой от повторного открытия при возврате фокуса
+   */
+  closeMenu: () => void;
 }
 
 export const SelectContext = createContext<SelectContextProps | null>(null);

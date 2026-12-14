@@ -10,8 +10,9 @@
   }
 }
 
-.button {
+.button[data-ui-select-arrow-button] {
   height: 24px;
+  min-width: 32px;
 
   &:hover {
     background: transparent;
@@ -26,7 +27,8 @@
   }
 
   @include touch {
-    @include touch-target;
+    min-width: max(32px, var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
     display: inline-flex;
     align-items: center;
     justify-content: center;

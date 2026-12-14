@@ -10,7 +10,7 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  height: 38px;
+  height: calc(var(--ds-control-height-m, 40px) - 2px);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 1.2ms ease-in-out;
@@ -28,7 +28,8 @@
 
 .tab-wrapper--vertical {
   width: auto;
-  min-height: 40px;
+  height: auto;
+  min-height: var(--ds-control-height-m, 40px);
   padding: 8px 16px;
   border-bottom: none;
   border-inline: 2px solid transparent;

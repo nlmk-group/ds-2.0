@@ -266,6 +266,10 @@
       "import": "./lib/DateTime/index.js",
       "types": "./lib/DateTime/index.d.ts"
     },
+    "./Density": {
+      "import": "./lib/Density/index.js",
+      "types": "./lib/Density/index.d.ts"
+    },
     "./Divider": {
       "import": "./lib/Divider/index.js",
       "types": "./lib/Divider/index.d.ts"

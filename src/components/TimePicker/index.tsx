@@ -115,7 +115,7 @@ const TimePicker: FC<TTimePickerType> = ({
       : { hours: undefined, minutes: undefined, seconds: undefined }
   );
 
-  const { onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
+  const { value: committedPeriod, onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
     useMemo(() => ({ valueFrom: outerValueFrom, valueTo: outerValueTo }), [outerValueFrom, outerValueTo]),
     useCallback((a: TDateValues, b: TDateValues) => {
       if (!a.valueFrom || !b.valueFrom) {
@@ -233,39 +233,36 @@ const TimePicker: FC<TTimePickerType> = ({
     setOpen(false);
   }, [isSheet]);
 
-  const handleCancel = useCallback(() => {
-    setSelectedTime(value);
-    setSelectedParts({
-      hours: value?.getHours(),
-      minutes: value?.getMinutes(),
-      seconds: value?.getSeconds()
+  const restoreDraft = useCallback(() => {
+    const parts = (date?: Date) => ({
+      hours: date?.getHours(),
+      minutes: date?.getMinutes(),
+      seconds: date?.getSeconds()
     });
+    setSelectedTime(value);
+    setSelectedParts(parts(value));
+    setSelectedTimeFirst(committedPeriod.valueFrom);
+    setSelectedTimeSecond(committedPeriod.valueTo);
+    setSelectedPartsFirst(parts(committedPeriod.valueFrom));
+    setSelectedPartsSecond(parts(committedPeriod.valueTo));
+  }, [value, committedPeriod]);
 
-    if (isTimePeriodType || isTimePeriodWithSecondsType) {
-      setSelectedTimeFirst(outerValueFrom);
-      setSelectedTimeSecond(outerValueTo);
-      setSelectedPartsFirst(
-        outerValueFrom
-          ? {
-              hours: outerValueFrom.getHours(),
-              minutes: outerValueFrom.getMinutes(),
-              seconds: outerValueFrom.getSeconds()
-            }
-          : { hours: undefined, minutes: undefined, seconds: undefined }
-      );
-      setSelectedPartsSecond(
-        outerValueTo
-          ? {
-              hours: outerValueTo.getHours(),
-              minutes: outerValueTo.getMinutes(),
-              seconds: outerValueTo.getSeconds()
-            }
-          : { hours: undefined, minutes: undefined, seconds: undefined }
-      );
-    }
-
+  const handleCancel = useCallback(() => {
+    restoreDraft();
     handleClose();
-  }, [value, isTimePeriodType, isTimePeriodWithSecondsType, outerValueFrom, outerValueTo, handleClose]);
+  }, [restoreDraft, handleClose]);
+
+  useEffect(() => {
+    if (!isOpen || isSheet) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        handleCancel();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, isSheet, handleCancel]);
 
   const {
     onFocus: outerOnFocus,

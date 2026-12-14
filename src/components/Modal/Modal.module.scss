@@ -197,14 +197,16 @@
   }
 }
 
+.no-scroll {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .modalWrapper,
   .modalWrapper.bottomSheet,
+  .backdrop,
   .bottomSheetBackdrop {
     animation-duration: 1ms;
     transition-duration: 1ms;
   }
-}
-
-.no-scroll {
-  overflow: hidden;
 }

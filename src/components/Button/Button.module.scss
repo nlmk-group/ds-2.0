@@ -376,8 +376,14 @@
 }
 
 @include touch {
+  .button,
   .compact,
   .extra-compact {
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+  }
+
+  .icon-button {
+    min-width: max(var(--ds-control-height-m, 40px), var(--ds-legacy-touch-target, #{$touch-target}));
     min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
 

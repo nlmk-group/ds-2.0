@@ -5,7 +5,7 @@ import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, ClickAwayListener, Input, List, Typography } from '@components/index';
+import { Box, ClickAwayListener, Input, List, Spinner, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
 import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
@@ -24,7 +24,7 @@ const OPTION_ITEM_HEIGHT_MAP = {
 } as const;
 const MENU_PADDING = 16;
 
-const Options: FC<IOptionsProps> = ({ children }) => {
+const Options: FC<IOptionsProps> = ({ children, loading = false }) => {
   const {
     isOpen,
     inputRef,
@@ -79,7 +79,7 @@ const Options: FC<IOptionsProps> = ({ children }) => {
   };
 
   const childrenWithProps =
-    Children.map(children, (child, index) => {
+    Children.map(loading ? null : children, (child, index) => {
       if (isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string') {
         const label = child.props.label || (typeof child.props.children === 'string' ? child.props.children : '');
         const isSelected = selectedOption === child.props.value;
@@ -101,31 +101,33 @@ const Options: FC<IOptionsProps> = ({ children }) => {
       return child;
     }) || [];
 
-  const optionsContent =
-    childrenWithProps.length > 0 ? (
-      childrenWithProps
-    ) : (
-      <Box
-        className={styles['not-found-item']}
-        alignItems="center"
-        gap={8}
-        flexDirection="row"
-        data-ui-select-no-options
-      >
-        <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-        <Typography variant="Body1-Medium" color="var(--steel-90)">
-          {noOptionsText}
-        </Typography>
-      </Box>
-    );
+  const emptyStateNode = (
+    <Box className={styles['not-found-item']} alignItems="center" gap={8} flexDirection="row" data-ui-select-no-options>
+      <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+      <Typography variant="Body1-Medium" color="var(--steel-90)">
+        {noOptionsText}
+      </Typography>
+    </Box>
+  );
 
-  const optionElements = Children.toArray(children).filter(
+  let optionsContent: React.ReactNode = emptyStateNode;
+  if (loading) {
+    optionsContent = (
+      <div className={styles.loading} role="status" aria-label="Загрузка">
+        <Spinner />
+      </div>
+    );
+  } else if (childrenWithProps.length > 0) {
+    optionsContent = childrenWithProps;
+  }
+
+  const optionElements = Children.toArray(loading ? null : children).filter(
     (child): child is React.ReactElement<IOptionItemProps> =>
       isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string'
   );
 
   const handleSheetKeyDown: React.KeyboardEventHandler<HTMLDivElement> = event => {
-    if (!optionElements.length) return;
+    if (loading || !optionElements.length) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setFocusedIndex((focusedIndex + 1) % optionElements.length);
@@ -179,8 +181,8 @@ const Options: FC<IOptionsProps> = ({ children }) => {
             />
           </div>
         )}
-        <div role="listbox" className={styles['sheet-list']} data-ui-select-options>
-          {optionsContent}
+        <div className={styles['sheet-list']} data-ui-select-options>
+          {loading ? optionsContent : <div role="listbox">{optionsContent}</div>}
         </div>
       </OverlaySheet>
     );

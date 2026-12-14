@@ -1,3 +1,4 @@
+import './DeviceToolbar';
 import './DensityToolbar';
 
 const metadata = document.querySelector<HTMLMetaElement>('meta[name="ds-package"]')!;

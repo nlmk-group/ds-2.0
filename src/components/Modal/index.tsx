@@ -41,6 +41,7 @@ const Modal: FC<IModalProps> = ({
   mobileVariant = 'bottom-sheet',
   disableBackdropClick = false,
   disablePageScroll = false,
+  initialFocusRef,
   className
 }) => {
   const {
@@ -178,7 +179,7 @@ const Modal: FC<IModalProps> = ({
         data-ui-modal
         data-mobile-variant={mobileVariant}
       >
-        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus>
+        <FloatingFocusManager context={context} returnFocus={opener} restoreFocus initialFocus={initialFocusRef}>
           <div
             role="dialog"
             tabIndex={-1}

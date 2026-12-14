@@ -62,6 +62,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
       onReset,
       onToggle,
       iconRef,
+      suppressBlurCommit = false,
       ...props
     },
     ref
@@ -86,6 +87,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
 
     const handleBlur = () => {
       setFocused(false);
+      if (suppressBlurCommit) return;
 
       if (!withPeriod) {
         handleBlurRegular();

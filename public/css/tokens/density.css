@@ -24,6 +24,10 @@
   --ds-input-reset-with-icon-right: 36px;
   --ds-input-with-icon-padding-right: 32px;
   --ds-input-with-icons-padding-right: 60px;
+
+  --ds-table-row-height-m: 56px;
+  --ds-table-row-height-s: 40px;
+  --ds-table-row-height-xs: 32px;
 }
 
 [data-density] {
@@ -54,6 +58,10 @@
   --ds-input-reset-with-icon-right: 46px;
   --ds-input-with-icon-padding-right: 48px;
   --ds-input-with-icons-padding-right: 84px;
+
+  --ds-table-row-height-m: 64px;
+  --ds-table-row-height-s: 48px;
+  --ds-table-row-height-xs: 44px;
 }
 
 @media (pointer: coarse) {
@@ -81,5 +89,9 @@
     --ds-input-reset-with-icon-right: 46px;
     --ds-input-with-icon-padding-right: 48px;
     --ds-input-with-icons-padding-right: 84px;
+
+    --ds-table-row-height-m: 64px;
+    --ds-table-row-height-s: 48px;
+    --ds-table-row-height-xs: 44px;
   }
 }

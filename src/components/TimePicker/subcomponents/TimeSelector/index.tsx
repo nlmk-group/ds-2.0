@@ -235,7 +235,7 @@ const TimeSelector = forwardRef<HTMLDivElement, ITimeSelectorProps>(
     );
 
     return (
-      <div style={{ display: 'flex', gap: '12px' }}>
+      <div className={styles.selectors}>
         <div
           ref={ref}
           className={clsx(styles.selector, {

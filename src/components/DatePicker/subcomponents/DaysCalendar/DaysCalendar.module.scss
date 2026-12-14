@@ -2,3 +2,8 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
 }
+
+:global([data-ui-overlay-sheet]) .content {
+  width: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}

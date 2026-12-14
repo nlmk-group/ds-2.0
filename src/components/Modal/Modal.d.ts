@@ -24,6 +24,8 @@ export interface IModalProps {
   disableBackdropClick?: boolean;
   /** Элемент начального фокуса внутри диалога */
   initialFocusRef?: RefObject<HTMLElement | null>;
+  /** Вариант отображения на узких экранах (< 600px): по центру или нижней шторкой */
+  mobileVariant?: 'center' | 'bottom-sheet';
 }
 
 /**

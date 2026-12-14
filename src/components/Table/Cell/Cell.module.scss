@@ -6,15 +6,15 @@
 
   // Размеры
   &.m {
-    height: 56px;
+    height: var(--ds-table-row-height-m, 56px);
   }
 
   &.s {
-    height: 40px;
+    height: var(--ds-table-row-height-s, 40px);
   }
 
   &.xs {
-    height: 32px;
+    height: var(--ds-table-row-height-xs, 32px);
   }
 
   // Состояния

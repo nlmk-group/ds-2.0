@@ -42,6 +42,7 @@ export const CalendarPanel = forwardRef<HTMLDivElement, ICalendarPanelProps>(
       onReset,
       disableChangesOnBlur,
       isOpenOnFocus,
+      isSheet,
       isHideYear,
       withoutWeekdays,
       onPanelChange,
@@ -354,6 +355,7 @@ export const CalendarPanel = forwardRef<HTMLDivElement, ICalendarPanelProps>(
         onChangeShiftFrom={setInnerShiftFrom}
         onChangeShiftTo={setInnerShiftTo}
         level={level}
+        isSheet={isSheet}
         isHideYear={isHideYear}
         selectedPanel={selectedPanel}
         {...props}

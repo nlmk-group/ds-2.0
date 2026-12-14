@@ -179,3 +179,4 @@ export { default as Typography } from './Typography';
 export * from './Typography/types';
 
 export { default as VideoWindow } from './VideoWindow';
+export type { TOverlayPresentation } from './utils/OverlaySheet';

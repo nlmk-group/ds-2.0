@@ -721,3 +721,27 @@ export const DatePickerWithInfiniteTimeScroll = (argTypes?: any): JSX.Element =>
   );
 };
 DatePickerWithInfiniteTimeScroll.storyName = 'DatePicker с бесконечным скроллом времени';
+
+export const DatePickerSheet = (argTypes?: any): JSX.Element => {
+  const [value, onChange] = useState<Date | undefined>(new Date(2026, 5, 15));
+
+  const handleReset = () => {
+    onChange(undefined);
+    if (argTypes?.onReset) {
+      argTypes.onReset();
+    }
+  };
+
+  return (
+    <DatePicker
+      {...argTypes}
+      label={argTypes?.label ?? 'Дата отгрузки'}
+      value={value}
+      onChange={onChange}
+      presentation={argTypes?.presentation ?? 'sheet'}
+      reset={argTypes?.reset ?? true}
+      onReset={handleReset}
+    />
+  );
+};
+DatePickerSheet.storyName = 'DatePicker в виде шторки';

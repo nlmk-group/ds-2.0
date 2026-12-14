@@ -58,3 +58,15 @@
   --_list-item-min-height: var(--ds-option-height-xs, 28px);
   padding: 4px 12px 4px 8px;
 }
+
+@media (hover: none) {
+  :global([data-ui-overlay-sheet]) .item {
+    &:hover {
+      background-color: transparent;
+    }
+
+    &.selected:hover {
+      background-color: var(--brand-sapphire-10);
+    }
+  }
+}

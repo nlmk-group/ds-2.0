@@ -186,3 +186,9 @@ $checkbox-colors: (
 .text {
   padding: 5px;
 }
+
+@media (hover: none) {
+  :global([data-ui-overlay-sheet]) .label:not(:has(input:disabled)):hover .wrapper::after {
+    opacity: 0;
+  }
+}

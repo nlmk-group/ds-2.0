@@ -264,7 +264,7 @@ export default defineConfig({
             relativeCSSInjection: true,
             jsAssetsFilterFunction: chunk => {
               return (
-                !chunk.fileName.includes('utils/') &&
+                (!chunk.fileName.includes('utils/') || chunk.fileName.includes('OverlaySheet/')) &&
                 !chunk.fileName.includes('declaration/') &&
                 !chunk.fileName.includes('Density/') &&
                 !chunk.fileName.includes('Theme/')

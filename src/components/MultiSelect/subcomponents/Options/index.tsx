@@ -5,8 +5,9 @@ import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Checkbox, ClickAwayListener, List, Spinner, Typography } from '@components/index';
+import { Box, Button, Checkbox, ClickAwayListener, Input, List, Spinner, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
 import { IOptionsProps } from './types';
@@ -43,9 +44,16 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
     isAllSelected,
     isPartiallySelected,
     noOptionsText,
-    size
+    size,
+    label,
+    searchable,
+    searchTerm,
+    setSearchTerm,
+    presentation,
+    closeMenu
   } = useMultiSelectContext();
 
+  const isSheet = useIsSheetPresentation(presentation);
   const contextDensity = useDensityContext();
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null);
   const [isPositioned, setIsPositioned] = useState(false);
@@ -83,6 +91,123 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
       return child;
     }) || [];
 
+  const selectAllNode = showSelectAll && !loading && (
+    <Checkbox
+      className={styles.selectAll}
+      label={selectAllLabel}
+      checked={isAllSelected}
+      indeterminate={isPartiallySelected}
+      onChange={selectAll}
+      data-size={size}
+      data-ui-multi-select-select-all
+    />
+  );
+
+  const emptyStateNode = (
+    <Box
+      className={styles['not-found-item']}
+      alignItems="center"
+      gap={8}
+      flexDirection="row"
+      data-ui-multi-select-no-options
+    >
+      <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+      <Typography variant="Body1-Medium" color="var(--steel-90)">
+        {noOptionsText ?? 'Ничего не найдено'}
+      </Typography>
+    </Box>
+  );
+
+  let optionsContent: React.ReactNode = emptyStateNode;
+  if (loading) {
+    optionsContent = (
+      <div className={styles.loading} role="status" aria-label="Загрузка">
+        <Spinner />
+      </div>
+    );
+  } else if (childrenWithProps.length > 0) {
+    optionsContent = childrenWithProps;
+  }
+
+  const optionElements = Children.toArray(loading ? null : children).filter(
+    (child): child is React.ReactElement<IOptionItemProps> =>
+      isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string'
+  );
+
+  const handleSheetKeyDown: React.KeyboardEventHandler<HTMLDivElement> = event => {
+    if (loading || !optionElements.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setFocusedIndex(prev => (prev + 1) % optionElements.length);
+      return;
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setFocusedIndex(prev => (prev <= 0 ? optionElements.length - 1 : prev - 1));
+      return;
+    }
+    if (event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) {
+      const targetOption = optionElements[focusedIndex];
+      if (targetOption && !targetOption.props.disabled) {
+        event.preventDefault();
+        const optionLabel =
+          targetOption.props.label ||
+          (typeof targetOption.props.children === 'string' ? targetOption.props.children : '');
+        toggleOption(targetOption.props.value, optionLabel);
+      }
+    }
+  };
+
+  if (isSheet) {
+    const sheetDensity = resolvePortalDensity(contextDensity, inputRef.current);
+    return (
+      <OverlaySheet
+        isOpen={isOpen}
+        title={label || 'Выберите значения'}
+        onClose={closeMenu}
+        density={sheetDensity}
+        portalContainerId={portalContainerId}
+        fixedHeight={searchable}
+        onKeyDown={handleSheetKeyDown}
+        footer={
+          <div className={styles['sheet-footer']}>
+            <Typography variant="Body2-Medium" color="var(--steel-70)">
+              Выбрано: {selectedOptions.length}
+            </Typography>
+            <Button type="button" style={{ width: '100%' }} onClick={closeMenu}>
+              Готово
+            </Button>
+          </div>
+        }
+      >
+        {searchable && (
+          <div className={styles['sheet-search']}>
+            <Input
+              label="Поиск"
+              value={searchTerm}
+              reset={Boolean(searchTerm)}
+              onReset={() => setSearchTerm('')}
+              onChange={e => {
+                setSearchTerm(e.target.value);
+                setFocusedIndex(-1);
+              }}
+            />
+          </div>
+        )}
+        <div className={styles['sheet-list']} data-ui-multi-select-options>
+          {selectAllNode}
+          {loading ? (
+            optionsContent
+          ) : (
+            <div role="listbox" aria-multiselectable="true">
+              {optionsContent}
+            </div>
+          )}
+        </div>
+      </OverlaySheet>
+    );
+  }
+
   const getMenuStyles = () => {
     const optionHeight =
       OPTION_ITEM_HEIGHT_MAP[size as keyof typeof OPTION_ITEM_HEIGHT_MAP] || OPTION_ITEM_HEIGHT_MAP.m;
@@ -115,40 +240,8 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
         data-popper-placement={placement}
         data-ui-multi-select-options
       >
-        {showSelectAll && !loading && (
-          <Checkbox
-            className={styles.selectAll}
-            label={selectAllLabel}
-            checked={isAllSelected}
-            indeterminate={isPartiallySelected}
-            onChange={selectAll}
-            data-size={size}
-            data-ui-multi-select-select-all
-          />
-        )}
-
-        {loading && (
-          <div className={styles.loading} role="status" aria-label="Загрузка">
-            <Spinner />
-          </div>
-        )}
-        {!loading &&
-          (childrenWithProps.length > 0 ? (
-            childrenWithProps
-          ) : (
-            <Box
-              className={styles['not-found-item']}
-              alignItems="center"
-              gap={8}
-              flexDirection="row"
-              data-ui-multi-select-no-options
-            >
-              <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-              <Typography variant="Body1-Medium" color="var(--steel-90)">
-                {noOptionsText ?? 'Ничего не найдено'}
-              </Typography>
-            </Box>
-          ))}
+        {selectAllNode}
+        {optionsContent}
       </List>
     </ClickAwayListener>
   );

@@ -95,6 +95,16 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+
+  @media (max-width: 599px) {
+    flex-direction: row-reverse;
+
+    > button {
+      flex: 1 0 auto;
+      width: auto;
+      white-space: nowrap;
+    }
+  }
 }
 
 .interactiveWrap {

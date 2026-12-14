@@ -1,4 +1,8 @@
 <script>
+    const viewportMeta = document.querySelector('meta[name="viewport"]') || document.createElement('meta');
+    viewportMeta.name = 'viewport';
+    viewportMeta.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+    if (!viewportMeta.isConnected) document.head.appendChild(viewportMeta);
     const previewParams = new URLSearchParams(location.search);
     document.documentElement.dataset.previewSkeleton = previewParams.get('viewMode') === 'docs' ? 'docs'
         : previewParams.get('id')?.startsWith('table-stories--') ? 'table' : 'component';

@@ -97,6 +97,7 @@
 }
 
 .menu [data-ui-list-item] {
+  --ds-touch-target: 32px;
   min-height: var(--filter-height);
   display: flex;
   align-items: center;

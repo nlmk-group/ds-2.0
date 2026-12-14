@@ -6,6 +6,10 @@
   height: 400px;
 }
 
+.example {
+  padding: clamp(0px, calc((100vw - 768px) / 4), 50px);
+}
+
 .customOption {
   height: 90px;
 

@@ -10,14 +10,14 @@ function DeviceToolbar() {
   const [globals, updateGlobals, storyGlobals] = useGlobals();
   const parameter = useParameter<{ disable?: boolean }>('viewport', {});
   const rawValue = globals.viewport?.value;
-  const selected: TDeviceId | undefined =
+  const selected: TDeviceId =
     rawValue && rawValue !== RESPONSIVE_VIEWPORT_VALUE && rawValue in devices
       ? (rawValue as TDeviceId)
-      : undefined;
+      : 'desktop';
   const locked = Boolean(parameter.disable || storyGlobals.viewport);
 
   const handleChange = (id: TDeviceId) => {
-    const nextValue = selected === id ? undefined : id;
+    const nextValue = id === 'desktop' || selected === id ? undefined : id;
     const nextGlobals: Record<string, unknown> = {
       viewport: { value: nextValue, isRotated: false }
     };

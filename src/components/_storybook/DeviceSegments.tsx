@@ -23,7 +23,7 @@ const Segments = styled.div(({ theme }) => ({
 
 const getTooltip = (name: string, width: string, isActive: boolean, locked: boolean): string => {
   if (locked) return 'Размер области просмотра зафиксирован в этой истории';
-  if (isActive) return `${name} · ${width} (нажмите снова для 100%)`;
+  if (isActive && width !== '100%') return `${name} · ${width} (нажмите снова для 100%)`;
   return `${name} · ${width}`;
 };
 

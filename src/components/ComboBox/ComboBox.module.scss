@@ -54,6 +54,8 @@
 }
 
 .listItem {
+  min-height: var(--ds-option-height-m, 40px);
+  box-sizing: border-box;
   padding: 8px;
   padding-left: 12px;
   cursor: pointer;
@@ -96,6 +98,8 @@
 .listItemExpanded {
   display: flex;
   align-items: center;
+  min-height: var(--ds-option-height-m, 40px);
+  box-sizing: border-box;
   padding: 8px;
   padding-left: 12px;
   cursor: pointer;

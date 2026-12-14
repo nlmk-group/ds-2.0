@@ -2,6 +2,7 @@ import React, { FC, MouseEventHandler, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
 import { EButtonSize, EButtonVariant } from '@components/Button/enums';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import { Button } from '@components/index';
@@ -54,6 +55,7 @@ const Dropdown: FC<IDropdownProps> = ({
   buttonStyle,
   ...buttonProps
 }) => {
+  const contextDensity = useDensityContext();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
@@ -81,8 +83,14 @@ const Dropdown: FC<IDropdownProps> = ({
   );
 
   const getDropdownMenu = () => {
+    const portalDensity = withPortal ? resolvePortalDensity(contextDensity, buttonRef.current) : undefined;
     const menu = withPortal ? (
-      ReactDOM.createPortal(<DropdownMenu data-ui-dropdown-menu-portal>{children}</DropdownMenu>, portalContainer)
+      ReactDOM.createPortal(
+        <DropdownMenu data-density={portalDensity} data-ui-dropdown-menu-portal>
+          {children}
+        </DropdownMenu>,
+        portalContainer ?? document.body
+      )
     ) : (
       <DropdownMenu data-ui-dropdown-menu>{children}</DropdownMenu>
     );

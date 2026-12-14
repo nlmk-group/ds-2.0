@@ -9,6 +9,7 @@
   }
 
   &-item {
+    min-height: var(--ds-option-height-m, 40px);
     padding: 8px 8px 8px 12px;
     cursor: pointer;
     width: 100%;

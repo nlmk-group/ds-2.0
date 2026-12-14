@@ -161,3 +161,13 @@ const CallbackExample = () => {
 
    <Pagination currentPage={page} onPageChange={handlePageChange} maxPageCount={10} />;
    ```
+
+## Адаптация по ширине контейнера (`@container`)
+
+По умолчанию панель пагинации переходит в компактный режим с переносом при ширине экрана меньше `600px`. Чтобы она перестраивалась ещё и по ширине родительского блока (меньше `600px`), задайте контейнеру `container-type: inline-size`:
+
+```tsx
+<div style={{ containerType: 'inline-size' }}>
+  <Pagination currentPage={page} setCurrentPage={setPage} maxPageCount={10} withSelect />
+</div>
+```

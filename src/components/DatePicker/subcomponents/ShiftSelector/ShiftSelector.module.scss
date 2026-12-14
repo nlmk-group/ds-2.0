@@ -16,8 +16,8 @@
 }
 
 .shift {
-  width: 30px;
-  height: 30px;
+  width: var(--ds-switch-height, 30px);
+  height: var(--ds-switch-height, 30px);
   display: flex;
   align-items: center;
   justify-content: center;

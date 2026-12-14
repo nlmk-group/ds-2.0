@@ -71,7 +71,7 @@ const TimePicker: FC<TTimePickerType> = ({
   label = '',
   reset,
   onReset,
-  presentation = 'popover',
+  presentation = 'auto',
   ...restInputProps
 }) => {
   const isSheet = useIsSheetPresentation(presentation);

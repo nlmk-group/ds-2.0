@@ -19,8 +19,6 @@
 }
 
 .sheetBody {
-  display: flex;
-  justify-content: safe center;
-  overflow-x: auto;
-  padding: 8px 0;
+  display: block;
+  padding: 0 0 calc(8px + env(safe-area-inset-bottom, 0px));
 }

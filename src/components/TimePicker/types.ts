@@ -53,7 +53,7 @@ export interface TTimePickerType extends Omit<
   className?: string;
   /** Обработчик сброса значения */
   onReset?: () => void;
-  /** Способ отображения панели выбора времени ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  /** Способ отображения панели выбора времени ('popover' | 'sheet' | 'auto'). По умолчанию 'auto' (шторка на < 600px). */
   presentation?: TOverlayPresentation;
 }
 

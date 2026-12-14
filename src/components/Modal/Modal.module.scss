@@ -71,7 +71,7 @@
 .modalClose {
   position: absolute;
   top: -10px;
-  right: -40px;
+  right: calc(-1 * var(--ds-control-height-s, 32px) - 8px);
   cursor: pointer;
   pointer-events: auto;
 

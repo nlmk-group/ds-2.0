@@ -7,3 +7,22 @@
   gap: 8px;
   padding: 16px 16px 0;
 }
+
+:global([data-ui-overlay-sheet]) {
+  .root {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  .btn-collection {
+    flex-direction: row-reverse;
+    padding: 12px 16px 8px;
+
+    > [data-ui-button] {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+  }
+}

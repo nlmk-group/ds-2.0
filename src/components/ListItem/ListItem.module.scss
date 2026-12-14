@@ -27,6 +27,8 @@
   }
 }
 
-:global([data-ui-overlay-sheet]) .item:hover {
-  background-color: transparent;
+@media (hover: none) {
+  :global([data-ui-overlay-sheet]) .item:hover {
+    background-color: transparent;
+  }
 }

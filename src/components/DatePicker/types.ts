@@ -69,7 +69,7 @@ interface IDatePickerSpecificProps {
   infiniteTimeScroll?: boolean;
   /** Флаг ошибки, влияет на стиль компонента */
   error?: boolean;
-  /** Способ отображения календаря ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  /** Способ отображения календаря ('popover' | 'sheet' | 'auto'). По умолчанию 'auto' (шторка на < 600px). */
   presentation?: TOverlayPresentation;
 }
 

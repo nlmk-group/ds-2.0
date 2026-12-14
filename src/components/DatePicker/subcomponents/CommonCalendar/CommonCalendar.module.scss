@@ -67,29 +67,65 @@
   color: var(--steel-90);
 }
 
+.viewSwitcher {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 12px;
+  background-color: var(--steel-10);
+
+  [role="tablist"] {
+    width: 100%;
+    gap: 0;
+  }
+
+  [role="tab"] {
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 :global([data-ui-overlay-sheet]) {
   .root {
-    --_dp-cell: min(var(--ds-control-height-m, 40px), calc((100vw - 32px) / 7));
-    width: min(100%, calc(var(--_dp-cell) * 7 + 32px));
+    width: 100%;
     max-width: 100%;
+    padding: 0 16px 8px;
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .withTime,
   .withSeconds {
-    width: min(100%, calc(var(--_dp-cell) * 7 + 32px));
+    width: 100%;
   }
 
-  .withTimeSlot,
-  .withSecondsSlot {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .calendarPanel {
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    isolation: isolate;
   }
 
-  .timePanel {
+  .calendarContent[data-sheet-view] {
+    display: block;
+  }
+
+  .calendarContent[data-sheet-view="date"] > .timePanel,
+  .calendarContent[data-sheet-view="time"] > :not(.timePanel) {
+    display: none;
+  }
+
+  .calendarContent[data-sheet-view="time"] > .timePanel {
     grid-row: auto;
     position: relative;
-    height: 200px;
+    height: 304px;
+    min-height: 304px;
     width: 100%;
   }
 }

@@ -103,7 +103,7 @@ export const DatePicker: TDatePickerProps = ({
   onReset,
   error,
   helperText,
-  presentation = 'popover',
+  presentation = 'auto',
   ...restInputProps
 }) => {
   const isSheet = useIsSheetPresentation(presentation);
@@ -354,6 +354,7 @@ export const DatePicker: TDatePickerProps = ({
       withShift={withShift}
       withSeconds={withSeconds}
       isOpenOnFocus={inSheet ? true : isOpenOnFocus}
+      isSheet={inSheet}
       isHideYear={isHideYear}
       withoutWeekdays={withoutWeekdays}
       onPanelChange={onPanelChange}
@@ -366,6 +367,12 @@ export const DatePicker: TDatePickerProps = ({
   );
 
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
+  let defaultSheetTitle = 'Выберите дату';
+  if (withPeriod) {
+    defaultSheetTitle = 'Выберите период';
+  } else if (withTime) {
+    defaultSheetTitle = 'Выберите дату и время';
+  }
 
   const renderOpenPanel = () => {
     if (!isOpen) return null;
@@ -373,7 +380,7 @@ export const DatePicker: TDatePickerProps = ({
       return (
         <OverlaySheet
           isOpen={isOpen}
-          title={restInputProps.label || 'Выбор даты'}
+          title={restInputProps.label || defaultSheetTitle}
           onClose={handleClose}
           density={portalDensity}
           portalContainerId={portalContainerId}

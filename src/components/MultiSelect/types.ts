@@ -73,7 +73,7 @@ interface IMultiSelectSpecificProps {
   /** Цвет компонента */
   color?: customInputColors;
 
-  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'auto' (шторка на < 600px). */
   presentation?: TOverlayPresentation;
 }
 

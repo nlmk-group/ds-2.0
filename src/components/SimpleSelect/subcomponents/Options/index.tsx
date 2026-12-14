@@ -164,6 +164,7 @@ const Options: FC<IOptionsProps> = ({ children, loading = false }) => {
         onClose={closeMenu}
         density={sheetDensity}
         portalContainerId={portalContainerId}
+        fixedHeight={searchable}
         onKeyDown={handleSheetKeyDown}
       >
         {searchable && (

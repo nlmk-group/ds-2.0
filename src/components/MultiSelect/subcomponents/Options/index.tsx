@@ -167,6 +167,7 @@ const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) =>
         onClose={closeMenu}
         density={sheetDensity}
         portalContainerId={portalContainerId}
+        fixedHeight={searchable}
         onKeyDown={handleSheetKeyDown}
         footer={
           <div className={styles['sheet-footer']}>

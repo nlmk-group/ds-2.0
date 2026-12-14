@@ -23,6 +23,7 @@ export interface IOverlaySheetProps {
   density?: TDensity;
   portalContainerId?: string;
   bodyClassName?: string;
+  fixedHeight?: boolean;
   onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
 }
 
@@ -37,6 +38,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
   density,
   portalContainerId,
   bodyClassName,
+  fixedHeight = false,
   onKeyDown
 }) => {
   const titleId = useId();
@@ -104,7 +106,7 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
             ref={setPanel}
             onFocusCapture={onFocusCapture}
             onKeyDown={onKeyDown}
-            className={styles.sheet}
+            className={clsx(styles.sheet, fixedHeight && styles.sheetFixed)}
             style={viewportStyle ? { maxHeight: `${Math.round(viewportStyle.height * 0.9)}px` } : undefined}
             data-ui-overlay-sheet-dialog
           >

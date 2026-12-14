@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Box, Button, IconAddPlusOutlined24 } from '@components/index';
+import { Box, Button, IconAddPlusOutlined24, IconReplayOutlined24 } from '@components/index';
 
 export default function SelectionButtons() {
   const [count, setCount] = useState(0);
@@ -12,9 +12,16 @@ export default function SelectionButtons() {
         endBadge={String(count)}
         onClick={() => setCount(previous => previous + 1)}
       >
-        Добавить позицию
+        Добавить
       </Button>
-      <Button type="button" variant="secondary" disabled={count === 0} onClick={() => setCount(0)}>
+      <Button
+        type="button"
+        color="ghost"
+        variant="secondary"
+        startIcon={<IconReplayOutlined24 />}
+        disabled={count === 0}
+        onClick={() => setCount(0)}
+      >
         Сбросить
       </Button>
     </Box>

@@ -59,6 +59,13 @@ $disclosure-transition: 300ms ease-out;
     justify-content: space-between;
     align-items: center;
 
+    [data-ui-accordion-title] {
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
     .icon {
       flex: 0 0 auto;
       height: auto;

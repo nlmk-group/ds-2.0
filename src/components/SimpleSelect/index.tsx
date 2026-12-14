@@ -89,6 +89,8 @@ const SimpleSelect: FC<ISelectProps> = ({
   className,
   style,
   inputStyle,
+  loading = false,
+  readOnly = false,
   ...inputProps
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -118,6 +120,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   }, [value, children]);
 
   const handleFocus = () => {
+    if (disabled || readOnly) return;
     setIsOpen(true);
     onFocus?.();
   };
@@ -129,6 +132,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
@@ -142,6 +146,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   };
 
   const handleOptionChange = (optionValue: string | number) => {
+    if (loading || disabled || readOnly) return;
     setSelectedLabel(findOptionLabel(optionValue));
 
     if (clearSearchOnSelect) {
@@ -177,6 +182,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   const optionsCount = filteredChildren.length;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (disabled || readOnly) return;
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         setIsOpen(true);
@@ -187,10 +193,12 @@ const SimpleSelect: FC<ISelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => (prevIndex + 1) % optionsCount);
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -256,12 +264,12 @@ const SimpleSelect: FC<ISelectProps> = ({
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={readOnly || !searchable || !isOpen}
           pseudo={pseudo}
           color={color}
           colored={colored}
           resetIconRef={resetIconRef}
-          reset={canReset}
+          reset={!readOnly && canReset}
           onReset={() => {
             setSearchTerm('');
             if (onReset) {
@@ -290,7 +298,7 @@ const SimpleSelect: FC<ISelectProps> = ({
           data-ui-select-input
           data-testid="select-input"
         />
-        <Options menuStyle={{ maxWidth: inputRef.current?.offsetWidth }} data-ui-select-options>
+        <Options loading={loading} menuStyle={{ maxWidth: inputRef.current?.offsetWidth }} data-ui-select-options>
           {filteredChildren}
         </Options>
       </div>

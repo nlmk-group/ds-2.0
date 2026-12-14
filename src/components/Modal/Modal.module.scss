@@ -98,3 +98,11 @@
 .no-scroll {
   overflow: hidden;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .modalWrapper,
+  .backdrop {
+    animation-duration: 1ms;
+    transition-duration: 1ms;
+  }
+}

@@ -367,11 +367,12 @@ export const DatePicker: TDatePickerProps = ({
   );
 
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
-  let defaultSheetTitle = 'Выберите дату';
+  const isEnglish = locale === ELocaleMapping.en;
+  let defaultSheetTitle = isEnglish ? 'Select date' : 'Выберите дату';
   if (withPeriod) {
-    defaultSheetTitle = 'Выберите период';
+    defaultSheetTitle = isEnglish ? 'Select period' : 'Выберите период';
   } else if (withTime) {
-    defaultSheetTitle = 'Выберите дату и время';
+    defaultSheetTitle = isEnglish ? 'Select date and time' : 'Выберите дату и время';
   }
 
   const renderOpenPanel = () => {

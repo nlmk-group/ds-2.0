@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useEffect, useId, useRef, useState } from 'react';
+import React, { FC, ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { EButtonSize } from '@components/Button/enums';
@@ -11,6 +11,7 @@ import clsx from 'clsx';
 
 import styles from './OverlaySheet.module.scss';
 
+import { useSheetThemeColor } from './useSheetThemeColor';
 import { useSwipeToClose } from './useSwipeToClose';
 
 export interface IOverlaySheetProps {
@@ -49,6 +50,8 @@ const OverlaySheet: FC<IOverlaySheetProps> = ({
     backdropRef,
     onClose
   });
+  const getSurfaceElement = useCallback(() => sheetRef.current, [sheetRef]);
+  useSheetThemeColor(isOpen, getSurfaceElement);
 
   useEffect(() => {
     if (!isOpen || typeof document === 'undefined') return;

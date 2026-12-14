@@ -3,7 +3,7 @@ import React, { FC, SyntheticEvent, useCallback, useEffect, useRef, useState } f
 import { EButtonSize } from '@components/Button/enums';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
 import { Button } from '@components/index';
-import { useSwipeToClose } from '@components/utils/OverlaySheet';
+import { useSheetThemeColor, useSwipeToClose } from '@components/utils/OverlaySheet';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -69,6 +69,11 @@ const Modal: FC<IModalProps> = ({
     onClose,
     onlyMobile: true
   });
+  const getSurfaceElement = useCallback(
+    () => (modalRef.current?.firstElementChild as HTMLElement | null) ?? null,
+    [modalRef]
+  );
+  useSheetThemeColor(isOpen && isBottomSheet, getSurfaceElement);
 
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {

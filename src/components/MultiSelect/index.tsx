@@ -73,6 +73,8 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   selectAllLabel = 'Выбрать все',
   showSelectAll = false,
   clearSearchOnSelect = false,
+  loading = false,
+  readOnly = false,
   ...props
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -112,6 +114,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   }, [value, allOptions]);
 
   const handleFocus = () => {
+    if (disabled || readOnly) return;
     setIsOpen(true);
     onFocus?.();
   };
@@ -126,6 +129,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const toggleDropdown: MouseEventHandler<HTMLButtonElement> = e => {
     e.preventDefault();
     e.stopPropagation();
+    if (disabled || readOnly) return;
 
     if (isOpen) {
       setIsOpen(false);
@@ -139,7 +143,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const toggleOption = (optionValue: string | number, _optionLabel: string) => {
-    if (disabled) return;
+    if (disabled || readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
@@ -162,7 +166,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const selectAll = () => {
-    if (disabled) return;
+    if (disabled || readOnly || loading) return;
 
     let newValue: Array<string | number>;
 
@@ -178,7 +182,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   };
 
   const clearAll = () => {
-    if (disabled) return;
+    if (disabled || readOnly) return;
 
     onChange?.([]);
     setIsOpen(false);
@@ -196,6 +200,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   const optionsCount = filteredChildren.length;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (disabled || readOnly) return;
     if (!isOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         setIsOpen(true);
@@ -206,6 +211,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
 
     switch (event.key) {
       case 'ArrowDown':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex + 1;
           return newIndex >= optionsCount ? 0 : newIndex;
@@ -213,6 +219,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         event.preventDefault();
         break;
       case 'ArrowUp':
+        if (!optionsCount || loading) return;
         setFocusedIndex(prevIndex => {
           const newIndex = prevIndex - 1;
           return newIndex < 0 ? optionsCount - 1 : newIndex;
@@ -310,7 +317,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           label={label}
           placeholder={placeholder}
           disabled={disabled}
-          readOnly={!searchable || !isOpen}
+          readOnly={readOnly || !searchable || !isOpen}
           pseudo={pseudo}
           color={color}
           onFocus={handleFocus}
@@ -328,7 +335,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
             />
           }
           className={clsx(selectedOptionsWithLabels.length > 0 && styles.hasSelection)}
-          reset={reset && selectedOptionsWithLabels.length > 0}
+          reset={!readOnly && reset && selectedOptionsWithLabels.length > 0}
           onReset={() => {
             if (onReset) {
               onReset();
@@ -340,7 +347,9 @@ const MultiSelect: FC<IMultiSelectProps> = ({
           data-ui-multi-select-input
           {...props}
         />
-        <Options data-ui-multi-select-options>{filteredChildren}</Options>
+        <Options loading={loading} data-ui-multi-select-options>
+          {filteredChildren}
+        </Options>
       </div>
     </MultiSelectContext.Provider>
   );

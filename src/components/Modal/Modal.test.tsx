@@ -136,4 +136,21 @@ describe('src/components/Modal', () => {
     second.unmount();
     expect(document.body).not.toHaveClass('no-scroll');
   });
+
+  it('focuses the supplied initialFocusRef target inside the dialog', async () => {
+    function Example() {
+      const initialFocusRef = React.useRef<HTMLButtonElement>(null);
+      return (
+        <Modal isOpen onClose={jest.fn()} initialFocusRef={initialFocusRef}>
+          <input aria-label="Первое поле" />
+          <button ref={initialFocusRef} type="button">
+            Целевая кнопка
+          </button>
+        </Modal>
+      );
+    }
+
+    render(<Example />);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Целевая кнопка' })).toHaveFocus());
+  });
 });

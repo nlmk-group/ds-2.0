@@ -7,6 +7,7 @@ import '../public/css/main.css';
 import { isDensity } from '../src/components/Density/context';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { devices } from './devices';
 import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
@@ -34,6 +35,7 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
 ];
 
 export const parameters = {
+  viewport: { options: devices },
   actions: { argTypesRegex: '^on[A-Z].*' },
   controls: {
     expanded: false,

@@ -5,7 +5,7 @@ import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Checkbox, ClickAwayListener, List, Typography } from '@components/index';
+import { Box, Checkbox, ClickAwayListener, List, Spinner, Typography } from '@components/index';
 import { IOptionItemProps } from '@components/OptionItem/types';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 
@@ -22,7 +22,7 @@ const OPTION_ITEM_HEIGHT_MAP = {
 } as const;
 const MENU_PADDING = 16;
 
-const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
+const Options: FC<IOptionsProps> = ({ children, loading = false, menuStyle }) => {
   const {
     isOpen,
     inputRef,
@@ -68,7 +68,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
   };
 
   const childrenWithProps =
-    Children.map(children, (child, index) => {
+    Children.map(loading ? null : children, (child, index) => {
       if (isValidElement<IOptionItemProps>(child) && typeof child.type !== 'string') {
         const label = child.props.label || (typeof child.props.children === 'string' ? child.props.children : '');
         const isSelected = selectedOptions.includes(child.props.value);
@@ -115,7 +115,7 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
         data-popper-placement={placement}
         data-ui-multi-select-options
       >
-        {showSelectAll && (
+        {showSelectAll && !loading && (
           <Checkbox
             className={styles.selectAll}
             label={selectAllLabel}
@@ -127,22 +127,28 @@ const Options: FC<IOptionsProps> = ({ children, menuStyle }) => {
           />
         )}
 
-        {childrenWithProps.length > 0 ? (
-          childrenWithProps
-        ) : (
-          <Box
-            className={styles['not-found-item']}
-            alignItems="center"
-            gap={8}
-            flexDirection="row"
-            data-ui-multi-select-no-options
-          >
-            <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
-            <Typography variant="Body1-Medium" color="var(--steel-90)">
-              {noOptionsText ?? 'Ничего не найдено'}
-            </Typography>
-          </Box>
+        {loading && (
+          <div className={styles.loading} role="status" aria-label="Загрузка">
+            <Spinner />
+          </div>
         )}
+        {!loading &&
+          (childrenWithProps.length > 0 ? (
+            childrenWithProps
+          ) : (
+            <Box
+              className={styles['not-found-item']}
+              alignItems="center"
+              gap={8}
+              flexDirection="row"
+              data-ui-multi-select-no-options
+            >
+              <StaticIcon glyph={IconCancelOutlined16} containerSize={16} color="error" />
+              <Typography variant="Body1-Medium" color="var(--steel-90)">
+                {noOptionsText ?? 'Ничего не найдено'}
+              </Typography>
+            </Box>
+          ))}
       </List>
     </ClickAwayListener>
   );

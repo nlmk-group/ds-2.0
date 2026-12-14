@@ -109,7 +109,7 @@ const TimePicker: FC<TTimePickerType> = ({
       : { hours: undefined, minutes: undefined, seconds: undefined }
   );
 
-  const { onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
+  const { value: committedPeriod, onChange: innerOnPeriodChange } = useUpdatedValues<TDateValues>(
     useMemo(() => ({ valueFrom: outerValueFrom, valueTo: outerValueTo }), [outerValueFrom, outerValueTo]),
     useCallback((a: TDateValues, b: TDateValues) => {
       if (!a.valueFrom || !b.valueFrom) {
@@ -215,6 +215,37 @@ const TimePicker: FC<TTimePickerType> = ({
   const handleClose = useCallback(() => {
     setOpen(false);
   }, []);
+
+  const restoreDraft = useCallback(() => {
+    const parts = (date?: Date) => ({
+      hours: date?.getHours(),
+      minutes: date?.getMinutes(),
+      seconds: date?.getSeconds()
+    });
+    setSelectedTime(value);
+    setSelectedParts(parts(value));
+    setSelectedTimeFirst(committedPeriod.valueFrom);
+    setSelectedTimeSecond(committedPeriod.valueTo);
+    setSelectedPartsFirst(parts(committedPeriod.valueFrom));
+    setSelectedPartsSecond(parts(committedPeriod.valueTo));
+  }, [value, committedPeriod]);
+
+  const handleCancel = useCallback(() => {
+    restoreDraft();
+    handleClose();
+  }, [restoreDraft, handleClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        handleCancel();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, handleCancel]);
 
   const handleFocus = useCallback(() => {
     setOpen(true);

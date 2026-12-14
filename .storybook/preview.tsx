@@ -75,7 +75,7 @@ export const parameters = {
     storySort: {
       order: [
         'Introduction',
-        ['Welcome', 'Changelog', '*', 'Z-Index'],
+        ['Welcome', 'Changelog', 'Contributing', 'Colors', 'Theme', 'Density', '*', 'Z-Index'],
         'Table',
         'Components',
         ['*', ['Info', 'Overview', 'Stories']]

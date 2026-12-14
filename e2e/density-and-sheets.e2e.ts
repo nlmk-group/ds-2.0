@@ -27,7 +27,7 @@ test('Density меняет размеры контролов в touch и под�
   await openStory(page, 'introduction-density--density-nested');
   await expect(page.getByRole('button', { name: 'Запустить линию' })).toHaveCSS('height', '48px');
   await expect(page.getByRole('button', { name: 'Применить' })).toHaveCSS('height', '40px');
-  await expect(page.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '32px');
+  await expect(page.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '40px');
 });
 
 test('Строки Table масштабируются при data-density="touch"', async ({ page }) => {

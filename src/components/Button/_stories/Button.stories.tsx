@@ -58,5 +58,5 @@ export const ButtonsWithElements = () => (
     <SelectionButtons />
   </div>
 );
-ButtonsWithElements.storyName = 'Действие с иконкой и счётчиком';
+ButtonsWithElements.storyName = 'Группа действий с иконками и счётчиком';
 ButtonsWithElements.parameters = exampleParameters(selectionSource);

@@ -29,7 +29,7 @@ export const argsTypes = {
     control: { type: 'select' },
     table: {
       defaultValue: {
-        summary: 'center'
+        summary: 'bottom-sheet'
       }
     }
   },

@@ -161,8 +161,13 @@ for (const theme of ['light-theme', 'dark-theme']) {
       test.info().annotations.push({ type: 'indicator / row', description: contrast(indicator, row).toFixed(2) });
 
       if (multi) {
-        const border = await luminance(selected.getByRole('checkbox'), 'borderInlineStartColor');
-        expect(contrast(border, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
+        const checkbox = selected.getByRole('checkbox');
+        await expect
+          .poll(async () =>
+            contrast(await luminance(checkbox, 'borderInlineStartColor'), await luminance(selected, 'backgroundColor'))
+          )
+          .toBeGreaterThanOrEqual(3);
+        const border = await luminance(checkbox, 'borderInlineStartColor');
         test
           .info()
           .annotations.push({ type: 'checkbox border / selected row', description: contrast(border, row).toFixed(2) });

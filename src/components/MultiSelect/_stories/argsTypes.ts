@@ -213,7 +213,7 @@ export const argsTypes = {
     control: { type: 'select' },
     table: {
       defaultValue: {
-        summary: 'popover'
+        summary: 'auto'
       }
     }
   }

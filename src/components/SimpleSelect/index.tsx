@@ -87,7 +87,7 @@ const SimpleSelect: FC<ISelectProps> = ({
   onReset,
   displayValue,
   clearSearchOnSelect = false,
-  presentation = 'popover',
+  presentation = 'auto',
   className,
   style,
   inputStyle,

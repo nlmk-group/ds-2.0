@@ -25,22 +25,22 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     jest.restoreAllMocks();
   });
 
-  test('Modal defaults to center mobileVariant and opts into bottom-sheet', () => {
+  test('Modal defaults to bottom-sheet mobileVariant and allows opt-out to center', () => {
     const { rerender } = render(
       <Modal isOpen onClose={jest.fn()} aria-label="Диалог">
         <div>Контент</div>
       </Modal>
     );
 
-    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'center');
+    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'bottom-sheet');
 
     rerender(
-      <Modal isOpen onClose={jest.fn()} aria-label="Диалог" mobileVariant="bottom-sheet" isDraggable>
+      <Modal isOpen onClose={jest.fn()} aria-label="Диалог" mobileVariant="center" isDraggable>
         <div>Контент</div>
       </Modal>
     );
 
-    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'bottom-sheet');
+    expect(document.querySelector('[data-ui-modal]')).toHaveAttribute('data-mobile-variant', 'center');
   });
 
   test('SimpleSelect stays popover by default and opens OverlaySheet with presentation="sheet"', async () => {
@@ -410,6 +410,74 @@ describe('Opt-in OverlaySheet and Modal mobileVariant', () => {
     fireEvent(lockedDialog, new MouseEvent('pointermove', { bubbles: true, button: 0, clientY: 260 }));
     fireEvent(lockedDialog, new MouseEvent('pointerup', { bubbles: true, button: 0, clientY: 260 }));
     expect(onClose).not.toHaveBeenCalled();
+
+    window.matchMedia = originalMatchMedia;
+  });
+
+  test('DatePicker with type="time" in sheet switches between date and time tabs via Далее', async () => {
+    const onChange = jest.fn();
+    render(
+      <DatePicker
+        type="time"
+        value={new Date(2026, 4, 15, 14, 30)}
+        onChange={onChange}
+        label="Дата и время"
+        presentation="sheet"
+      />
+    );
+
+    const calendarIcon = document.querySelector('.calendar svg');
+    fireEvent.click(calendarIcon as Element);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: 'Календарь' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: 'Время' })).toHaveAttribute('aria-selected', 'false');
+      expect(screen.getByRole('button', { name: 'Далее' })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Далее' }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: 'Время' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('button', { name: 'Применить' })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Применить' }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  test('Components default to auto presentation: sheet on < 600px, popover when explicitly opted out', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query === '(max-width: 599px)',
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn()
+    }));
+
+    const { rerender } = render(
+      <SimpleSelect value="" onChange={jest.fn()} label="Марка стали">
+        <OptionItem value="a" label="Сталь A" />
+      </SimpleSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).toBeInTheDocument();
+    });
+
+    rerender(
+      <SimpleSelect value="" onChange={jest.fn()} label="Марка стали" presentation="popover">
+        <OptionItem value="a" label="Сталь A" />
+      </SimpleSelect>
+    );
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-ui-overlay-sheet]')).not.toBeInTheDocument();
+    });
 
     window.matchMedia = originalMatchMedia;
   });

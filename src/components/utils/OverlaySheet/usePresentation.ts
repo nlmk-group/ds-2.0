@@ -4,7 +4,7 @@ import { TOverlayPresentation } from './types';
 
 const MOBILE_SHEET_MEDIA_QUERY = '(max-width: 599px)';
 
-export const useIsSheetPresentation = (presentation: TOverlayPresentation = 'popover'): boolean => {
+export const useIsSheetPresentation = (presentation: TOverlayPresentation = 'auto'): boolean => {
   const [isNarrow, setIsNarrow] = useState(false);
 
   useEffect(() => {

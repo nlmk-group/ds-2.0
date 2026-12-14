@@ -51,6 +51,7 @@
 .sheet-list {
   display: flex;
   flex-direction: column;
+  background-color: var(--steel-10);
 
   .not-found-item {
     padding: 12px 16px;

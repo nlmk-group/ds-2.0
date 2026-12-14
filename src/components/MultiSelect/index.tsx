@@ -76,7 +76,7 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   clearSearchOnSelect = false,
   loading = false,
   readOnly = false,
-  presentation = 'popover',
+  presentation = 'auto',
   ...props
 }) => {
   const isSheet = useIsSheetPresentation(presentation);

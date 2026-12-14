@@ -85,6 +85,11 @@
   border-bottom: 1px solid var(--unique-divider);
 }
 
+.sheet:has([data-ui-datepicker-view-switcher]) .header {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
 .title {
   margin: 0;
   font-size: 18px;

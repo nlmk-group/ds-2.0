@@ -10,7 +10,7 @@ export interface IModalProps {
   'children': ReactNode;
   'isDraggable'?: boolean;
   'isResizable'?: boolean;
-  /** Вариант отображения окна на узких экранах (< 600px). По умолчанию 'center'. */
+  /** Вариант отображения окна на узких экранах (< 600px). По умолчанию 'bottom-sheet'. */
   'mobileVariant'?: TModalMobileVariant;
   'onEscapeDown'?: () => void;
   'className'?: string;

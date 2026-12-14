@@ -57,7 +57,7 @@ interface ISelectSpecificProps {
   /** Кастомные стили для внутреннего Input компонента */
   inputStyle?: CSSProperties;
 
-  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'popover'. */
+  /** Способ отображения списка вариантов ('popover' | 'sheet' | 'auto'). По умолчанию 'auto' (шторка на < 600px). */
   presentation?: TOverlayPresentation;
 }
 

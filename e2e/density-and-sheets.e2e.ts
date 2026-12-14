@@ -112,7 +112,7 @@ test('MultiSelect в режиме шторки выбирает нескольк
   await expect(input).toHaveValue(/Nickel/);
 });
 
-test('DatePicker и TimePicker открываются шторкой и корректно закрываются', async ({ page }) => {
+test('DatePicker и TimePicker открываются шторкой и корректно закрываются', async ({ page }, info) => {
   await openStory(page, 'components-datepicker-stories--date-picker-sheet');
   await page.locator('[class*="calendar"] svg').first().click();
   const dateDialog = page.locator('[data-ui-overlay-sheet-dialog]');
@@ -120,6 +120,20 @@ test('DatePicker и TimePicker открываются шторкой и корр
   await expect(dateDialog.locator('[data-ui-datepicker-calendar-panel]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dateDialog).toHaveCount(0);
+
+  await openStory(page, 'components-datepicker-stories--date-picker-with-time');
+  await page.locator('[class*="calendar"] svg').first().click();
+  if (info.project.name === 'mobile-width') {
+    await expect(dateDialog).toBeVisible();
+    await expect(dateDialog.getByRole('tab', { name: 'Календарь' })).toHaveAttribute('aria-selected', 'true');
+    await dateDialog.getByRole('button', { name: 'Далее' }).click();
+    await expect(dateDialog.getByRole('tab', { name: 'Время' })).toHaveAttribute('aria-selected', 'true');
+    await dateDialog.getByRole('button', { name: 'Применить' }).click();
+    await expect(dateDialog).toHaveCount(0);
+  } else {
+    await expect(dateDialog).toHaveCount(0);
+    await expect(page.locator('[data-ui-datepicker-calendar-panel]')).toBeVisible();
+  }
 
   await openStory(page, 'components-timepicker-stories--time-picker-sheet');
   await page.locator('[class*="clock"]').first().click();

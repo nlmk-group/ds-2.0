@@ -38,7 +38,7 @@ const Modal: FC<IModalProps> = ({
   onEscapeDown,
   isDraggable = false,
   isResizable = false,
-  mobileVariant = 'center',
+  mobileVariant = 'bottom-sheet',
   disableBackdropClick = false,
   disablePageScroll = false,
   initialFocusRef,

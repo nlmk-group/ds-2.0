@@ -53,6 +53,19 @@ import { customInputColors, Input, sizesMappingInput } from '@nlmk/ds-2.0';
 - `s` - компактный (32px)
 - `xs` - экстра-компактный (28px)
 
+## Плотность и отступы иконок (`touch`)
+
+В режиме `touch` (`<DensityProvider density="touch">`, `data-density="touch"` или `data-density="auto"` на сенсорных экранах) однострочное поле и зона кнопки сброса (`reset`) увеличиваются через CSS-токены:
+
+| Параметр | `default` | `touch` | CSS-токен |
+| --- | --- | --- | --- |
+| Высота (`m / s / xs`) | `40 / 32 / 28px` | `48 / 44 / 40px` | `--ds-control-height-*` |
+| Ширина правой иконки и крестика `reset` | по контенту (`auto`) | `36px` | `--ds-input-icon-width` |
+| Смещение крестика `reset` рядом с правой иконкой | `right: 36px` | `right: 46px` | `--ds-input-reset-with-icon-right` |
+| Правый отступ текста (1 иконка / крестик + иконка) | `32px / 60px` | `48px / 84px` | `--ds-input-with-icon(s)-padding-right` |
+
+За счёт увеличения смещения с `36px` до `46px` и правого отступа текста с `60px` до `84px` крестик сброса и соседняя иконка (стрелка селекта, календарь, часы) сохраняют чёткий зазор `10px` в `touch` и не перекрываются, а длинный текст обрезается многоточием (`text-overflow: ellipsis`).
+
 ## Цвета (customInputColors)
 
 - `default` (по умолчанию)

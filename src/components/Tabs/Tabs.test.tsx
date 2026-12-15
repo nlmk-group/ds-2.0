@@ -1,7 +1,8 @@
 import React from 'react';
 
+import { mockMatchMedia } from '@components/declaration/mocks/matchMediaMock';
 import { Tabs } from '@components/index';
-import { render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 
 import { ETabsOrientation, ETabsTabPosition } from './enums';
 
@@ -14,6 +15,41 @@ class ResizeObserverMock {
 (global as unknown as { ResizeObserver: typeof ResizeObserverMock }).ResizeObserver = ResizeObserverMock;
 
 describe('src/components/Tabs', () => {
+  test('switches vertical tabs to horizontal on compact viewports and uses horizontal keyboard navigation', () => {
+    const viewport = mockMatchMedia(false);
+    const { getByRole, container } = render(
+      <Tabs orientation={ETabsOrientation.vertical} maxTabWidth={180}>
+        <Tabs.Tab label="Tab 1" active />
+        <Tabs.Tab label="Tab 2" />
+      </Tabs>
+    );
+    const tablist = getByRole('tablist');
+    const tabs = Array.from(tablist.querySelectorAll<HTMLElement>('[role="tab"]'));
+
+    expect(tablist).toHaveAttribute('aria-orientation', ETabsOrientation.vertical);
+    act(() => viewport.setMatches(true));
+    expect(tablist).toHaveAttribute('aria-orientation', ETabsOrientation.horizontal);
+    expect(container.firstElementChild).toHaveClass('tabs-container--responsive-vertical');
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--tabs-max-tab-width')).toBe('');
+
+    tabs[0].focus();
+    fireEvent.keyDown(tabs[0], { key: 'ArrowRight' });
+    expect(tabs[1]).toHaveFocus();
+  });
+
+  test('keeps vertical layout and maxTabWidth on desktop', () => {
+    mockMatchMedia(false);
+    const { getByRole, container } = render(
+      <Tabs orientation={ETabsOrientation.vertical} maxTabWidth={180}>
+        <Tabs.Tab label="Long tab label" active />
+      </Tabs>
+    );
+
+    expect(getByRole('tablist')).toHaveAttribute('aria-orientation', ETabsOrientation.vertical);
+    expect(container.firstElementChild).toHaveClass('tabs-container--vertical');
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--tabs-max-tab-width')).toBe('180px');
+  });
+
   test('It should render an Tabs', () => {
     const { container } = render(
       <Tabs>

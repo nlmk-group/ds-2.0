@@ -355,3 +355,50 @@
     var(--additional-bold-9-textDecoration)
   );
 }
+
+@media (max-width: 1023px) {
+  .typography--variant-Heading1 {
+    font-size: clamp(36px, 4.7vw, 44px);
+    line-height: 1.17;
+  }
+
+  .typography--variant-Heading2,
+  .typography--variant-Subheading1 {
+    font-size: clamp(28px, 3.5vw, 32px);
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 599px) {
+  .typography--variant-Heading1 {
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.17;
+  }
+
+  .typography--variant-Heading2,
+  .typography--variant-Subheading1 {
+    font-size: 24px;
+    line-height: 1.33;
+  }
+
+  .typography--variant-Heading3,
+  .typography--variant-Subheading2,
+  .typography--variant-Subheading2-Medium {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .typography--variant-Heading4,
+  .typography--variant-Subheading3,
+  .typography--variant-Subheading3-Medium {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .typography--variant-Body,
+  .typography--variant-Body-Medium,
+  .typography--variant-Body-Bold {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

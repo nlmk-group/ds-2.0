@@ -14,6 +14,9 @@
 .custom-rc-tree {
   height: 100%;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
 
   :global(.rc-tree-node-content-wrapper) {
     width: 100%;
@@ -77,6 +80,291 @@
 
   :global(.rc-tree-treenode.drop-container ~ .rc-tree-treenode) {
     border-left: none;
+  }
+}
+
+.drilldown-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0px;
+}
+
+.drilldown-back {
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 4px;
+}
+
+.drilldown-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.drilldown-heading > span {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.drilldown-chevron {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.node-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.right-side-controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.node-checkbox {
+  flex: 0 0 auto;
+  width: 48px;
+  min-width: 48px;
+  max-width: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.node-checkbox > :global([data-ui-checkbox-wrapper]) {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 4px;
+}
+
+.rc-tree {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .custom-rc-tree {
+    width: 100% !important;
+    min-width: 0;
+    overflow-x: clip;
+
+    :global(.rc-tree),
+    :global(.rc-tree-list),
+    :global(.rc-tree-list-holder),
+    :global(.rc-tree-list-holder-inner) {
+      width: calc(100% - 4px) !important;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    :global(.rc-tree) {
+      flex: 1 1 auto;
+    }
+
+    :global(.rc-tree-treenode),
+    :global(.rc-tree-node-content-wrapper),
+    :global(.rc-tree-title) {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    :global(.rc-tree-treenode) {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100%;
+      flex: none !important;
+      align-self: stretch;
+      display: flex !important;
+      align-items: flex-start !important;
+      height: auto !important;
+      min-height: 48px;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+
+    :global(.rc-tree-list-holder-inner > .rc-tree-treenode) {
+      width: calc(100% - 4px) !important;
+    }
+
+    :global(.rc-tree-treenode > .rc-tree-switcher),
+    :global(.rc-tree-treenode > .rc-tree-iconEle),
+    :global(.rc-tree-indent) {
+      display: none !important;
+    }
+
+    :global(.rc-tree-treenode .rc-tree-title),
+    :global(.rc-tree-treenode > .rc-tree-node-content-wrapper),
+    :global(.rc-tree-node-content-wrapper > .rc-tree-title) {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0;
+      max-width: 100%;
+      height: auto !important;
+      min-height: 48px;
+      overflow: visible !important;
+      white-space: normal !important;
+      box-sizing: border-box;
+    }
+
+    :global(.rc-tree-list-holder) {
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+    }
+
+    :global(.rc-tree-list-holder-inner) {
+      width: 100% !important;
+      display: block !important;
+      height: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    :global(.rc-tree-treenode[aria-hidden="true"]) {
+      display: none !important;
+    }
+
+    .node-content {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      height: auto !important;
+      min-height: 48px;
+      padding: 0;
+      overflow: visible;
+      box-sizing: border-box;
+    }
+
+    .node-title {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      height: auto;
+      min-height: 24px;
+      overflow: visible;
+    }
+
+    .custom-icon {
+      flex: 0 0 24px;
+      width: 24px;
+      min-width: 24px;
+      height: 48px;
+      min-height: 48px;
+      margin: 0;
+      padding-top: 0px;
+      box-sizing: border-box;
+      justify-content: center;
+      align-self: flex-start;
+    }
+
+    .node-content:has(.node-actions) .node-title > span:last-child {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      align-self: center;
+    }
+
+    .node-title > span:last-child > :global([data-testid="typography-wrapper"]) {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      height: auto !important;
+      min-height: 24px;
+      margin: 0;
+      padding: 12px 0;
+      text-align: left;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
+    }
+
+    .node-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-self: flex-start;
+      gap: 8px;
+      margin-left: 0;
+    }
+
+    .right-side-controls {
+      display: inline-flex;
+      min-width: 0;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .drilldown-chevron {
+      box-sizing: border-box;
+      display: flex;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      margin: 0;
+      padding: 22px 0 0;
+    }
+  }
+
+  .node-content {
+    height: auto;
+    min-height: 48px;
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .node-title {
+    align-items: center;
+    height: auto;
+    min-height: 24px;
+  }
+
+  .node-checkbox {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  .node-actions:has(.drilldown-chevron) {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  .drilldown-chevron {
+    align-self: flex-start;
+  }
+
+  .node-content:has(.node-actions) .node-actions:has(.right-side-controls) {
+    transform: none;
   }
 }
 

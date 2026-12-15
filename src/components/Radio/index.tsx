@@ -39,32 +39,35 @@ export const Radio: FC<IRadioProps> = ({
   const generatedId = React.useId();
   const radioID = id ?? generatedId;
   return (
-    <div className={clsx(styles.radio, className)} style={style} data-ui-radio>
-      <input
-        type="radio"
-        disabled={disabled}
-        checked={onChange ? checked : undefined}
-        defaultChecked={!onChange ? checked : undefined}
-        value={value}
-        onChange={onChange}
-        name={name ?? radioID}
-        id={radioID}
-        data-ui-radio-input
-        data-color={color}
-      />
+    <label
+      className={clsx(styles.radio, className, disabled && styles['label-disabled'])}
+      style={style}
+      data-ui-radio
+      data-testid={label.length > 0 ? 'radio-label' : undefined}
+      htmlFor={label.length > 0 ? radioID : undefined}
+    >
+      <span className={styles.control}>
+        <input
+          type="radio"
+          disabled={disabled}
+          checked={onChange ? checked : undefined}
+          defaultChecked={!onChange ? checked : undefined}
+          value={value}
+          onChange={onChange}
+          name={name ?? radioID}
+          id={radioID}
+          data-ui-radio-input
+          data-color={color}
+        />
+      </span>
       {label.length > 0 && (
-        <label
-          data-testid="radio-label"
-          className={clsx(styles.label, disabled && styles['label-disabled'])}
-          htmlFor={radioID}
-          data-ui-radio-label
-        >
+        <span className={styles.label} data-ui-radio-label>
           <Typography variant="Body1-Medium" color="var(--steel-90)" data-ui-radio-text>
             {label}
           </Typography>
-        </label>
+        </span>
       )}
-    </div>
+    </label>
   );
 };
 

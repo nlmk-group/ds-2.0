@@ -29,9 +29,28 @@
   }
 }
 
-@include down($bp-md) {
+@include down($bp-lg) {
   .wrapper-horizontal {
     flex-direction: column;
+  }
+
+  .wrapper-horizontal > *:first-child {
+    flex: 1 1 100%;
+  }
+
+  .wrapper-vertical,
+  .wrapper-horizontal {
+    gap: 12px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .wrapper-horizontal.card-horizontal > *:first-child {
+    gap: 12px;
+  }
+
+  .wrapper-horizontal.card-horizontal {
+    gap: 12px;
   }
 }
 

@@ -30,17 +30,20 @@ $radio-colors: (
 
 .radio {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
   min-height: var(--ds-touch-target, #{$radio-wrapper-size});
+  cursor: pointer;
+
+  &.label-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
+  }
 
   @include touch {
     min-height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
-    align-items: center;
-
-    input[type="radio"] {
-      min-width: var(--ds-legacy-touch-target, #{$touch-target});
-      min-height: var(--ds-legacy-touch-target, #{$touch-target});
-    }
   }
 
   // Миксин для установки размеров круга радио-кнопки
@@ -50,13 +53,22 @@ $radio-colors: (
     border-radius: 50%;
     box-sizing: border-box;
   }
+  .control {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: $radio-wrapper-size;
+    height: $radio-wrapper-size;
+    flex: 0 0 $radio-wrapper-size;
+  }
 
   // Базовые стили для input[type="radio"]
   input[type="radio"] {
     @include radio-circle($radio-wrapper-size);
+    flex: 0 0 $radio-wrapper-size;
     appearance: none;
     padding: 4px;
-    margin: 0;
+    margin: 6px 0 0 0;
     cursor: pointer;
     background: transparent;
     position: relative;
@@ -84,7 +96,6 @@ $radio-colors: (
 
     &:disabled {
       cursor: default;
-      opacity: 0.5;
     }
 
     @each $color, $values in $radio-colors {
@@ -118,6 +129,12 @@ $radio-colors: (
 
   &:not(:has(.label)) input[type="radio"] {
     @include radio-circle(var(--ds-touch-target, #{$radio-wrapper-size}));
+    flex-basis: var(--ds-touch-target, #{$radio-wrapper-size});
+  }
+
+  &:not(:has(.label)) .control {
+    width: var(--ds-touch-target, #{$radio-wrapper-size});
+    flex-basis: var(--ds-touch-target, #{$radio-wrapper-size});
   }
 }
 
@@ -126,10 +143,23 @@ $radio-colors: (
   display: flex;
   align-items: center;
   padding: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
-  &-disabled {
-    opacity: 0.5;
-    pointer-events: none;
-    cursor: default;
+@include touch {
+  .radio {
+    width: 100%;
+  }
+  .control {
+    width: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
+    height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
+    flex-basis: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
+  }
+  .label {
+    align-self: flex-start;
+    flex: 0 1 auto;
+    height: auto;
+    padding: 11px 5px;
   }
 }

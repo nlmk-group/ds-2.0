@@ -14,13 +14,15 @@
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 1.2ms ease-in-out;
-  &:hover {
-    > span {
-      color: var(--brand-sapphire-60);
-    }
-    svg {
-      path {
-        fill: var(--brand-sapphire-60);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      > span {
+        color: var(--brand-sapphire-60);
+      }
+      svg {
+        path {
+          fill: var(--brand-sapphire-60);
+        }
       }
     }
   }
@@ -134,4 +136,16 @@ $indicator-border: 2px solid var(--brand-sapphire-60);
 .tab-wrapper:focus-visible {
   outline: 2px solid var(--brand-sapphire-60);
   outline-offset: -2px;
+}
+
+@media (max-width: 1024px) {
+  .tab-wrapper {
+    height: 48px;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+
+  .tab-wrapper--vertical {
+    min-height: 48px;
+  }
 }

@@ -128,16 +128,25 @@
 .brand-primary {
   background: var(--brand-sapphire-50);
   color: var(--unique-white);
-  @include badgeStyles(var(--brand-sapphire-40), var(--unique-white));
+  @include badgeStyles(
+    var(--button-brand-primary-badge-background, var(--brand-sapphire-40)),
+    var(--button-brand-primary-badge-color, var(--unique-white))
+  );
 
   &:hover:not(:disabled) {
-    background: var(--brand-sapphire-40);
-    @include badgeStyles(var(--brand-sapphire-50), var(--unique-white));
+    background: var(--button-brand-primary-hover-background, var(--brand-sapphire-40));
+    @include badgeStyles(
+      var(--button-brand-primary-badge-background, var(--brand-sapphire-50)),
+      var(--button-brand-primary-badge-color, var(--unique-white))
+    );
   }
 
   &:active:not(:disabled) {
-    background: var(--brand-sapphire-60);
-    @include badgeStyles(var(--brand-sapphire-40), var(--unique-white));
+    background: var(--button-brand-primary-active-background, var(--brand-sapphire-60));
+    @include badgeStyles(
+      var(--button-brand-primary-badge-background, var(--brand-sapphire-40)),
+      var(--button-brand-primary-badge-color, var(--unique-white))
+    );
   }
 
   svg {
@@ -146,38 +155,63 @@
 }
 
 .brand-secondary {
-  background: var(--brand-sapphire-20);
-  color: var(--unique-bluewhite);
-  @include badgeStyles(var(--brand-sapphire-30), var(--steel-90));
+  background: var(--button-brand-secondary-background, var(--brand-sapphire-20));
+  color: var(--button-brand-secondary-color, var(--unique-bluewhite));
+  @include badgeStyles(
+    var(--button-brand-secondary-badge-background, var(--brand-sapphire-30)),
+    var(--button-brand-secondary-badge-color, var(--steel-90))
+  );
 
   &:hover:not(:disabled) {
-    background: var(--brand-sapphire-10);
+    background: var(--button-brand-secondary-hover-background, var(--brand-sapphire-10));
+    color: var(--button-brand-secondary-hover-color, var(--unique-bluewhite));
   }
 
   &:active:not(:disabled) {
-    background: var(--brand-sapphire-30);
-    @include badgeStyles(var(--brand-sapphire-10), var(--steel-90));
+    background: var(--button-brand-secondary-active-background, var(--brand-sapphire-30));
+    color: var(--button-brand-secondary-active-color, var(--unique-bluewhite));
+    @include badgeStyles(
+      var(--button-brand-secondary-active-badge-background, var(--brand-sapphire-10)),
+      var(--button-brand-secondary-active-badge-color, var(--steel-90))
+    );
+
+    svg {
+      color: var(
+        --button-brand-secondary-active-icon-color,
+        var(--button-brand-secondary-icon-color, var(--unique-bluewhite))
+      );
+    }
   }
 
   svg {
-    color: var(--unique-bluewhite);
+    color: var(--button-brand-secondary-icon-color, var(--unique-bluewhite));
   }
 }
 
 /* GREY */
 .grey-primary {
-  background: var(--steel-80);
+  background: var(--button-grey-primary-background, var(--steel-80));
   color: var(--steel-10);
-  @include badgeStyles(var(--steel-70), var(--steel-10));
+  @include badgeStyles(var(--button-grey-primary-badge-background, var(--steel-70)), var(--steel-10));
 
   &:hover:not(:disabled) {
-    background: var(--steel-70);
-    @include badgeStyles(var(--steel-80), var(--steel-10));
+    background: var(--button-grey-primary-hover-background, var(--steel-70));
+    color: var(--button-grey-primary-hover-color, var(--steel-10));
+    @include badgeStyles(var(--button-grey-primary-hover-badge-background, var(--steel-80)), var(--steel-10));
+
+    svg {
+      color: var(--button-grey-primary-hover-color, var(--steel-10));
+    }
   }
 
   &:active:not(:disabled) {
     background: var(--steel-90);
+    color: var(--steel-10);
     @include badgeStyles(var(--steel-70), var(--steel-10));
+
+    svg {
+      color: var(--steel-10);
+    }
   }
 
   svg {
@@ -188,7 +222,7 @@
 .grey-secondary {
   background: var(--steel-40);
   color: var(--steel-90);
-  @include badgeStyles(var(--steel-50), var(--steel-90));
+  @include badgeStyles(var(--steel-50), var(--button-grey-secondary-badge-color, var(--steel-90)));
 
   &:hover:not(:disabled) {
     background: var(--steel-30);
@@ -196,7 +230,8 @@
 
   &:active:not(:disabled) {
     background: var(--steel-50);
-    @include badgeStyles(var(--steel-30), var(--steel-90));
+    color: var(--button-grey-secondary-active-color, var(--steel-90));
+    @include badgeStyles(var(--steel-30), var(--button-grey-secondary-badge-color, var(--steel-90)));
   }
 
   svg {
@@ -230,6 +265,7 @@
 
   &:active:not(:disabled) {
     background: var(--brand-sapphire-20);
+    color: var(--button-ghost-primary-active-color, var(--unique-bluewhite));
   }
 
   svg {
@@ -257,22 +293,31 @@
 
 /* ERROR */
 .error-primary {
-  background: var(--spectrum-red-50);
-  color: var(--unique-white);
-  @include badgeStyles(var(--spectrum-red-40), var(--unique-white));
+  background: var(--button-error-primary-background, var(--spectrum-red-50));
+  color: var(--button-error-primary-color, var(--unique-white));
+  @include badgeStyles(
+    var(--button-error-primary-badge-background, var(--spectrum-red-40)),
+    var(--button-error-primary-badge-color, var(--button-error-primary-color, var(--unique-white)))
+  );
 
   &:hover:not(:disabled) {
-    background: var(--spectrum-red-40);
-    @include badgeStyles(var(--spectrum-red-50), var(--unique-white));
+    background: var(--button-error-primary-hover-background, var(--spectrum-red-40));
+    @include badgeStyles(
+      var(--button-error-primary-badge-background, var(--spectrum-red-50)),
+      var(--button-error-primary-badge-color, var(--button-error-primary-color, var(--unique-white)))
+    );
   }
 
   &:active:not(:disabled) {
-    background: var(--spectrum-red-60);
-    @include badgeStyles(var(--spectrum-red-40), var(--unique-white));
+    background: var(--button-error-primary-active-background, var(--spectrum-red-60));
+    @include badgeStyles(
+      var(--button-error-primary-badge-background, var(--spectrum-red-40)),
+      var(--button-error-primary-badge-color, var(--button-error-primary-color, var(--unique-white)))
+    );
   }
 
   svg {
-    color: var(--unique-white);
+    color: var(--button-error-primary-color, var(--unique-white));
   }
 }
 
@@ -291,68 +336,83 @@
   }
 
   svg {
-    color: var(--spectrum-red-60);
+    color: inherit;
   }
 }
 
 /* WARNING */
 .warning-primary {
   background: var(--spectrum-yellow-50);
-  color: var(--unique-white);
-  @include badgeStyles(var(--spectrum-yellow-40), var(--unique-white));
+  color: var(--button-warning-primary-color, var(--unique-white));
+  @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
 
   &:hover:not(:disabled) {
     background: var(--spectrum-yellow-40);
-    @include badgeStyles(var(--spectrum-yellow-50), var(--unique-white));
+    @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
   }
 
   &:active:not(:disabled) {
     background: var(--spectrum-yellow-60);
-    @include badgeStyles(var(--spectrum-yellow-40), var(--unique-white));
+    @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
   }
 
   svg {
-    color: var(--unique-white);
+    color: var(--button-warning-primary-color, var(--unique-white));
   }
 }
 
 .warning-secondary {
   background: var(--spectrum-yellow-20);
-  color: var(--steel-90);
-  @include badgeStyles(var(--spectrum-yellow-40), var(--steel-90));
+  color: var(--button-warning-secondary-color, var(--steel-90));
+  @include badgeStyles(
+    var(--button-warning-secondary-badge-background, var(--spectrum-yellow-40)),
+    var(--button-warning-secondary-badge-color, var(--steel-90))
+  );
 
   &:hover:not(:disabled) {
     background: var(--spectrum-yellow-10);
   }
 
   &:active:not(:disabled) {
-    background: var(--spectrum-yellow-30);
-    @include badgeStyles(var(--spectrum-yellow-10), var(--steel-90));
+    background: var(--button-warning-secondary-active-background, var(--spectrum-yellow-30));
+    @include badgeStyles(
+      var(--button-warning-secondary-badge-background, var(--spectrum-yellow-10)),
+      var(--button-warning-secondary-badge-color, var(--steel-90))
+    );
   }
 
   svg {
-    color: var(--spectrum-yellow-60);
+    color: var(--button-warning-secondary-icon-color, var(--spectrum-yellow-60));
   }
 }
 
 /* SUCCESS */
 .success-primary {
-  background: var(--spectrum-green-50);
-  color: var(--unique-white);
-  @include badgeStyles(var(--spectrum-green-40), var(--unique-white));
+  background: var(--button-success-primary-background, var(--spectrum-green-50));
+  color: var(--button-success-primary-color, var(--unique-white));
+  @include badgeStyles(
+    var(--button-success-primary-badge-background, var(--spectrum-green-40)),
+    var(--button-success-primary-badge-color, var(--button-success-primary-color, var(--unique-white)))
+  );
 
   &:hover:not(:disabled) {
-    background: var(--spectrum-green-40);
-    @include badgeStyles(var(--spectrum-green-50), var(--unique-white));
+    background: var(--button-success-primary-hover-background, var(--spectrum-green-40));
+    @include badgeStyles(
+      var(--button-success-primary-badge-background, var(--spectrum-green-50)),
+      var(--button-success-primary-badge-color, var(--button-success-primary-color, var(--unique-white)))
+    );
   }
 
   &:active:not(:disabled) {
-    background: var(--spectrum-green-60);
-    @include badgeStyles(var(--spectrum-green-40), var(--unique-white));
+    background: var(--button-success-primary-active-background, var(--spectrum-green-60));
+    @include badgeStyles(
+      var(--button-success-primary-badge-background, var(--spectrum-green-40)),
+      var(--button-success-primary-badge-color, var(--button-success-primary-color, var(--unique-white)))
+    );
   }
 
   svg {
-    color: var(--unique-white);
+    color: var(--button-success-primary-color, var(--unique-white));
   }
 }
 
@@ -371,7 +431,7 @@
   }
 
   svg {
-    color: var(--spectrum-green-60);
+    color: var(--button-success-secondary-icon-color, var(--spectrum-green-60));
   }
 }
 

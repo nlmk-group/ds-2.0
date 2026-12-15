@@ -8,7 +8,9 @@ import { storybookLightTheme, storybookDarkTheme } from './storybookTheme.js';
 
 const dirname = fileURLToPath(new URL('.', import.meta.url));
 
-const withLoadingTheme = head => readFileSync(new URL('./loading-head.html', import.meta.url), 'utf8') + head;
+const themeController = readFileSync(new URL('./systemTheme.js', import.meta.url), 'utf8')
+  .replace('export function installSystemTheme', 'function installSystemTheme');
+const withLoadingTheme = head => `<script>${themeController}\ninstallSystemTheme(window);</script>` + readFileSync(new URL('./loading-head.html', import.meta.url), 'utf8') + head;
 
 let skeletonMarkup;
 

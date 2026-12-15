@@ -1,17 +1,3 @@
-<script>
-  (() => {
-    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    try {
-      const saved = localStorage.getItem('nlmk-storybook-theme');
-      const savedClass = localStorage.getItem('nlmk-storybook-theme-class');
-      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
-      else if (savedClass) dark = savedClass === 'dark-theme';
-    } catch {
-      // Embedded previews may have no storage access.
-    }
-    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
-  })();
-</script>
 <link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/pt-root-ui.css" />
 <style>

@@ -43,7 +43,15 @@
 }
 
 .snackbar-sky {
-  @include content-helper(var(--spectrum-sky-50), var(--unique-white));
+  @include content-helper(var(--spectrum-sky-50), var(--snackbar-sky-text, var(--unique-white)));
+
+  .text-light {
+    color: var(--snackbar-sky-text, var(--unique-white));
+  }
+
+  .close-light path {
+    fill: var(--snackbar-sky-text, var(--unique-white));
+  }
 }
 
 .indicator-sky:before {

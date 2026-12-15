@@ -33,7 +33,16 @@ export default {
 const dropdownOptions = [{ value: 'Сталь' }, { value: 'Железо' }, { value: 'Чугун', disabled: true }];
 
 const dropdownOptionsComponent = (
-  <Dropdown menuStyle={{ minWidth: '250px' }} buttonChildren="Заголовок">
+  <Dropdown
+    menuStyle={{ minWidth: '250px' }}
+    buttonStyle={
+      {
+        color: 'var(--brand-sapphire-60)',
+        '--button-brand-secondary-icon-color': 'var(--brand-sapphire-60)'
+      } as React.CSSProperties
+    }
+    buttonChildren="Заголовок"
+  >
     {dropdownOptions.map(({ value, disabled }) => (
       <DropdownMenuItem
         key={value}
@@ -44,9 +53,7 @@ const dropdownOptionsComponent = (
         }}
       >
         <Box display="flex" alignItems="center" gap="8px">
-          <div style={{ position: 'relative', top: '2px' }}>
-            <IconStarOutlined24 htmlColor="var(--brand-sapphire-60)" />
-          </div>
+          <IconStarOutlined24 htmlColor="var(--brand-sapphire-60)" />
           <Typography variant="Body1-Medium">{value}</Typography>
         </Box>
       </DropdownMenuItem>

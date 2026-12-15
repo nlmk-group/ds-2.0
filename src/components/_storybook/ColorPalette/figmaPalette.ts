@@ -1,0 +1,169 @@
+/** Exact swatch fills from NLMK Colors, page 12304:2 (Colors 2).
+ * https://www.figma.com/design/DF69j7qbTNVYr6sD2QlVWY/NLMK-Colors?node-id=12304-2
+ * Each numbered scale is ordered from 10 upwards; no contrast transformations.
+ */
+const lightScales: Record<string, string> = {
+  'spectrum-red': 'FFDAD5 FEBDB5 FAA096 F58277 EE6157 E53935',
+  'spectrum-green': 'D5EFD4 B9DFB8 9DD09C 81C080 63B064 43A047',
+  'spectrum-yellow': 'FFF0A3 FFEB92 FEE77F FEE26B FDDD54 FDD835',
+  'spectrum-violet': 'EFDAFA DCB8EB C996DB B674CB A250BB 8E24AA',
+  'spectrum-salad': 'EDF2CB E4EAB2 DAE297 D1DA7C C9D25C C0CA33',
+  'spectrum-tiffany': 'D0F2EF B4E7E3 96DCD8 77D1CC 51C5C0 0ABAB5',
+  'spectrum-coffee': 'EFE2DE DDCBC6 CBB5AE BA9F97 A88981 97746B',
+  'spectrum-blueberry': 'DCE5FC B8C6ED 95A6DE 7488CD 5569BD 3949AB',
+  'spectrum-rose': 'FFD9E2 FBB9C7 F599AC EE7792 E45179 D81B60',
+  'spectrum-khaki': 'E3EAD5 CCD6B9 B6C29E A1AE83 8B9B69 77884E',
+  'spectrum-sky': 'D1EBFF B2DBFB 92CCF6 71BCF1 4AACEB 039BE5',
+  'spectrum-orange': 'FFE3CB FFD3AE FFC290 FFB06F FD9F49 FB8C00',
+  'steel': 'FFFFFF F5F6F7 E8EBEE CCD3D9 9BA8B3 738391 4F6272 304454 001729',
+  'brand-jeans': '184F8B 0B3461 112542',
+  'brand-sapphire': 'E7EFFD AAC6F6 84A9E8 608BD5 3D6FC8 1952B6',
+  'mnemo': 'F2F6FB D1DBEC AEBFD9 8EA3C4 6F87AE 546C94 3C5379 273B5B 10223B'
+};
+
+const darkScales: Record<string, string> = {
+  'spectrum-red': '532622 6E2C27 8A312B A8342F C63732 E53935',
+  'spectrum-green': '253C25 2C4F2C 326233 38763A 3E8B40 43A047',
+  'spectrum-yellow': '483B00 695700 8C7500 B1950E D6B623 FDD835',
+  'spectrum-violet': '341B3B 451E50 562165 68237B 7B2492 8E24AA',
+  'spectrum-salad': '353816 4E531D 696F24 858C29 A2AA2E C0CA33',
+  'spectrum-tiffany': '1B3C3A 1E5351 206B68 1F8581 199F9B 0ABAB5',
+  'spectrum-coffee': '3D3330 4E3F3B 5F4C47 715953 84665F 97746B',
+  'spectrum-blueberry': '151B35 1C244A 222D61 2A3679 314092 3949AB',
+  'spectrum-rose': '53242F 6C2738 862842 A0274C BC2356 D81B60',
+  'spectrum-khaki': '333828 404730 4D5637 5B673F 697746 77884E',
+  'spectrum-sky': '1C394C 1F4B68 1F5E86 1D72A4 1686C4 039BE5',
+  'spectrum-orange': '4B2E15 6B3F18 8D5219 B06417 D57811 FB8C00',
+  'steel': '202833 29333F 343F4D 414E5D 637284 8999AA BBC4CA DDE1E4 F2F3F4',
+  'brand-jeans': '62738C 4C586A 3B4756',
+  'brand-sapphire': '25334B 283D61 2D4B80 345B9E 396BBF 619EFF',
+  'mnemo': '2A394D 3A4D65 4C627F 5E7899 728EB3 8BA5C7 A9BCD6 C7D4E5 EFF4F9'
+};
+
+const makeTokens = (scales: Record<string, string>, dark: boolean): Record<string, string> => ({
+  ...Object.fromEntries(
+    Object.entries(scales).flatMap(([family, colors]) =>
+      colors.split(' ').map((hex, index) => [`--${family}-${(index + 1) * 10}`, `#${hex}`])
+    )
+  ),
+  '--unique-background': dark ? '#18202A' : '#F0F2F4',
+  '--unique-black': '#111111',
+  '--unique-white': '#FFFFFF',
+  '--unique-bluewhite': dark ? '#FFFFFF' : '#1952B6',
+  '--unique-section': dark ? '#29333F' : '#E5E8EB',
+  '--unique-divider': dark ? '#F2F3F43D' : '#00172929',
+  '--snackbar-sky-text': '#001729',
+  // Button role pairs are scoped to the accent preview; workshop tokens stay untouched.
+  '--button-brand-primary-hover-background': dark ? 'var(--brand-sapphire-40)' : 'var(--brand-sapphire-50)',
+  '--button-brand-primary-active-background': dark ? 'var(--brand-sapphire-30)' : 'var(--brand-sapphire-60)',
+  '--button-brand-primary-badge-background': 'var(--brand-sapphire-30)',
+  '--button-brand-primary-badge-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-brand-secondary-background': dark ? '#283D61' : '#AAC6F6',
+  '--button-brand-secondary-hover-background': dark ? '#2D4B80' : '#84A9E8',
+  '--button-brand-secondary-active-background': dark ? '#25334B' : '#608BD5',
+  '--button-brand-secondary-color': dark ? '#F2F3F4' : '#0B3461',
+  '--button-brand-secondary-hover-color': dark ? '#F2F3F4' : '#0B3461',
+  '--button-brand-secondary-active-color': dark ? '#F2F3F4' : '#001729',
+  '--button-brand-secondary-active-icon-color': dark ? '#619EFF' : '#0B3461',
+  '--button-brand-secondary-badge-background': dark ? '#F2F3F4' : '#1952B6',
+  '--button-brand-secondary-badge-color': dark ? '#001729' : '#FFFFFF',
+  '--button-brand-secondary-active-badge-background': dark ? '#F2F3F4' : '#0B3461',
+  '--button-brand-secondary-active-badge-color': dark ? '#001729' : '#FFFFFF',
+  '--toggle-button-badge-background': dark ? 'var(--brand-sapphire-60)' : 'var(--brand-sapphire-60)',
+  '--toggle-button-badge-color': dark ? 'var(--steel-20)' : 'var(--unique-white)',
+  '--button-brand-secondary-icon-color': dark ? '#619EFF' : '#0B3461',
+  '--button-ghost-primary-active-color': 'var(--steel-90)',
+  '--button-grey-primary-background': 'var(--steel-70)',
+  '--button-grey-primary-hover-background': 'var(--steel-80)',
+  '--button-grey-primary-hover-color': dark ? 'var(--steel-10)' : 'var(--unique-white)',
+  '--button-grey-primary-badge-background': 'var(--steel-80)',
+  '--button-grey-primary-hover-badge-background': 'var(--steel-70)',
+  '--checkbox-error-border': dark ? 'var(--spectrum-red-60)' : 'var(--foreground-error)',
+  '--checkbox-warning-border': 'color-mix(in srgb, var(--foreground-warning) 65%, var(--spectrum-yellow-60))',
+  '--checkbox-success-border': 'var(--foreground-success)',
+  '--checkbox-brand-mark': dark ? 'var(--steel-10)' : 'var(--unique-white)',
+  '--checkbox-warning-mark': dark ? 'var(--steel-10)' : 'var(--steel-90)',
+  '--checkbox-success-mark': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-grey-secondary-badge-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-grey-secondary-active-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-warning-secondary-badge-background': dark ? 'var(--spectrum-yellow-20)' : 'var(--spectrum-yellow-40)',
+  '--button-warning-secondary-active-background': dark ? 'var(--spectrum-yellow-20)' : 'var(--spectrum-yellow-30)',
+  '--button-error-primary-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-error-primary-active-background': dark ? 'var(--spectrum-red-50)' : 'var(--spectrum-red-30)',
+  '--button-warning-primary-color': dark ? 'var(--unique-black)' : 'var(--steel-90)',
+  '--button-success-primary-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--button-success-primary-background': dark ? 'var(--spectrum-green-40)' : 'var(--spectrum-green-50)',
+  '--button-success-primary-active-background': dark ? 'var(--spectrum-green-30)' : 'var(--spectrum-green-60)',
+  '--button-success-primary-badge-background': dark ? 'var(--spectrum-green-30)' : 'var(--spectrum-green-40)'
+});
+
+const lightTokens = makeTokens(lightScales, false);
+const darkTokens = makeTokens(darkScales, true);
+
+export const getFigmaPaletteTokens = (dark: boolean): Record<string, string> => (dark ? darkTokens : lightTokens);
+
+/** Component role pairs for previews; the Figma swatch scales above stay unchanged. */
+export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> => ({
+  ...getFigmaPaletteTokens(dark),
+  '--alert-content-color': 'var(--steel-90)',
+  '--alert-success-background': dark
+    ? 'color-mix(in srgb, var(--spectrum-green-40) 80%, var(--spectrum-green-50))'
+    : 'var(--spectrum-green-10)',
+  '--alert-success-content-color': dark
+    ? 'color-mix(in srgb, var(--foreground-success) 30%, var(--unique-white))'
+    : 'var(--foreground-success)',
+  '--alert-success-close-icon-color': dark
+    ? 'color-mix(in srgb, var(--foreground-success) 30%, var(--unique-white))'
+    : 'var(--foreground-success)',
+  '--alert-success-icon-color': dark
+    ? 'color-mix(in srgb, var(--foreground-success) 30%, var(--unique-white))'
+    : 'var(--foreground-success)',
+  '--alert-error-background': dark ? 'var(--spectrum-red-50)' : 'var(--spectrum-red-10)',
+  '--alert-error-content-color': dark
+    ? 'color-mix(in srgb, var(--foreground-error) 30%, var(--unique-white))'
+    : 'var(--foreground-error)',
+  '--alert-error-close-icon-color': dark
+    ? 'color-mix(in srgb, var(--foreground-error) 30%, var(--unique-white))'
+    : 'var(--foreground-error)',
+  '--alert-error-icon-color': dark
+    ? 'color-mix(in srgb, var(--foreground-error) 30%, var(--unique-white))'
+    : 'var(--foreground-error)',
+  '--alert-warning-background': dark ? 'var(--spectrum-yellow-20)' : 'var(--spectrum-yellow-10)',
+  '--alert-warning-content-color': 'var(--foreground-warning)',
+  '--alert-warning-close-icon-color': 'var(--foreground-warning)',
+  '--alert-warning-icon-color': 'var(--foreground-warning)',
+  '--alert-info-background': dark ? 'var(--spectrum-sky-20)' : 'var(--spectrum-sky-10)',
+  '--alert-info-content-color': dark
+    ? 'color-mix(in srgb, var(--brand-sapphire-60) 30%, var(--unique-white))'
+    : 'var(--brand-sapphire-60)',
+  '--alert-info-close-icon-color': dark
+    ? 'color-mix(in srgb, var(--brand-sapphire-60) 30%, var(--unique-white))'
+    : 'var(--brand-sapphire-60)',
+  '--alert-info-icon-color': dark
+    ? 'color-mix(in srgb, var(--brand-sapphire-60) 30%, var(--unique-white))'
+    : 'var(--brand-sapphire-60)',
+  '--button-warning-secondary-badge-background': '#FDD835',
+  '--button-warning-secondary-badge-color': '#001729',
+  ...(dark && {
+    '--button-success-primary-hover-background': 'var(--spectrum-green-20)',
+    '--button-success-secondary-icon-color': '#D5EFD4',
+    '--button-warning-secondary-color': '#FFD3AE',
+    '--button-warning-secondary-icon-color': '#FFD3AE'
+  }),
+  ...(!dark && {
+    '--button-success-secondary-icon-color': '#326233',
+    '--button-warning-secondary-color': '#8D5219',
+    '--button-warning-secondary-icon-color': '#8D5219',
+    '--button-success-primary-background': '#43A047',
+    '--button-success-primary-hover-background': '#63B064',
+    '--button-success-primary-color': '#000000',
+    '--button-success-primary-badge-background': '#81C080',
+    '--button-success-primary-badge-color': '#000000',
+    '--button-error-primary-background': '#B82B28',
+    '--button-error-primary-hover-background': '#A32623',
+    '--button-error-primary-active-background': '#8A201E',
+    '--button-error-primary-color': '#FFFFFF',
+    '--button-error-primary-badge-background': '#FFDAD5',
+    '--button-error-primary-badge-color': '#001729'
+  })
+});

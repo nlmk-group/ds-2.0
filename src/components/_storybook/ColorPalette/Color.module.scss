@@ -23,3 +23,44 @@
     }
   }
 }
+
+.tabs {
+  margin: 8px 0 24px;
+}
+
+.guidance a:focus-visible,
+[role="tabpanel"]:focus-visible {
+  outline: 3px solid #0057a8;
+  outline-offset: 3px;
+}
+
+.guidance {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 24px;
+  color: var(--steel-90);
+  font-size: 16px;
+  line-height: 1.6;
+
+  a {
+    color: var(--brand-sapphire-60);
+    text-decoration: underline;
+  }
+  h2,
+  h3,
+  h4 {
+    color: inherit;
+    margin: 0 0 12px;
+  }
+  p {
+    color: inherit;
+    margin: 0 0 16px;
+  }
+  code {
+    font-size: 13px;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border: 0;
+  }
+}

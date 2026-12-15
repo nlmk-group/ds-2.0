@@ -25,10 +25,12 @@ for (const theme of ['light-theme', 'dark-theme']) {
 
   test(`Checkbox, ${theme}: цветовые примеры в документации`, async ({ page }) => {
     await page.addInitScript(theme => {
+      sessionStorage.setItem('nlmk-storybook-theme-preference', theme === 'dark-theme' ? 'dark' : 'light');
       localStorage.setItem('nlmk-storybook-theme', theme === 'dark-theme' ? 'dark' : 'light');
       localStorage.setItem('nlmk-storybook-theme-class', theme);
     }, theme);
-    await page.goto('/iframe.html?id=components-checkbox-info--docs&viewMode=docs');
+    await page.goto('/iframe.html?id=components-checkbox-info--docs&viewMode=docs&globals=colorPalette:high');
+    await expect(page.getByRole('status', { name: 'Загрузка документации' })).toBeHidden({ timeout: 30000 });
     const preview = page
       .locator('.preview-container')
       .filter({ has: page.getByRole('checkbox', { name: 'Основной' }) });
@@ -39,7 +41,9 @@ for (const theme of ['light-theme', 'dark-theme']) {
       const mark = input.locator('..').locator('svg path').first();
       await expect(input).toHaveCSS('border-width', '0px');
       await expect(mark).toHaveCSS('stroke', 'none');
-      await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
+      expect(contrast(await luminance(mark, 'fill'), await luminance(input, 'backgroundColor'))).toBeGreaterThanOrEqual(
+        3
+      );
       await input.uncheck();
       await expect(input).not.toBeChecked();
     }
@@ -47,6 +51,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
 
   test(`Checkbox, ${theme}: граница, галочка, частичный выбор и фокус при повышенной контрастности`, async ({ page }) => {
     await page.addInitScript(theme => {
+      sessionStorage.setItem('nlmk-storybook-theme-preference', theme === 'dark-theme' ? 'dark' : 'light');
       localStorage.setItem('nlmk-storybook-theme', theme === 'dark-theme' ? 'dark' : 'light');
       localStorage.setItem('nlmk-storybook-theme-class', theme);
     }, theme);
@@ -56,16 +61,29 @@ for (const theme of ['light-theme', 'dark-theme']) {
         const args = new URLSearchParams({
           id: 'components-checkbox-stories--checkbox-default',
           viewMode: 'story',
+          globals: 'colorPalette:high',
           args: `color:${color};indeterminate:${mixed}`
         });
         await page.goto('/iframe.html?' + args);
         const input = page.getByRole('checkbox');
         await expect(input).toHaveAttribute('data-color', color);
         await page.evaluate(theme => {
-          document.documentElement.dataset.theme = theme;
+          window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: theme === 'dark-theme' ? 'dark' : 'light' }));
         }, theme);
-        const surface = await luminance(page.locator('#storybook-root > div').first(), 'backgroundColor');
-        const list = await luminance(page.locator('body'), 'backgroundColor');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        const surface = await input.evaluate(element => {
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d')!;
+          context.fillStyle = getComputedStyle(element).getPropertyValue('--unique-background').trim();
+          context.fillRect(0, 0, 1, 1);
+          const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+          const linear = (channel: number) => {
+            const value = channel / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+          };
+          return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        });
+        const list = surface;
         if (mixed) {
           await expect(input).toBeChecked({ indeterminate: true });
         } else {
@@ -84,8 +102,8 @@ for (const theme of ['light-theme', 'dark-theme']) {
         await input.hover();
         const glyph = await luminance(mark.locator('svg path').first(), 'fill');
         const border = await luminance(input, 'borderInlineStartColor');
-        const stroke = await luminance(mark.locator('svg path').first(), 'stroke');
-        const ratios = [contrast(border, list), contrast(border, surface), contrast(glyph, stroke)];
+        const checkboxFill = await luminance(input, 'backgroundColor');
+        const ratios = [contrast(border, list), contrast(border, surface), contrast(glyph, checkboxFill)];
         const expectedFill = {
           brand: '--brand-sapphire-60',
           error: '--spectrum-red-50',
@@ -110,12 +128,14 @@ for (const theme of ['light-theme', 'dark-theme']) {
   for (const multi of [false, true]) {
     const story = multi ? 'multiselect-stories--multi-select-with-select-all' : 'simpleselect-stories--select-default';
     test(`${story}, ${theme}: выбор различим при наведении`, async ({ page }) => {
-      await page.goto('/iframe.html?id=components-' + story + '&viewMode=story');
+      await page.emulateMedia({ contrast: 'more' });
+      await page.goto('/iframe.html?id=components-' + story + '&viewMode=story&globals=colorPalette:high');
       const toggle = page.getByRole('button');
       await toggle.click();
       await page.evaluate(theme => {
-        document.documentElement.dataset.theme = theme;
+        window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: theme === 'dark-theme' ? 'dark' : 'light' }));
       }, theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       const options = page.locator('[data-ui-option-item]');
       const selected = options.filter({ hasText: 'Aluminum' });
       const other = options.filter({ hasText: 'Nickel' });

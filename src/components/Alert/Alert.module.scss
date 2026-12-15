@@ -13,28 +13,37 @@
   justify-content: center;
 
   &-success {
-    background: var(--spectrum-green-10);
-    color: var(--spectrum-green-60);
+    --alert-close-icon-color: var(--alert-success-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--alert-success-icon-color, var(--foreground-success, var(--spectrum-green-60)));
+    background: var(--alert-success-background, var(--spectrum-green-10));
+    color: var(--alert-success-content-color, var(--alert-content-color, var(--steel-90)));
   }
 
   &-error {
-    background: var(--spectrum-red-10);
-    color: var(--spectrum-red-60);
+    --alert-close-icon-color: var(--alert-error-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--alert-error-icon-color, var(--foreground-error, var(--spectrum-red-60)));
+    background: var(--alert-error-background, var(--spectrum-red-10));
+    color: var(--alert-error-content-color, var(--alert-content-color, var(--steel-90)));
   }
 
   &-warning {
-    background: var(--spectrum-yellow-10);
-    color: var(--spectrum-orange-60);
+    --alert-close-icon-color: var(--alert-warning-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--alert-warning-icon-color, var(--foreground-warning, var(--spectrum-orange-60)));
+    background: var(--alert-warning-background, var(--spectrum-yellow-10));
+    color: var(--alert-warning-content-color, var(--alert-content-color, var(--steel-90)));
   }
 
   &-info {
-    background: var(--spectrum-sky-10);
-    color: var(--spectrum-sky-60);
+    --alert-close-icon-color: var(--alert-info-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--alert-info-icon-color, var(--brand-sapphire-60, var(--spectrum-sky-60)));
+    background: var(--alert-info-background, var(--spectrum-sky-10));
+    color: var(--alert-info-content-color, var(--alert-content-color, var(--steel-90)));
   }
 }
 
 .content {
   display: flex;
+  align-items: center;
   gap: 8px;
   max-width: 100%;
   word-wrap: break-word;
@@ -50,6 +59,10 @@
     display: flex;
     gap: 8px;
     margin-left: auto;
+
+    > button[data-ui-icon-button] svg path {
+      fill: var(--alert-action-icon-color);
+    }
 
     .close {
       height: var(--ds-compact-icon-target, 24px);

@@ -25,6 +25,8 @@ import { themes } from 'prism-react-renderer';
 import styles from '../Stories.module.scss';
 
 import PreviewSkeleton from '../../PreviewSkeleton';
+import { getPreviewPaletteTokens } from '../../ColorPalette/figmaPalette';
+import { useExamplePalette } from '../../ColorPalette/useExamplePalette';
 import { usePreviewTheme } from '../usePreviewTheme';
 import CopyCodeButton from './CopyCodeButton';
 import { openCodeSandbox } from './sandboxUtils';
@@ -84,6 +86,16 @@ const Editor: FC<{
   );
 
   const theme = usePreviewTheme();
+  const high = useExamplePalette();
+  const previewStyle = useMemo(
+    () => ({
+      ...(high ? getPreviewPaletteTokens(theme === Themes.DARK) : {}),
+      '--sb-example-surface': 'var(--unique-background)',
+      '--background-default': 'var(--unique-background)',
+      backgroundColor: 'var(--unique-background)'
+    }),
+    [high, theme]
+  );
   const contentRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setNearViewport] = useState(false);
   const [editorCode, setEditorCode] = useState(code);
@@ -215,6 +227,7 @@ const Editor: FC<{
                   styles['preview-pane'],
                   theme === Themes.DARK && 'dark-theme-wrapper'
                 )}
+                style={previewStyle}
               >
                 <CompiledPreview />
               </div>
@@ -224,7 +237,7 @@ const Editor: FC<{
               <div className={styles['editor-pane']}>
                 <PreviewSkeleton kind="code" />
               </div>
-              <div className={styles['preview-pane']}>
+              <div className={styles['preview-pane']} style={previewStyle}>
                 <PreviewSkeleton kind="component" />
               </div>
             </>

@@ -411,6 +411,8 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   await expect(next.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await next.close();
   await page.reload();
+  // После перезагрузки панель доступна раньше, чем история принимает изменения globals.
+  await expect(preview.locator('[data-ui-button="true"]')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Тёмная тема', exact: true })).toBeVisible();
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: 'system' })));

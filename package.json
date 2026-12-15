@@ -16,6 +16,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "token:high-contrast": "tsx script/generateHighContrastTokens.ts",
     "check-types": "tsc --noemit",
     "convert:dark-theme-tokens": "node script/creatingDarkThemeConst.js",
     "start": "yarn convert:dark-theme-tokens && vite",

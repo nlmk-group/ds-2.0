@@ -29,7 +29,7 @@
   }
 
   &.selected {
-    background-color: var(--brand-sapphire-30);
+    background-color: var(--option-selected-background, var(--brand-sapphire-10));
 
     &:hover,
     &.focused {

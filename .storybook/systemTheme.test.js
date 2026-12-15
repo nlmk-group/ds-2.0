@@ -18,7 +18,6 @@ const environment = (dark = false, blocked = false) => {
   };
   const target = new EventTarget();
   target.document = document.implementation.createHTMLDocument();
-  target.sessionStorage = storage();
   target.localStorage = storage();
   target.matchMedia = () => media;
   target.location = { origin: 'http://localhost' };
@@ -42,13 +41,13 @@ describe('automatic Storybook theme', () => {
     stop();
   });
 
-  it('keeps a manual session override until reset to system', () => {
+  it('keeps a manual choice until reset to system', () => {
     const env = environment(true);
     const stop = installSystemTheme(env.target);
     env.choose('light');
     env.system(true);
     expect(env.root.dataset.theme).toBe('light-theme');
-    expect(env.target.sessionStorage.getItem('nlmk-storybook-theme-preference')).toBe('light');
+    expect(env.target.localStorage.getItem('nlmk-storybook-theme-preference')).toBe('light');
     env.choose('system');
     expect(env.root.dataset.theme).toBe('dark-theme');
     env.system(false);
@@ -56,16 +55,36 @@ describe('automatic Storybook theme', () => {
     stop();
   });
 
-  it('restores only a session preference, not an old effective localStorage theme', () => {
+  it.each([
+    ['nlmk-storybook-theme', 'dark'],
+    ['nlmk-storybook-theme-class', 'dark-theme']
+  ])('восстанавливает тему из прежнего ключа %s', (key, value) => {
     const env = environment(false);
-    env.target.localStorage.setItem('nlmk-storybook-theme', 'dark');
-    let stop = installSystemTheme(env.target);
-    expect(env.root.dataset.theme).toBe('light-theme');
-    env.choose('dark');
-    stop();
-    stop = installSystemTheme(env.target);
+    env.target.localStorage.setItem(key, value);
+    const stop = installSystemTheme(env.target);
     expect(env.root.dataset.theme).toBe('dark-theme');
+    expect(env.root.dataset.themePreference).toBe('dark');
     stop();
+  });
+
+  it('в новой вкладке сохраняет ручной выбор и после сброса снова следует за системой', () => {
+    const first = environment();
+    const stop = installSystemTheme(first.target);
+    first.choose('dark');
+    stop();
+    const next = environment();
+    next.target.localStorage = first.target.localStorage;
+    const close = installSystemTheme(next.target);
+    expect(next.root.dataset.theme).toBe('dark-theme');
+    next.choose('system');
+    expect(next.root.dataset.theme).toBe('light-theme');
+    close();
+    const last = environment(true);
+    last.target.localStorage = first.target.localStorage;
+    const dispose = installSystemTheme(last.target);
+    expect(last.root.dataset.themePreference).toBe('system');
+    expect(last.root.dataset.theme).toBe('dark-theme');
+    dispose();
   });
 
   it('works without storage access and retains an in-memory manual choice', () => {

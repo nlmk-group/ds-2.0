@@ -14,7 +14,7 @@ describe('CSS высококонтрастной палитры', () => {
     expect(blocks[dark ? 1 : 0]).toEqual({ ...resets, ...getPreviewPaletteTokens(dark) });
   });
 
-  it('изолирована от обычной палитры и поддерживает оба способа задания тёмной темы', () => {
+  it('изолирована от обычной палитры и поддерживает переключение тёмной темы', () => {
     expect(css).not.toContain(':root');
     expect(css).toContain('.dark-theme-wrapper.high-contrast-palette');
     expect(css).toContain('[data-theme="dark-theme"].high-contrast-palette');
@@ -26,6 +26,12 @@ describe('CSS высококонтрастной палитры', () => {
     [
       '--alert-error-content-color',
       '--button-error-primary-color',
+      '--button-error-secondary-icon-color',
+      '--button-warning-primary-badge-background',
+      '--button-warning-primary-badge-color',
+      '--checkbox-brand-border',
+      '--filter-icon-color',
+      '--option-selected-background',
       '--checkbox-brand-mark',
       '--snackbar-sky-text',
       '--toggle-button-badge-color'

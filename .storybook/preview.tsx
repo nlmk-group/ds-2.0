@@ -4,18 +4,21 @@ import { BrowserRouter } from 'react-router-dom';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
 import '../public/css/main.css';
-import { isDensity } from '../src/components/Density/context';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { isDensity } from '../src/components/Density/context';
 import { devices } from './devices';
 import { withPalette } from './PalettePreview';
-import { storybookLightTheme } from './storybookTheme';
+import { storybookDarkTheme, storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
-let docsModule: DocsModule | undefined;
+const docsThemes = [
+  { id: 'light', title: 'Светлая', class: 'light-theme', storybookTheme: storybookLightTheme },
+  { id: 'dark', title: 'Тёмная', class: 'dark-theme', storybookTheme: storybookDarkTheme }
+];
+
 const loadDocs = () =>
   import('sb-theme-switcher/docs').then(module => {
-    docsModule = module;
     return { default: module.DocsContainer };
   });
 const LazyDocsContainer = React.lazy(loadDocs);
@@ -30,7 +33,9 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     Object.fromEntries(
       Object.entries(argTypes).map(([key, arg]) => [
         key,
-        isStyleProp(key, arg, title.split('/')[1]) ? { ...arg, control: false, table: { ...arg.table, disable: true } } : arg
+        isStyleProp(key, arg, title.split('/')[1])
+          ? { ...arg, control: false, table: { ...arg.table, disable: true } }
+          : arg
       ])
     )
 ];
@@ -71,15 +76,12 @@ export const parameters = {
     }
   },
   docs: {
-    // Темы берутся автоматически из опций аддона sb-theme-switcher (main.js)
-    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) =>
-      docsModule ? (
-        <docsModule.DocsContainer {...props} />
-      ) : (
-        <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
-          <LazyDocsContainer {...props} />
-        </React.Suspense>
-      ),
+    // Используем только контейнер документации, без второй кнопки темы в панели Storybook.
+    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) => (
+      <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
+        <LazyDocsContainer {...props} themes={docsThemes} />
+      </React.Suspense>
+    ),
     source: { type: 'code' },
     theme: storybookLightTheme
   },

@@ -1,4 +1,6 @@
 .wrapper {
+  box-sizing: border-box;
+  max-width: 100%;
   background-color: var(--background-default);
   padding: 30px;
   border-radius: 10px;
@@ -6,6 +8,8 @@
 }
 
 .container {
+  box-sizing: border-box;
+  min-width: 0;
   width: 100%;
   min-height: 60vh;
   padding: 30px;

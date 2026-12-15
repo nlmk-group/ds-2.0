@@ -69,7 +69,7 @@ const makeTokens = (scales: Record<string, string>, dark: boolean): Record<strin
   '--button-brand-secondary-badge-color': dark ? '#001729' : '#FFFFFF',
   '--button-brand-secondary-active-badge-background': dark ? '#F2F3F4' : '#0B3461',
   '--button-brand-secondary-active-badge-color': dark ? '#001729' : '#FFFFFF',
-  '--toggle-button-badge-background': dark ? 'var(--brand-sapphire-60)' : 'var(--brand-sapphire-60)',
+  '--toggle-button-badge-background': 'var(--brand-sapphire-60)',
   '--toggle-button-badge-color': dark ? 'var(--steel-20)' : 'var(--unique-white)',
   '--button-brand-secondary-icon-color': dark ? '#619EFF' : '#0B3461',
   '--button-ghost-primary-active-color': 'var(--steel-90)',
@@ -105,7 +105,12 @@ export const getFigmaPaletteTokens = (dark: boolean): Record<string, string> => 
 /** Роли компонентов; значения шкал образцов Figma выше остаются неизменными. */
 export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> => ({
   ...getFigmaPaletteTokens(dark),
-  '--alert-content-color': 'var(--steel-90)',
+  '--checkbox-brand-border': 'var(--steel-70)',
+  '--option-selected-background': 'var(--brand-sapphire-30)',
+  '--filter-icon-color': 'var(--steel-80)',
+  '--button-error-secondary-icon-color': 'var(--steel-90)',
+  '--button-warning-primary-badge-background': 'var(--spectrum-yellow-20)',
+  '--button-warning-primary-badge-color': 'var(--steel-90)',
   '--alert-success-background': dark
     ? 'color-mix(in srgb, var(--spectrum-green-40) 80%, var(--spectrum-green-50))'
     : 'var(--spectrum-green-10)',

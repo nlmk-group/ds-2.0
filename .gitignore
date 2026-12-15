@@ -22,6 +22,7 @@ storybook-static/
 cache/
 .jest-test-results.json
 build-storybook.log
+debug-storybook.log
 .npmrc
 
 # Yalc

@@ -1,5 +1,5 @@
 import { contrastRatio } from './contrast';
-import { getFigmaPaletteTokens } from './figmaPalette';
+import { getFigmaPaletteTokens } from '../../Theme/palettes/highContrastPalette';
 
 const resolveToken = (tokens: Record<string, string>, name: string): string => {
   const value = tokens[name];

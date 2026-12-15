@@ -7,7 +7,7 @@ $checkbox-focus-size: 32px;
 
 $checkbox-colors: (
   brand: (
-    border: var(--steel-70),
+    border: var(--checkbox-brand-border, var(--steel-60)),
     contrast-border: var(--steel-70),
     border-checked: color-mix(in srgb, var(--brand-sapphire-60) 70%, var(--unique-bluewhite)),
     background: var(--brand-sapphire-60)

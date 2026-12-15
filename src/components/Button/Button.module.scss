@@ -336,7 +336,7 @@
   }
 
   svg {
-    color: inherit;
+    color: var(--button-error-secondary-icon-color, var(--spectrum-red-60));
   }
 }
 
@@ -344,16 +344,25 @@
 .warning-primary {
   background: var(--spectrum-yellow-50);
   color: var(--button-warning-primary-color, var(--unique-white));
-  @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
+  @include badgeStyles(
+    var(--button-warning-primary-badge-background, var(--spectrum-yellow-40)),
+    var(--button-warning-primary-badge-color, var(--unique-white))
+  );
 
   &:hover:not(:disabled) {
     background: var(--spectrum-yellow-40);
-    @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
+    @include badgeStyles(
+      var(--button-warning-primary-badge-background, var(--spectrum-yellow-50)),
+      var(--button-warning-primary-badge-color, var(--unique-white))
+    );
   }
 
   &:active:not(:disabled) {
     background: var(--spectrum-yellow-60);
-    @include badgeStyles(var(--spectrum-yellow-20), var(--steel-90));
+    @include badgeStyles(
+      var(--button-warning-primary-badge-background, var(--spectrum-yellow-40)),
+      var(--button-warning-primary-badge-color, var(--unique-white))
+    );
   }
 
   svg {

@@ -18,6 +18,37 @@ const readPreference = (mode: ThemeStorage) => {
   }
 };
 
+// Один набор переменных на документ, даже если на странице несколько переключателей.
+let darkTheme: { users: number; dispose: () => void } | undefined;
+
+const attachDarkTheme = () => {
+  if (!darkTheme) {
+    const root = document.documentElement;
+    const previous = root.dataset.theme;
+    const style = document.createElement('style');
+    style.id = 'dark';
+    style.textContent = darkThemeStyles;
+    document.head.appendChild(style);
+    root.dataset.theme = 'dark-theme';
+    darkTheme = {
+      users: 0,
+      dispose: () => {
+        style.remove();
+        if (root.dataset.theme !== 'dark-theme') return;
+        if (previous === undefined) delete root.dataset.theme;
+        else root.dataset.theme = previous;
+      }
+    };
+  }
+  darkTheme.users++;
+  return () => {
+    if (darkTheme && --darkTheme.users === 0) {
+      darkTheme.dispose();
+      darkTheme = undefined;
+    }
+  };
+};
+
 export const useThemeSwitcher = (customTheme?: Themes, storage: ThemeStorage = 'session') => {
   const [preference, setPreference] = useState(() => customTheme ?? readPreference(storage));
   const [systemTheme, setSystemTheme] = useState(() =>
@@ -46,12 +77,7 @@ export const useThemeSwitcher = (customTheme?: Themes, storage: ThemeStorage = '
   }, []);
 
   useEffect(() => {
-    if (theme !== Themes.DARK) return;
-    const style = document.createElement('style');
-    style.id = 'dark';
-    style.textContent = darkThemeStyles;
-    document.head.appendChild(style);
-    return () => style.remove();
+    if (theme === Themes.DARK) return attachDarkTheme();
   }, [theme]);
 
   const updatePreference = (next: Themes | null) => {

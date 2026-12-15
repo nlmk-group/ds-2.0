@@ -1,25 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import Tabs from '@components/Tabs';
 import Typography from '@components/Typography';
-import { ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+import { ColorItem, ColorPalette } from '@storybook/addon-docs/blocks';
 import clsx from 'clsx';
 
 import styles from '../Introduction/Welcome.module.scss';
 import currentStyles from './Color.module.scss';
 
-import { getFigmaPaletteTokens } from './figmaPalette';
-import { usePaletteTheme } from './usePaletteTheme';
+import { setExamplePalette, useExamplePalette } from './useExamplePalette';
 
 const Colors = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const dark = usePaletteTheme();
-  const PaletteContainer = ColorPalette;
+  const high = useExamplePalette();
+  const activeTab = high ? 1 : 0;
   return (
-    <div
-      className={clsx(styles.wrapper, currentStyles.colors)}
-      style={activeTab === 1 ? (getFigmaPaletteTokens(dark) as React.CSSProperties) : undefined}
-    >
+    <div className={clsx(styles.wrapper, currentStyles.colors, high && 'high-contrast-palette')}>
       <div className={styles.intro}>
         <div className={styles.description}>
           <Typography variant="Heading1">Цветовая палитра</Typography>
@@ -32,27 +27,25 @@ const Colors = () => {
                 label={label}
                 active={activeTab === index}
                 aria-controls="palette-panel"
-                onClick={() => setActiveTab(index)}
+                onClick={() => setExamplePalette(index === 1)}
               />
             ))}
           </Tabs>
           <div id="palette-panel" role="tabpanel" aria-labelledby={`palette-tab-${activeTab}`} tabIndex={0}>
-            <PaletteContainer>
+            <ColorPalette>
               <div className={currentStyles['color-item']}>
-                <div className={currentStyles['color-item']}>
-                  <ColorItem
-                    title="Spectrum Red"
-                    subtitle="Используются для предупреждений пользователя, аварийных сигналов, кнопок экстренного останова и индикации критических параметров работы."
-                    colors={[
-                      'var(--spectrum-red-10)',
-                      'var(--spectrum-red-20)',
-                      'var(--spectrum-red-30)',
-                      'var(--spectrum-red-40)',
-                      'var(--spectrum-red-50)',
-                      'var(--spectrum-red-60)'
-                    ]}
-                  />
-                </div>
+                <ColorItem
+                  title="Spectrum Red"
+                  subtitle="Используются для предупреждений пользователя, аварийных сигналов, кнопок экстренного останова и индикации критических параметров работы."
+                  colors={[
+                    'var(--spectrum-red-10)',
+                    'var(--spectrum-red-20)',
+                    'var(--spectrum-red-30)',
+                    'var(--spectrum-red-40)',
+                    'var(--spectrum-red-50)',
+                    'var(--spectrum-red-60)'
+                  ]}
+                />
               </div>
               <div className={currentStyles['color-item']}>
                 <ColorItem
@@ -277,7 +270,7 @@ const Colors = () => {
                   ]}
                 />
               </div>
-            </PaletteContainer>
+            </ColorPalette>
           </div>
         </div>
       </div>

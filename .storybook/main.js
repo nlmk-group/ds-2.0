@@ -4,7 +4,6 @@ import path from 'path';
 import { mergeConfig } from 'vite';
 import { fileURLToPath, URL } from 'url';
 import { renderPreviewSkeleton } from './previewSkeleton.js';
-import { storybookLightTheme, storybookDarkTheme } from './storybookTheme.js';
 
 const dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -77,36 +76,7 @@ export default {
 
   plugins: [react()],
 
-  addons: [
-    '@storybook/addon-links',
-    '@storybook/addon-docs',
-    '@storybook/addon-a11y',
-    {
-      name: 'sb-theme-switcher',
-      options: {
-        themes: [
-          {
-            id: 'light',
-            title: 'Светлая',
-            class: 'light-theme',
-            storybookTheme: storybookLightTheme
-          },
-          {
-            id: 'dark',
-            title: 'Темная',
-            class: 'dark-theme',
-            storybookTheme: storybookDarkTheme
-          }
-        ],
-        storageKey: 'nlmk-storybook-theme',
-        labels: {
-          switchTheme: 'Переключить тему',
-          selectTheme: 'Выбрать тему',
-          switchToTheme: 'Переключить на тему {theme}'
-        }
-      }
-    }
-  ],
+  addons: ['@storybook/addon-links', '@storybook/addon-docs', '@storybook/addon-a11y'],
 
   framework: {
     name: '@storybook/react-vite',

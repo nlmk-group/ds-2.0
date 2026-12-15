@@ -81,9 +81,8 @@ function PaletteToolbar() {
   );
 }
 
-// Keep the addon for DocsContainer, but replace its manual-only toolbar.
 addons.register('nlmk/system-theme', () => {
-  addons.add('sb-theme-switcher/tool', {
+  addons.add('nlmk/color-palette', {
     title: 'Цветовая палитра',
     type: types.TOOL,
     match: () => true,

@@ -2,49 +2,101 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'fs';
 
 import { contrastRatio } from '../src/components/_storybook/ColorPalette/contrast';
+import { contrast, luminance, tokenColor } from './contrast';
 
-test('brand secondary accent fills and badges meet contrast in both themes', async ({ page }) => {
-  await page.goto('/?path=/story/components-button-stories--button-default&args=color:brand;variant:secondary;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high');
+test('вкладки страницы «Цвета» и селект toolbar синхронизированы в обе стороны', async ({ page }) => {
+  await page.goto('/?path=/docs/introduction-colors--docs&globals=colorPalette:high');
   const preview = page.frameLocator('#storybook-preview-iframe');
-  const button = preview.locator('[data-ui-button="true"]');
-  await expect(button).toBeVisible();
+  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const highTab = preview.getByRole('tab', { name: 'Акцентная палитра', exact: true });
+  const lowTab = preview.getByRole('tab', { name: 'Палитра для цехов', exact: true });
+  await expect(highTab).toHaveAttribute('aria-selected', 'true');
+  await expect(palette).toHaveValue('high');
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
-    await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
+    await palette.selectOption('low');
+    await expect(lowTab).toHaveAttribute('aria-selected', 'true');
+    await highTab.click();
+    await expect(palette).toHaveValue('high');
+    await expect(highTab).toHaveAttribute('aria-selected', 'true');
+    await lowTab.click();
+    await expect(palette).toHaveValue('low');
+    await palette.selectOption('high');
+    await expect(highTab).toHaveAttribute('aria-selected', 'true');
+  }
+  await page.reload();
+  await expect(palette).toHaveValue('high');
+  await expect(highTab).toHaveAttribute('aria-selected', 'true');
+});
+
+test('brand secondary accent fills and badges meet contrast in both themes', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:secondary;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high'
+  );
+  const button = page.locator('[data-ui-button="true"]');
+  await expect(button).toBeVisible();
+  // Контраст конечных состояний проверяем без промежуточных цветов перехода.
+  await button.evaluate(element => {
+    const style = element.ownerDocument.createElement('style');
+    style.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+    element.ownerDocument.head.appendChild(style);
+  });
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     for (const state of ['normal', 'hover', 'active', 'focus'] as const) {
       await page.mouse.move(0, 0);
       await button.evaluate(element => element.blur());
       if (state === 'hover' || state === 'active') await button.hover();
       if (state === 'active') await page.mouse.down();
       if (state === 'focus') {
-        await button.focus();
+        // Начинаем с начала документа, чтобы Tab дошёл до кнопки при любой ширине.
+        await page.locator('body').evaluate(body => {
+          body.tabIndex = -1;
+          body.focus();
+        });
         await page.keyboard.press('Tab');
-        await page.keyboard.press('Shift+Tab');
+        await expect(button).toBeFocused();
+        await expect(page.locator('[data-ui-button]:focus-visible')).toHaveCount(1);
       }
       try {
         const colors = await button.evaluate(element => {
-          const toHex = (color: string) => `#${color.match(/\d+/g)!.slice(0, 3)
-            .map(channel => Number(channel).toString(16).padStart(2, '0')).join('')}`;
+          const toHex = (color: string) =>
+            `#${color
+              .match(/\d+/g)!
+              .slice(0, 3)
+              .map(channel => Number(channel).toString(16).padStart(2, '0'))
+              .join('')}`;
           const style = getComputedStyle(element);
           const badge = element.querySelector('[data-ui-badge]')!;
           const badgeStyle = getComputedStyle(badge);
           const badgeText = getComputedStyle(badge.querySelector('[data-ui-badge-content]')!);
           const surface = getComputedStyle(element.parentElement!).backgroundColor;
           return {
-            text: toHex(style.color), background: toHex(style.backgroundColor),
+            text: toHex(style.color),
+            background: toHex(style.backgroundColor),
             icon: toHex(getComputedStyle(element.querySelector('path')!).fill),
-            badge: toHex(badgeStyle.backgroundColor), badgeText: toHex(badgeText.color),
-            surface: toHex(surface), focus: element.matches(':focus-visible'),
+            badge: toHex(badgeStyle.backgroundColor),
+            badgeText: toHex(badgeText.color),
+            surface: toHex(surface),
+            focus: element.matches(':focus-visible'),
             outline: style.outlineStyle === 'none' ? null : toHex(style.outlineColor)
           };
         });
         expect(contrastRatio(colors.text, colors.background), `${theme}/${state} text`).toBeGreaterThanOrEqual(4.5);
         expect(contrastRatio(colors.icon, colors.background), `${theme}/${state} icon`).toBeGreaterThanOrEqual(3);
         const primarySurfaceContrast = contrastRatio(theme === 'light' ? '#3D6FC8' : '#396BBF', colors.surface);
-        expect(contrastRatio(colors.background, colors.surface), `${theme}/${state} secondary fill below primary`)
-          .toBeLessThan(primarySurfaceContrast);
-        expect(contrastRatio(colors.badgeText, colors.badge), `${theme}/${state} badge text`).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(colors.badge, colors.background), `${theme}/${state} badge separation`).toBeGreaterThanOrEqual(3);
+        expect(
+          contrastRatio(colors.background, colors.surface),
+          `${theme}/${state} secondary fill below primary`
+        ).toBeLessThan(primarySurfaceContrast);
+        expect(contrastRatio(colors.badgeText, colors.badge), `${theme}/${state} badge text`).toBeGreaterThanOrEqual(
+          4.5
+        );
+        expect(
+          contrastRatio(colors.badge, colors.background),
+          `${theme}/${state} badge separation`
+        ).toBeGreaterThanOrEqual(3);
         if (state === 'normal' && theme === 'light') {
           expect(colors.background, 'Figma secondary fill').toBe('#aac6f6');
           expect(colors.text, 'Figma button text').toBe('#0b3461');
@@ -65,9 +117,10 @@ test('brand secondary accent fills and badges meet contrast in both themes', asy
 
 test('light accent error primary has accessible red fills and badges without a border', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/?path=/story/components-button-stories--button-default&args=color:error;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high');
-  const preview = page.frameLocator('#storybook-preview-iframe');
-  const button = preview.locator('[data-ui-button="true"]');
+  await page.goto(
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:error;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high'
+  );
+  const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
   for (const state of ['normal', 'hover', 'active', 'focus']) {
     await page.mouse.move(0, 0);
@@ -75,44 +128,61 @@ test('light accent error primary has accessible red fills and badges without a b
     if (state === 'hover' || state === 'active') await button.hover();
     if (state === 'active') await page.mouse.down();
     if (state === 'focus') {
-      await button.focus();
+      // Начинаем с начала документа, чтобы Tab дошёл до кнопки при любой ширине.
+      await page.locator('body').evaluate(body => {
+        body.tabIndex = -1;
+        body.focus();
+      });
       await page.keyboard.press('Tab');
-      await page.keyboard.press('Shift+Tab');
+      await expect(button).toBeFocused();
+      await expect(page.locator('[data-ui-button]:focus-visible')).toHaveCount(1);
     }
     try {
       await expect(button).toHaveCSS('box-shadow', 'none');
       await expect(button).toHaveCSS('border-top-width', '0px');
-      await expect.poll(async () => {
-        const colors = await button.evaluate(element => {
-          const hex = (color: string) => `#${color.match(/\d+/g)!.slice(0, 3)
-            .map(channel => Number(channel).toString(16).padStart(2, '0')).join('')}`;
-          const style = getComputedStyle(element);
-          const badge = element.querySelector('[class*="Button-module__badge"]')!;
-          const badgeStyle = getComputedStyle(badge);
-          return {
-            text: hex(style.color), background: hex(style.backgroundColor),
-            icon: hex(getComputedStyle(element.querySelector('path')!).fill),
-            badge: hex(badgeStyle.color), badgeBackground: hex(badgeStyle.backgroundColor),
-            surface: hex(getComputedStyle(document.body).backgroundColor)
-          };
-        });
-        return Math.min(
-          contrastRatio(colors.text, colors.background) / 4.5,
-          contrastRatio(colors.icon, colors.background) / 3,
-          contrastRatio(colors.badge, colors.badgeBackground) / 4.5,
-          contrastRatio(colors.background, colors.surface) / 3
-        );
-      }, { message: `${state}: text, icon, badges and button boundary` }).toBeGreaterThanOrEqual(1);
+      await expect
+        .poll(
+          async () => {
+            const colors = await button.evaluate(element => {
+              const hex = (color: string) =>
+                `#${color
+                  .match(/\d+/g)!
+                  .slice(0, 3)
+                  .map(channel => Number(channel).toString(16).padStart(2, '0'))
+                  .join('')}`;
+              const style = getComputedStyle(element);
+              const badge = element.querySelector('[class*="Button-module__badge"]')!;
+              const badgeStyle = getComputedStyle(badge);
+              return {
+                text: hex(style.color),
+                background: hex(style.backgroundColor),
+                icon: hex(getComputedStyle(element.querySelector('path')!).fill),
+                badge: hex(badgeStyle.color),
+                badgeBackground: hex(badgeStyle.backgroundColor),
+                surface: hex(getComputedStyle(document.body).backgroundColor)
+              };
+            });
+            return Math.min(
+              contrastRatio(colors.text, colors.background) / 4.5,
+              contrastRatio(colors.icon, colors.background) / 3,
+              contrastRatio(colors.badge, colors.badgeBackground) / 4.5,
+              contrastRatio(colors.background, colors.surface) / 3
+            );
+          },
+          { message: `${state}: text, icon, badges and button boundary` }
+        )
+        .toBeGreaterThanOrEqual(1);
     } finally {
       if (state === 'active') await page.mouse.up();
     }
   }
 });
 
-test('error secondary icon has at least 3:1 contrast in both palettes and themes', async ({ page }) => {
+test('error secondary сохраняет красную иконку в обычной палитре и контраст 3:1 в акцентной', async ({ page }) => {
   await page.goto('/?path=/docs/components-button-info--docs');
   const preview = page.frameLocator('#storybook-preview-iframe');
-  await preview.getByText('Режим iconButton для компактных действий.', { exact: true })
+  await preview
+    .getByText('Режим iconButton для компактных действий.', { exact: true })
     .evaluate(element => element.scrollIntoView({ block: 'center' }));
   const button = preview.getByRole('button', { name: 'Удалить', exact: true });
   await expect(button).toBeVisible();
@@ -122,6 +192,7 @@ test('error secondary icon has at least 3:1 contrast in both palettes and themes
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     for (const value of ['low', 'high']) {
       await palette.selectOption(value);
+      await expect.poll(() => button.evaluate(el => !!el.closest('.high-contrast-palette'))).toBe(value === 'high');
       for (const state of ['normal', 'hover', 'active', 'focus']) {
         await page.mouse.move(0, 0);
         await button.evaluate(element => element.blur());
@@ -129,17 +200,17 @@ test('error secondary icon has at least 3:1 contrast in both palettes and themes
         if (state === 'active') await page.mouse.down();
         if (state === 'focus') await button.focus();
         try {
-          await expect.poll(async () => {
-            const colors = await button.evaluate(element => {
-              const toHex = (color: string) => `#${color.match(/\d+/g)!.slice(0, 3)
-                .map(channel => Number(channel).toString(16).padStart(2, '0')).join('')}`;
-              return {
-                icon: toHex(getComputedStyle(element.querySelector('path')!).fill),
-                background: toHex(getComputedStyle(element).backgroundColor)
-              };
-            });
-            return contrastRatio(colors.icon, colors.background);
-          }, { message: `${theme}/${value}/${state}: icon contrast` }).toBeGreaterThanOrEqual(3);
+          const icon = button.locator('path').first();
+          if (value === 'low') {
+            await expect(icon).toHaveCSS('fill', await tokenColor(button, '--spectrum-red-60'));
+          } else {
+            await expect(icon).toHaveCSS('fill', await tokenColor(button, '--steel-90'));
+            await expect
+              .poll(async () => contrast(await luminance(icon, 'fill'), await luminance(button, 'backgroundColor')), {
+                message: `${theme}/${value}/${state}: icon contrast`
+              })
+              .toBeGreaterThanOrEqual(3);
+          }
         } finally {
           if (state === 'active') await page.mouse.up();
         }
@@ -160,16 +231,24 @@ test('live editor previews follow the palette without recoloring code or documen
     const code = preview.locator('[class*="Stories-module__editor-pane"]').first();
     await expect(code).toHaveCSS('background-color', theme === 'dark' ? 'rgb(30, 30, 30)' : 'rgb(246, 248, 250)');
     const codeBackground = await code.evaluate(element => getComputedStyle(element).backgroundColor);
-    const docsBackground = await preview.locator('.sbdocs-wrapper').evaluate(element => getComputedStyle(element).backgroundColor);
+    const docsBackground = await preview
+      .locator('.sbdocs-wrapper')
+      .evaluate(element => getComputedStyle(element).backgroundColor);
     await palette.selectOption('high');
     await expect(pane).toHaveCSS('background-color', theme === 'dark' ? 'rgb(24, 32, 42)' : 'rgb(240, 242, 244)');
-    await expect.poll(() => pane.evaluate(element => getComputedStyle(element).getPropertyValue('--spectrum-red-10').trim()))
+    await expect
+      .poll(() => pane.evaluate(element => getComputedStyle(element).getPropertyValue('--spectrum-red-10').trim()))
       .toBe(theme === 'dark' ? '#532622' : '#FFDAD5');
     await expect(code).toHaveCSS('background-color', codeBackground);
     await expect(preview.locator('.sbdocs-wrapper')).toHaveCSS('background-color', docsBackground);
     await palette.selectOption('low');
-    await expect.poll(() => pane.evaluate(element => (element as HTMLElement).style.getPropertyValue('--spectrum-red-10')))
-      .toBe('');
+    await expect(pane).not.toHaveClass(/high-contrast-palette/);
+    const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
+      .match(/--spectrum-red-10:\s*([^;]+)/)![1]
+      .trim();
+    await expect
+      .poll(() => pane.evaluate(el => getComputedStyle(el).getPropertyValue('--spectrum-red-10').trim()))
+      .toBe(original);
   }
 });
 
@@ -185,13 +264,25 @@ test('canvas background fills the viewport without stretching the component', as
       await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
       for (const value of ['high', 'low']) {
         await palette.selectOption(value);
-        await expect.poll(() => preview.locator('body').evaluate(element => {
-          const rect = element.getBoundingClientRect();
-          return rect.width >= innerWidth - 1 && rect.height >= innerHeight - 1;
-        })).toBe(true);
-        await expect.poll(() => preview.locator('body').evaluate(element =>
-          getComputedStyle(element).backgroundColor === getComputedStyle(document.documentElement).backgroundColor
-        )).toBe(true);
+        await expect
+          .poll(() =>
+            preview.locator('body').evaluate(element => {
+              const rect = element.getBoundingClientRect();
+              return rect.width >= innerWidth - 1 && rect.height >= innerHeight - 1;
+            })
+          )
+          .toBe(true);
+        await expect
+          .poll(() =>
+            preview
+              .locator('body')
+              .evaluate(
+                element =>
+                  getComputedStyle(element).backgroundColor ===
+                  getComputedStyle(document.documentElement).backgroundColor
+              )
+          )
+          .toBe(true);
       }
     }
   }
@@ -207,7 +298,9 @@ test('global palette affects examples only; theme icons are on the right', async
   const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
   const docs = preview.locator('.sbdocs-wrapper');
   const originalDocsBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
-  const originalManagerBackground = await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
+  const originalManagerBackground = await page
+    .locator('body')
+    .evaluate(element => getComputedStyle(element).backgroundColor);
   await palette.selectOption('high');
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
   await expect(docs).toHaveCSS('background-color', originalDocsBackground);
@@ -236,20 +329,31 @@ test('standalone story background follows the palette in both themes', async ({ 
   }
 });
 
-test('shared toolbar switches the Docs example palette in both themes', async ({ page }) => {
-  await page.goto('/?path=/docs/components-accordion-stories--docs');
-  const preview = page.frameLocator('#storybook-preview-iframe');
-  const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
-  const accordion = example.locator('[data-ui-accordion]').first();
-  for (const theme of ['light', 'dark'] as const) {
+for (const theme of ['light', 'dark'] as const) {
+  test(`shared toolbar switches the Docs example palette · ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
+    // Аналитика не участвует в сценарии и не должна задерживать готовность iframe.
+    await page.route(/https:\/\/([^/]+\.)?yandex\.(ru|net)\//, route => route.abort());
+    await page.goto('/?path=/docs/components-accordion-stories--docs');
+    const preview = page.frameLocator('#storybook-preview-iframe');
+    const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
+    const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+    const accordion = example.locator('[data-ui-accordion]').first();
+    await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     await expect(palette).toHaveValue('low');
-    const original = await accordion.evaluate(element =>
-      getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim()
-    );
+    await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
+    const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
+      .match(/--brand-sapphire-60:\s*([^;]+)/)![1]
+      .trim();
+    await expect
+      .poll(() =>
+        accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
+      )
+      .toBe(original);
+    await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     await palette.selectOption('high');
     await expect(palette).toHaveValue('high');
+    await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     await expect(example.locator('.docs-story')).toHaveCSS(
       'background-color',
       theme === 'dark' ? 'rgb(24, 32, 42)' : 'rgb(240, 242, 244)'
@@ -270,10 +374,10 @@ test('shared toolbar switches the Docs example palette in both themes', async ({
         accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
       )
       .toBe(original);
-  }
-});
+  });
+}
 
-test('system theme, manual session override, reset and unchanged low-contrast tokens', async ({ page }) => {
+test('system theme, persistent manual override, reset and unchanged low-contrast tokens', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/?path=/story/components-button-stories--button-default');
   const preview = page.frameLocator('#storybook-preview-iframe');
@@ -300,6 +404,12 @@ test('system theme, manual session override, reset and unchanged low-contrast to
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
+  const next = await page.context().newPage();
+  await next.emulateMedia({ colorScheme: 'dark' });
+  await next.goto('/?path=/story/components-button-stories--button-default');
+  await expect(next.locator('html')).toHaveAttribute('data-theme-preference', 'light');
+  await expect(next.locator('html')).toHaveAttribute('data-theme', 'light-theme');
+  await next.close();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Тёмная тема', exact: true })).toBeVisible();
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
@@ -308,16 +418,21 @@ test('system theme, manual session override, reset and unchanged low-contrast to
 
   const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
   await palette.selectOption({ label: 'Акцентная палитра' });
+  await expect(preview.locator('html')).toHaveClass(/high-contrast-palette/);
   await expect
     .poll(() =>
       preview
         .locator('html')
-        .evaluate(element => (element as HTMLElement).style.getPropertyValue('--brand-sapphire-60'))
+        .evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
     )
     .toBe('#619EFF');
+  expect(await preview.locator('html').evaluate(element => element.style.getPropertyValue('--brand-sapphire-60'))).toBe(
+    ''
+  );
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await palette.selectOption({ label: 'Палитра для цехов' });
+  await expect(preview.locator('html')).not.toHaveClass(/high-contrast-palette/);
   await expect
     .poll(() =>
       preview
@@ -344,7 +459,9 @@ test('system theme, manual session override, reset and unchanged low-contrast to
     .toBe(lightOriginal);
 });
 
-test('high contrast keeps the same palette families and variable-only labels without disclosure blocks', async ({ page }) => {
+test('high contrast keeps the same palette families and variable-only labels without disclosure blocks', async ({
+  page
+}) => {
   await page.goto('/?path=/docs/introduction-colors--docs');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const panel = preview.locator('#palette-panel');
@@ -374,6 +491,11 @@ test('high contrast keeps the same palette families and variable-only labels wit
   for (const family of families) await expect(panel.getByText(family, { exact: true })).toBeVisible();
   await expect(panel.locator('details')).toHaveCount(0);
   await preview.getByRole('tab', { name: 'Акцентная палитра', exact: true }).click();
+  const colorScope = preview.locator('.high-contrast-palette').filter({ has: panel });
+  await expect(colorScope).toBeVisible();
+  expect(
+    await colorScope.evaluate(element => (element as HTMLElement).style.getPropertyValue('--spectrum-red-10'))
+  ).toBe('');
   for (const family of families) await expect(panel.getByText(family, { exact: true })).toBeVisible();
   await expect(panel.locator('details')).toHaveCount(0);
   await expect(panel.getByText('var(--spectrum-red-10)', { exact: true })).toBeVisible();

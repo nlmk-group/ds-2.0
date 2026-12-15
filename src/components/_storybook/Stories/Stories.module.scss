@@ -288,6 +288,8 @@ $sandpack-black: #21252b;
 }
 
 .preview-pane {
+  --sb-example-surface: var(--unique-background);
+  --background-default: var(--unique-background);
   background-color: var(--background-default);
   width: var(--preview-pane-width);
   margin-left: auto;

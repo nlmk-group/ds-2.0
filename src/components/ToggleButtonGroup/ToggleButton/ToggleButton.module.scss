@@ -49,7 +49,7 @@
   margin: auto 0;
 }
 
-.button-wrapper .badge-wrapper {
+:global(.high-contrast-palette) .button-wrapper .badge-wrapper {
   background-color: var(--toggle-button-badge-background, var(--brand-sapphire-30));
   color: var(--toggle-button-badge-color, var(--steel-90));
 
@@ -94,7 +94,7 @@
 
   &:active {
     @include button-helper(
-      var(--button-brand-secondary-active-color, var(--unique-bluewhite)),
+      var(--button-brand-secondary-active-color, var(--brand-sapphire-60)),
       var(--button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }
@@ -109,13 +109,13 @@
   &:hover {
     @include button-helper(
       var(--button-brand-secondary-hover-color, var(--brand-sapphire-60)),
-      var(--button-brand-secondary-hover-background, var(--brand-sapphire-10))
+      var(--button-brand-secondary-hover-background, var(--brand-sapphire-20))
     );
   }
 
   &:active {
     @include button-helper(
-      var(--button-brand-secondary-active-color, var(--unique-bluewhite)),
+      var(--button-brand-secondary-active-color, var(--brand-sapphire-60)),
       var(--button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }

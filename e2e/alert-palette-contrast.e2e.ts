@@ -1,9 +1,31 @@
 import { expect, test } from '@playwright/test';
 
-import { contrast, luminance } from './contrast';
+import { contrast, luminance, tokenColor } from './contrast';
 
-for (const theme of ['light', 'dark']) {
-  for (const severity of ['success', 'error', 'warning', 'info']) {
+for (const theme of ['light', 'dark'] as const) {
+  for (const [severity, spectrum] of Object.entries({
+    success: 'green',
+    error: 'red',
+    warning: 'orange',
+    info: 'sky'
+  })) {
+    test(`Alert ${severity}, ${theme}: обычная палитра сохраняет цвет и выравнивание`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(
+        `/iframe.html?id=components-alert-stories--alert-default&viewMode=story&args=severity:${severity};showCloseButton:true`
+      );
+      const alert = page.locator('[data-ui-alert-container]');
+      await expect(alert).toBeVisible();
+      const original = await tokenColor(alert, `--spectrum-${spectrum}-60`);
+      await expect(alert.getByText('Alert по умолчанию')).toHaveCSS('color', original);
+      await expect(alert.locator('[data-ui-alert-title] svg path').first()).toHaveCSS('fill', original);
+      await expect(alert.locator('[data-ui-alert-title]')).toHaveCSS('align-items', 'normal');
+      await expect(alert.locator('[data-ui-alert-close-button] svg path').first()).toHaveCSS(
+        'fill',
+        await tokenColor(alert, '--steel-70')
+      );
+    });
+
     test(`Alert ${severity}, ${theme}: текст и иконки контрастны`, async ({ page }) => {
       await page.goto(
         `/iframe.html?id=components-alert-stories--alert-default&viewMode=story&args=severity:${severity};showCloseButton:true&globals=colorPalette:high`

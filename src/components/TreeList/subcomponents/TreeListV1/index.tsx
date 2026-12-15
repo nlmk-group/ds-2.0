@@ -60,7 +60,9 @@ export const TreeListV1 = ({
   const [checkedKeys, setCheckedKeys] = useState<TCheckedKeys>(initialCheckedKeys);
   const [dragging, setDragging] = useState<string | null>(null);
   const [expandedKeys, setExpandedKeys] = useState<Key[]>(initialExpandedKeys);
-  const isAdaptive = useIsAdaptive(992);
+  // Планшетный Storybook viewport может быть 768px; используем тот же
+  // breakpoint, что и адаптивные стили TreeList (992px и ниже).
+  const isAdaptive = useIsAdaptive(993);
   const [navigationPath, setNavigationPath] = useState<Key[]>([]);
   const pendingNavigationFocus = useRef(false);
   const treeContainerRef = useRef<HTMLDivElement>(null);

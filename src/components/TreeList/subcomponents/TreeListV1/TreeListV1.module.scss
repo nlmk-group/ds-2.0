@@ -202,6 +202,10 @@
       box-sizing: border-box !important;
     }
 
+    :global(.rc-tree-list-holder-inner > .rc-tree-treenode) {
+      width: calc(100% - 4px) !important;
+    }
+
     :global(.rc-tree-treenode > .rc-tree-switcher),
     :global(.rc-tree-treenode > .rc-tree-iconEle),
     :global(.rc-tree-indent) {
@@ -236,7 +240,7 @@
     }
 
     :global(.rc-tree-treenode[aria-hidden="true"]) {
-      display: none;
+      display: none !important;
     }
 
     .node-content {

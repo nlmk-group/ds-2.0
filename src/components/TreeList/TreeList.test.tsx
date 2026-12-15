@@ -94,6 +94,26 @@ describe('src/components/TreeList', () => {
     expect(getByRole('tree')).toHaveTextContent('Line A');
   });
 
+  test('enables drill-down at the tablet breakpoint used by TreeList responsive styles', () => {
+    const viewport = mockMatchMedia(false);
+    const data: TNodeItem[] = [
+      {
+        key: 'tablet-root',
+        title: 'Tablet root',
+        children: [{ key: 'tablet-child', title: 'Tablet child' }]
+      }
+    ];
+    const { container, getByRole } = render(<TreeList data={data} />);
+
+    act(() => viewport.setMatches(true));
+
+    expect(container.querySelector('.drilldown-header')).not.toBeInTheDocument();
+    fireEvent.click(getNodeContent(getTreeItem(container, 'Tablet root')));
+
+    expect(getByRole('tree')).toHaveTextContent('Tablet child');
+    expect(container.querySelector('.drilldown-heading')).toHaveTextContent('Tablet root');
+  });
+
   test('keyboard users can drill down and return with the back button', () => {
     const viewport = mockMatchMedia(true);
     const data: TNodeItem[] = [

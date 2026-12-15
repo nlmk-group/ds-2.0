@@ -142,8 +142,8 @@
   --button-grey-secondary-active-color: var(--steel-90);
   --button-warning-secondary-badge-background: #FDD835;
   --button-warning-secondary-active-background: var(--spectrum-yellow-30);
-  --button-error-primary-color: #FFFFFF;
-  --button-error-primary-active-background: #8A201E;
+  --button-error-primary-color: var(--unique-white);
+  --button-error-primary-active-background: var(--foreground-error);
   --button-warning-primary-color: var(--steel-90);
   --button-success-primary-color: #000000;
   --button-success-primary-background: #43A047;
@@ -177,10 +177,10 @@
   --button-warning-secondary-color: #8D5219;
   --button-warning-secondary-icon-color: #8D5219;
   --button-success-primary-badge-color: #000000;
-  --button-error-primary-background: #B82B28;
-  --button-error-primary-hover-background: #A32623;
-  --button-error-primary-badge-background: #FFDAD5;
-  --button-error-primary-badge-color: #001729;
+  --button-error-primary-background: var(--error-red-800);
+  --button-error-primary-hover-background: var(--error-red-900);
+  --button-error-primary-badge-background: var(--spectrum-red-10);
+  --button-error-primary-badge-color: var(--steel-90);
 }
 
 .dark-theme-wrapper .high-contrast-palette,

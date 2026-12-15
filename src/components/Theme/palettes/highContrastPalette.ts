@@ -164,11 +164,11 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
     '--button-success-primary-color': '#000000',
     '--button-success-primary-badge-background': '#81C080',
     '--button-success-primary-badge-color': '#000000',
-    '--button-error-primary-background': '#B82B28',
-    '--button-error-primary-hover-background': '#A32623',
-    '--button-error-primary-active-background': '#8A201E',
-    '--button-error-primary-color': '#FFFFFF',
-    '--button-error-primary-badge-background': '#FFDAD5',
-    '--button-error-primary-badge-color': '#001729'
+    '--button-error-primary-background': 'var(--error-red-800)',
+    '--button-error-primary-hover-background': 'var(--error-red-900)',
+    '--button-error-primary-active-background': 'var(--foreground-error)',
+    '--button-error-primary-color': 'var(--unique-white)',
+    '--button-error-primary-badge-background': 'var(--spectrum-red-10)',
+    '--button-error-primary-badge-color': 'var(--steel-90)'
   })
 });

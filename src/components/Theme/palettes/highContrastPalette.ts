@@ -196,10 +196,10 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
     '--button-success-primary-color': 'var(--unique-black)',
     '--button-success-primary-badge-background': 'var(--spectrum-green-40)',
     '--button-success-primary-badge-color': 'var(--unique-black)',
-    '--button-error-primary-background': 'color-mix(in srgb, var(--spectrum-red-60) 90%, var(--spectrum-red-50))',
-    '--button-error-primary-hover-background': 'color-mix(in srgb, var(--spectrum-red-60) 45%, var(--spectrum-red-50))',
+    '--button-error-primary-background': 'color-mix(in srgb, var(--spectrum-red-60) 82%, var(--unique-black))',
+    '--button-error-primary-hover-background': 'color-mix(in srgb, var(--spectrum-red-60) 92%, var(--unique-black))',
     '--button-error-primary-active-background': 'var(--foreground-error)',
-    '--button-error-primary-color': 'var(--unique-black)',
+    '--button-error-primary-color': 'var(--unique-white)',
     '--button-error-primary-active-color': 'var(--unique-white)',
     '--button-error-primary-badge-background': 'var(--spectrum-red-10)',
     '--button-error-primary-badge-color': 'var(--steel-90)'

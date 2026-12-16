@@ -142,10 +142,10 @@ test('light accent Error Primary has accessible red states without a border', as
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
   const expectedFills = {
-    normal: '#e63d38',
-    hover: '#ea4f48',
+    normal: '#bf322f',
+    hover: '#d43632',
     active: '#a42136',
-    focus: '#e63d38'
+    focus: '#bf322f'
   };
   const originalBox = (await button.boundingBox())!;
   for (const state of ['normal', 'hover', 'active', 'focus'] as const) {
@@ -164,7 +164,7 @@ test('light accent Error Primary has accessible red states without a border', as
       await expect(page.locator('[data-ui-button]:focus-visible')).toHaveCount(1);
     }
     try {
-      const expectedText = state === 'active' ? '#ffffff' : '#111111';
+      const expectedText = '#ffffff';
       await expect(button).toHaveCSS('box-shadow', 'none');
       await expect(button).toHaveCSS('border-top-width', '0px');
       const { width, height } = (await button.boundingBox())!;
@@ -222,6 +222,41 @@ test('light accent Error Primary has accessible red states without a border', as
   }
 });
 
+for (const [theme, palette] of [
+  ['light', 'low'],
+  ['dark', 'low'],
+  ['dark', 'high']
+] as const) {
+  test(`Error Primary keeps its existing fills in ${theme} ${palette}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto(
+      `/iframe.html?id=components-button-stories--button-default&args=color:error;variant:primary&globals=colorPalette:${palette}`
+    );
+    const button = page.getByRole('button', { name: 'Сохранить', exact: true });
+    const text = await tokenColor(button, '--unique-white');
+    const fills = [
+      ['normal', '--spectrum-red-50'],
+      ['hover', '--spectrum-red-40'],
+      ['pressed', palette === 'high' ? '--spectrum-red-50' : '--spectrum-red-60']
+    ] as const;
+    for (const [state, token] of fills) {
+      if (state !== 'normal') await button.hover();
+      if (state === 'pressed') await page.mouse.down();
+      try {
+        await expect(button).toHaveCSS('background-color', await tokenColor(button, token));
+        await expect(button).toHaveCSS('color', text);
+        if (palette === 'high') {
+          expect(
+            contrast(await luminance(button, 'color'), await luminance(button, 'backgroundColor'))
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      } finally {
+        if (state === 'pressed') await page.mouse.up();
+      }
+    }
+  });
+}
+
 test('Button Info renders the same Error Primary as Canvas', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/?path=/docs/components-button-info--docs&globals=colorPalette:high');
@@ -230,7 +265,7 @@ test('Button Info renders the same Error Primary as Canvas', async ({ page }) =>
   const button = preview.getByRole('button', { name: 'Ошибка · сплошная', exact: true });
   await expect(button).not.toHaveAttribute('data-button-info-error-primary');
   await expect(button).toHaveCSS('background-color', await tokenColor(button, '--button-error-primary-background'));
-  await expect(button).toHaveCSS('color', await tokenColor(button, '--unique-black'));
+  await expect(button).toHaveCSS('color', await tokenColor(button, '--unique-white'));
   await button.hover();
   await expect(button).toHaveCSS(
     'background-color',

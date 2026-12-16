@@ -87,50 +87,56 @@ test('ThemeSwitcher меняет акцентную палитру на html и 
   sessionStorage.clear();
   const root = document.documentElement;
   const css = document.createElement('style');
-  css.textContent = readFileSync('public/css/tokens/high-contrast-tokens.css', 'utf8');
+  css.textContent = readFileSync('public/css/tokens/accent-tokens.css', 'utf8');
   document.head.appendChild(css);
   const app = document.createElement('div');
-  app.className = 'high-contrast-palette';
+  app.className = 'accent-palette';
   document.body.appendChild(app);
   const view = render(<ThemeSwitcher />);
   const toggle = view.getByRole('checkbox', { name: 'Тёмная тема' });
   const color = (element: HTMLElement) =>
-    getComputedStyle(element).getPropertyValue('--button-brand-secondary-background').trim();
+    getComputedStyle(element).getPropertyValue('--ds-accent-button-brand-secondary-background').trim();
   try {
     expect(color(root)).toBe('');
     expect(color(app)).toBe('#AAC6F6');
     fireEvent.click(toggle);
-    expect(root).toHaveAttribute('data-theme', 'dark-theme');
+    expect(root).toHaveAttribute('data-ds-theme', 'dark');
+    expect(root).not.toHaveAttribute('data-theme');
     expect(color(root)).toBe('');
     expect(color(app)).toBe('#283D61');
-    root.classList.add('high-contrast-palette');
+    root.classList.add('accent-palette');
     expect(color(root)).toBe('#283D61');
     fireEvent.click(toggle);
-    expect(root).not.toHaveAttribute('data-theme');
+    expect(root).not.toHaveAttribute('data-ds-theme');
     expect(color(root)).toBe('#AAC6F6');
     expect(color(app)).toBe('#AAC6F6');
   } finally {
     view.unmount();
-    root.classList.remove('high-contrast-palette');
+    root.classList.remove('accent-palette');
     css.remove();
     app.remove();
     sessionStorage.clear();
   }
 });
 
-test('тёмная тема действует до отключения последнего хука и сохраняет разметку приложения', () => {
+test('тёмная тема действует до отключения последнего хука и не перезаписывает data-theme приложений', () => {
   const root = document.documentElement;
-  root.dataset.theme = 'custom';
+  root.dataset.theme = 'mes-theme-dark';
   try {
     const first = renderHook(() => useThemeSwitcher(Themes.DARK));
     const second = renderHook(() => useThemeSwitcher(Themes.DARK));
     expect(document.querySelectorAll('style#dark')).toHaveLength(1);
+    expect(root.dataset.dsTheme).toBe('dark');
+    expect(root.dataset.theme).toBe('mes-theme-dark');
     first.unmount();
-    expect(root.dataset.theme).toBe('dark-theme');
+    expect(root.dataset.dsTheme).toBe('dark');
+    expect(root.dataset.theme).toBe('mes-theme-dark');
     second.unmount();
-    expect(root.dataset.theme).toBe('custom');
+    expect(root.dataset.dsTheme).toBeUndefined();
+    expect(root.dataset.theme).toBe('mes-theme-dark');
     expect(document.querySelector('style#dark')).toBeNull();
   } finally {
     delete root.dataset.theme;
+    delete root.dataset.dsTheme;
   }
 });

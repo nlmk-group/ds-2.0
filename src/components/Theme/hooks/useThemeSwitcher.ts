@@ -19,24 +19,25 @@ const readPreference = (mode: ThemeStorage) => {
 };
 
 // Один набор переменных на документ, даже если на странице несколько переключателей.
+// Используем отдельный атрибут data-ds-theme, чтобы не затирать data-theme приложений (например, @nlmk/mes-theme).
 let darkTheme: { users: number; dispose: () => void } | undefined;
 
 const attachDarkTheme = () => {
   if (!darkTheme) {
     const root = document.documentElement;
-    const previous = root.dataset.theme;
+    const previous = root.dataset.dsTheme;
     const style = document.createElement('style');
     style.id = 'dark';
     style.textContent = darkThemeStyles;
     document.head.appendChild(style);
-    root.dataset.theme = 'dark-theme';
+    root.dataset.dsTheme = 'dark';
     darkTheme = {
       users: 0,
       dispose: () => {
         style.remove();
-        if (root.dataset.theme !== 'dark-theme') return;
-        if (previous === undefined) delete root.dataset.theme;
-        else root.dataset.theme = previous;
+        if (root.dataset.dsTheme !== 'dark') return;
+        if (previous === undefined) delete root.dataset.dsTheme;
+        else root.dataset.dsTheme = previous;
       }
     };
   }

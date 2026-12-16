@@ -123,7 +123,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
         const story = multi
           ? 'multiselect-stories--multi-select-with-select-all'
           : 'simpleselect-stories--select-default';
-        test(`${story}, ${theme}: выбор различим при наведении`, async ({ page }) => {
+        test(`${story}, ${theme}: выбор различим при наведении`, async ({ page }, info) => {
           await page.goto('/iframe.html?id=components-' + story + '&viewMode=story' + globals);
           const toggle = page.getByRole('button');
           await toggle.click();
@@ -151,24 +151,40 @@ for (const theme of ['light-theme', 'dark-theme']) {
 
           const list = page.locator(multi ? '[data-ui-multi-select-options]' : '[data-ui-select-options]');
           const bg = (locator: typeof list) => locator.evaluate(el => getComputedStyle(el).backgroundColor);
-          await other.hover();
+          const mobileSheet = multi && info.project.name === 'mobile-width';
+          const sheet = page.locator('[data-ui-overlay-sheet-dialog]').filter({ has: list });
+          if (mobileSheet) await expect(sheet).toBeVisible();
+          await page.mouse.move(0, 0);
           const surfaceBg = await bg(list);
-          const hoverBg = await bg(other);
+          const otherBg = await bg(other);
           await expect(selected).toHaveCSS(
             'background-color',
             await tokenColor(selected, high ? '--brand-sapphire-30' : '--brand-sapphire-10')
           );
           const selectedBg = await bg(selected);
-          expect(new Set([surfaceBg, hoverBg, selectedBg]).size).toBe(3);
+          await other.hover();
+          const hoverBg = await bg(other);
+          if (mobileSheet) {
+            expect(hoverBg).toBe(otherBg);
+            expect(selectedBg).not.toBe(otherBg);
+            expect(selectedBg).not.toBe(surfaceBg);
+          } else {
+            expect(new Set([surfaceBg, hoverBg, selectedBg]).size).toBe(3);
+          }
           expect(await other.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
           await selected.hover();
           const selectedHoverBg = await bg(selected);
-          expect(new Set([surfaceBg, hoverBg, selectedBg, selectedHoverBg]).size).toBe(4);
+          if (mobileSheet) {
+            expect(selectedHoverBg).toBe(selectedBg);
+          } else {
+            expect(new Set([surfaceBg, hoverBg, selectedBg, selectedHoverBg]).size).toBe(4);
+          }
 
           await page.emulateMedia({ contrast: 'more' });
           await other.hover();
           const surface = await luminance(list, 'backgroundColor');
-          const hover = await luminance(other, 'backgroundColor');
+          // У прозрачной строки в шторке виден фон списка.
+          const hover = mobileSheet ? surface : await luminance(other, 'backgroundColor');
           const row = await luminance(selected, 'backgroundColor');
           const indicator = await luminance(selected, 'borderInlineStartColor', '::before');
           expect(await selected.evaluate(el => getComputedStyle(el, '::before').borderInlineStartWidth)).toBe('4px');
@@ -180,6 +196,15 @@ for (const theme of ['light-theme', 'dark-theme']) {
           await selected.hover();
           expect(contrast(indicator, await luminance(selected, 'backgroundColor'))).toBeGreaterThanOrEqual(3);
           test.info().annotations.push({ type: 'indicator / row', description: contrast(indicator, row).toFixed(2) });
+
+          if (mobileSheet) {
+            await page.mouse.move(0, 0);
+            await sheet.press('ArrowDown');
+            const firstOption = options.first();
+            await expect(firstOption).toHaveCSS('outline-style', 'solid');
+            await expect(firstOption).toHaveCSS('outline-width', '2px');
+            await expect(firstOption).toHaveAttribute('aria-selected', 'true');
+          }
 
           if (multi) {
             const checkbox = selected.getByRole('checkbox');

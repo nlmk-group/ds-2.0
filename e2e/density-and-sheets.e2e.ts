@@ -30,6 +30,32 @@ test('Density меняет размеры контролов в touch и под�
   await expect(page.getByRole('button', { name: 'Сбросить' })).toHaveCSS('height', '40px');
 });
 
+test('Textarea сокращает длинный текст на мобильном экране, сохраняя значение для редактирования', async ({ page }, info) => {
+  await openStory(page, 'components-input-stories--input-multiline-default');
+  const field = page.getByRole('textbox');
+  const preview = page.locator('[data-ui-textarea-preview]');
+  const value = 'Длинный текст для примера. '.repeat(24).trim();
+  await field.fill(value);
+  await expect(preview).toBeHidden();
+  await field.blur();
+  await expect(field).toHaveValue(value);
+
+  if (info.project.name === 'mobile-width') {
+    const width = page.viewportSize()!.width;
+    const fieldBox = (await field.boundingBox())!;
+    expect(fieldBox.width).toBeGreaterThanOrEqual(width - 48);
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveAttribute('aria-hidden', 'true');
+    await expect(preview).toHaveCSS('-webkit-line-clamp', '3');
+    expect(await preview.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+    await field.focus();
+    await expect(preview).toBeHidden();
+    await expect(field).toHaveValue(value);
+  } else {
+    await expect(preview).toBeHidden();
+  }
+});
+
 test('Строки Table масштабируются при data-density="touch"', async ({ page }) => {
   for (const [size, defaultHeight, touchHeight] of [
     ['m', '56px', '64px'],
@@ -76,7 +102,7 @@ test('SimpleSelect в режиме шторки блокирует скролл,
   await expect(input).toHaveValue('Aluminum');
 });
 
-test('MultiSelect в режиме шторки выбирает несколько опций и закрывается по кнопке Готово', async ({ page }) => {
+test('MultiSelect в режиме шторки выбирает несколько опций и закрывается по кнопке Готово', async ({ page }, info) => {
   await openStory(page, 'components-multiselect-stories--multi-select-sheet');
 
   const input = page.locator('[data-ui-multi-select-input]');
@@ -96,6 +122,14 @@ test('MultiSelect в режиме шторки выбирает нескольк
     .first()
     .boundingBox())!;
   expect(Math.abs(selectAllBox.x - firstOptionBox.x)).toBeLessThanOrEqual(1);
+  if (info.project.name === 'mobile-width') {
+    const searchBox = (await dialog.getByLabel('Поиск').boundingBox())!;
+    expect(Math.abs(firstOptionBox.x + firstOptionBox.width - (searchBox.x + searchBox.width))).toBeLessThanOrEqual(1);
+    const firstOption = dialog.locator('[data-ui-option-item]').first();
+    const beforeHover = await firstOption.evaluate(element => getComputedStyle(element).backgroundColor);
+    await firstOption.hover();
+    await expect(firstOption).toHaveCSS('background-color', beforeHover);
+  }
 
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Aluminum' }).click();
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Nickel' }).click();
@@ -144,6 +178,15 @@ test('DatePicker и TimePicker открываются шторкой и корр
   const timeDialogBox = (await timeDialog.boundingBox())!;
   const selectorBox = (await selector.boundingBox())!;
   expect(selectorBox.width).toBeGreaterThanOrEqual(timeDialogBox.width - 36);
+  if (info.project.name === 'mobile-width') {
+    const columnWidths = await selector.evaluate(element =>
+      getComputedStyle(element).gridTemplateColumns.split(' ').map(Number.parseFloat)
+    );
+    expect(columnWidths).toHaveLength(2);
+    expect(Math.abs(columnWidths[0] - columnWidths[1])).toBeLessThanOrEqual(1);
+    expect(selectorBox.height).toBeCloseTo(page.viewportSize()!.height * 0.42, 0);
+    await expect(selector).toHaveCSS('box-shadow', 'none');
+  }
 
   const cancelButton = timeDialog.getByRole('button', { name: 'Отмена' });
   const applyButton = timeDialog.getByRole('button', { name: 'Применить' });

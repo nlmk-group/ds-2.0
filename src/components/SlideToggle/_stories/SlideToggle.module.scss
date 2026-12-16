@@ -1,13 +1,23 @@
 .wrapper {
-  background-color: black;
-  padding: 30px;
-  border-radius: 10px;
-  width: 900px;
+  max-width: 640px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.color {
-  color: var(--spectrum-green-60);
+.inspection {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--steel-10);
+
+  [data-ui-slide-toggle-title] {
+    gap: 4px 12px;
+  }
+}
+
+.inspectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

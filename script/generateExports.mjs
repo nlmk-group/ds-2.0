@@ -55,9 +55,19 @@ function generateExports(components) {
     };
   });
 
+  exports['./declaration'] = {
+    import: './lib/declaration/index.js',
+    types: './lib/declaration/index.d.ts'
+  };
+
   exports['./*'] = {
     import: './lib/*/index.js',
     types: './lib/*/index.d.ts'
+  };
+
+  exports['./lib/*'] = {
+    import: './lib/*.js',
+    types: './lib/*.d.ts'
   };
 
   // Явный список CSS вместо wildcard: удаление или переименование файла токенов
@@ -73,6 +83,8 @@ function generateExports(components) {
   for (const file of collectCss(cssRoot).sort()) {
     exports[`./css/${file}`] = `./lib/css/${file}`;
   }
+
+  exports['./css/style.css'] = './lib/css/main.css';
 
   return exports;
 }

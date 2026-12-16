@@ -17,6 +17,7 @@ export enum EArrowButtonColor {
 export interface IArrowButtonProps {
   /** Флаг, указывающий открыт ли выпадающий список */
   isOpen: boolean;
+  tabIndex?: number;
 
   /** Флаг блокировки кнопки */
   disabled: boolean;

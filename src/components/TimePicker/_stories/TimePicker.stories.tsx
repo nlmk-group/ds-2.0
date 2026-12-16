@@ -41,7 +41,7 @@ export const TimePickerDefault = (argTypes: any): JSX.Element => {
 
   return <TimePicker {...argTypes} value={value} reset onChange={handleValueChange} onReset={handleReset} />;
 };
-TimePickerDefault.storyName = 'TimerPicker по умолчанию';
+TimePickerDefault.storyName = 'Выбор времени · TimePicker';
 
 export const TimePickerWithLabel = (argTypes: any): JSX.Element => {
   const [value, setValue] = useState<Date | undefined>(new Date());
@@ -395,3 +395,34 @@ export const TimePickerPeriodWithSeconds = (argTypes: any): JSX.Element => {
 
 TimePickerPeriodWithSeconds.storyName = 'TimePicker с возможностью выбора периода времени с секундами';
 TimePickerPeriodWithSeconds.parameters = timepickerStoriesParams;
+
+export const TimePickerSheet = (argTypes: any): JSX.Element => {
+  const [value, setValue] = useState<Date | undefined>(new Date(2026, 5, 15, 10, 30));
+
+  const handleValueChange = (newValue: Date) => {
+    setValue(newValue);
+    if (argTypes.onChange) {
+      argTypes.onChange(newValue);
+    }
+  };
+
+  const handleReset = () => {
+    setValue(undefined);
+    if (argTypes?.onReset) {
+      argTypes.onReset();
+    }
+  };
+
+  return (
+    <TimePicker
+      {...argTypes}
+      label={argTypes?.label ?? 'Время смены'}
+      value={value}
+      presentation={argTypes?.presentation ?? 'sheet'}
+      reset={argTypes?.reset ?? true}
+      onChange={handleValueChange}
+      onReset={handleReset}
+    />
+  );
+};
+TimePickerSheet.storyName = 'TimePicker в виде шторки';

@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { IconAttentionWarningAlertOutlined16, IconCancelOutlined16, IconSuccessOutlined16 } from '@components/index';
+import IconAttentionWarningAlertOutlined16 from '@components/Icon/IconsDirectory/System/AttentionWarningAlertOutlined/16';
+import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import IconSuccessOutlined16 from '@components/Icon/IconsDirectory/System/SuccessOutlined/16';
 
 import styles from '../_stories/Input.module.scss';
 

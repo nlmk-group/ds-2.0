@@ -1,12 +1,9 @@
 import React, { FC, useEffect, useState } from 'react';
 
-import {
-  Button,
-  IconCloseOutlined24,
-  IconDoneCheckOutlined24,
-  IconInfoOutlined24,
-  Typography
-} from '@components/index';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
+import IconInfoOutlined24 from '@components/Icon/IconsDirectory/System/InfoOutlined/24';
+import { Button, Typography } from '@components/index';
 import { clsx } from 'clsx';
 
 import { ISnackbarProps } from './types';
@@ -142,11 +139,7 @@ const Snackbar: FC<ISnackbarProps> = ({
             variant="secondary"
             size="xs"
             onClick={actionButton}
-            className={clsx(
-              styles.action,
-              type === ESnackbarTypes.indication && styles['action-indication'],
-              isDarkVariant ? styles['action-dark'] : styles['action-light']
-            )}
+            className={styles.action}
             data-ui-snackbar-action
           >
             <Typography variant="Body1Mono-Bold">{actionText || 'Посмотреть'}</Typography>

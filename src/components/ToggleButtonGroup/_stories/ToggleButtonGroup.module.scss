@@ -1,11 +1,57 @@
 .wrapper {
-  background-color: var(--unique-background);
-  padding: 30px;
-  border-radius: 10px;
-  min-width: 30px;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 8px;
+  box-sizing: border-box;
+  color: var(--steel-90);
+}
+
+:global(.docs-story):has(.wrapper) > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.group,
+.sizes {
+  display: grid;
+  gap: 12px;
+}
+.sizeRow {
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.sizeRow > span {
+  flex: 0 0 128px;
+}
+.iconLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.list,
+.cards {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+.list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--unique-divider);
+}
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+  gap: 8px;
+}
+.cards li {
+  padding: 12px;
+  border: 1px solid var(--unique-divider);
+  border-radius: 4px;
+  background: var(--unique-background);
 }

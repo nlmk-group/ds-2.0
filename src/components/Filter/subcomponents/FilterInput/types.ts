@@ -1,6 +1,9 @@
 import { InputHTMLAttributes, ReactNode, Ref } from 'react';
 
 export interface IFilterInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'ref'> {
+  /** Видимый текст для расположения иконки у значения в числовой колонке. */
+  rightAlignedText?: string;
+
   /** Значение input */
   value?: string;
 

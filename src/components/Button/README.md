@@ -29,6 +29,7 @@ import { Button, EButtonColor, EButtonSize, EButtonVariant } from '@nlmk/ds-2.0'
 | variant    | EButtonVariant   | EButtonVariant.primary | Вариант стиля кнопки     |
 | color      | EButtonColor     | EButtonColor.brand     | Цветовая схема кнопки    |
 | size       | EButtonSize      | EButtonSize.m          | Размер кнопки            |
+| loading    | boolean          | false                  | Показывает спиннер 16 px и блокирует кнопку на время операции. |
 | startIcon  | ReactNode        | -                      | Иконка в начале кнопки   |
 | endIcon    | ReactNode        | -                      | Иконка в конце кнопки    |
 | startBadge | string \| number | -                      | Бейдж в начале кнопки    |
@@ -55,6 +56,37 @@ import { Button, EButtonColor, EButtonSize, EButtonVariant } from '@nlmk/ds-2.0'
 - `m` (по умолчанию)
 - `s`
 - `xs`
+
+## Плотность и мобильные устройства
+
+В режиме `touch` (`<DensityProvider density="touch">`, `data-density="touch"` или `data-density="auto"` на сенсорных экранах) `Button` автоматически увеличивает высоту и внутренние отступы через CSS-токены (`--ds-control-height-*`, `--ds-button-padding-*`):
+
+| Размер | Высота (`default` → `touch`) | Внутренние отступы `padding` (`default` → `touch`) |
+| ------ | ---------------------------- | -------------------------------------------------- |
+| `m`    | `40px` → `48px`              | `8px` → `11px 24px`                                |
+| `s`    | `32px` → `44px`              | `4px` → `9px 16px`                                 |
+| `xs`   | `28px` → `40px`              | `4px` → `7px 16px`                                 |
+
+Кнопка-иконка (`iconButton`) сохраняет квадратную область `40 / 32 / 28px` в `default` и `48 / 44 / 40px` в `touch`.
+
+### Группа кнопок на узких экранах
+
+По умолчанию `Button` имеет `width: max-content`. На экранах меньше `600px` растягивание кнопок на всю ширину и перестроение в колонку (или перенос строк) задаётся контейнером группы с рекомендуемым отступом `gap: 8px`:
+
+```scss
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @media (max-width: 599px) {
+    > [data-ui-button] {
+      flex: 1 1 100%;
+      width: auto;
+    }
+  }
+}
+```
 
 ## Стилизация
 

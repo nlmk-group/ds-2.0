@@ -76,7 +76,7 @@ export const MultiSelectDefault = (args: IMultiSelectProps): JSX.Element => {
 MultiSelectDefault.args = {
   label: 'MultiSelect по умолчанию'
 };
-MultiSelectDefault.storyName = 'MultiSelect по умолчанию';
+MultiSelectDefault.storyName = 'Множественный выбор · MultiSelect';
 
 export const MultiSelectWithSearch = (args: IMultiSelectProps): JSX.Element => {
   const [value, setValue] = useState<Array<string | number>>(args.value || []);
@@ -520,3 +520,31 @@ MultiSelectWithReset.parameters = {
   previewTabs: { controls: { hidden: true } }
 };
 MultiSelectWithReset.storyName = 'MultiSelect с кнопкой сброса';
+
+export const MultiSelectSheet = (args: IMultiSelectProps): JSX.Element => {
+  const [value, setValue] = useState<Array<string | number>>(args.value || []);
+
+  const handleChange = (newValue: Array<string | number>) => {
+    setValue(newValue);
+    if (args.onChange) {
+      args.onChange(newValue);
+    }
+  };
+
+  return (
+    <MultiSelect {...args} value={value} onChange={handleChange}>
+      {options.map(option => (
+        <OptionItem key={option.value} value={option.value} label={option.label} disabled={option.disabled}>
+          <OptionWithCheckbox option={option} />
+        </OptionItem>
+      ))}
+    </MultiSelect>
+  );
+};
+MultiSelectSheet.args = {
+  label: 'Материалы',
+  searchable: true,
+  showSelectAll: true,
+  presentation: 'sheet'
+};
+MultiSelectSheet.storyName = 'MultiSelect в виде шторки';

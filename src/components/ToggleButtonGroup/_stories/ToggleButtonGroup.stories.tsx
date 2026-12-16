@@ -1,153 +1,134 @@
-import React, { ReactNode } from 'react';
+import React, { useState } from 'react';
 
-import { IconStarOutlined24, ToggleButtonGroup, Typography } from '@components/index';
-import { Meta } from '@storybook/react-vite';
-import { action } from 'storybook/actions';
+import { IconListAltOutlined24, IconTableChart24, ToggleButtonGroup, Typography } from '@components/index';
 
-import style from './ToggleButtonGroup.module.scss';
+import styles from './ToggleButtonGroup.module.scss';
 
-import { EToggleButtonGroupSizeMapping } from '../enums';
-import { IToggleButtonGroupProps } from '../types';
+import type { IToggleButtonGroupProps } from '../types';
 import { argsTypes } from './argsTypes';
-
-const withWrapper = (Story: any) => <div className={style.wrapper}>{<Story />}</div>;
 
 export default {
   title: 'Components/ToggleButtonGroup/Stories',
   component: ToggleButtonGroup,
-  decorators: [withWrapper],
+  decorators: [
+    (Story: React.ComponentType) => (
+      <div className={styles.wrapper}>
+        <Story />
+      </div>
+    )
+  ],
   argTypes: argsTypes
-} as Meta<typeof ToggleButtonGroup>;
-
-export const DefaultBtnGroup = (argTypes: IToggleButtonGroupProps): ReactNode => {
-  return (
-    <ToggleButtonGroup {...argTypes}>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Label>Сталь</ToggleButtonGroup.Button.Label>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Label>Цинк</ToggleButtonGroup.Button.Label>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Label>Чугун</ToggleButtonGroup.Button.Label>
-      </ToggleButtonGroup.Button>
-    </ToggleButtonGroup>
-  );
 };
 
-DefaultBtnGroup.storyName = 'Toggle Button по умолчанию';
-
-export const BtnGroupTooltip = (argTypes: IToggleButtonGroupProps): ReactNode => {
+const periods = ['День', 'Неделя', 'Месяц'];
+function PeriodSelector(props: Omit<IToggleButtonGroupProps, 'children'>) {
+  const [selected, setSelected] = useState('Неделя');
   return (
-    <ToggleButtonGroup {...argTypes}>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Tooltip
-          render={<Typography variant="Caption-Medium">Сталь</Typography>}
-          placement="left"
-        >
-          <ToggleButtonGroup.Button.Label>Сталь</ToggleButtonGroup.Button.Label>
-        </ToggleButtonGroup.Button.Tooltip>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Tooltip render={<Typography variant="Caption-Medium">Цинк</Typography>}>
-          <ToggleButtonGroup.Button.Label>Цинк</ToggleButtonGroup.Button.Label>
-        </ToggleButtonGroup.Button.Tooltip>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Tooltip
-          render={<Typography variant="Caption-Medium">Чугун</Typography>}
-          placement="bottom"
-        >
-          <ToggleButtonGroup.Button.Label>Чугун</ToggleButtonGroup.Button.Label>
-        </ToggleButtonGroup.Button.Tooltip>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Tooltip
-          render={<Typography variant="Caption-Medium">Оксид меди</Typography>}
-          placement="right"
-        >
-          <ToggleButtonGroup.Button.Label>Оксид меди</ToggleButtonGroup.Button.Label>
-        </ToggleButtonGroup.Button.Tooltip>
-      </ToggleButtonGroup.Button>
-    </ToggleButtonGroup>
-  );
-};
-
-BtnGroupTooltip.storyName = 'Toggle Button с тултипами';
-
-export const BtnGroupSizes = (argTypes: IToggleButtonGroupProps): ReactNode => {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '12px'
-      }}
-    >
-      {Object.values(EToggleButtonGroupSizeMapping).map((size: EToggleButtonGroupSizeMapping, index: number) => (
-        <ToggleButtonGroup size={size} key={index} {...argTypes}>
-          <ToggleButtonGroup.Button onClick={action('onClick')}>
-            <ToggleButtonGroup.Button.Label>Сталь</ToggleButtonGroup.Button.Label>
-          </ToggleButtonGroup.Button>
-          <ToggleButtonGroup.Button onClick={action('onClick')}>
-            <ToggleButtonGroup.Button.Label>Цинк</ToggleButtonGroup.Button.Label>
-          </ToggleButtonGroup.Button>
-          <ToggleButtonGroup.Button onClick={action('onClick')}>
-            <ToggleButtonGroup.Button.Label>Оксид меди</ToggleButtonGroup.Button.Label>
-          </ToggleButtonGroup.Button>
-        </ToggleButtonGroup>
+    <ToggleButtonGroup {...props}>
+      {periods.map(period => (
+        <ToggleButtonGroup.Button key={period} active={selected === period} onClick={() => setSelected(period)}>
+          <ToggleButtonGroup.Button.Label>{period}</ToggleButtonGroup.Button.Label>
+        </ToggleButtonGroup.Button>
       ))}
+    </ToggleButtonGroup>
+  );
+}
+
+export const DefaultBtnGroup = (args: IToggleButtonGroupProps) => (
+  <div role="group" aria-label="Период отчёта" className={styles.group}>
+    <Typography variant="Body2-Medium">Период отчёта</Typography>
+    <PeriodSelector {...args} />
+  </div>
+);
+DefaultBtnGroup.storyName = 'Выбор периода отчёта';
+
+export const BtnGroupSizes = () => (
+  <div className={styles.sizes}>
+    {(['m', 's'] as const).map(size => (
+      <div
+        key={size}
+        role="group"
+        aria-label={size === 'm' ? 'Стандартный размер' : 'Компактный размер'}
+        className={styles.sizeRow}
+      >
+        <Typography variant="Body2">{size === 'm' ? 'Стандартный · M' : 'Компактный · S'}</Typography>
+        <PeriodSelector size={size} />
+      </div>
+    ))}
+  </div>
+);
+BtnGroupSizes.storyName = 'Стандартный и компактный размеры';
+
+const tasks = [
+  { title: 'Сверить маркировку', done: false },
+  { title: 'Отобрать пробы', done: false },
+  { title: 'Подписать паспорт партии', done: true }
+];
+
+export const BtnGroupIcon = () => {
+  const [cards, setCards] = useState(false);
+  return (
+    <div className={styles.group}>
+      <div role="group" aria-label="Вид заданий">
+        <ToggleButtonGroup>
+          {[
+            { label: 'Список', icon: <IconListAltOutlined24 />, cards: false, hint: 'По одному заданию в строке' },
+            { label: 'Карточки', icon: <IconTableChart24 />, cards: true, hint: 'Задания в соседних колонках' }
+          ].map(view => (
+            <ToggleButtonGroup.Button
+              key={view.label}
+              active={cards === view.cards}
+              onClick={() => setCards(view.cards)}
+            >
+              <ToggleButtonGroup.Button.Tooltip render={view.hint}>
+                <span className={styles.iconLabel}>
+                  <ToggleButtonGroup.Button.Icon>{view.icon}</ToggleButtonGroup.Button.Icon>
+                  <ToggleButtonGroup.Button.Label>{view.label}</ToggleButtonGroup.Button.Label>
+                </span>
+              </ToggleButtonGroup.Button.Tooltip>
+            </ToggleButtonGroup.Button>
+          ))}
+        </ToggleButtonGroup>
+      </div>
+      <ul className={cards ? styles.cards : styles.list}>
+        {tasks.map(task => (
+          <li key={task.title}>{task.title}</li>
+        ))}
+      </ul>
     </div>
   );
 };
+BtnGroupIcon.storyName = 'Иконки и подсказки · Вид заданий';
 
-BtnGroupSizes.storyName = 'Toggle Button с разными размерами';
-
-export const BtnGroupIcon = (argTypes: IToggleButtonGroupProps): ReactNode => {
+export const BtnGroupIconBadge = () => {
+  const [done, setDone] = useState(false);
   return (
-    <ToggleButtonGroup {...argTypes}>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Icon />
-        <ToggleButtonGroup.Button.Label>Сталь</ToggleButtonGroup.Button.Label>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Icon />
-        <ToggleButtonGroup.Button.Label>Цинк</ToggleButtonGroup.Button.Label>
-        <ToggleButtonGroup.Button.Icon />
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Icon>
-          <IconStarOutlined24 />
-        </ToggleButtonGroup.Button.Icon>
-        <ToggleButtonGroup.Button.Label>Оксид меди</ToggleButtonGroup.Button.Label>
-        <ToggleButtonGroup.Button.Icon>
-          <IconStarOutlined24 />
-        </ToggleButtonGroup.Button.Icon>
-      </ToggleButtonGroup.Button>
-    </ToggleButtonGroup>
+    <div className={styles.group}>
+      <div role="group" aria-label="Статус заданий">
+        <ToggleButtonGroup>
+          {[false, true].map(value => (
+            <ToggleButtonGroup.Button key={String(value)} active={done === value} onClick={() => setDone(value)}>
+              <ToggleButtonGroup.Button.Label>{value ? 'Готово' : 'В работе'}</ToggleButtonGroup.Button.Label>
+              <ToggleButtonGroup.Button.Badge>
+                {tasks.filter(task => task.done === value).length}
+              </ToggleButtonGroup.Button.Badge>
+            </ToggleButtonGroup.Button>
+          ))}
+        </ToggleButtonGroup>
+      </div>
+      <ul className={styles.list}>
+        {tasks
+          .filter(task => task.done === done)
+          .map(task => (
+            <li key={task.title}>{task.title}</li>
+          ))}
+      </ul>
+    </div>
   );
 };
+BtnGroupIconBadge.storyName = 'Счётчики · Задания по статусу';
 
-BtnGroupIcon.storyName = 'Toggle Button с иконками';
-
-export const BtnGroupIconBadge = (argTypes: IToggleButtonGroupProps): ReactNode => {
-  return (
-    <ToggleButtonGroup {...argTypes}>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Label>Сталь</ToggleButtonGroup.Button.Label>
-        <ToggleButtonGroup.Button.Badge>7</ToggleButtonGroup.Button.Badge>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Badge>5</ToggleButtonGroup.Button.Badge>
-        <ToggleButtonGroup.Button.Label>Цинк</ToggleButtonGroup.Button.Label>
-        <ToggleButtonGroup.Button.Badge>5</ToggleButtonGroup.Button.Badge>
-      </ToggleButtonGroup.Button>
-      <ToggleButtonGroup.Button onClick={action('onClick')}>
-        <ToggleButtonGroup.Button.Label>Оксид меди</ToggleButtonGroup.Button.Label>
-        <ToggleButtonGroup.Button.Badge variant="outline">{7 + 5}</ToggleButtonGroup.Button.Badge>
-      </ToggleButtonGroup.Button>
-    </ToggleButtonGroup>
-  );
-};
-
-BtnGroupIconBadge.storyName = 'Toggle Button с бейджами';
+const fixedExample = { controls: { disable: true } };
+BtnGroupSizes.parameters = fixedExample;
+BtnGroupIcon.parameters = fixedExample;
+BtnGroupIconBadge.parameters = fixedExample;

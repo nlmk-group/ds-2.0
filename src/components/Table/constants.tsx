@@ -1,17 +1,15 @@
 import React from 'react';
 
-import {
-  IconEqualsSign24,
-  IconExceptionContains24,
-  IconFinishingContains24,
-  IconGreater24,
-  IconGreaterOrEqual24,
-  IconLess24,
-  IconLessOrEqual24,
-  IconNotEqualSign24,
-  IconSelectionContains24,
-  IconStartingContains24
-} from '@components/Icon/IconsDirectory';
+import IconEqualsSign24 from '@components/Icon/IconsDirectory/Filters/EqualsSign/24';
+import IconExceptionContains24 from '@components/Icon/IconsDirectory/Filters/ExceptionContains/24';
+import IconFinishingContains24 from '@components/Icon/IconsDirectory/Filters/FinishingContains/24';
+import IconGreater24 from '@components/Icon/IconsDirectory/Filters/Greater/24';
+import IconGreaterOrEqual24 from '@components/Icon/IconsDirectory/Filters/GreaterOrEqual/24';
+import IconLess24 from '@components/Icon/IconsDirectory/Filters/Less/24';
+import IconLessOrEqual24 from '@components/Icon/IconsDirectory/Filters/LessOrEqual/24';
+import IconNotEqualSign24 from '@components/Icon/IconsDirectory/Filters/NotEqualSign/24';
+import IconSelectionContains24 from '@components/Icon/IconsDirectory/Filters/SelectionContains/24';
+import IconStartingContains24 from '@components/Icon/IconsDirectory/Filters/StartingContains/24';
 import { FilterFn, Row } from '@tanstack/react-table';
 
 import { IFilterValue, TData } from './examples/FilteringTable/types';

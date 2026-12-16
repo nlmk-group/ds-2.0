@@ -1,14 +1,11 @@
 import React, { FC } from 'react';
 
-import {
-  Button,
-  Checkbox,
-  IconCloseOutlined24,
-  IconCommentChatBubbleFullOutlined24,
-  IconDownloadOutlined24,
-  IconInsertDriveFileOutlined32,
-  IconTaskOutlined32
-} from '@components/index';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import IconCommentChatBubbleFullOutlined24 from '@components/Icon/IconsDirectory/System/CommentChatBubbleFullOutlined/24';
+import IconDownloadOutlined24 from '@components/Icon/IconsDirectory/System/DownloadOutlined/24';
+import IconInsertDriveFileOutlined32 from '@components/Icon/IconsDirectory/System/InsertDriveFileOutlined/32';
+import IconTaskOutlined32 from '@components/Icon/IconsDirectory/System/TaskOutlined/32';
+import { Button, Checkbox } from '@components/index';
 import { Typography } from '@components/index';
 import { clsx } from 'clsx';
 
@@ -59,13 +56,13 @@ const File: FC<IFileProps> = ({
   indeterminate,
   className
 }) => {
-  const TickIcon = (): JSX.Element => (
+  const TickIcon = (): React.JSX.Element => (
     <div className={styles['icon-wrapper']} data-testid="TICK_ICON">
       <IconTaskOutlined32 htmlColor={'var(--brand-sapphire-60)'} />
     </div>
   );
 
-  const CheckedIcon = (): JSX.Element => (
+  const CheckedIcon = (): React.JSX.Element => (
     <div className={styles['icon-wrapper']} data-testid="CHECKED_ICON">
       <Checkbox
         checked={checkedValue !== undefined ? checkedValue : checked}
@@ -75,13 +72,13 @@ const File: FC<IFileProps> = ({
     </div>
   );
 
-  const DefaultIcon = (): JSX.Element => (
+  const DefaultIcon = (): React.JSX.Element => (
     <div className={styles['icon-wrapper']} data-testid="DEFAULT_ICON">
       <IconInsertDriveFileOutlined32 htmlColor={'var(--steel-70)'} />
     </div>
   );
 
-  const IconHelper = (): JSX.Element => {
+  const IconHelper = (): React.JSX.Element => {
     if (empty) return <></>;
     if (checked) return <CheckedIcon />;
     if (tick) return <TickIcon />;

@@ -1,6 +1,8 @@
 import React, { cloneElement, FC, ReactElement, useCallback, useMemo, useState } from 'react';
 
-import { ClickAwayListener, Icon, List, ListItem } from '@components/index';
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { ClickAwayListener, List, ListItem } from '@components/index';
 import clsx from 'clsx';
 
 import styles from '../Breadcrumbs.module.scss';
@@ -34,7 +36,7 @@ const ShortenBreadcrumbs: FC<IShortenBreadcrumbsProps> = ({ crumbs }) => {
       >
         <span>...</span>
         <div className={styles.separator}>
-          <Icon name="IconChevronArrowRightOutlined24" containerSize={16} />
+          <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={16} />
         </div>
         {showItems && (
           <ClickAwayListener onClickAway={toggleShowItems}>

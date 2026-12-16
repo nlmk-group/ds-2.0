@@ -1,6 +1,7 @@
-import React, { cloneElement, FC, isValidElement, MouseEvent, ReactElement, useEffect, useRef } from 'react';
+import React, { cloneElement, FC, isValidElement, MouseEvent, useEffect, useRef } from 'react';
 
 import { ListItem } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IOptionItemProps, sizesMappingOptionItem } from './types';
@@ -8,7 +9,6 @@ import { IOptionItemProps, sizesMappingOptionItem } from './types';
 import styles from './OptionItem.module.scss';
 
 const OptionItem: FC<IOptionItemProps> = ({
-  value,
   label,
   children,
   disabled = false,
@@ -23,7 +23,7 @@ const OptionItem: FC<IOptionItemProps> = ({
 
   useEffect(() => {
     if (isFocused && itemRef.current) {
-      itemRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      itemRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
   }, [isFocused]);
 
@@ -36,34 +36,29 @@ const OptionItem: FC<IOptionItemProps> = ({
     }
   };
 
-  const heightMap: Record<(typeof sizesMappingOptionItem)[keyof typeof sizesMappingOptionItem], number> = {
-    [sizesMappingOptionItem.m]: 40,
-    [sizesMappingOptionItem.s]: 32,
-    [sizesMappingOptionItem.xs]: 28
-  };
-
   const itemStyles = {
     cursor: disabled ? 'default' : 'pointer',
-    height: `${heightMap[size]}px`,
-    minHeight: `${heightMap[size]}px`,
     ...style
   };
 
-  const isItemSelected = isSelected;
-
   const enhancedChildren =
-    isValidElement(children) && typeof children.type !== 'string'
-      ? cloneElement(children as ReactElement<any>, { isSelected: isItemSelected })
+    isValidElement<{ isSelected?: boolean }>(children) &&
+    typeof children.type !== 'string' &&
+    children.type !== Typography
+      ? cloneElement(children, { isSelected })
       : children;
 
   return (
     <ListItem
       ref={itemRef}
-      title={label}
+      role="option"
+      aria-selected={isSelected}
+      title=""
+      aria-disabled={disabled || undefined}
       className={clsx(
         styles.item,
         {
-          [styles.selected]: isItemSelected && value,
+          [styles.selected]: isSelected,
           [styles.focused]: isFocused,
           [styles.disabled]: disabled,
           [styles['item-size-s']]: size === sizesMappingOptionItem.s,
@@ -76,7 +71,7 @@ const OptionItem: FC<IOptionItemProps> = ({
       data-size={size}
       data-ui-option-item
     >
-      {enhancedChildren}
+      {enhancedChildren ?? label}
     </ListItem>
   );
 };

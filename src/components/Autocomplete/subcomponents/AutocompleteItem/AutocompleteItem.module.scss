@@ -3,13 +3,14 @@
   align-items: center;
   padding: 8px 12px;
   width: 100%;
-  height: 40px;
+  min-height: var(--ds-option-height-m, 40px);
+  height: var(--ds-option-height-m, 40px);
   cursor: pointer;
 
   &:last-child,
   &:first-child {
     padding-bottom: 0px;
-    height: 40px;
+    height: var(--ds-option-height-m, 40px);
   }
 
   &-position {
@@ -31,6 +32,8 @@
   }
 
   &.highlighted {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: -2px;
     background-color: var(--steel-30);
   }
 }

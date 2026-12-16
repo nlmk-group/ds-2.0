@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 
-import { IconDeleteMinusFilled16, IconDoneCheckFilled16, Typography } from '@components/index';
+import IconDeleteMinusFilled16 from '@components/Icon/IconsDirectory/System/DeleteMinusFilled/16';
+import IconDoneCheckFilled16 from '@components/Icon/IconsDirectory/System/DoneCheckFilled/16';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import type { ICheckboxProps } from './types';
@@ -34,12 +36,17 @@ const Checkbox: FC<ICheckboxProps> = ({
   disabled = false,
   color = ECheckboxColors.brand,
   multiple = false,
+  indeterminate = false,
   colored = false,
   onChange,
   value,
   className,
-  style
+  style,
+  defaultChecked,
+  ...inputProps
 }) => {
+  const markColor = 'var(--unique-white)';
+
   return (
     <label
       className={clsx(styles.label, { [styles.colored]: colored }, className)}
@@ -49,23 +56,31 @@ const Checkbox: FC<ICheckboxProps> = ({
     >
       <div className={styles.wrapper} data-ui-checkbox-wrapper>
         <input
+          {...inputProps}
+          ref={input => {
+            if (input) input.indeterminate = indeterminate;
+          }}
           type="checkbox"
           id={id}
           checked={onChange ? checked : undefined}
-          defaultChecked={!onChange ? checked : undefined}
+          defaultChecked={onChange && checked !== undefined ? undefined : (checked ?? defaultChecked)}
           disabled={disabled}
           className={styles.checkbox}
-          onChange={onChange}
+          onChange={event => {
+            // The browser clears the mixed state on click even if a controlled value stays the same.
+            if (indeterminate) event.currentTarget.indeterminate = true;
+            onChange?.(event);
+          }}
           value={value}
-          aria-label={label || 'checkbox'}
+          aria-label={inputProps['aria-label'] ?? (label || 'checkbox')}
           data-ui-checkbox-input
           data-color={color}
         />
         <span className={styles.checkmark} data-ui-checkbox-checkmark>
-          {multiple ? (
-            <IconDeleteMinusFilled16 htmlColor="var(--unique-white)" data-ui-checkbox-icon />
+          {indeterminate || multiple ? (
+            <IconDeleteMinusFilled16 htmlColor={markColor} data-ui-checkbox-icon />
           ) : (
-            <IconDoneCheckFilled16 htmlColor="var(--unique-white)" data-ui-checkbox-icon />
+            <IconDoneCheckFilled16 htmlColor={markColor} data-ui-checkbox-icon />
           )}
         </span>
       </div>

@@ -1,6 +1,8 @@
 import React, { FC, useState } from 'react';
 
-import Icon from '@components/Icon';
+import IconFactory32 from '@components/Icon/IconsDirectory/MES/Factory/32';
+import IconZoomInOutlined24 from '@components/Icon/IconsDirectory/System/ZoomInOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import clsx from 'clsx';
 
 import { IImagePicture } from './types';
@@ -59,7 +61,7 @@ const ImagePicture: FC<IImagePicture> = ({
       {shouldShowZoomOverlay && (
         <>
           <div className={styles['hover-icon']}>
-            <Icon name="IconZoomInOutlined24" containerSize={32} data-ui-image-picture-overlay-zoom-icon />
+            <StaticIcon glyph={IconZoomInOutlined24} containerSize={32} data-ui-image-picture-overlay-zoom-icon />
           </div>
           <div className={styles['hover-overlay']} data-ui-image-picture-overlay />
         </>
@@ -67,7 +69,7 @@ const ImagePicture: FC<IImagePicture> = ({
       {src && <img src={src} className={styles.image} alt={restImgProps.alt} {...restImgProps} />}
       {!src && (
         <div className={styles['empty-icon']}>
-          <Icon name="IconFactory32" htmlColor={'var(--steel-50)'} />
+          <StaticIcon glyph={IconFactory32} htmlColor={'var(--steel-50)'} />
         </div>
       )}
     </div>

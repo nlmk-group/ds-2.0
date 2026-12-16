@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
-import { Box, Icon } from '@components/index';
+import IconFactory32 from '@components/Icon/IconsDirectory/MES/Factory/32';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './ImagePreviewCarouselMobile.module.scss';
@@ -50,7 +52,7 @@ const ImagePreviewCarouselMobile = ({ items, activeIndex, setActiveIndex }: IIma
             {it.previewSrc && <img src={it.previewSrc} className={styles['thumb']} alt={altText} />}
             {!it.previewSrc && (
               <Box justifyContent="center" alignItems="center" height="100%">
-                <Icon name="IconFactory32" htmlColor="var(--steel-50)" />
+                <StaticIcon glyph={IconFactory32} htmlColor="var(--steel-50)" />
               </Box>
             )}
           </Box>

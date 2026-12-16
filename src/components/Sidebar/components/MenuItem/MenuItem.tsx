@@ -10,6 +10,8 @@ import React, {
   useRef
 } from 'react';
 
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import { Icon, TIconName, Typography } from '@components/index';
 import { SidebarProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
@@ -32,7 +34,8 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
     setActiveItem,
     setIsScrollingDueToClick,
     collapseSidebar,
-    manualExpansion
+    manualExpansion,
+    keyboardNavigation
   } = useContext<ISidebarProperties>(SidebarProperties);
   const targetRef = useRef<HTMLDivElement>(null);
   const isActive = activeItem === label;
@@ -102,6 +105,11 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
       ref={targetRef}
       title={label}
       data-ui-sidebar-menu-item
+      tabIndex={keyboardNavigation && !disabled ? 0 : undefined}
+      role={keyboardNavigation ? 'button' : undefined}
+      aria-disabled={disabled || undefined}
+      aria-expanded={keyboardNavigation && hasChildren ? isActive : undefined}
+      data-sidebar-current={path === currentPath || hasActiveDescendant ? true : undefined}
     >
       {typeof icon === 'string' && (
         <Icon
@@ -129,7 +137,7 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
                 [styles[`icon-${orientation}-rotated`]]: isActive
               })}
             >
-              <Icon name={'IconChevronArrowRightOutlined24'} containerSize={24} htmlColor="var(--unique-white)" />
+              <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={24} htmlColor="var(--unique-white)" />
             </div>
           )}
         </div>

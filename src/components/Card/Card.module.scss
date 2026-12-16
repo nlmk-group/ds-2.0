@@ -3,7 +3,7 @@
 .wrapper {
   display: flex;
   border-radius: 4px;
-  background: var(--unique-background);
+  background: var(--steel-10);
   box-sizing: border-box;
 }
 
@@ -30,6 +30,17 @@
 }
 
 @include down($bp-md) {
+  .wrapper-horizontal {
+    flex-direction: column;
+  }
+}
+
+@include container-down($ds-bp-sm) {
+  .card-vertical {
+    width: 100%;
+    max-width: 385px;
+  }
+
   .wrapper-horizontal {
     flex-direction: column;
   }

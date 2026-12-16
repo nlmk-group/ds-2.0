@@ -8,8 +8,6 @@
 
 .rowHoverTable {
   tbody tr {
-    transition: background-color 0.2s ease;
-
     &:hover {
       td {
         background-color: var(--steel-30) !important;
@@ -52,10 +50,8 @@
 
 .editableRowHoverTable {
   tbody tr {
-    transition: background-color 0.2s ease;
-
     &:hover {
-      td {
+      td:not([aria-disabled="true"]) {
         background-color: var(--steel-20) !important;
       }
     }
@@ -85,14 +81,6 @@
   td {
     [data-ui-input] {
       width: 100%;
-    }
-  }
-
-  td.disabledCell {
-    cursor: not-allowed;
-
-    [data-ui-input] {
-      pointer-events: none;
     }
   }
 }

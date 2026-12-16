@@ -71,6 +71,10 @@
   --spectrum-orange-40: #ffa842ff;
   --spectrum-orange-50: #f99c2fff;
   --spectrum-orange-60: #ea8d21ff;
+  --foreground-accent: #174a9e;
+  --foreground-error: #a42136;
+  --foreground-warning: #794900;
+  --foreground-success: #246537;
   --steel-10: #ffffffff;
   --steel-20: #f7f7f7ff;
   --steel-30: #edeeefff;
@@ -89,6 +93,7 @@
   --brand-sapphire-40: #4889eeff;
   --brand-sapphire-50: #2864ceff;
   --brand-sapphire-60: #1952b6ff;
+  --calendar-selected-hover: var(--brand-sapphire-40);
   --unique-black: #111111ff;
   --unique-background: #edeeefff;
   --unique-white: #ffffffff;

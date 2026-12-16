@@ -66,6 +66,8 @@ function updateIndexFiles(directory: string): void {
 const processFolders = (): void => {
   const fileHeader = createFileHeader();
 
+  const loaders: string[] = [];
+
   foldersToProcess.forEach(folder => {
     const sourceDirectory = path.join(rootDir, `Icon/IconsDirectory/${folder}`);
     updateIndexFiles(sourceDirectory);
@@ -87,6 +89,7 @@ const processFolders = (): void => {
           .map(size => {
             const iconName = `Icon${iconFolder}${size}`;
             allIconNamesByFolder[folder].push(iconName);
+            loaders.push(`  ${iconName}: () => import('./${folder}/${iconFolder}/${size}')`);
             return iconName;
           })
           .join(', ');
@@ -101,6 +104,16 @@ const processFolders = (): void => {
       logger(`Директория ${sourceDirectory} не найдена для ${folder}`);
     }
   });
+
+  fs.writeFileSync(
+    path.join(rootDir, 'Icon/IconsDirectory/loaders.ts'),
+    fileHeader +
+      "import type { TIconName } from './unionType';\n" +
+      "import type { TIconComponent } from '../types';\n\n" +
+      'export const iconLoaders: Record<TIconName, () => Promise<{ default: TIconComponent }>> = {\n' +
+      loaders.join(',\n') +
+      '\n};\n'
+  );
 
   const importsExportsContent = foldersToProcess
     .map(

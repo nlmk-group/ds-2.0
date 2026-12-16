@@ -1,6 +1,8 @@
 import React, { FC, TransitionEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-import { Button, IconChevronArrowDownOutlined16, IconChevronArrowUpOutlined16, Typography } from '@components/index';
+import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
+import IconChevronArrowUpOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowUpOutlined/16';
+import { Button, Typography } from '@components/index';
 import { ETypographyVariants } from '@components/Typography/enums';
 import clsx from 'clsx';
 

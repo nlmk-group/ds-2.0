@@ -1,5 +1,12 @@
 import React, { ReactNode, useMemo, useState } from 'react';
 
+import IconChartDonut32 from '@components/Icon/IconsDirectory/MES/ChartDonut/32';
+import IconKovsh32 from '@components/Icon/IconsDirectory/Metallurgy/Kovsh/32';
+import IconFolderOutlined32 from '@components/Icon/IconsDirectory/System/FolderOutlined/32';
+import IconInfoOutlined32 from '@components/Icon/IconsDirectory/System/InfoOutlined/32';
+import IconSettingsAltOutlined32 from '@components/Icon/IconsDirectory/System/SettingsAltOutlined/32';
+import StaticIcon from '@components/Icon/StaticIcon';
+
 import Sidebar from '../index';
 
 export const SidebarExm = () => {
@@ -111,7 +118,7 @@ export const SidebarExm = () => {
           path="dashboard"
           label="Дашборд"
           position="top"
-          icon="IconKovsh32"
+          icon={<StaticIcon glyph={IconKovsh32} containerSize={32} htmlColor="var(--unique-white)" />}
           onClick={() => setCurrentPath('dashboard')}
         />
 
@@ -119,7 +126,7 @@ export const SidebarExm = () => {
           path="reports"
           label="Отчеты"
           position="top"
-          icon="IconChartDonut32"
+          icon={<StaticIcon glyph={IconChartDonut32} containerSize={32} htmlColor="var(--unique-white)" />}
           onClick={() => setCurrentPath('reports')}
         >
           <Sidebar.SubmenuItem path="daily" label="Ежедневные" onClick={() => setCurrentPath('daily')} />
@@ -130,7 +137,7 @@ export const SidebarExm = () => {
           path="projects"
           label="Проекты"
           position="top"
-          icon="IconFolderOutlined32"
+          icon={<StaticIcon glyph={IconFolderOutlined32} containerSize={32} htmlColor="var(--unique-white)" />}
           onClick={() => setCurrentPath('projects')}
         >
           <Sidebar.SubmenuItem
@@ -161,7 +168,7 @@ export const SidebarExm = () => {
           path="settings"
           label="Настройки"
           position="top"
-          icon="IconSettingsAltOutlined32"
+          icon={<StaticIcon glyph={IconSettingsAltOutlined32} containerSize={32} htmlColor="var(--unique-white)" />}
           onClick={() => setCurrentPath('settings')}
         />
 
@@ -169,7 +176,7 @@ export const SidebarExm = () => {
           path="help"
           label="Помощь"
           position="bottom"
-          icon="IconInfoOutlined32"
+          icon={<StaticIcon glyph={IconInfoOutlined32} containerSize={32} htmlColor="var(--unique-white)" />}
           onClick={() => setCurrentPath('help')}
         />
       </Sidebar>

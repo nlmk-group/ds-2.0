@@ -15,3 +15,6 @@ export const isCustomElement = (
   const element = color?.[key]?.({ color, onClick: () => undefined, isOpen: false, ref: { current: null } });
   return isValidElement(element);
 };
+
+export const isUnsupportedColor = (color: ILegendColor['default']): boolean =>
+  Boolean(color && typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && !CSS.supports('color', color));

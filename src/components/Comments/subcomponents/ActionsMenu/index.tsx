@@ -1,7 +1,9 @@
 import React from 'react';
 
 import { IComment, ICommentActionProps } from '@components/Comments/types';
-import { Dropdown, DropdownMenuItem, Icon } from '@components/index';
+import IconMoreVertDotsFilled24 from '@components/Icon/IconsDirectory/System/MoreVertDotsFilled/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Dropdown, DropdownMenuItem } from '@components/index';
 
 interface ActionsMenuProps {
   comment: IComment;
@@ -28,7 +30,7 @@ export const ActionsMenu = ({
 
   return (
     <Dropdown
-      iconButton={<Icon name="IconMoreVertDotsFilled24" />}
+      iconButton={<StaticIcon glyph={IconMoreVertDotsFilled24} />}
       menuStyle={{ minWidth: '160px' }}
       variant="secondary"
       color="ghost"

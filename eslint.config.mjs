@@ -115,5 +115,9 @@ export default [
       jest: true,
       node: true
     }
-  })
+  }),
+  {
+    files: ['src/components/DatePicker/subcomponents/DatePickerInput/**/*.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-explicit-any': 'error' }
+  }
 ];

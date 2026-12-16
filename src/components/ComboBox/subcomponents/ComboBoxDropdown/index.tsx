@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 
 import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
+import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import { Tooltip } from '@components/index';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -41,6 +42,7 @@ const ComboBoxDropdown = ({
   autoExpandOnSearch = false,
   locale = ELocaleMapping.ru
 }: IComboBoxProps) => {
+  const contextDensity = useDensityContext();
   const dropdownOptimalWidth = useDropdownWidth() ?? 150;
   const dropdownContextHeight = useDropdownHeight();
   const setLocaleValue = useSetLocaleValue();
@@ -146,6 +148,8 @@ const ComboBoxDropdown = ({
     return child;
   });
 
+  const portalDensity = withPortal ? resolvePortalDensity(contextDensity, wrapInputRef.current) : undefined;
+
   const dropdownContent = isOpen && (
     <div
       ref={el => {
@@ -156,6 +160,7 @@ const ComboBoxDropdown = ({
       }}
       className={clsx(styles.dropdown, dropdownClassName)}
       style={getDropdownStyles() as CSSProperties}
+      data-density={portalDensity}
       data-popper-placement={placement}
     >
       {isResize && (

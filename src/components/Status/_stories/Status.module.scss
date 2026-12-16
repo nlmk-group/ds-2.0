@@ -1,9 +1,10 @@
 .wrapper {
-  background-color: var(--steel-20);
+  background-color: var(--sb-example-surface);
   padding: 30px;
   border-radius: 10px;
   width: 900px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 12px;

@@ -28,6 +28,7 @@ export interface ICalendarPanelProps {
   level: TLevel;
   disableChangesOnBlur?: boolean;
   isOpenOnFocus?: boolean;
+  isSheet?: boolean;
   isHideYear: boolean;
   onPanelChange?: (date: Date) => void;
   onSelect?: (date: Date) => void;

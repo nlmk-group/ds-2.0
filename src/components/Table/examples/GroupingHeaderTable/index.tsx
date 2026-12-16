@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
+import { Cell, Row, Table, Tbody, Thead, Top, Typography } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import clsx from 'clsx';
 
 import styles from '../Example.module.scss';
 
-import { getCellProps } from '..';
+import { getCellProps } from '../utils';
 import { columns, data } from './constants';
 
 const GroupingTableExample = () => {
@@ -17,7 +18,7 @@ const GroupingTableExample = () => {
   });
 
   return (
-    <div className={clsx(styles.tableContainer, styles.tableGrouping)}>
+    <Scrollbar className={clsx(styles.tableContainer, styles.tableGrouping)}>
       <Table verticalBorders horizontalBorders>
         <Thead>
           {table.getHeaderGroups().map(headerGroup => (
@@ -54,6 +55,8 @@ const GroupingTableExample = () => {
                   rowSpan = metaRowSpan;
                 }
 
+                const title = flexRender(header.column.columnDef.header, header.getContext());
+                const grouped = header.colSpan > 1;
                 return (
                   <Top
                     key={header.id}
@@ -61,10 +64,17 @@ const GroupingTableExample = () => {
                     colSpan={header.colSpan}
                     // rowSpan определяет, сколько строк объединить по вертикали
                     rowSpan={rowSpan}
-                    title={flexRender(header.column.columnDef.header, header.getContext())}
+                    title={grouped ? undefined : title}
+                    scope={grouped ? 'colgroup' : 'col'}
                     className={styles.notSortable}
                     right={header.column.columnDef.meta?.isNumeric && index !== 0}
-                  />
+                  >
+                    {grouped && (
+                      <Typography variant="Body2-Medium" color="var(--steel-70)">
+                        {title}
+                      </Typography>
+                    )}
+                  </Top>
                 );
               })}
             </Row>
@@ -86,7 +96,7 @@ const GroupingTableExample = () => {
           ))}
         </Tbody>
       </Table>
-    </div>
+    </Scrollbar>
   );
 };
 

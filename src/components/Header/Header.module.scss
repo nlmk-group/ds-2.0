@@ -1,12 +1,23 @@
+@use "adaptive" as *;
+
 .wrapper {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   gap: 16px;
+  > * {
+    min-width: 0;
+  }
   @media (max-width: 650px) {
+    flex-direction: column;
+  }
+  @include container-down($ds-bp-sm) {
     flex-direction: column;
   }
 }
 
 .breadcrumbs-wrapper {
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   margin-bottom: 4px;
@@ -15,13 +26,21 @@
 
   > div:first-child {
     flex-grow: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  [data-ui-breadcrumbs] {
+    flex-wrap: wrap;
   }
 }
 
 .right {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-self: flex-end;
+  min-width: 0;
   gap: 24px;
 
   &-with-margin {
@@ -33,17 +52,20 @@
   justify-content: space-between;
 }
 .wrapper-default {
+  box-sizing: border-box;
   width: 100%;
   padding: 16px 24px;
 }
 
 .title-button-wrapper {
   display: flex;
+  min-width: 0;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   &-with-crumbs {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: 16px;
   }
@@ -52,15 +74,18 @@
   border-radius: 50%;
 }
 .button-wrapper {
-  width: 40px;
-  height: 40px;
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
   padding: 8px;
 }
 .title-container {
   display: flex;
+  max-width: 100%;
   gap: 8px;
 }
 .title {
+  composes: typography typography--variant-Heading2 from "../Typography/Typography.module.scss";
+  margin: 0;
   color: var(--steel-90);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -83,4 +108,22 @@
   [data-ui-badge] {
     cursor: inherit;
   }
+}
+
+@mixin header-compact-layout {
+  .title-button-wrapper,
+  .title-button-wrapper-with-crumbs,
+  .title-container {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  @include header-compact-layout;
+}
+
+@include container-down($ds-bp-sm) {
+  @include header-compact-layout;
 }

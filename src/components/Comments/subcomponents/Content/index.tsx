@@ -2,7 +2,9 @@ import React from 'react';
 
 import { pluralizeReplies } from '@components/Comments/helpers';
 import { useCommentContext } from '@components/Comments/hooks';
-import { Button, Grid, Icon, Typography } from '@components/index';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button, Grid, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './Content.module.scss';
@@ -41,12 +43,12 @@ export const Content = () => {
             color="ghost"
             disabled={hasActiveReply}
             startIcon={
-              <Icon
+              <StaticIcon
                 className={clsx(styles.icon, {
                   [styles.expanded]: isExpanded,
                   [styles.collapsed]: !isExpanded
                 })}
-                name="IconChevronArrowDownOutlined24"
+                glyph={IconChevronArrowDownOutlined24}
               />
             }
             onClick={onToggleReplies}

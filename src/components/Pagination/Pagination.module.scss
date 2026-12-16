@@ -1,3 +1,5 @@
+@use "adaptive" as *;
+
 .pagination {
   width: 100%;
   border-top: 1px solid var(--steel-50);
@@ -23,12 +25,21 @@
 }
 
 .btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: -2px;
+  }
+
   user-select: none;
   display: flex;
   cursor: pointer;
   margin: 0 2px;
-  width: 40px;
-  height: 40px;
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
   position: relative;
   align-items: center;
   justify-content: center;
@@ -37,8 +48,8 @@
   &::before {
     content: "";
     position: absolute;
-    width: 36px;
-    height: 36px;
+    width: calc(var(--ds-control-height-m, 40px) - 4px);
+    height: calc(var(--ds-control-height-m, 40px) - 4px);
     border-radius: 50%;
     opacity: 0;
     transition: opacity 0.2s ease;
@@ -68,7 +79,7 @@
 }
 
 .show {
-  min-height: 40px;
+  min-height: var(--ds-control-height-m, 40px);
   display: flex;
   align-items: center;
 }
@@ -88,4 +99,25 @@
 
 .chevron {
   background: none;
+}
+
+@mixin pagination-compact-layout {
+  .panel {
+    flex-wrap: wrap;
+    padding-inline: 0;
+    row-gap: 8px;
+  }
+
+  .controls {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@include down($ds-bp-sm) {
+  @include pagination-compact-layout;
+}
+
+@include container-down($ds-bp-sm) {
+  @include pagination-compact-layout;
 }

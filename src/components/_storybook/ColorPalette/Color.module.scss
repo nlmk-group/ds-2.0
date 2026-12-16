@@ -2,6 +2,15 @@
   margin-bottom: -40px;
   & > div {
     gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(.docblock-colorpalette) {
+    overflow-x: auto;
+  }
+
+  & > div > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .color-item {

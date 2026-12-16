@@ -33,6 +33,9 @@ export type TOverrideInputProps = {
  * Специфичные для MultiSelect свойства
  */
 export interface IMultiSelectSpecificProps {
+  /** Показывать индикатор загрузки вместо вариантов выбора */
+  loading?: boolean;
+
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 
@@ -83,6 +86,9 @@ export interface IMultiSelectSpecificProps {
 
   /** Очищать поле поиска при выборе значения */
   clearSearchOnSelect?: boolean;
+
+  /** Способ отображения списка: поповер, шторка или автоматически (< 600px) */
+  presentation?: 'popover' | 'sheet' | 'auto';
 }
 
 /**

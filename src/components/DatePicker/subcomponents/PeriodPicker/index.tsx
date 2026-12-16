@@ -1,13 +1,10 @@
 import React, { FC, PropsWithChildren, useEffect, useState } from 'react';
 
 import { LEVEL_MAPPING_ENUM } from '@components/DatePicker/helpers';
-import {
-  Button,
-  IconChevronArrowDownOutlined24,
-  IconChevronArrowLeftOutlined24,
-  IconChevronArrowRightOutlined24,
-  Typography
-} from '@components/index';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
+import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import { Button, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IPeriodPickerProps } from './types';

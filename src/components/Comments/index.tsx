@@ -10,16 +10,19 @@ import {
   ICommentProps,
   ICommentsProps
 } from '@components/Comments/types';
-import { Box, Button, Icon, IconAutoRenewReloadOutlined24, Spinner, Typography } from '@components/index';
+import IconAutoRenewReloadOutlined24 from '@components/Icon/IconsDirectory/System/AutoRenewReloadOutlined/24';
+import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, Button, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import s from './Comments.module.scss';
 
-type HeaderComponent = (props: ICommentHeaderProps) => JSX.Element;
-type HeaderExtraComponent = <TData = unknown>(props: ICommentHeaderExtraProps<TData>) => JSX.Element;
-type ItemComponent = (props: ICommentProps) => JSX.Element;
+type HeaderComponent = (props: ICommentHeaderProps) => React.JSX.Element;
+type HeaderExtraComponent = <TData = unknown>(props: ICommentHeaderExtraProps<TData>) => React.JSX.Element;
+type ItemComponent = (props: ICommentProps) => React.JSX.Element;
 
-type CommentsComponent = (<TData = unknown>(props: ICommentsProps<TData>) => JSX.Element) & {
+type CommentsComponent = (<TData = unknown>(props: ICommentsProps<TData>) => React.JSX.Element) & {
   Item: ItemComponent;
   Header: HeaderComponent;
   HeaderExtra: HeaderExtraComponent;
@@ -29,9 +32,9 @@ type CommentsComponent = (<TData = unknown>(props: ICommentsProps<TData>) => JSX
   Actions: typeof ActionsSlot;
 };
 
-const CommentsTemplateItem = ({ children }: ICommentProps): JSX.Element => <>{children}</>;
+const CommentsTemplateItem = ({ children }: ICommentProps): React.JSX.Element => <>{children}</>;
 
-const CommentsHeader = ({ children }: ICommentHeaderProps): JSX.Element => <>{children}</>;
+const CommentsHeader = ({ children }: ICommentHeaderProps): React.JSX.Element => <>{children}</>;
 
 const CommentsHeaderExtra = <TData,>(_props: ICommentHeaderExtraProps<TData>): React.ReactElement | null => null;
 
@@ -43,7 +46,7 @@ const CommentsRoot = <TData,>({
   handleRefresh,
   className,
   isLoading = false
-}: ICommentsProps<TData>): JSX.Element => {
+}: ICommentsProps<TData>): React.JSX.Element => {
   const {
     editingCommentId,
     replyingToCommentId,
@@ -128,7 +131,7 @@ const CommentsRoot = <TData,>({
     return (
       <Box width="100%" height="100%" justifyContent="center" alignItems="center" data-ui-comments-empty>
         <Box gap={0} alignItems="center" height={120}>
-          <Icon name="IconCancelOutlined16" htmlColor="var(--steel-70)" />
+          <StaticIcon glyph={IconCancelOutlined16} htmlColor="var(--steel-70)" />
           <Typography variant="Body1-Medium" color="var(--steel-70)">
             Комментариев пока нет
           </Typography>

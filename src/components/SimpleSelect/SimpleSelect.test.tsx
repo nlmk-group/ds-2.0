@@ -358,7 +358,7 @@ describe('SimpleSelect Component', () => {
     const arrowButton = screen.getByTestId('ARROW_BUTTON');
 
     // Open dropdown
-    fireEvent.mouseDown(arrowButton);
+    fireEvent.click(arrowButton);
 
     await waitFor(() => {
       expect(screen.getByText(options[0].label)).toBeInTheDocument();
@@ -422,5 +422,42 @@ describe('SimpleSelect Component', () => {
       expect(input.value).toBe('');
       expect(screen.getByText(options[0].label)).toBeInTheDocument();
     });
+  });
+
+  test('renders loading indicator instead of options when loading is true', async () => {
+    render(
+      <SimpleSelect value="" onChange={jest.fn()} label="Test SimpleSelect" loading>
+        {options.map(({ value, label }) => (
+          <OptionItem key={value} value={value} label={label}>
+            <Typography variant="Body1-Medium">{label}</Typography>
+          </OptionItem>
+        ))}
+      </SimpleSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status', { name: 'Загрузка' })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(options[0].label)).not.toBeInTheDocument();
+  });
+
+  test('does not open dropdown or show reset button when readOnly is true', () => {
+    render(
+      <SimpleSelect value="steel" onChange={jest.fn()} label="Test SimpleSelect" readOnly reset>
+        {options.map(({ value, label }) => (
+          <OptionItem key={value} value={value} label={label}>
+            <Typography variant="Body1-Medium">{label}</Typography>
+          </OptionItem>
+        ))}
+      </SimpleSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByTestId('ARROW_BUTTON'));
+
+    expect(screen.queryByText(options[0].label)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('RESET_ICON')).not.toBeInTheDocument();
   });
 });

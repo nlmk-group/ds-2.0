@@ -1,6 +1,7 @@
 import { createContext, Dispatch, RefObject, SetStateAction, useContext } from 'react';
 
 import { TOptionItemSize } from '@components/OptionItem/types';
+import { TOverlayPresentation } from '@components/utils/OverlaySheet';
 
 import { ISelectedOption } from './types';
 
@@ -74,14 +75,26 @@ export interface IMultiSelectContextProps {
   /** Лейбл для кнопки "Выбрать все" */
   selectAllLabel: string;
 
-  /** Все опции доступные для выбора */
-  allOptions: ISelectedOption[];
+  isAllSelected: boolean;
+  isPartiallySelected: boolean;
 
   /** Текст, отображаемый, когда нет доступных опций */
   noOptionsText: string;
 
   /** Размер опций */
   size: TOptionItemSize;
+
+  /** Заголовок шторки выбора */
+  label?: string;
+
+  /** Доступен ли поиск по опциям */
+  searchable: boolean;
+
+  /** Способ отображения выпадающего списка */
+  presentation: TOverlayPresentation;
+
+  /** Закрытие списка с защитой от повторного открытия при возврате фокуса */
+  closeMenu: () => void;
 }
 
 export const MultiSelectContext = createContext<IMultiSelectContextProps | null>(null);

@@ -1,10 +1,38 @@
 import React from 'react';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import Modal from './index';
 
 describe('src/components/Modal', () => {
+  it('returns focus to the opener when a child uses autoFocus', async () => {
+    function Example() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Открыть</button>
+          {open && (
+            <Modal isOpen onClose={() => setOpen(false)}>
+              <input autoFocus aria-label="Название" />
+            </Modal>
+          )}
+        </>
+      );
+    }
+
+    render(
+      <React.StrictMode>
+        <Example />
+      </React.StrictMode>
+    );
+    const trigger = screen.getByRole('button', { name: 'Открыть' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    await waitFor(() => expect(screen.getByRole('textbox')).toHaveFocus());
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
   it('It should renders and closes on onClose', () => {
     const handleClose = jest.fn();
     render(
@@ -15,7 +43,7 @@ describe('src/components/Modal', () => {
 
     expect(screen.getByText('Test Content')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть окно' }));
     expect(handleClose).toHaveBeenCalled();
   });
 
@@ -80,12 +108,49 @@ describe('src/components/Modal', () => {
   });
 
   it('It should not render when isOpen is false', () => {
+    const onClose = jest.fn();
     render(
-      <Modal isOpen={false} onClose={() => {}}>
+      <Modal isOpen={false} onClose={onClose}>
         <div>Test Content</div>
       </Modal>
     );
 
     expect(screen.queryByText('Test Content')).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('keeps the page locked until the last scroll-locking modal closes', () => {
+    const first = render(
+      <Modal isOpen disablePageScroll onClose={jest.fn()}>
+        First
+      </Modal>
+    );
+    const second = render(
+      <Modal isOpen disablePageScroll onClose={jest.fn()}>
+        Second
+      </Modal>
+    );
+    first.unmount();
+    expect(document.body).toHaveClass('no-scroll');
+    second.unmount();
+    expect(document.body).not.toHaveClass('no-scroll');
+  });
+
+  it('focuses the supplied initialFocusRef target inside the dialog', async () => {
+    function Example() {
+      const initialFocusRef = React.useRef<HTMLButtonElement>(null);
+      return (
+        <Modal isOpen onClose={jest.fn()} initialFocusRef={initialFocusRef}>
+          <input aria-label="Первое поле" />
+          <button ref={initialFocusRef} type="button">
+            Целевая кнопка
+          </button>
+        </Modal>
+      );
+    }
+
+    render(<Example />);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Целевая кнопка' })).toHaveFocus());
   });
 });

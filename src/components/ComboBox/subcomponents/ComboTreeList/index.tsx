@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { Button, Checkbox, Icon, Spinner, Typography } from '@components/index';
+import IconStackCollapsed24 from '@components/Icon/IconsDirectory/System/StackCollapsed/24';
+import IconStackExpandedTriangleDown24 from '@components/Icon/IconsDirectory/System/StackExpandedTriangleDown/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button, Checkbox, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IComboTreeListProps } from './types';
@@ -197,9 +200,9 @@ const ComboTreeList = <T extends IComboBoxTree>({
               handleChangeExpand(item.id);
             }}
             iconButton={
-              <Icon
+              <StaticIcon
                 htmlColor="var(--steel-90)"
-                name={isExpanded ? 'IconStackExpandedTriangleDown24' : 'IconStackCollapsed24'}
+                glyph={isExpanded ? IconStackExpandedTriangleDown24 : IconStackCollapsed24}
               />
             }
           />

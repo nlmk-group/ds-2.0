@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
 
 import { sizesMapping } from '@components/declaration';
-import { Button, IconCloseOutlined24, Typography } from '@components/index';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import { Button, Typography } from '@components/index';
 
 import styles from '../DragAndDrop.module.scss';
 
@@ -29,7 +30,7 @@ const SmallText: FC<ISmallTextProps> = ({ title, loading, percentUpload, statusC
           <Typography className={styles['small-title-helper']} variant="Heading3" data-ui-dnd-small-text-title>
             {title}
           </Typography>
-          {cancelUpload !== null && (
+          {cancelUpload && (
             <div style={{ pointerEvents: disabled ? 'none' : 'all' }}>
               <Button
                 type="button"
@@ -38,6 +39,8 @@ const SmallText: FC<ISmallTextProps> = ({ title, loading, percentUpload, statusC
                 variant="secondary"
                 size="s"
                 iconButton={<IconCloseOutlined24 />}
+                aria-label="Отменить загрузку"
+                disabled={disabled}
                 onClick={cancelUpload}
                 data-ui-dnd-small-text-button
               />

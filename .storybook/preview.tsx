@@ -1,29 +1,41 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 
-import { DocsContainer } from 'sb-theme-switcher/docs';
+import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
-import { name, version } from '../package.json';
 import '../public/css/main.css';
+import { isDensity } from '../src/components/Density/context';
+import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
+import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { devices } from './devices';
 import { storybookLightTheme } from './storybookTheme';
 
-const header = window.parent.document.querySelector('.sidebar-header');
-const div = document.createElement('div');
-div.style.cssText = `
-  font-size: 12px;
-  position: fixed;
-  background: #e8e8e8;
-  border-radius: 2px;
-  padding: 3px;
-  bottom: 10px;
-  z-index: 9;
-  color: dimgrey;
-  left: 10px;
-`;
-div.innerHTML = `<code>${name} - v.${version}</code>`;
-header?.append(div);
+type DocsModule = typeof import('sb-theme-switcher/docs');
+let docsModule: DocsModule | undefined;
+const loadDocs = () =>
+  import('sb-theme-switcher/docs').then(module => {
+    docsModule = module;
+    return { default: module.DocsContainer };
+  });
+const LazyDocsContainer = React.lazy(loadDocs);
+if (new URLSearchParams(window.location.search).get('viewMode') === 'docs') {
+  void loadDocs().catch(() => {
+    /* React retries the import when rendering documentation. */
+  });
+}
+
+export const argTypesEnhancers: ArgTypesEnhancer[] = [
+  ({ argTypes, title }) =>
+    Object.fromEntries(
+      Object.entries(argTypes).map(([key, arg]) => [
+        key,
+        isStyleProp(key, arg, title.split('/')[1]) ? { ...arg, control: false, table: { ...arg.table, disable: true } } : arg
+      ])
+    )
+];
 
 export const parameters = {
+  viewport: { options: devices },
   actions: { argTypesRegex: '^on[A-Z].*' },
   controls: {
     expanded: false,
@@ -38,14 +50,22 @@ export const parameters = {
   layout: 'centered',
   backgrounds: {
     options: {
-      default: { name: 'default', value: 'var(--steel-10, #455161)' },
+      default: { name: 'default', value: 'var(--background-default, #edeeef)' },
       info: { name: 'info', value: 'var(--brand-sapphire-10, #d5e8fd)' },
       blue: { name: 'blue', value: 'var(--background-blue, #4c5f73)' }
     }
   },
   docs: {
     // Темы берутся автоматически из опций аддона sb-theme-switcher (main.js)
-    container: DocsContainer,
+    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) =>
+      docsModule ? (
+        <docsModule.DocsContainer {...props} />
+      ) : (
+        <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
+          <LazyDocsContainer {...props} />
+        </React.Suspense>
+      ),
+    source: { type: 'code' },
     theme: storybookLightTheme
   },
   options: {
@@ -57,7 +77,7 @@ export const parameters = {
     storySort: {
       order: [
         'Introduction',
-        ['Welcome', 'Changelog', '*', 'Z-Index'],
+        ['Welcome', 'Changelog', 'Contributing', 'Colors', 'Theme', 'Density', '*', 'Z-Index'],
         'Table',
         'Components',
         ['*', ['Info', 'Overview', 'Stories']]
@@ -68,11 +88,30 @@ export const parameters = {
   chromatic: { disableSnapshot: true }
 };
 
+const DensityDecorator = ({ density, children }: { density?: unknown; children: React.ReactNode }) => {
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (typeof density === 'string' && isDensity(density) && density !== 'default') {
+      root.dataset.density = density;
+    } else {
+      root.removeAttribute('data-density');
+    }
+
+    return () => {
+      root.removeAttribute('data-density');
+    };
+  }, [density]);
+
+  return <>{children}</>;
+};
+
 export const decorators = [
-  (Story: React.ComponentType) => (
-    <BrowserRouter>
-      <Story />
-    </BrowserRouter>
+  (Story: React.ComponentType, context: { globals?: { density?: unknown } }) => (
+    <DensityDecorator density={context.globals?.density}>
+      <BrowserRouter>
+        <Story />
+      </BrowserRouter>
+    </DensityDecorator>
   )
 ];
 export const tags = ['autodocs'];
@@ -80,5 +119,6 @@ export const tags = ['autodocs'];
 export const initialGlobals = {
   backgrounds: {
     value: 'default'
-  }
+  },
+  density: 'default'
 };

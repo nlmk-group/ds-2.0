@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
 
 import Button from '@components/Button';
-import { IconAddPlusOutlined24, IconAttentionWarningAlertErrorOutlined24 } from '@components/Icon/IconsDirectory';
+import IconAddPlusOutlined24 from '@components/Icon/IconsDirectory/System/AddPlusOutlined/24';
+import IconAttentionWarningAlertErrorOutlined24 from '@components/Icon/IconsDirectory/System/AttentionWarningAlertErrorOutlined/24';
 import { clsx } from 'clsx';
 
 import styles from '../DragAndDrop.module.scss';

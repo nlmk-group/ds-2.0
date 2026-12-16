@@ -1,10 +1,5 @@
 @use "adaptive" as *;
 
-@mixin standard-helper($bg, $color) {
-  background: $bg;
-  color: $color;
-}
-
 .wrapper {
   display: flex;
   border-radius: 4px;
@@ -18,19 +13,23 @@
   justify-content: center;
 
   &-success {
-    @include standard-helper(var(--spectrum-green-10), var(--spectrum-green-60));
+    background: var(--spectrum-green-10);
+    color: var(--spectrum-green-60);
   }
 
   &-error {
-    @include standard-helper(var(--spectrum-red-10), var(--spectrum-red-60));
+    background: var(--spectrum-red-10);
+    color: var(--spectrum-red-60);
   }
 
   &-warning {
-    @include standard-helper(var(--spectrum-yellow-10), var(--spectrum-orange-60));
+    background: var(--spectrum-yellow-10);
+    color: var(--spectrum-orange-60);
   }
 
   &-info {
-    @include standard-helper(var(--spectrum-sky-10), var(--spectrum-sky-60));
+    background: var(--spectrum-sky-10);
+    color: var(--spectrum-sky-60);
   }
 }
 
@@ -53,10 +52,10 @@
     margin-left: auto;
 
     .close {
-      height: 24px;
-      width: 24px;
+      height: var(--ds-compact-icon-target, 24px);
+      width: var(--ds-compact-icon-target, 24px);
       padding: 2px;
-      min-width: 24px;
+      min-width: var(--ds-compact-icon-target, 24px);
 
       &:hover {
         background-color: unset;
@@ -74,6 +73,7 @@
 
 @include touch {
   .content .action-wrapper .close {
-    @include touch-target;
+    min-width: max(var(--ds-compact-icon-target, 24px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: max(var(--ds-compact-icon-target, 24px), var(--ds-legacy-touch-target, #{$touch-target}));
   }
 }

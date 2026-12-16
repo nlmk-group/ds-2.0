@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 
-import { Button, IconStarFilled24, IconStarOutlined24 } from '@components/index';
+import IconStarFilled24 from '@components/Icon/IconsDirectory/System/StarFilled/24';
+import IconStarOutlined24 from '@components/Icon/IconsDirectory/System/StarOutlined/24';
+import { Button } from '@components/index';
 import clsx from 'clsx';
 
 import { IButtonFavoriteProps } from './types';

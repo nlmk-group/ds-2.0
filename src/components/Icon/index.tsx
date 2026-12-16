@@ -1,11 +1,9 @@
-import React, { FC } from 'react';
+import React, { FC, Suspense } from 'react';
 
-import { TIconComponent, TIconProps } from './types';
+import type { TIconProps } from './types';
 
-import styles from './Icon.module.scss';
-
-import IconContainer from '../Icon/subcomponent/IconContainer';
-import icons from './IconsDirectory';
+import { getIcon } from './getIcon';
+import IconFrame from './IconFrame';
 
 export const Icon: FC<TIconProps> = ({
   color = 'inherit',
@@ -16,18 +14,18 @@ export const Icon: FC<TIconProps> = ({
   style,
   badge
 }) => {
-  const iconSize = Number(name.slice(-2));
-
-  if (!icons[iconSize] || !icons[iconSize][name]) {
-    throw new Error(`Icon with name "${name}" does not exist in the icon library.`);
-  }
-
-  const IconComponent = icons[iconSize][name] as TIconComponent;
+  const IconComponent = getIcon(name);
   return (
-    <IconContainer containerSize={containerSize || iconSize} className={className} style={style}>
-      {badge && <div className={styles['badge-wrapper']}>{badge}</div>}
-      <IconComponent htmlColor={htmlColor} color={color} />
-    </IconContainer>
+    <IconFrame
+      containerSize={containerSize || Number(name.slice(-2))}
+      className={className}
+      style={style}
+      badge={badge}
+    >
+      <Suspense fallback={null}>
+        <IconComponent htmlColor={htmlColor} color={color} />
+      </Suspense>
+    </IconFrame>
   );
 };
 

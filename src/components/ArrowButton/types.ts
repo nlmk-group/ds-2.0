@@ -4,6 +4,7 @@ import { EArrowButtonColor } from './enums';
 
 export interface IArrowButtonProps {
   isOpen: boolean;
+  tabIndex?: number;
   disabled: boolean;
   color: `${EArrowButtonColor}`;
   toggleDropdown: MouseEventHandler;

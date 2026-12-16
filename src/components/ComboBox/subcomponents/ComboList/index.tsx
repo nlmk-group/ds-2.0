@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 
-import { Box, Checkbox, Icon, Spinner, Typography } from '@components/index';
+import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, Checkbox, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IComboListProps } from './types';
@@ -75,6 +77,7 @@ const ComboList = <T extends IComboBoxOption>({
     return (
       <div
         key={item.id}
+        aria-disabled={item.disabled || undefined}
         className={clsx(styles.listItem, {
           [styles.listItemActive]: isChecked,
           [styles.listItemDisabled]: Boolean(item?.disabled),
@@ -129,7 +132,7 @@ const ComboList = <T extends IComboBoxOption>({
             </Box>
             {isChecked && (
               <Box className={styles.listItemDone} color="primary">
-                <Icon color="primary" name="IconDoneCheckOutlined24" />
+                <StaticIcon color="primary" glyph={IconDoneCheckOutlined24} />
               </Box>
             )}
           </Box>

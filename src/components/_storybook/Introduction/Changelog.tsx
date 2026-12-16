@@ -1,8 +1,31 @@
 import React from 'react';
 
-import { Button, Chip, Link, Typography } from '@components/index';
+import { Badge, Button, Link, Typography } from '@components/index';
 
 import styles from './Welcome.module.scss';
+
+function ReleaseItem({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <li>
+      • {title}
+      <ul className={styles.releaseDetails}>{children}</ul>
+    </li>
+  );
+}
+
+function ComponentLink({
+  name,
+  page = 'components-' + name.toLowerCase() + '-info--docs'
+}: {
+  name: string;
+  page?: string;
+}) {
+  return (
+    <Link href={'./?path=/docs/' + page} target="blank" className={styles['link-changelog']}>
+      {name}
+    </Link>
+  );
+}
 
 export const Changelog = () => {
   return (
@@ -20,6 +43,593 @@ export const Changelog = () => {
               NPM
             </Button>
           </Link>
+        </div>
+        <div className={styles.history}>
+          <Typography variant="Subheading3-Medium">
+            v2.34.0 - <span className={styles.date}>14.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Density" page="introduction-density--docs" />}>
+              <li>
+                Добавлена плотность интерфейса: DensityProvider, хук useDensity и атрибут data-density со значениями
+                default, touch и auto. Размеры контролов задаются токенами --ds-*: 40 / 32 / 28 px в default и 48 / 44 /
+                40 px в touch. Описание есть в разделе Introduction/Density.
+              </li>
+              <li>
+                На токены переведены Button (добавлены также токены отступов --ds-button-padding-*), Input, Checkbox,
+                Radio, Switch, Tabs, SimpleSelect, MultiSelect, DatePicker, TimePicker, Autocomplete, ComboBox, Filter,
+                Dropdown, ToggleButtonGroup, SegmentButtonGroup, Accordion, Pagination, ListItem и OptionItem.
+              </li>
+              <li>
+                Без явного включения плотности всё выглядит как раньше. Если задать data-density, старое увеличение
+                контролов на сенсорных экранах отключается.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>Высоты строк вынесены в токены: 56 / 40 / 32 px в default и 64 / 48 / 44 px в touch.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="DatePicker" />, <ComponentLink name="TimePicker" />,{' '}
+                  <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" /> и{' '}
+                  <ComponentLink name="Modal" />
+                </>
+              }
+            >
+              <li>
+                На экранах меньше 600 px списки и пикеры открываются нижней шторкой, а Modal становится нижним листом.
+                Чтобы оставить прежний вид, задайте presentation=&quot;popover&quot; у селектов и пикеров или
+                mobileVariant=&quot;center&quot; у Modal.
+              </li>
+              <li>
+                Шторку можно закрыть свайпом вниз. Учитывается prefers-reduced-motion, цвет нижней области в iOS Safari
+                совпадает с шторкой, в селектах работает навигация с клавиатуры, а высота шторки с поиском не прыгает.
+              </li>
+              <li>
+                В DatePicker со временем шторка состоит из двух вкладок, «Календарь» и «Время», с кнопкой «Далее».
+                Заголовки шторки переведены на русский и английский.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="SimpleSelect" /> и <ComponentLink name="MultiSelect" />
+                </>
+              }
+            >
+              <li>Добавлено свойство loading для индикатора загрузки вместо списка вариантов.</li>
+              <li>Усилена защита от открытия списка, выбора и сброса в состояниях readOnly и loading.</li>
+              <li>В touch высота пунктов списка равна высоте поля. Длинное значение в закрытом поле обрезается «…».</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Input" /> и <ComponentLink name="Filter" />
+                </>
+              }
+            >
+              <li>
+                Кнопка сброса в Input выводится элементом button с aria-label и получает фокус по Tab. В тестах
+                getByRole(&apos;button&apos;) рядом с таким полем уточните селектор по имени.
+              </li>
+              <li>
+                Длинный текст в поле обрезается «…», между кнопкой сброса и правой иконкой в touch появился зазор,
+                отступы Textarea совпадают с Input, крестик в Filter больше не прилипает к краю.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Modal" />}>
+              <li>
+                Добавлено необязательное свойство initialFocusRef для управления начальным фокусом внутри окна (по
+                умолчанию поведение прежнее).
+              </li>
+              <li>Добавлена поддержка prefers-reduced-motion. Исправлен отступ кнопки закрытия на планшете в touch.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Card" />, <ComponentLink name="Header" />, <ComponentLink name="Pagination" /> и{' '}
+                  <ComponentLink name="Accordion" />
+                </>
+              }
+            >
+              <li>
+                Card, Header и Pagination адаптируются по ширине родителя через @container. Включается, если задать
+                родителю container-type: inline-size. Пороги @media остались прежними.
+              </li>
+              <li>
+                У Accordion и Header добавлены min-width: 0 и max-width: 100%, длинные заголовки не распирают контейнер,
+                а заголовок Header не сжимается до одной буквы на средней ширине.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="Tabs" />, <ComponentLink name="TimePicker" /> и <ComponentLink name="Button" />
+                </>
+              }
+            >
+              <li>
+                Tabs: тип свойства label у Tab расширен со string до ReactNode, добавлена защита без ResizeObserver.
+              </li>
+              <li>
+                TimePicker: прокрутка к выбранному времени считается по реальной высоте элементов вместо 40px, открытая
+                панель закрывается по Escape с откатом несохранённого выбора.
+              </li>
+              <li>Button: исправлена высота размера m на сенсорных устройствах (теперь не меньше s и xs).</li>
+            </ReleaseItem>
+            <ReleaseItem title="Storybook и разработка">
+              <li>
+                В тулбар добавлены переключатель устройств (Desktop / Tablet / Mobile) и переключатель плотности
+                (default / touch). Tablet и Mobile сами включают touch.
+              </li>
+              <li>Jest работает на esbuild с лимитом памяти 512 МБ, полный прогон занимает около 25 секунд.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
+            v2.33.4 - <span className={styles.date}>02.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Icon" />}>
+              <li>При сборке с разделением кода Icon загружает SVG по имени при первом отображении.</li>
+              <li>Компоненты ДС импортируют встроенные иконки напрямую из SVG-модулей.</li>
+              <li>
+                В Button передавайте известную иконку через startIcon или endIcon. Для выбора из нескольких имён
+                используйте createIconSet.
+              </li>
+              <li>
+                Если весь каталог нужен в одном JS-файле, добавьте условие nlmk-single-file в esbuild. В контрольной
+                сборке все 1 807 иконок вошли по одному разу. Размер JS после gzip снизился с 1 219 до 819 кБ.
+              </li>
+              <li>
+                На проверенном производственном экране браузер при первом открытии загрузил 224 кБ JavaScript вместо 471
+                кБ в версии 2.32.2. Экономия составила около 248 кБ, или 53%. Переходы в заказы и оборудование
+                дополнительной загрузки JS не потребовали.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Header" />}>
+              <li>Заголовок страницы выводится элементом h1 с оформлением Heading2.</li>
+              <li>В DateTime добавлен отступ 8 пикселей между датой и временем, в том числе в шапке страницы.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="DatePicker" />}>
+              <li>
+                В тёмной теме при наведении фон выбранной даты светлеет. Это также касается начала и конца диапазона.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
+            v2.33.3 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title="Цвета компонентов">
+              <li>
+                Цвета в светлой и тёмной темах приведены к макетам Figma. У Radio, Checkbox и Switch обновлены цвета
+                контура и отметки выбора. Отключённый Radio сохраняет цвет своего варианта с прозрачностью 50%.
+              </li>
+              <li>
+                У кнопок ghost исправлены цвета бейджа и иконки при нажатии. В SegmentButtonGroup, списках выбора и
+                DatePicker обновлены заливки выбранных элементов и состояний наведения.
+              </li>
+              <li>
+                Обновлены цвета текста, иконок и фона у Alert, Badge, Status и Snackbar. У ProgressBar цвет подписи
+                процента теперь отличается от цвета заполненной полосы.
+              </li>
+              <li>
+                Ячейки Table со статусами ошибки, предупреждения и успеха используют заливки соответствующего статуса в
+                обычном и выбранном состояниях.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
+            v2.33.2 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Checkbox" />}>
+              <li>
+                У отмеченного и частично выбранного флажка теперь сплошная заливка. Белая галочка и знак минуса
+                отображаются без обводки. При включённой повышенной контрастности у флажка и знака появляется контур.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>Исправлено предупреждение Sass при сборке стилей кнопки раскрытия группы столбцов.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
+            v2.33.1 - <span className={styles.date}>01.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="MultiSelect" /> и <ComponentLink name="SimpleSelect" />
+                </>
+              }
+            >
+              <li>
+                Выбранный пункт отмечен контрастной полосой у края строки. Полоса видна при наведении и при перемещении
+                по списку с клавиатуры в обеих темах.
+              </li>
+              <li>
+                В MultiSelect флажок «Выбрать все» показывает минус, когда выбрана часть пунктов, и галочку, когда
+                выбраны все.
+              </li>
+              <li>
+                У стрелки есть доступное имя «Открыть список» или «Закрыть список». Tab переводит фокус на поле и
+                пропускает стрелку.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Modal" />}>
+              <li>
+                При открытии фокус переходит на первый доступный элемент. Кнопка закрытия называется «Закрыть окно».
+              </li>
+              <li>
+                После закрытия фокус возвращается на кнопку открытия, даже если у поля задан <code>autoFocus</code>.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Button" />}>
+              <li>При переходе по Tab вокруг кнопки появляется контрастная обводка в обеих темах.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Checkbox" />}>
+              <li>Галочка и знак частичного выбора отображаются белым во всех цветовых вариантах.</li>
+              <li>
+                Свойство <code>indeterminate</code> включает нативное состояние частичного выбора.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Icon" />}>
+              <li>
+                Для иконки с известным именем используйте именованный импорт, например{' '}
+                <code>{"import { IconSearchOutlined24 } from '@nlmk/ds-2.0'"}</code>. Сборщик с tree shaking исключит
+                неиспользуемые иконки. Компонент <code>{'<Icon name={name} />'}</code> подключает полный реестр для
+                выбора иконки во время выполнения.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Alert" />}>
+              <li>
+                При <code>{'severity="error"'}</code> заголовок и текст используют нейтральный цвет. Контраст на красной
+                подложке составляет 13,48:1 в светлой теме и 7,54:1 в тёмной.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Контраст компонентов в светлой и тёмной темах">
+              <li>Скорректирован фон инициалов в Avatar и добавлена обводка текущей страницы в Pagination.</li>
+              <li>Повышен контраст подписей полей, ссылок, уведомлений и иконок в Status.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
+              <li>
+                В настройках таблицы группы столбцов можно раскрывать и сворачивать с клавиатуры. Скринридеру доступно
+                состояние каждой группы.
+              </li>
+              <li>
+                В настройках столбцов значки перетаскивания, видимости и закрепления используют нейтральный серый цвет.
+              </li>
+              <li>Изменён фон ячеек ошибки, предупреждения и успеха для повышения контраста текста.</li>
+              <li>В заголовке столбца с активным фильтром отображается один нижний разделитель.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
+            v2.33.0 - <span className={styles.date}>27.11.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлены <ComponentLink name="Input" />, <ComponentLink name="Radio" /> и{' '}
+                  <ComponentLink name="Switch" />.
+                </>
+              }
+            >
+              <li>Input связывает подсказку с полем и поддерживает нативную проверку обязательного значения.</li>
+              <li>
+                Radio с общим свойством <code>name</code> образуют группу. Switch переключается с клавиатуры.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлены <ComponentLink name="Tabs" /> и <ComponentLink name="DragAndDrop" />.
+                </>
+              }
+            >
+              <li>Вкладки поддерживают стрелки, Home и End.</li>
+              <li>
+                При выборе и перетаскивании файлов проверяются формат и количество. Во время загрузки доступна отмена.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<>Исправлен компонент DateTime.</>}>
+              <li>Время обновляется в начале следующей минуты.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент <ComponentLink name="Modal" />.
+                </>
+              }
+            >
+              <li>Кнопка закрытия остаётся в пределах экрана при перетаскивании и на узких экранах.</li>
+              <li>Во вложенных Modal и Drawer клавиша Escape закрывает верхнее окно и возвращает фокус.</li>
+              <li>Длинное содержимое прокручивается внутри окна.</li>
+              <li>
+                Диалогам Modal и Drawer можно задать доступное имя через <code>aria-label</code> или{' '}
+                <code>aria-labelledby</code>.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлён компонент <ComponentLink name="Checkbox" />.
+                </>
+              }
+            >
+              <li>Повышен контраст границы флажка.</li>
+              <li>На сенсорном экране галочка и знак частичного выбора остаются по центру флажка.</li>
+              <li>
+                Атрибуты <code>aria-label</code>, <code>aria-labelledby</code> и <code>aria-describedby</code>{' '}
+                применяются к самому флажку. Скринридер озвучивает его имя и описание.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлены компоненты <ComponentLink name="Badge" /> и <ComponentLink name="Status" />.
+                </>
+              }
+            >
+              <li>Повышен контраст текста на цветном фоне.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлён компонент <ComponentLink name="Pagination" />.
+                </>
+              }
+            >
+              <li>
+                Свойство <code>{'mode="rows"'}</code> выводит только выбор количества записей.
+              </li>
+              <li>
+                Номер страницы можно выбрать клавишами Tab и Enter или пробелом. Текущая страница отмечена атрибутом{' '}
+                <code>{'aria-current="page"'}</code>.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент <ComponentLink name="Accordion" />.
+                </>
+              }
+            >
+              <li>
+                Заголовок получает фокус и раскрывается по Enter или пробелу. Скринридеру доступно состояние раскрытия.
+              </li>
+              <li>
+                Раскрытие и сворачивание секции занимают 300 мс. При системной настройке уменьшения движения
+                переключение происходит сразу.
+              </li>
+              <li>Открытая секция сохраняется при перерисовке родителя.</li>
+              <li>
+                Стрелка поворачивается в такт панели. Повторное нажатие меняет направление анимации с текущей высоты.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент <ComponentLink name="Avatar" />.
+                </>
+              }
+            >
+              <li>
+                Повышен контраст инициалов в светлой теме. В узком flex-контейнере аватар сохраняет круглую форму.
+              </li>
+              <li>
+                После ошибки загрузки фотографии аватар показывает инициалы или силуэт и принимает новый адрес
+                изображения.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент{' '}
+                  <ComponentLink name="SegmentButton" page="components-segmentbuttongroup-info--docs" />.
+                </>
+              }
+            >
+              <li>Повышен контраст текста в тёмной теме в обычном состоянии, при наведении и при выборе сегмента.</li>
+              <li>Выровнены высоты сегментов M и S. Одиночный сегмент получает рамку со всех сторон.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент <ComponentLink name="Table" page="table-stories--docs" />.
+                </>
+              }
+            >
+              <li>Числовые заголовки сохраняют место под стрелку сортировки. Активный фильтр отмечен линией 2px.</li>
+              <li>Обновлены цвета предупреждений и отключённых ячеек в обеих темах.</li>
+              <li>Для Filter доступны высоты 32px, 40px и 56px и выравнивание по правому краю.</li>
+              <li>
+                Горизонтальные разделители между строками имеют толщину 1px. При смене темы цвета ячеек и заголовков
+                обновляются сразу.
+              </li>
+              <li>
+                Повышен контраст выбранных ячеек. Указатель появляется над заголовками и ячейками с обработчиком
+                нажатия.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлены компоненты <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" />,{' '}
+                  <ComponentLink name="ComboBox" /> и <ComponentLink name="Tabs" />.
+                </>
+              }
+            >
+              <li>
+                Над полем поиска курсор принимает форму текстовой каретки. Над полем выбора и вкладками появляется
+                указатель.
+              </li>
+              <li>
+                Длинные названия в списке MultiSelect переносятся внутри своего пункта. При наведении соседние строки
+                остаются читаемыми.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлен компонент <ComponentLink name="Header" />.
+                </>
+              }
+            >
+              <li>При нехватке ширины навигация и действия переносятся на следующую строку.</li>
+              <li>
+                На узких экранах Breadcrumbs и заголовок SlideToggle допускают перенос, а иллюстрация ErrorPage
+                помещается по ширине контейнера.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Исправлены компоненты Scrollbar и <ComponentLink name="Spinner" />.
+                </>
+              }
+            >
+              <li>Scrollbar учитывает настройки прокрутки по каждой оси.</li>
+              <li>Spinner показывает индикатор загрузки при передаче дочернего элемента произвольного типа.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Добавлен компактный индикатор для <ComponentLink name="Spinner" /> и <ComponentLink name="Button" />.
+                </>
+              }
+            >
+              <li>
+                Размер <code>{'size="s"'}</code> выводит спиннер диаметром 16px.
+              </li>
+              <li>
+                Свойство <code>loading</code> показывает индикатор внутри кнопки и блокирует повторное нажатие.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлён <ComponentLink name="Splitter" />.
+                </>
+              }
+            >
+              <li>
+                Разделитель учитывает ширину или высоту ручки при расчёте размеров панелей. Поддерживается
+                перетаскивание мышью и касанием.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлён <ComponentLink name="Grid" />.
+                </>
+              }
+            >
+              <li>Grid учитывает промежутки между колонками при расчёте ширины.</li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  Обновлён <ComponentLink name="ToggleButtonGroup" />.
+                </>
+              }
+            >
+              <li>
+                Активную кнопку можно задавать через <code>active</code>. Кнопки поддерживают Enter и пробел, сообщают
+                состояние выбора скринридеру и учитывают <code>disabled</code> группы.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Обновлён компонент ThemeSwitcher.">
+              <li>
+                По умолчанию выбор темы хранится до конца сессии. Свойство <code>{'storage="local"'}</code> сохраняет
+                выбор между сессиями и добавляет кнопку «Вернуть системную тему».
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Обновлён пакет дизайн-системы.">
+              <li>
+                Доступен прямой импорт JavaScript-модулей <code>@nlmk/ds-2.0/Table</code> и{' '}
+                <code>@nlmk/ds-2.0/TreeList</code>.
+              </li>
+              <li>
+                Добавлены три начертания PT Root UI в формате WOFF2. Для локальной загрузки подключите{' '}
+                <code>@nlmk/ds-2.0/css/pt-root-ui.css</code>.
+              </li>
+              <li>
+                Путь <code>@nlmk/ds-2.0/css/style.css</code> указывает на основной файл стилей пакета.
+              </li>
+              <li>
+                Типы JSX в объявлениях компонентов используют пространство имён <code>React.JSX</code>.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Удалены устаревшие компоненты Chip и Select.">
+              <li>
+                Для меток используйте <ComponentLink name="Badge" /> или <ComponentLink name="Status" />. Для выбора
+                одного значения используйте <ComponentLink name="SimpleSelect" />, нескольких —{' '}
+                <ComponentLink name="MultiSelect" />.
+              </li>
+            </ReleaseItem>
+          </ul>
+        </div>
+        <div className={styles.history}>
+          <Typography variant="Subheading3-Medium">
+            v2.32.3 - <span className={styles.date}>25.11.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <li>
+              • Обновлен компонент{' '}
+              <Link
+                href="./?path=/docs/components-sidebar-info--docs"
+                target="blank"
+                className={styles['link-changelog']}
+              >
+                Sidebar
+              </Link>
+              .
+              <li className={styles['left-padding']}>
+                - Добавлена клавиатурная навигация, включаемая свойством keyboardNavigation (по умолчанию false)
+              </li>
+              <li className={styles['left-padding']}>
+                - Добавлено управление пунктами и вложенными разделами с помощью стрелок и Enter в вертикальном,
+                горизонтальном и адаптивном меню
+              </li>
+              <li className={styles['left-padding']}>
+                - Добавлено закрытие меню по Escape с возвратом фокуса на кнопку открытия, в том числе при
+                manualExpansion
+              </li>
+              <li className={styles['left-padding']}>
+                - Добавлены видимый индикатор фокуса и управление фильтром «Избранное» с клавиатуры
+              </li>
+            </li>
+          </ul>
+        </div>
+        <div className={styles.history}>
+          <Typography variant="Subheading3-Medium">
+            v2.32.2 - <span className={styles.date}>20.10.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <li>
+              • Исправлен компонент{' '}
+              <Link
+                href="./?path=/docs/components-datepicker-info--docs"
+                target="blank"
+                className={styles['link-changelog']}
+              >
+                DatePicker
+              </Link>
+              .<li className={styles['left-padding']}>- Исправлено искажение года при ручном вводе периода</li>
+              <li className={styles['left-padding']}>- Исправлен ввод периода в режимах выбора месяца и года</li>
+              <li className={styles['left-padding']}>- Исправлен ввод периода со сменами</li>
+              <li className={styles['left-padding']}>
+                - Исправлены вставка периода и ввод поверх выделенного или заполненного значения
+              </li>
+              <li className={styles['left-padding']}>
+                - При уходе из поля без изменений onChange и onPeriodChange больше не вызываются
+              </li>
+              <li className={styles['left-padding']}>- Поле с readOnly больше не меняется при вводе и вставке</li>
+            </li>
+          </ul>
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
@@ -132,15 +742,8 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Добавлено свойство style — инлайн-стили области наведения</li>
             </li>
             <li>
-              • Исправлен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .<li className={styles['left-padding']}>- Исправлено позиционирование списка в модальном окне</li>
+              • Исправлен компонент Select .
+              <li className={styles['left-padding']}>- Исправлено позиционирование списка в модальном окне</li>
               <li className={styles['left-padding']}>- Исправлено закрытие списка при скролле вне селекта</li>
             </li>
           </ul>
@@ -764,7 +1367,6 @@ export const Changelog = () => {
                 - Исправлена логика отображения кнопки сброса: теперь показывается только при наличии значения для
                 сброса
               </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
             </li>
             <li>
               • Обновлен компонент{' '}
@@ -926,15 +1528,8 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Изменен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .<li className={styles['left-padding']}>- Добавлено свойство reset для сброса выбранного значения</li>
+              • Изменен компонент Select .
+              <li className={styles['left-padding']}>- Добавлено свойство reset для сброса выбранного значения</li>
             </li>
           </ul>
         </div>
@@ -966,15 +1561,7 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Изменен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
+              • Изменен компонент Select .
               <li className={styles['left-padding']}>
                 - Добавлена поддержка HTML атрибута required для валидации форм
               </li>
@@ -1156,9 +1743,6 @@ export const Changelog = () => {
                 - Добавлены fallback hex значения в SVG иллюстрации для корректного отображения при отсутствии CSS
                 переменных
               </li>
-              <li className={styles['left-padding']}>
-                - Обновлены названия историй в Storybook с указанием размеров в скобочках для лучшей навигации
-              </li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -1276,15 +1860,7 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Исправлена типизация свойства color у компонентов{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>{' '}
-              и{' '}
+              • Исправлена типизация свойства color у компонентов Select и{' '}
               <Link
                 href="./?path=/docs/components-input-info--docs"
                 target="blank"
@@ -1434,17 +2010,6 @@ export const Changelog = () => {
               .<li className={styles['left-padding']}>- Актуаилизирована иконка CloseOutlined в соответствии макету</li>
             </li>
             <li>
-              • Исправлена документация к компоненту{' '}
-              <Link
-                href="./?path=/docs/components-checkbox-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Checkbox
-              </Link>
-              .<li className={styles['left-padding']}>- Исправлено поведение контролов в историях компонента</li>
-            </li>
-            <li>
               • Изменен компонент{' '}
               <Link
                 href="./?path=/docs/components-sidebar-info--docs"
@@ -1461,9 +2026,9 @@ export const Changelog = () => {
           <Typography variant="Subheading3-Medium">
             v2.24.1 - <span className={styles.date}>20.05.25</span>
           </Typography>
-          <Chip variant="outline" color="error">
+          <Badge variant="outline" color="error">
             Broken - Do Not Use
-          </Chip>
+          </Badge>
           <ul className={styles.list}>
             <li>
               • Исправлены проблемы сборки библиотеки.
@@ -1477,9 +2042,9 @@ export const Changelog = () => {
           <Typography variant="Subheading3-Medium">
             v2.24.0 - <span className={styles.date}>15.05.25</span>
           </Typography>
-          <Chip variant="outline" color="error">
+          <Badge variant="outline" color="error">
             Broken - Do Not Use
-          </Chip>
+          </Badge>
           <ul className={styles.list}>
             <li>
               • Изменен компонент{' '}
@@ -1491,10 +2056,6 @@ export const Changelog = () => {
                 Stepper
               </Link>
               .<li className={styles['left-padding']}>- Добавлено свойство color в компонентах Step и Stepper</li>
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования нового свойства в истории компонента
-              </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента Stepper</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -1529,9 +2090,6 @@ export const Changelog = () => {
               .
               <li className={styles['left-padding']}>
                 - Добавлено свойство checkableSimple для независимого выбора чекбоксов в ComboTreeList
-              </li>
-              <li className={styles['left-padding']}>
-                - Добавлен пример использования с независимыми чекбоксами в истории компонента
               </li>
             </li>
             <li>
@@ -1626,8 +2184,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Исправлена работа свойств helperText и pseudo для компонента SimpleSelect
               </li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
-              <li className={styles['left-padding']}>- Исправлен argsTypes в storybook</li>
               <li className={styles['left-padding']}>- Изменена иконка reset в компонентах Input на 16px</li>
             </li>
             <li>
@@ -1640,9 +2196,6 @@ export const Changelog = () => {
                 IconUnit
               </Link>{' '}
               для отображения единиц измерения в текстовом формате.
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования IconUnit в компоненты Input и Icon
-              </li>
             </li>
           </ul>
         </div>
@@ -1808,15 +2361,8 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Изменен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .<li className={styles['left-padding']}>- Добавлена поддержка асинхронной загрузки опций через onOpen</li>
+              • Изменен компонент Select .
+              <li className={styles['left-padding']}>- Добавлена поддержка асинхронной загрузки опций через onOpen</li>
               <li className={styles['left-padding']}>- Добавлена поддержка асинхронного поиска через onSearch</li>
               <li className={styles['left-padding']}>
                 - Добавлен индикатор загрузки (isLoading) при асинхронных операциях
@@ -1849,9 +2395,9 @@ export const Changelog = () => {
           <Typography variant="Subheading3-Medium">
             v2.22.0 - <span className={styles.date}>27.03.25</span>
           </Typography>
-          <Chip variant="outline" color="warning">
+          <Badge variant="outline" color="warning">
             Breaking Changes
-          </Chip>
+          </Badge>
           <ul className={styles.list}>
             <li>
               • Изменен компонент{' '}
@@ -1879,7 +2425,6 @@ export const Changelog = () => {
                 - Изменена логика использования и переименованы свойства для кнопок-обработчиков
               </li>
               <li className={styles['left-padding']}>- Добавлены кнопки message, print и video</li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
             </li>
             <li>
               • Исправлен компонент{' '}
@@ -2036,9 +2581,6 @@ export const Changelog = () => {
                 SegmentButtonGroup
               </Link>
               .<li className={styles['left-padding']}>- Добавлен экспорт SegmentButton</li>
-              <li className={styles['left-padding']}>
-                - Обновлен раздел Info в Storybook компонента SegmentButtonGroup
-              </li>
             </li>
           </ul>
         </div>
@@ -2114,9 +2656,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.20.0 - <span className={styles.date}>12.03.25</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -2134,7 +2676,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Изменена реализация использования компонента SegmentButtonGroup
               </li>
-              <li className={styles['left-padding']}>- Обновлены stories в Storybook</li>
               <li className={styles['left-padding']}>- Актуализированы тесты</li>
               <li className={styles['left-padding']}>- Удалено свойство color</li>
               <li className={styles['left-padding']}>- Актуализированы стили согласно макету</li>
@@ -2277,7 +2818,6 @@ export const Changelog = () => {
               .<li className={styles['left-padding']}>- Добавлены состояния hover и active</li>
               <li className={styles['left-padding']}>- Обновлены стили компонента, включая кнопки и бейджи</li>
               <li className={styles['left-padding']}>- Удалены неактуальные состояния</li>
-              <li className={styles['left-padding']}>- Адаптированы новые истории для сторибука</li>
               <li className={styles['left-padding']}>- Добавлены новые свойства для состояния active</li>
               <li className={styles['left-padding']}>- Обновлены тесты</li>
             </li>
@@ -2396,7 +2936,6 @@ export const Changelog = () => {
               </li>
               <li className={styles['left-padding']}>- Обновлены стили в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Добавлен размер xs</li>
-              <li className={styles['left-padding']}>- Актуализированы истории и документация</li>
             </li>
             <li className={styles['left-padding']}>- Компонент Chip отмечен как deprecated!</li>
           </ul>
@@ -2489,10 +3028,6 @@ export const Changelog = () => {
               .
               <li className={styles['left-padding']}>
                 - Реализованы базовые компоненты таблицы: Table, Top, Cell, Row, Theader, Tfooter, Tbody
-              </li>
-              <li className={styles['left-padding']}>
-                - Добавлены примеры использования с библиотекой @tanstack/react-table. Примеры сортировки, фильтрации,
-                пагинации, изменения размеров колонок и выбора строк
               </li>
               <li className={styles['left-padding']}>
                 - Реализован headless ui подход к построению табличного компонента
@@ -2591,9 +3126,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Обновлена логика работы DropdownMenuItem</li>
               <li className={styles['left-padding']}>- Актуализированы стили</li>
               <li className={styles['left-padding']}>- Добавлена типография по умолчанию</li>
-              <li className={styles['left-padding']}>
-                - Актуализированы истории в сторибуке для лучшего понимания работы компонента
-              </li>
             </li>
           </ul>
         </div>
@@ -2656,7 +3188,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Стили актуализированы в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Удалено свойство status</li>
-              <li className={styles['left-padding']}>- Обновлены истории для Storybook</li>
               <li className={styles['left-padding']}>- Изменена логика работы разделителя</li>
               <li className={styles['left-padding']}>- Изменены нейминги подкомпонентов</li>
             </li>
@@ -2733,7 +3264,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Исправлен баг с trim при точном совпадении</li>
               <li className={styles['left-padding']}>- Исправлена подсветка при наличии лишних пробелов</li>
-              <li className={styles['left-padding']}>- Исправлена работа истории Autocomplete</li>
             </li>
           </ul>
         </div>
@@ -2834,7 +3364,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Стили актуализированы в соответствии с макетом</li>
               <li className={styles['left-padding']}>- Добавлена возможность управления процентами у ползунков</li>
-              <li className={styles['left-padding']}>- Истории для storybook обновлены</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -2849,7 +3378,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Добавлены label и проценты заполнения над компонентом</li>
               <li className={styles['left-padding']}>- Добавлена возможность управлять состоянием процентов</li>
               <li className={styles['left-padding']}>- Убраны проценты у ползунка</li>
-              <li className={styles['left-padding']}>- Истории для storybook обновлены</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -2888,9 +3416,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.12.0 - <span className={styles.date}>12.12.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -2907,9 +3435,7 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Изменено свойство variant</li>
               <li className={styles['left-padding']}>- Добавлены новое свойство color</li>
               <li className={styles['left-padding']}>- Добавлены data-атрибуты для удобной стилизации</li>
-              <li className={styles['left-padding']}>- Обновлена документация компонента</li>
               <li className={styles['left-padding']}>- Актуализированы тесты</li>
-              <li className={styles['left-padding']}>- Обновлены stories в Storybook</li>
             </li>
           </ul>
         </div>
@@ -2939,7 +3465,6 @@ export const Changelog = () => {
                 ErrorPage
               </Link>
               .<li className={styles['left-padding']}>- Заменены токены на статические значения</li>
-              <li className={styles['left-padding']}>- Добавлена документация</li>
             </li>
             <li>
               • Исправлен баг c z-index и отображением контента в компоненте{' '}
@@ -2973,9 +3498,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.10.0 - <span className={styles.date}>01.12.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -3037,7 +3562,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Добавлены возможность задать значение по умолчанию для раскрытия меню
               </li>
-              <li className={styles['left-padding']}>- Обновлены истории компонента в Storybook</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -3053,9 +3577,7 @@ export const Changelog = () => {
                 - Добавлены новые токены цветов, актуализированы и изменены стили
               </li>
               <li className={styles['left-padding']}>- Добавлены props style и color</li>
-              <li className={styles['left-padding']}>- Обновлена документация</li>
               <li className={styles['left-padding']}>- Обновлены тесты для новых цветов</li>
-              <li className={styles['left-padding']}>- Добавлена история для просмотра новых цветов Switch</li>
             </li>
           </ul>
         </div>
@@ -3076,9 +3598,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.9.0 - <span className={styles.date}>22.11.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -3090,11 +3612,7 @@ export const Changelog = () => {
               >
                 Badge
               </Link>
-              ,{' '}
-              <Link href="./?path=/docs/components-chip-info--docs" target="blank" className={styles['link-changelog']}>
-                Chip
-              </Link>
-              ,{' '}
+              , Chip ,{' '}
               <Link
                 href="./?path=/docs/components-checkbox-info--docs"
                 target="blank"
@@ -3151,7 +3669,6 @@ export const Changelog = () => {
                 Alert
               </Link>
               .<li className={styles['left-padding']}>- Актуализированы стили в соответствии макету</li>
-              <li className={styles['left-padding']}>- Обновлены истории для Storybook</li>
               <li className={styles['left-padding']}>- Заменена иконка закрытия Alert</li>
             </li>
             <li>
@@ -3305,7 +3822,6 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>
                 - Изменена логика для MenuItem в горизонтальном и вертикальном Sidebar
               </li>
-              <li className={styles['left-padding']}>- Актуализированы истории для Sidebar</li>
             </li>
           </ul>
         </div>
@@ -3366,9 +3882,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.5.22 - <span className={styles.date}>30.10.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -3631,9 +4147,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.5.8 - <span className={styles.date}>12.09.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -3672,15 +4188,7 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Изменен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
+              • Изменен компонент Select .
               <li className={styles['left-padding']}>
                 - Добавлен флаг isClearInputOnSelect для удаления содержимого Input после выбора
               </li>
@@ -3937,15 +4445,7 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Изменен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
+              • Изменен компонент Select .
               <li className={styles['left-padding']}>
                 - Добавлен флаг autoSelectSingleOnEnter для автоматического выбора по Enter, если найдена 1 опция
               </li>
@@ -3967,7 +4467,6 @@ export const Changelog = () => {
                 Drawer
               </Link>
               .<li className={styles['left-padding']}>- Обновлены токены цветов</li>
-              <li className={styles['left-padding']}>- Добавлена документация для компонента</li>
             </li>
             <li>
               • Изменен компонент{' '}
@@ -3980,7 +4479,6 @@ export const Changelog = () => {
               </Link>
               .<li className={styles['left-padding']}>- Обновлены токены цветов</li>
               <li className={styles['left-padding']}>- Обновлен стиль overlay</li>
-              <li className={styles['left-padding']}>- Добавлена документация для компонента</li>
             </li>
           </ul>
         </div>
@@ -4034,9 +4532,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.1.0 - <span className={styles.date}>07.08.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -4055,9 +4553,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v2.0.0 - <span className={styles.date}>05.08.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>• Переход на новые цвета DS 3.0</li>
@@ -4077,11 +4575,7 @@ export const Changelog = () => {
               <li className={styles['left-padding']}>- Изменены цвета и размеры шрифтов</li>
             </li>
             <li>
-              • Обновлен компонент{' '}
-              <Link href="./?path=/docs/components-chip-info--docs" target="blank" className={styles['link-changelog']}>
-                Chip
-              </Link>
-              . Добавлены новые пропсы и изменена структура компонента.
+              • Обновлен компонент Chip . Добавлены новые пропсы и изменена структура компонента.
               <li className={styles['left-padding']}>- Изменено свойство color по умолчанию</li>
               <li className={styles['left-padding']}>- Изменены цвета и размеры шрифтов</li>
             </li>
@@ -4332,17 +4826,7 @@ export const Changelog = () => {
             v1.8.12 - <span className={styles.date}>18.06.24</span>
           </Typography>
           <ul className={styles.list}>
-            <li>
-              • Исправлена ширина меню компонента{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлена ширина меню компонента Select .</li>
           </ul>
         </div>
         <div className={styles.history}>
@@ -4376,17 +4860,7 @@ export const Changelog = () => {
               .
             </li>
             <li className={styles['left-padding']}>- Formula</li>
-            <li>
-              • Исправлен тип кнопки в компоненте{' '}
-              <Link
-                href="./?path=/docs/components-select-stories--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлен тип кнопки в компоненте Select .</li>
           </ul>
         </div>
         <div className={styles.history}>
@@ -4405,17 +4879,7 @@ export const Changelog = () => {
               </Link>
               .
             </li>
-            <li>
-              • Исправлен hover для компонента{' '}
-              <Link
-                href="./?path=/docs/components-select-stories--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлен hover для компонента Select .</li>
           </ul>
         </div>
         <div className={styles.history}>
@@ -4546,17 +5010,7 @@ export const Changelog = () => {
             v1.8.3 - <span className={styles.date}>20.05.24</span>
           </Typography>
           <ul className={styles.list}>
-            <li>
-              • Исправлен скроллбар в компоненте{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлен скроллбар в компоненте Select .</li>
           </ul>
         </div>
         <div className={styles.history}>
@@ -4727,17 +5181,7 @@ export const Changelog = () => {
             v1.5.9 - <span className={styles.date}>07.05.24</span>
           </Typography>
           <ul className={styles.list}>
-            <li>
-              • Исправлено поведение withPortal и ClickAwayListener в компоненте{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлено поведение withPortal и ClickAwayListener в компоненте Select .</li>
             <li>
               • Исправлено поведение при hover эффекте в состоянии disabled компонента{' '}
               <Link
@@ -4780,15 +5224,7 @@ export const Changelog = () => {
               >
                 Input
               </Link>{' '}
-              и{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
+              и Select .
             </li>
           </ul>
         </div>
@@ -4847,17 +5283,7 @@ export const Changelog = () => {
             v1.5.5 - <span className={styles.date}>10.04.24</span>
           </Typography>
           <ul className={styles.list}>
-            <li>
-              • Исправлена логика работы withPortal в компоненте{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              .
-            </li>
+            <li>• Исправлена логика работы withPortal в компоненте Select .</li>
             <li>
               • Добавлена возможность переноса длинного заголовка в компоненте{' '}
               <Link
@@ -5005,33 +5431,13 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v1.4.10 - <span className={styles.date}>01.04.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
-            <li>
-              • Исправлен компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>
-              . Компонент стал контролируемым.
-            </li>
-            <li>
-              • Обновленный компонент{' '}
-              <Link
-                href="./?path=/docs/components-select-info--docs"
-                target="blank"
-                className={styles['link-changelog']}
-              >
-                Select
-              </Link>{' '}
-              содержит:
-            </li>
+            <li>• Исправлен компонент Select . Компонент стал контролируемым.</li>
+            <li>• Обновленный компонент Select содержит:</li>
             <li className={styles['left-padding']}>- Анимированную иконку раскрытия</li>
             <li className={styles['left-padding']}>- Настраиваемый скроллбар</li>
             <li className={styles['left-padding']}>- Автофокус на активном элементе</li>
@@ -5247,9 +5653,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v1.4.0 - <span className={styles.date}>04.03.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -5360,9 +5766,9 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v1.3.0 - <span className={styles.date}>27.02.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>• Исправлены переменные токенов и работа внутри компонентов.</li>
@@ -5393,13 +5799,13 @@ export const Changelog = () => {
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v1.2.0 - <span className={styles.date}>09.02.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
-              • Добавлены иконки и документация с поиском для компонента{' '}
+              • Добавлены иконки для компонента{' '}
               <Link href="./?path=/docs/components-icon-info--docs" target="blank" className={styles['link-changelog']}>
                 Icon
               </Link>
@@ -5450,15 +5856,14 @@ export const Changelog = () => {
               .
             </li>
             <li>• Удалены ненужные зависимости из package.json.</li>
-            <li>• Обновление версии Storybook до 7.6.10.</li>
           </ul>
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
             v1.1.0 - <span className={styles.date}>17.01.24</span>
-            <Chip variant="outline" color="warning">
+            <Badge variant="outline" color="warning">
               Breaking Changes
-            </Chip>
+            </Badge>
           </Typography>
           <ul className={styles.list}>
             <li>
@@ -5472,7 +5877,6 @@ export const Changelog = () => {
               </Link>
               .
             </li>
-            <li>• Обновление версии Storybook до 7.6.9.</li>
             <li>
               • Сделан рефакторинг компонента{' '}
               <Link href="./?path=/docs/components-tabs-info--docs" target="blank" className={styles['link-changelog']}>
@@ -5510,7 +5914,6 @@ export const Changelog = () => {
             v1.0.2 - <span className={styles.date}>11.12.23</span>
           </Typography>
           <ul className={styles.list}>
-            <li>• Исправлена документация к компонентам Radio, PseudoInput.</li>
             <li>• Исправлены стили к компоненту Select.</li>
             <li>• Добавлена возможность добавить className к компоненту Link.</li>
           </ul>
@@ -5539,7 +5942,6 @@ export const Changelog = () => {
           </Typography>
           <ul className={styles.list}>
             <li>• Добавлены компоненты ядра дизайн системы.</li>
-            <li>• Добавлена страница приветствия дизайн системы.</li>
             <li>• Настройка сборки для выхода в Open Source.</li>
           </ul>
         </div>

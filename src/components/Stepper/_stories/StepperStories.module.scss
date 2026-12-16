@@ -1,0 +1,20 @@
+.preview {
+  width: 100%;
+  min-width: 0;
+  min-height: 80px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  > [data-ui-stepper] {
+    flex: 1 0 108px;
+  }
+
+  > [data-ui-stepper]:last-child {
+    flex: 0 0 auto;
+  }
+}

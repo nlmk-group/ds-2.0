@@ -4,7 +4,9 @@ import { useDrag, useDrop } from 'react-dnd';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
-import { Box, Checkbox, Icon, Spinner, Typography } from '@components/index';
+import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Box, Checkbox, Spinner, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { IComboDraggableGroupListProps } from './types';
@@ -223,7 +225,7 @@ const ComboDraggableGroupList = <T extends IGroupDraggableOption>({
             })}
           >
             <span className={styles['drag-indicator']}>
-              <Icon name="IconDragIndicatorDotsOutlined24" />
+              <StaticIcon glyph={IconDragIndicatorDotsOutlined24} />
             </span>
             {isGroupLabel && (
               <Typography className={styles['list-item__label']} variant="Caption-Medium">

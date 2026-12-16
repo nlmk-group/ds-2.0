@@ -271,6 +271,35 @@ describe('MultiSelect Component', () => {
     expect(input.value).toBe('Все');
   });
 
+  test('select all follows the available option values, including zero and partial selections', () => {
+    const handleChange = jest.fn();
+    const select = (value: number[]) => (
+      <MultiSelect value={value} onChange={handleChange} showSelectAll>
+        {[0, 1, 2].map(number => (
+          <OptionItem key={number} value={number} label={String(number)} />
+        ))}
+      </MultiSelect>
+    );
+    const { rerender } = render(select([0, 1, 99]));
+    fireEvent.focus(screen.getByRole('textbox'));
+    const all = screen.getByRole('checkbox', { name: 'Выбрать все' });
+    expect(screen.getByText('0')).toHaveClass('selected');
+    expect(all).toBePartiallyChecked();
+    fireEvent.click(all);
+    expect(handleChange).toHaveBeenCalledWith([0, 1, 2]);
+    expect(all).toBePartiallyChecked();
+
+    rerender(select([0, 1, 2]));
+    expect(all).toBeChecked();
+    expect(all).not.toBePartiallyChecked();
+    fireEvent.click(all);
+    expect(handleChange).toHaveBeenLastCalledWith([]);
+
+    rerender(select([]));
+    expect(all).not.toBeChecked();
+    expect(all).not.toBePartiallyChecked();
+  });
+
   test('uses custom valueSeparator', () => {
     render(
       <MultiSelect value={['steel', 'aluminum']} onChange={jest.fn()} label="Test MultiSelect" valueSeparator=" | ">
@@ -318,5 +347,43 @@ describe('MultiSelect Component', () => {
     await waitFor(() => {
       expect(screen.getByText(options[0].label)).toBeInTheDocument();
     });
+  });
+
+  test('renders loading indicator instead of options and selectAll when loading is true', async () => {
+    render(
+      <MultiSelect value={[]} onChange={jest.fn()} label="Test MultiSelect" showSelectAll loading>
+        {options.map(({ value, label }) => (
+          <OptionItem key={value} value={value} label={label}>
+            <Typography variant="Body1-Medium">{label}</Typography>
+          </OptionItem>
+        ))}
+      </MultiSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status', { name: 'Загрузка' })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(options[0].label)).not.toBeInTheDocument();
+    expect(screen.queryByText('Выбрать все')).not.toBeInTheDocument();
+  });
+
+  test('does not open dropdown or show reset button when readOnly is true', () => {
+    render(
+      <MultiSelect value={['steel']} onChange={jest.fn()} label="Test MultiSelect" readOnly reset>
+        {options.map(({ value, label }) => (
+          <OptionItem key={value} value={value} label={label}>
+            <Typography variant="Body1-Medium">{label}</Typography>
+          </OptionItem>
+        ))}
+      </MultiSelect>
+    );
+
+    fireEvent.focus(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByTestId('ARROW_BUTTON'));
+
+    expect(screen.queryByText(options[0].label)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('RESET_ICON')).not.toBeInTheDocument();
   });
 });

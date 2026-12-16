@@ -1,7 +1,7 @@
 import React, { FC, useEffect, useRef, useState } from 'react';
 
 import Badge from '@components/Badge';
-import { IconStarOutlined16 } from '@components/Icon/IconsDirectory';
+import IconStarOutlined16 from '@components/Icon/IconsDirectory/System/StarOutlined/16';
 import DSTooltip from '@components/Tooltip';
 import Typography from '@components/Typography';
 import { clsx } from 'clsx';
@@ -67,7 +67,11 @@ const Tab: FC<ITabProps> = ({
         isVertical && styles['tab-wrapper--vertical'],
         className
       )}
+      role="tab"
+      aria-selected={Boolean(active)}
+      aria-disabled={props.disabled || undefined}
       {...props}
+      onClick={props.disabled ? undefined : props.onClick}
       data-ui-tab
     >
       <span

@@ -1,6 +1,7 @@
 import React, { FC, MouseEventHandler, useState } from 'react';
 
-import Icon from '@components/Icon';
+import IconDoneCheckFilled16 from '@components/Icon/IconsDirectory/System/DoneCheckFilled/16';
+import StaticIcon from '@components/Icon/StaticIcon';
 import clsx from 'clsx';
 
 import { ILegendViewColorProps } from './types';
@@ -49,7 +50,7 @@ export const LegendViewColor: FC<ILegendViewColorProps> = ({
       onMouseEnter={isSelectable ? onMouseEnter : undefined}
       style={{ backgroundColor }}
     >
-      {isActive ? <Icon htmlColor="var(--steel-90)" name="IconDoneCheckFilled16" /> : null}
+      {isActive ? <StaticIcon htmlColor="var(--steel-90)" glyph={IconDoneCheckFilled16} /> : null}
     </div>
   );
 };

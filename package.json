@@ -1,6 +1,6 @@
 {
   "name": "@nlmk/ds-2.0",
-  "version": "2.32.1",
+  "version": "2.34.0",
   "author": "NLMK IT",
   "public": false,
   "type": "module",
@@ -26,26 +26,26 @@
     "build": "BUILD_MODE=lib vite build",
     "packing": "yarn build && npm publish",
     "packing:beta": "yarn build && npm publish --tag beta",
-    "deploy": "yarn conveyor && yarn packing",
-    "test": "jest",
-    "test:clear-cache": "jest --clearCache",
-    "test:ci": "jest --watchAll=false --ci --config=jest.config.cjs",
-    "test:coverage": "jest --coverage",
-    "test:generate-output": "jest --json --env=jsdom --outputFile=.jest-test-results.json || true",
+    "test": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand",
+    "test:clear-cache": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --clearCache",
+    "test:ci": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand --watchAll=false --ci --config=jest.config.cjs",
+    "test:e2e": "playwright test",
+    "test:coverage": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand --coverage",
+    "test:generate-output": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand --json --env=jsdom --outputFile=.jest-test-results.json",
     "prebuild:storybook": "yarn test:generate-output",
     "storybook": "yarn convert:dark-theme-tokens && yarn prebuild:storybook && storybook dev -p 6006",
     "storybook:dev": "yarn convert:dark-theme-tokens && storybook dev -p 6006",
-    "storybook:build": "yarn convert:dark-theme-tokens && rimraf storybook-static && yarn prebuild:storybook && storybook build && cp -r dist/* storybook-static",
+    "storybook:build": "yarn convert:dark-theme-tokens && rimraf storybook-static && yarn prebuild:storybook && storybook build",
     "serve": "yarn storybook:build && npx serve storybook-static",
-    "storybook:build:windows": "yarn convert:dark-theme-tokens && (if exist storybook-static ( rd /s /q storybook-static)) && yarn prebuild:storybook && storybook build && xcopy /s /y dist storybook-static",
+    "storybook:build:windows": "yarn storybook:build",
     "token:generate": "export $(cat .env | xargs) && node generateTokens.mjs",
     "token:generate:windows": "(for /F \"tokens=*\" %i in (.env) do set %i) && node generateTokens.mjs",
     "commit": "cz",
     "packpackage": "cd lib && yarn pack",
     "generate:exports": "node script/generateExports.mjs",
     "generateIconsExports": "tsx src/components/Icon/generateIconsExports.ts && prettier --write src/components/Icon",
-    "chromatic": "yarn storybook:build && npx chromatic --project-token=chpt_aea96cf2943eaa5 --exit-zero-on-changes -d storybook-static/",
-    "chromatic:windows": "yarn storybook:build:windows && npx chromatic --project-token=chpt_aea96cf2943eaa5 --exit-zero-on-changes -d storybook-static/"
+    "chromatic": "yarn storybook:build && npx chromatic --exit-zero-on-changes -d storybook-static/",
+    "chromatic:windows": "yarn storybook:build:windows && npx chromatic --exit-zero-on-changes -d storybook-static/"
   },
   "pre-commit": [
     "lint:staged",
@@ -61,6 +61,7 @@
     ]
   },
   "dependencies": {
+    "@tanstack/react-table": "^8.20.6",
     "@floating-ui/react": "^0.27.16",
     "clsx": "^2.1.1",
     "date-fns": "3.3.1",
@@ -98,12 +99,13 @@
     "@codesandbox/sandpack-react": "^2.9.0",
     "@dnd-kit/core": "^6.3.1",
     "@eslint/compat": "^1.2.3",
+    "@playwright/test": "1.64.1",
     "@popperjs/core": "^2.11.8",
     "@rollup/plugin-typescript": "^11.0.0",
-    "@storybook/addon-docs": "^10.1.11",
-    "@storybook/addon-links": "^10.1.11",
-    "@storybook/react-vite": "^10.1.11",
-    "@tanstack/react-table": "^8.20.6",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-links": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
     "@tanstack/react-virtual": "^3.11.2",
     "@testing-library/jest-dom": "6.1.6",
     "@testing-library/react": "^15.0.0",
@@ -131,9 +133,10 @@
     "current-git-branch": "1.1.0",
     "cz-customizable": "7.0.0",
     "dts-bundle-generator": "^7.2.0",
+    "esbuild": "^0.19.0",
     "eslint": "9.x",
     "eslint-plugin-react": "^7.37.2",
-    "eslint-plugin-storybook": "^10.1.11",
+    "eslint-plugin-storybook": "^10.6.9",
     "flat": "^5.0.2",
     "git-commit-msg-linter": "4.5.0",
     "identity-obj-proxy": "3.0.0",
@@ -155,7 +158,7 @@
     "rollup-plugin-typescript-paths": "^1.5.0",
     "sass-loader": "10.1.0",
     "sb-theme-switcher": "1.0.1",
-    "storybook": "^10.1.11",
+    "storybook": "^10.6.9",
     "storybook-addon-turbo-build": "2.0.1",
     "style-dictionary": "3.7.1",
     "style-loader": "2.0.0",
@@ -239,10 +242,6 @@
       "import": "./lib/Checkbox/index.js",
       "types": "./lib/Checkbox/index.d.ts"
     },
-    "./Chip": {
-      "import": "./lib/Chip/index.js",
-      "types": "./lib/Chip/index.d.ts"
-    },
     "./ClickAwayListener": {
       "import": "./lib/ClickAwayListener/index.js",
       "types": "./lib/ClickAwayListener/index.d.ts"
@@ -262,6 +261,10 @@
     "./DateTime": {
       "import": "./lib/DateTime/index.js",
       "types": "./lib/DateTime/index.d.ts"
+    },
+    "./Density": {
+      "import": "./lib/Density/index.js",
+      "types": "./lib/Density/index.d.ts"
     },
     "./Divider": {
       "import": "./lib/Divider/index.js",
@@ -399,10 +402,6 @@
       "import": "./lib/SegmentButtonGroup/index.js",
       "types": "./lib/SegmentButtonGroup/index.d.ts"
     },
-    "./Select": {
-      "import": "./lib/Select/index.js",
-      "types": "./lib/Select/index.d.ts"
-    },
     "./Sidebar": {
       "import": "./lib/Sidebar/index.js",
       "types": "./lib/Sidebar/index.d.ts"
@@ -487,18 +486,33 @@
       "import": "./lib/VideoWindow/index.js",
       "types": "./lib/VideoWindow/index.d.ts"
     },
+    "./createIconSet": {
+      "import": "./lib/createIconSet/index.js",
+      "types": "./lib/createIconSet/index.d.ts"
+    },
+    "./declaration": {
+      "import": "./lib/declaration/index.js",
+      "types": "./lib/declaration/index.d.ts"
+    },
     "./*": {
       "import": "./lib/*/index.js",
       "types": "./lib/*/index.d.ts"
     },
+    "./lib/*": {
+      "import": "./lib/*.js",
+      "types": "./lib/*.d.ts"
+    },
     "./css/dark-theme-storybook.css": "./lib/css/dark-theme-storybook.css",
     "./css/main.css": "./lib/css/main.css",
+    "./css/pt-root-ui.css": "./lib/css/pt-root-ui.css",
     "./css/temp-variables.css": "./lib/css/temp-variables.css",
     "./css/tokens/dark-tokens.css": "./lib/css/tokens/dark-tokens.css",
+    "./css/tokens/density.css": "./lib/css/tokens/density.css",
     "./css/tokens/legacy-dark.css": "./lib/css/tokens/legacy-dark.css",
     "./css/tokens/legacy-light.css": "./lib/css/tokens/legacy-light.css",
     "./css/tokens/light-tokens.css": "./lib/css/tokens/light-tokens.css",
     "./css/tokens/typography-tokens.css": "./lib/css/tokens/typography-tokens.css",
-    "./css/tokens/z-index.css": "./lib/css/tokens/z-index.css"
+    "./css/tokens/z-index.css": "./lib/css/tokens/z-index.css",
+    "./css/style.css": "./lib/css/main.css"
   }
 }

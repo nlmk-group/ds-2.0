@@ -1,7 +1,9 @@
-import React, { FC, Ref, useMemo, useRef } from 'react';
+import React, { FC, Ref, useId, useRef } from 'react';
 
-import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
-import { Icon, PseudoInput, Typography } from '@components/index';
+import { customInputColors, sizesMappingInput } from '@components/declaration';
+import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { PseudoInput, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import { TInputProps } from './types';
@@ -39,7 +41,7 @@ import styles from './Input.module.scss';
  * @returns {JSX.Element} Компонент Input.
  */
 const Input: FC<TInputProps> = ({
-  id,
+  'id': suppliedId,
   value,
   disabled = false,
   label,
@@ -62,10 +64,15 @@ const Input: FC<TInputProps> = ({
   required = false,
   pseudoInputStyle,
   resetIconRef,
+  'aria-describedby': describedBy,
   ...props
 }) => {
-  const ref = inputRef || useRef<HTMLInputElement | HTMLTextAreaElement>(null);
-  id = useMemo(() => `Input-${(id && id.toString()) || generateUUID()}`, [id]);
+  const localRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+  const ref = inputRef || localRef;
+  const generatedId = useId();
+  const id = suppliedId ?? `Input-${generatedId}`;
+  const helperId = helperText ? `${id}-helper-text` : undefined;
+  const descriptionIds = [describedBy, helperId].filter(Boolean).join(' ') || undefined;
 
   const sizeStyles = {
     [sizesMappingInput.m]: undefined,
@@ -111,6 +118,8 @@ const Input: FC<TInputProps> = ({
             colorClassName,
             colored && styles.colored
           )}
+          aria-describedby={descriptionIds}
+          required={required}
           data-ui-textfield
           disabled={disabled}
           value={value}
@@ -135,6 +144,8 @@ const Input: FC<TInputProps> = ({
             colorClassName,
             colored && styles.colored
           )}
+          aria-describedby={descriptionIds}
+          required={required}
           data-ui-textfield
           disabled={disabled}
           type="text"
@@ -170,10 +181,11 @@ const Input: FC<TInputProps> = ({
           ref={resetIconRef}
           className={clsx(styles.icon, styles.reset, hasIcon && styles['reset--with-icon'], colorClassName)}
           data-ui-input-reset-icon
-          data-testid="RESET_ICON"
           onClick={onReset}
         >
-          {<Icon htmlColor="var(--steel-70)" containerSize={24} name="IconCloseOutlined16" />}
+          <button type="button" className={styles.resetButton} aria-label="Очистить поле" data-testid="RESET_ICON">
+            <StaticIcon htmlColor="var(--steel-70)" containerSize={24} glyph={IconCloseOutlined16} />
+          </button>
         </div>
       )}
       {isCustomIconVisible && (
@@ -184,7 +196,7 @@ const Input: FC<TInputProps> = ({
       {helperText && (
         <Typography
           variant="Caption-Medium"
-          id={`${id}-helper-text`}
+          id={helperId}
           className={clsx(styles.helper, colorClassName)}
           data-ui-input-helper-text
         >

@@ -880,4 +880,26 @@ describe('TimePicker компонент', () => {
       });
     });
   });
+
+  it('закрывает открытую панель по Escape без применения черновика', async () => {
+    const handleChange = jest.fn();
+    const initial = new Date(2025, 0, 1, 14, 30);
+    const { container } = render(<TimePicker value={initial} onChange={handleChange} withPicker />);
+
+    const icon = container.querySelector('.clock');
+    await act(async () => {
+      fireEvent.click(icon!);
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-ui-time-selector]')).toBeInTheDocument();
+    });
+
+    await act(async () => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-ui-time-selector]')).not.toBeInTheDocument();
+    });
+    expect(handleChange).not.toHaveBeenCalled();
+  });
 });

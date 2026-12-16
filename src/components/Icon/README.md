@@ -2,6 +2,45 @@
 
 Этот документ описывает процесс добавления новых иконок в дизайн-систему и последующего использования скрипта для автоматической генерации экспортов и объекта icons для документации.
 
+## Импорт в приложении
+
+Когда иконка известна при разработке, используйте именованный импорт. При включённом tree shaking сборщик сможет исключить остальные иконки.
+
+```tsx
+import { IconSearchOutlined24 } from '@nlmk/ds-2.0';
+
+export const SearchIcon = () => <IconSearchOutlined24 color="inherit" />;
+```
+
+Компонент `<Icon name={name} />` загружает модуль запрошенной иконки асинхронно. При разделении сборки на чанки браузер получает SVG по мере использования. Контейнер сразу занимает заданный размер. Используйте его, когда имя приходит во время выполнения. Для приложения с одним JS-файлом и ограниченным набором имён создайте компонент один раз на уровне модуля. Ключи словаря задают допустимые значения свойства `name`.
+
+```tsx
+import { IconSearchOutlined24, IconCancelOutlined24, IconAttentionWarningAlertOutlined24 } from '@nlmk/ds-2.0';
+import { createIconSet } from '@nlmk/ds-2.0/createIconSet';
+
+const AppIcon = createIconSet({
+  search: IconSearchOutlined24,
+  close: IconCancelOutlined24,
+  warning: IconAttentionWarningAlertOutlined24
+});
+
+export const SearchIcon = () => <AppIcon name="search" containerSize={24} />;
+```
+
+### Полный каталог в одном JS-файле
+
+Если приложение использует все именованные экспорты и выбирает иконки через `Icon` по имени, укажите условие пакета `nlmk-single-file` в настройках однофайловой сборки. В этом режиме `Icon` берёт компонент из того же каталога, что и именованный импорт. Для esbuild сохраните также стандартное условие `module` и остальные условия своего проекта.
+
+```js
+await esbuild.build({
+  entryPoints: ['src/main.tsx'],
+  bundle: true,
+  splitting: false,
+  conditions: ['module', 'nlmk-single-file'],
+  outfile: 'dist/app.js'
+});
+```
+
 ## Добавление новых иконок
 
 Чтобы добавить новые иконки, выполните следующие шаги:

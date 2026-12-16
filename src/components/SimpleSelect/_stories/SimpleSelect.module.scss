@@ -1,9 +1,15 @@
 .wrapper {
   background-color: var(--unique-background);
-  padding: 30px;
+  padding: clamp(12px, 3vw, 30px);
   border-radius: 10px;
   width: 900px;
+  max-width: 100%;
+  box-sizing: border-box;
   height: 400px;
+}
+
+.example {
+  padding: clamp(0px, calc((100vw - 768px) / 4), 50px);
 }
 
 .customOption {

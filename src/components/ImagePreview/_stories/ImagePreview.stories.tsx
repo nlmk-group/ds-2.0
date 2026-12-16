@@ -65,7 +65,7 @@ export const ImagePreviewDefault = (argTypes: IImagePreviewProps): JSX.Element =
   return <ImagePreview {...argTypes} />;
 };
 
-ImagePreviewDefault.storyName = 'ImagePreview c несколькими изображениями';
+ImagePreviewDefault.storyName = 'Просмотр изображений · ImagePreview';
 ImagePreviewDefault.args = {
   items: makeItems(MOCK_ITEMS, 15),
   previewImgSize: 180
@@ -129,7 +129,7 @@ export const ImagePreviewNoPreviewSrc = (argTypes: IImagePreviewProps): JSX.Elem
   };
 
   return (
-    <Box p={24} background="var(--steel-10)" borderRadius={8}>
+    <Box p={24} background="var(--steel-20)" borderRadius={8}>
       <ImagePreview {...argTypes} checkedMap={checkedMap} handleCheckbox={handleCheckbox} />
     </Box>
   );

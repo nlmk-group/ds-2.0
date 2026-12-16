@@ -1,0 +1,56 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sort {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-inline-end: 10px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  color: var(--steel-90);
+  font: inherit;
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+
+  th[data-numeric] & {
+    flex-direction: row-reverse;
+    margin-inline-end: 0;
+  }
+}
+
+.grip {
+  position: absolute;
+  inset-block: -4px;
+  inset-inline-end: -8px;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+
+  &:hover,
+  &:active,
+  &:focus-visible {
+    box-shadow: inset -2px 0 var(--foreground-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.sort:focus-visible {
+  outline: 2px solid var(--unique-bluewhite);
+}

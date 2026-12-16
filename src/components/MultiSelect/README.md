@@ -42,7 +42,7 @@ import { MultiSelect, OptionItem } from '@nlmk/ds-2.0';
 | scrollingItems | number | 5 | Количество элементов до включения прокрутки |
 | noOptionsText | string | 'Ничего не найдено' | Текст при отсутствии опций |
 | searchable | boolean | false | Флаг доступности поиска |
-| showSelectAll | boolean | false | Флаг отображения опции "Выбрать все" |
+| showSelectAll | boolean | false | Показывает флажок «Выбрать все». При частичном выборе отображается минус. |
 | selectAllLabel | string | 'Выбрать все' | Текст для опции "Выбрать все" |
 | clearSearchOnSelect | boolean | false | Очищать поле поиска при выборе значения |
 | valueSeparator | string | ', ' | Разделитель для отображения выбранных значений |
@@ -52,6 +52,11 @@ import { MultiSelect, OptionItem } from '@nlmk/ds-2.0';
 | onEnterPress | function | - | Обработчик нажатия клавиши Enter |
 | style | CSSProperties | - | Кастомные стили для контейнера селекта |
 | inputStyle | CSSProperties | - | Кастомные стили для внутреннего Input |
+| presentation | `'popover' \| 'sheet' \| 'auto'` | `'auto'` | Способ отображения списка: поповер, нижняя шторка или автоматически (`< 600px`) |
+
+### Мобильное отображение (шторка)
+
+По умолчанию (`presentation="auto"`) на экранах меньше `600px` список открывается в нижней шторке `OverlaySheet` со счётчиком выбранных пунктов, кнопкой **«Готово»** на всю ширину футера и фиксированной высотой при `searchable`. Чтобы оставить поповер на мобильных, передайте `presentation="popover"`.
 
 ### Наследуемые пропсы от Input
 

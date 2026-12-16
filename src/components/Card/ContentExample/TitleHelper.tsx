@@ -1,6 +1,8 @@
 import React, { FC } from 'react';
 
-import { Checkbox, Icon, Link, Typography } from '@components/index';
+import IconArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ArrowRightOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Checkbox, Link, Typography } from '@components/index';
 
 import { ITitle } from './types';
 
@@ -16,7 +18,7 @@ const TitleHelper: FC<ITitle> = ({ title, href = '', checkAction = null, checked
   if (href.length) {
     return (
       <div data-testid="TITLE_LINK">
-        <Link href={href} size="h3" rightIcon={<Icon name="IconArrowRightOutlined24" />}>
+        <Link href={href} size="h3" rightIcon={<StaticIcon glyph={IconArrowRightOutlined24} />}>
           {title}
         </Link>
       </div>

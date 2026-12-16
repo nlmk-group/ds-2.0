@@ -9,38 +9,37 @@ $radio-colors: (
   brand: (
     border: var(--steel-60),
     border-checked: var(--brand-sapphire-60),
-    hover-checked: var(--brand-sapphire-60),
     dot: var(--brand-sapphire-60)
   ),
   error: (
     border: var(--spectrum-red-50),
     border-checked: var(--spectrum-red-50),
-    hover-checked: var(--spectrum-red-50),
     dot: var(--spectrum-red-50)
   ),
   warning: (
     border: var(--spectrum-yellow-50),
     border-checked: var(--spectrum-yellow-50),
-    hover-checked: var(--spectrum-yellow-50),
     dot: var(--spectrum-yellow-50)
   ),
   success: (
     border: var(--spectrum-green-50),
     border-checked: var(--spectrum-green-50),
-    hover-checked: var(--spectrum-green-50),
     dot: var(--spectrum-green-50)
   )
 );
 
 .radio {
   display: flex;
+  align-items: center;
+  min-height: var(--ds-touch-target, #{$radio-wrapper-size});
 
   @include touch {
-    min-height: $touch-target;
+    min-height: max(var(--ds-touch-target, #{$radio-wrapper-size}), var(--ds-legacy-touch-target, #{$touch-target}));
     align-items: center;
 
     input[type="radio"] {
-      @include touch-target;
+      min-width: var(--ds-legacy-touch-target, #{$touch-target});
+      min-height: var(--ds-legacy-touch-target, #{$touch-target});
     }
   }
 
@@ -64,6 +63,7 @@ $radio-colors: (
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 
     // Внешний круг радио-кнопки (граница)
     &:before {
@@ -80,6 +80,11 @@ $radio-colors: (
       @include radio-circle($radio-dot-size);
       opacity: 0;
       transition: opacity 0.2s ease-in-out;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
     }
 
     @each $color, $values in $radio-colors {
@@ -107,52 +112,12 @@ $radio-colors: (
             background: rgb(from var(--steel-90) r g b / 6%);
           }
         }
-
-        // Стили для отключенной радио-кнопки с учетом цвета
-        &:disabled {
-          cursor: default;
-
-          @if $color == "brand" {
-            &:before {
-              background-color: var(--steel-30);
-              border-color: var(--steel-50);
-            }
-
-            &:checked {
-              &:before {
-                border-color: var(--brand-sapphire-60);
-              }
-
-              &:before,
-              &:after {
-                opacity: 0.5;
-              }
-
-              &:after {
-                background-color: var(--brand-sapphire-60);
-              }
-            }
-          } @else {
-            &:before {
-              background-color: var(--steel-30);
-              border-color: map.get($values, border);
-              opacity: 0.5;
-            }
-
-            &:checked {
-              &:before {
-                border-color: map.get($values, border);
-              }
-
-              &:after {
-                background-color: map.get($values, dot);
-                opacity: 0.5;
-              }
-            }
-          }
-        }
       }
     }
+  }
+
+  &:not(:has(.label)) input[type="radio"] {
+    @include radio-circle(var(--ds-touch-target, #{$radio-wrapper-size}));
   }
 }
 

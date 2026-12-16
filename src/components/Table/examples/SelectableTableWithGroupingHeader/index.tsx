@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
 
 import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import { ECellState } from '@components/Table/Cell/types';
 import { flexRender, getCoreRowModel, RowSelectionState, useReactTable } from '@tanstack/react-table';
 import clsx from 'clsx';
 
 import styles from '../Example.module.scss';
 
-import { getCellProps } from '..';
+import { getCellProps } from '../utils';
 import { columns, data } from './constants';
 
 const SelectableTableWithGroupingHeaderExample = () => {
@@ -27,7 +28,7 @@ const SelectableTableWithGroupingHeaderExample = () => {
   const flexRenderCells = useMemo(() => ['select', 'status'], []);
 
   return (
-    <div className={clsx(styles.tableContainer, styles.tableGrouping)}>
+    <Scrollbar className={clsx(styles.tableContainer, styles.tableGrouping)}>
       <Table horizontalBorders verticalBorders>
         <Thead>
           {table.getHeaderGroups().map(headerGroup => (
@@ -99,19 +100,17 @@ const SelectableTableWithGroupingHeaderExample = () => {
                       width: cell.column.getSize()
                     }}
                     align={index === 1 ? 'left' : undefined}
-                    {...(cell.column.id !== 'select' ? getCellProps(cell) : {})}
-                  >
-                    {flexRenderCells.includes(cell.column.id)
-                      ? flexRender(cell.column.columnDef.cell, cell.getContext())
-                      : null}
-                  </Cell>
+                    {...(flexRenderCells.includes(cell.column.id)
+                      ? { children: flexRender(cell.column.columnDef.cell, cell.getContext()) }
+                      : getCellProps(cell))}
+                  />
                 ))}
               </Row>
             );
           })}
         </Tbody>
       </Table>
-    </div>
+    </Scrollbar>
   );
 };
 

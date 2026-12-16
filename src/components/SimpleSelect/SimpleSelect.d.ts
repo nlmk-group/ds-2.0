@@ -32,6 +32,9 @@ export type TOverrideInputProps = {
 };
 
 export interface ISelectSpecificProps {
+  /** Показывать индикатор загрузки вместо вариантов выбора */
+  loading?: boolean;
+
   /** id рутового контейнера для создания портала */
   portalContainerId?: string;
 
@@ -64,6 +67,9 @@ export interface ISelectSpecificProps {
 
   /** Кастомные стили для внутреннего Input компонента */
   inputStyle?: CSSProperties;
+
+  /** Способ отображения списка: поповер, шторка или автоматически (< 600px) */
+  presentation?: 'popover' | 'sheet' | 'auto';
 }
 
 export type ISelectProps = Omit<TInputProps, keyof TOverrideInputProps | 'style'> &

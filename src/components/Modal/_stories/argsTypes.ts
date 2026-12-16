@@ -9,6 +9,7 @@ export const argsTypes = {
     action: 'modalClosed'
   },
   children: {
+    table: { type: { summary: 'ReactNode' } },
     description: 'Содержимое модального окна',
     control: { type: 'text' }
   },
@@ -22,8 +23,18 @@ export const argsTypes = {
     control: { type: 'boolean' },
     defaultValue: false
   },
+  mobileVariant: {
+    description: 'Вариант отображения на узких экранах (< 600px): по центру или нижней шторкой',
+    options: ['center', 'bottom-sheet'],
+    control: { type: 'select' },
+    table: {
+      defaultValue: {
+        summary: 'bottom-sheet'
+      }
+    }
+  },
   disableBackdropClick: {
-    description: 'Указывает, можно ли закрыть модальное окно только по клику на крестик',
+    description: 'Игнорирует нажатие на фон. Окно по-прежнему можно закрыть крестиком или клавишей Escape.',
     control: { type: 'boolean' },
     defaultValue: false
   },

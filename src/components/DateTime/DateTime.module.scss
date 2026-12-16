@@ -1,6 +1,11 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .date-wrapper {
   color: var(--steel-70);
-  margin-right: 8px;
 }
 
 .time-wrapper {

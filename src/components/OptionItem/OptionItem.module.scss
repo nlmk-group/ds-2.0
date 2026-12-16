@@ -1,16 +1,20 @@
 .item {
+  --ds-touch-target: 32px;
   position: relative;
   color: var(--steel-90);
   white-space: normal;
-  word-wrap: break-word;
-  text-wrap: balance;
+  overflow-wrap: anywhere;
+
+  > * {
+    min-width: 0;
+  }
 
   &:hover {
     background-color: var(--steel-30);
   }
 
   &.disabled {
-    opacity: 0.45;
+    opacity: 0.5;
 
     div {
       cursor: default;
@@ -19,19 +23,50 @@
   }
 
   &.focused {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: -2px;
     background-color: var(--steel-30);
   }
 
   &.selected {
-    background: var(--brand-sapphire-10);
+    background-color: var(--brand-sapphire-10);
 
-    &:hover {
+    &:hover,
+    &.focused {
       background-color: var(--brand-sapphire-20);
+    }
+
+    @media (prefers-contrast: more) {
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        border-inline-start: 4px solid var(--unique-bluewhite);
+        pointer-events: none;
+      }
     }
   }
 }
 
-.item-size-s,
-.item-size-xs {
+.item-size-s {
+  --_list-item-min-height: var(--ds-option-height-s, 32px);
   padding: 4px 12px 4px 8px;
+}
+
+.item-size-xs {
+  --_list-item-min-height: var(--ds-option-height-xs, 28px);
+  padding: 4px 12px 4px 8px;
+}
+
+@media (hover: none) {
+  :global([data-ui-overlay-sheet]) .item {
+    &:hover {
+      background-color: transparent;
+    }
+
+    &.selected:hover {
+      background-color: var(--brand-sapphire-10);
+    }
+  }
 }

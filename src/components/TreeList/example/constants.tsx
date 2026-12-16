@@ -1,6 +1,8 @@
 import React, { Key } from 'react';
 
-import { Button, IconDeleteBinOutlined24, IconEditPenOutlined24 } from '@components/index';
+import IconDeleteBinOutlined24 from '@components/Icon/IconsDirectory/System/DeleteBinOutlined/24';
+import IconEditPenOutlined24 from '@components/Icon/IconsDirectory/System/EditPenOutlined/24';
+import { Button } from '@components/index';
 
 import { TNodeItem } from '../types';
 

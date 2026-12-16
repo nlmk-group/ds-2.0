@@ -60,4 +60,8 @@ export interface ITimePickerInputProps extends Pick<
   onToggle?: () => void;
   /** Ref для иконки часов */
   iconRef?: RefObject<HTMLDivElement | null>;
+  /** Не коммитить значение при потере фокуса (например, при открытии шторки) */
+  suppressBlurCommit?: boolean;
+  /** Обработчик клика по полю ввода */
+  onClick?: React.MouseEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 }

@@ -1,8 +1,10 @@
 import React, { FC, MouseEvent, TouchEvent, useEffect, useRef, useState } from 'react';
-import { DndProvider, useDrag, useDragLayer, useDrop } from 'react-dnd';
+import { DndProvider, useDrag, useDragDropManager, useDragLayer, useDrop } from 'react-dnd';
 import { getEmptyImage, HTML5Backend } from 'react-dnd-html5-backend';
+import { createPortal } from 'react-dom';
 
 import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import {
   ColumnOrderState,
   ColumnResizeMode,
@@ -14,7 +16,7 @@ import {
 
 import styles from './DraggableColumnsIndicator.module.scss';
 
-import { getCellProps } from '..';
+import { getCellProps } from '../utils';
 import { initialColumns, initialData, IShiftRow } from './constants';
 
 const DRAG_TYPE = 'shift-column-indicator-rdnd';
@@ -22,6 +24,7 @@ const DRAG_TYPE = 'shift-column-indicator-rdnd';
 interface IDragItem {
   columnId: string;
   headerLabel: string;
+  right: boolean;
   width: number;
   height: number;
   initialLeft: number;
@@ -38,7 +41,7 @@ interface IDraggableHeaderProps {
   header: Header<IShiftRow, unknown>;
   containerRef: React.RefObject<HTMLDivElement | null>;
   index: number;
-  onHover: (indicator: IIndicator) => void;
+  onHover: (indicator: IIndicator | null) => void;
   onDrop: (sourceId: string) => void;
   onDragEnd: () => void;
 }
@@ -50,11 +53,13 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, containerRef, inde
   const columnId = column.id;
   const headerText = typeof column.columnDef.header === 'string' ? column.columnDef.header : columnId;
 
+  const right = index > 0 && Boolean(column.columnDef.meta?.isNumeric);
+
   const [{ isDragging }, drag, preview] = useDrag({
     type: DRAG_TYPE,
     item: (): IDragItem => {
       const { width, height, left: initialLeft, top: initialTop } = ref.current!.getBoundingClientRect();
-      return { columnId, headerLabel: headerText, width, height, initialLeft, initialTop };
+      return { columnId, headerLabel: headerText, right, width, height, initialLeft, initialTop };
     },
     canDrag: () => !resizingRef.current,
     end: () => onDragEnd(),
@@ -65,22 +70,26 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, containerRef, inde
     preview(getEmptyImage(), { captureDraggingState: true });
   }, [preview]);
 
+  const manager = useDragDropManager();
   const [, drop] = useDrop({
     accept: DRAG_TYPE,
-    hover: (item: IDragItem, monitor) => {
-      if (!ref.current || !containerRef.current || item.columnId === columnId) return;
-      const pointerOffset = monitor.getClientOffset();
-      if (!pointerOffset) return;
-      const hoveredRect = ref.current.getBoundingClientRect();
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const hoveredMiddleX = hoveredRect.left + hoveredRect.width / 2;
-      const position: 'before' | 'after' = pointerOffset.x < hoveredMiddleX ? 'before' : 'after';
-      const lineX =
-        position === 'before' ? hoveredRect.left - containerRect.left : hoveredRect.right - containerRect.left;
-      onHover({ overColumnId: columnId, position, lineX });
-    },
     drop: (item: IDragItem) => onDrop(item.columnId)
   });
+
+  const handleDragOver = (event: React.DragEvent<HTMLTableCellElement>) => {
+    const monitor = manager.getMonitor();
+    if (monitor.getItemType() !== DRAG_TYPE || !containerRef.current) return;
+    if ((monitor.getItem() as IDragItem).columnId === columnId) {
+      onHover(null);
+      return;
+    }
+    const target = event.currentTarget.getBoundingClientRect();
+    const container = containerRef.current;
+    const position = event.clientX < target.left + target.width / 2 ? 'before' : 'after';
+    const edge = position === 'before' ? target.left : target.right;
+    const lineX = edge - container.getBoundingClientRect().left + container.scrollLeft - container.clientLeft;
+    onHover({ overColumnId: columnId, position, lineX });
+  };
 
   const composedRef = (node: HTMLTableCellElement | null) => {
     ref.current = node;
@@ -111,8 +120,9 @@ const DraggableHeader: FC<IDraggableHeaderProps> = ({ header, containerRef, inde
   return (
     <Top
       ref={composedRef}
+      onDragOver={handleDragOver}
       title={flexRender(column.columnDef.header, header.getContext())}
-      right={column.columnDef.meta?.isNumeric && index !== 0}
+      right={right}
       drag
       onMouseDown={resizeMouseDown}
       onTouchStart={resizeTouchStart}
@@ -144,19 +154,22 @@ const DragPreviewLayer: FC = () => {
   const left = item.initialLeft + delta.x;
   const top = item.initialTop + delta.y;
 
-  return (
+  return createPortal(
     <div
+      aria-hidden="true"
+      data-drag-preview
       className={styles.dragPreview}
       style={{ width: item.width, height: item.height, transform: `translate(${left}px, ${top}px)` }}
     >
       <Table className={styles.dragPreviewTable}>
         <Thead>
           <Row>
-            <Top title={item.headerLabel} style={{ width: item.width }} />
+            <Top title={item.headerLabel} right={item.right} style={{ width: item.width }} />
           </Row>
         </Thead>
       </Table>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -176,7 +189,7 @@ const DraggableColumnsIndicatorRDndExample: FC = () => {
     });
   };
 
-  const handleHover = (next: IIndicator) => updateIndicator(next);
+  const handleHover = (next: IIndicator | null) => updateIndicator(next);
 
   const handleDrop = (sourceId: string) => {
     const ind = indicatorRef.current;
@@ -215,7 +228,7 @@ const DraggableColumnsIndicatorRDndExample: FC = () => {
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <div ref={containerRef} className={styles.tableContainer}>
+      <Scrollbar ref={containerRef} className={styles.tableContainer}>
         <Table horizontalBorders verticalBorders style={{ tableLayout: 'fixed', width: table.getCenterTotalSize() }}>
           <Thead>
             {table.getHeaderGroups().map(hg => (
@@ -249,8 +262,10 @@ const DraggableColumnsIndicatorRDndExample: FC = () => {
             ))}
           </Tbody>
         </Table>
-        {indicator && <div className={styles.insertLine} style={{ left: indicator.lineX }} />}
-      </div>
+        {indicator && (
+          <div aria-hidden="true" data-insert-line className={styles.insertLine} style={{ left: indicator.lineX }} />
+        )}
+      </Scrollbar>
       <DragPreviewLayer />
     </DndProvider>
   );

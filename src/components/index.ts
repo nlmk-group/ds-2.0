@@ -30,8 +30,6 @@ export { default as Card } from './Card';
 
 export { default as Checkbox } from './Checkbox';
 
-export { default as Chip } from './Chip';
-
 export { default as ClickAwayListener } from './ClickAwayListener';
 
 export { default as Comments } from './Comments';
@@ -43,6 +41,8 @@ export { default as DatePicker } from './DatePicker';
 export * from './DatePicker/types';
 
 export { default as DateTime } from './DateTime';
+
+export * from './Density';
 
 export { default as Divider } from './Divider';
 
@@ -129,9 +129,6 @@ export { default as Scrollbar } from './Scrollbar';
 export { default as SegmentButton } from './SegmentButtonGroup/SegmentButton';
 export { default as SegmentButtonGroup } from './SegmentButtonGroup';
 
-export { default as Select } from './Select';
-export * from './Select/types';
-
 export { default as Sidebar } from './Sidebar';
 export { default as MenuItem } from './Sidebar';
 export { default as SubmenuItem } from './Sidebar';
@@ -182,3 +179,4 @@ export { default as Typography } from './Typography';
 export * from './Typography/types';
 
 export { default as VideoWindow } from './VideoWindow';
+export type { TOverlayPresentation } from './utils/OverlaySheet';

@@ -112,7 +112,7 @@
   gap: 8px;
   .close {
     @include touch {
-      @include touch-target;
+      @include touch-target($min: var(--ds-control-height-xs, 28px));
     }
 
     &:hover {
@@ -140,24 +140,15 @@
 
   .action {
     padding: 0;
+    color: inherit;
     @include touch {
-      @include touch-target;
+      @include touch-target($min: var(--ds-control-height-xs, 28px));
     }
 
-    &:hover {
-      background-color: unset;
-    }
-
-    &-light {
-      color: var(--unique-bluewhite);
-    }
-
-    &-dark {
-      color: var(--unique-white);
-    }
-
-    &-indication {
-      color: var(--brand-sapphire-60);
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      color: inherit;
+      text-decoration: underline;
     }
   }
 }
@@ -178,7 +169,7 @@
   }
 }
 .timer {
-  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
 }
 .icon {
   position: relative;

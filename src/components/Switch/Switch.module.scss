@@ -57,11 +57,20 @@ $track-bg-colors-off: (
 }
 
 .checkbox {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+
+  &:focus-visible + .controller {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
 .controller {
-  height: 30px;
+  height: var(--ds-switch-height, 30px);
   display: flex;
   align-items: center;
   padding: 4px 5px;
@@ -72,7 +81,7 @@ $track-bg-colors-off: (
   cursor: pointer;
 
   @include touch {
-    min-height: $touch-target;
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
 }
 
@@ -85,7 +94,7 @@ $track-bg-colors-off: (
 
 .touch {
   position: absolute;
-  top: 5px;
+  top: calc(50% - 10px);
   height: 20px;
   width: 20px;
   border-radius: var(--circle-radius);
@@ -98,7 +107,7 @@ $track-bg-colors-off: (
 .focus {
   opacity: 0;
   position: absolute;
-  top: -1px;
+  top: calc(50% - 16px);
   height: 32px;
   width: 32px;
   border-radius: var(--circle-radius);

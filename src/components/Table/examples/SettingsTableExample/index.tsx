@@ -1,6 +1,7 @@
 import React, { CSSProperties, useState } from 'react';
 
 import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import type { Header } from '@tanstack/react-table';
 import {
   ColumnFiltersState,
@@ -239,6 +240,11 @@ const SettingsTableExample = () => {
     setColumnPinning({ left, right });
   };
 
+  const firstColumn =
+    table.getLeftVisibleLeafColumns()[0] ??
+    table.getCenterVisibleLeafColumns()[0] ??
+    table.getRightVisibleLeafColumns()[0];
+
   return (
     <div>
       <CustomSettings
@@ -253,7 +259,7 @@ const SettingsTableExample = () => {
         onPinChange={handlePinChange}
       />
 
-      <div className={styles.tableContainer} style={{ width: '100%', height: 'auto', maxHeight: 500 }}>
+      <Scrollbar className={styles.tableContainer} style={{ width: '100%', height: 'auto', maxHeight: 500 }}>
         <Table horizontalBorders verticalBorders style={{ minWidth: 1200 }}>
           <Thead style={{ position: 'sticky', top: 0, zIndex: 3 }}>
             {table.getHeaderGroups().map(headerGroup => (
@@ -295,7 +301,7 @@ const SettingsTableExample = () => {
                           ? header.column.columnDef.header
                           : (header.column.columnDef.meta?.title as string) || header.id
                       }
-                      right={!!header.column.columnDef.meta?.isNumeric}
+                      right={header.column !== firstColumn && header.column.columnDef.meta?.isNumeric}
                     />
                   );
                 })}
@@ -314,7 +320,7 @@ const SettingsTableExample = () => {
                       key={cell.id}
                       style={{ width: size, ...(pinnedInfo?.styles || {}) }}
                       className={pinnedInfo?.className}
-                      align={cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
+                      align={cell.column !== firstColumn && cell.column.columnDef.meta?.isNumeric ? 'right' : 'left'}
                       {...getCellProps(cell)}
                     />
                   );
@@ -323,7 +329,7 @@ const SettingsTableExample = () => {
             ))}
           </Tbody>
         </Table>
-      </div>
+      </Scrollbar>
     </div>
   );
 };

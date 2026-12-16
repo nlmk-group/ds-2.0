@@ -51,11 +51,16 @@ const Link: FC<ILink> = ({
         </div>
       )}
       <a
-        href={preventRedirect ? 'javascript:void(0);' : href}
+        href={disabled ? undefined : href}
+        role={disabled ? 'link' : undefined}
+        aria-disabled={disabled || undefined}
         target={target as targetMapping}
         rel="noreferrer noopener"
         className={className}
-        onClick={onClick}
+        onClick={event => {
+          if (disabled || preventRedirect) event.preventDefault();
+          if (!disabled) onClick?.(event);
+        }}
         data-ui-link
         data-testid="LINK"
       >

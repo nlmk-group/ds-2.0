@@ -42,35 +42,36 @@ const Stories = (): JSX.Element => {
             description="Базовый Checkbox в неконтролируемом режиме."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
-export default  App = () => (
+export default () => (
   <Checkbox onChange={() => console.log('Changed!')} />
 )`}
           />
 
           <Editor
-            description="Цветовые варианты Checkbox."
+            description="Отмеченные флажки во всех четырёх цветах. Нажмите на флажок, чтобы снять отметку."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
-export default  App = () =>(
+export default () =>(
   <>
-    <Checkbox />
-    <Checkbox color="error"/>
-    <Checkbox color="warning"/>
-    <Checkbox color="success"/>
+    <Checkbox label="Основной" defaultChecked />
+    <Checkbox label="Ошибка" color="error" defaultChecked />
+    <Checkbox label="Предупреждение" color="warning" defaultChecked />
+    <Checkbox label="Успех" color="success" defaultChecked />
   </>
 )`}
           />
 
           <Editor
-            description="Сценарии checked, disabled и multiple с подписью label."
+            description="Сценарии checked, disabled и indeterminate с подписью label."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
-export default  App = () =>(
+export default () =>(
   <>
-    <Checkbox label="default" />
-    <Checkbox label="disabled" disabled />
-    <Checkbox label="multiple" multiple checked />
-    <Checkbox label="multiple disabled" disabled multiple checked />
+    <Checkbox label="Не выбран" />
+    <Checkbox label="Выбран" defaultChecked />
+    <Checkbox label="Недоступно" disabled />
+    <Checkbox label="Частичный выбор" indeterminate />
+    <Checkbox label="Частичный выбор недоступен" disabled indeterminate />
   </>
 )`}
           />
@@ -80,7 +81,7 @@ export default  App = () =>(
             code={`import { useState } from 'react';
 import { Checkbox } from '@nlmk/ds-2.0';
 
-export default  App = () => {
+export default () => {
   const [checked, setChecked] = useState([true, false]);
 
   const handleChange1 = (event: { target: { checked: boolean } }) => {
@@ -100,18 +101,18 @@ export default  App = () => {
   return (
             <>
               <Checkbox
-                label="Parent"
-                checked={isCheckedMultiple || (checked[0] && checked[1])}
-                multiple={isCheckedMultiple}
+                label="Все цеха"
+                checked={checked[0] && checked[1]}
+                indeterminate={isCheckedMultiple}
                 onChange={handleChange1}
               />
               <Checkbox
-                label="Child 1"
+                label="Прокатный цех"
                 checked={checked[0]}
                 onChange={handleChange2}
               />
               <Checkbox
-                label="Child 2"
+                label="Литейный цех"
                 checked={checked[1]}
                 onChange={handleChange3}
               />
@@ -122,7 +123,7 @@ export default  App = () => {
             description="Кастомизация через colored, className и style."
             code={`import { Checkbox } from '@nlmk/ds-2.0';
 
-export default  App = () =>(
+export default () =>(
   <>
     <Checkbox label="С цветовой индикацией" checked colored />
     <Checkbox

@@ -1,7 +1,9 @@
 import React, { ChangeEvent, useEffect, useRef, useState } from 'react';
 
 import { ELocaleMapping } from '@components/declaration';
-import { Icon, Input } from '@components/index';
+import IconSearchOutlined24 from '@components/Icon/IconsDirectory/System/SearchOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Input } from '@components/index';
 
 import styles from './Search.module.scss';
 
@@ -49,7 +51,7 @@ const Search = ({ autoFocusSearch = false, isDropdownOpen = false }: ISearchProp
       <Input
         inputRef={inputRef}
         className={styles['search-field']}
-        icon={<Icon name="IconSearchOutlined24" />}
+        icon={<StaticIcon glyph={IconSearchOutlined24} />}
         value={value}
         placeholder={texts.placeholder}
         onChange={handleSearch}

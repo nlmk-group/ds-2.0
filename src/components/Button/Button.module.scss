@@ -8,10 +8,17 @@
   border: unset;
   outline: none;
   cursor: pointer;
-  transition: 0.1s ease-in-out;
+  transition:
+    background-color 0.1s ease-in-out,
+    color 0.1s ease-in-out;
   width: max-content;
-  height: 40px;
+  height: var(--ds-control-height-m, 40px);
   box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-sapphire-60);
+    outline-offset: 2px;
+  }
 
   &:disabled {
     cursor: default;
@@ -39,7 +46,7 @@
 .button {
   @include buttonBase;
   border-radius: 4px;
-  padding: 8px;
+  padding: var(--ds-button-padding-m, 8px);
 }
 
 .icon {
@@ -47,16 +54,16 @@
 
   &-button {
     @include buttonBase;
-    @include iconButtonSize(40px);
+    @include iconButtonSize(var(--ds-control-height-m, 40px));
     padding: 4px;
   }
 
   &-button-compact {
-    @include iconButtonSize(32px);
+    @include iconButtonSize(var(--ds-control-height-s, 32px));
   }
 
   &-button-extra-compact {
-    @include iconButtonSize(28px);
+    @include iconButtonSize(var(--ds-control-height-xs, 28px));
   }
 
   &--left {
@@ -93,8 +100,8 @@
 }
 
 .compact {
-  padding: 4px;
-  height: 32px;
+  padding: var(--ds-button-padding-s, 4px);
+  height: var(--ds-control-height-s, 32px);
 
   &.outline {
     outline-width: 1px;
@@ -103,13 +110,18 @@
 }
 
 .extra-compact {
-  padding: 4px;
-  height: 28px;
+  padding: var(--ds-button-padding-xs, 4px);
+  height: var(--ds-control-height-xs, 28px);
 
   &.outline {
     outline-width: 1px;
     outline-offset: -1px;
   }
+}
+
+.icon-button-compact,
+.icon-button-extra-compact {
+  padding: 4px;
 }
 
 /* BRAND */
@@ -193,11 +205,24 @@
 }
 
 /* GHOST */
+.ghost-primary,
+.ghost-secondary {
+  @include badgeStyles(var(--brand-sapphire-30), var(--steel-90));
+}
+
 .ghost-primary {
   background: transparent;
   color: var(--unique-bluewhite);
-  outline: 2px solid var(--brand-sapphire-60);
-  outline-offset: -2px;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--brand-sapphire-60);
+    border-radius: inherit;
+    pointer-events: none;
+  }
 
   &:hover:not(:disabled) {
     background: var(--brand-sapphire-10);
@@ -218,9 +243,6 @@
 
   &:hover:not(:disabled) {
     color: var(--steel-90);
-    svg {
-      color: var(--steel-90);
-    }
   }
 
   &:active:not(:disabled) {
@@ -229,7 +251,7 @@
   }
 
   svg {
-    color: var(--brand-sapphire-60);
+    color: inherit;
   }
 }
 
@@ -354,13 +376,40 @@
 }
 
 @include touch {
+  .button,
   .compact,
   .extra-compact {
-    min-height: $touch-target;
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
 
-  .icon-button-compact,
-  .icon-button-extra-compact {
-    @include touch-target;
+  .icon-button {
+    min-width: max(var(--ds-control-height-m, 40px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
   }
+
+  .icon-button-compact {
+    min-width: max(var(--ds-control-height-s, 32px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+  }
+
+  .icon-button-extra-compact {
+    min-width: max(var(--ds-control-height-xs, 28px), var(--ds-legacy-touch-target, #{$touch-target}));
+    min-height: var(--ds-legacy-touch-target, #{$touch-target});
+  }
+}
+
+.loading {
+  position: relative;
+
+  > :not(.indicator) {
+    opacity: 0;
+  }
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }

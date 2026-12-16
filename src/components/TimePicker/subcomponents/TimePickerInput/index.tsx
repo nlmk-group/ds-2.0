@@ -12,7 +12,8 @@ import React, {
 } from 'react';
 import { useIMask } from 'react-imask';
 
-import { IconScheduleTimeWatchOutlined24, Input } from '@components/index';
+import IconScheduleTimeWatchOutlined24 from '@components/Icon/IconsDirectory/System/ScheduleTimeWatchOutlined/24';
+import { Input } from '@components/index';
 import {
   SIMPLE_TIME_MASK,
   SIMPLE_TIME_WITH_SECONDS_MASK,
@@ -61,6 +62,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
       onReset,
       onToggle,
       iconRef,
+      suppressBlurCommit = false,
       ...props
     },
     ref
@@ -85,6 +87,7 @@ const TimePickerInput = forwardRef<HTMLInputElement | null, ITimePickerInputProp
 
     const handleBlur = () => {
       setFocused(false);
+      if (suppressBlurCommit) return;
 
       if (!withPeriod) {
         handleBlurRegular();

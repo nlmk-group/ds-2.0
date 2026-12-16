@@ -55,8 +55,10 @@ export default App = () => {
 
 ## Размеры SegmentButtonGroup и SegmentButton
 
-- `ESegmentButtonGroupSizes.m`
-- `ESegmentButtonGroupSizes.s`
+- `m` — 40px.
+- `s` — 28px.
+
+В макете горизонтальные отступы сегмента равны 6px. Скругление 4px применяется к внешним углам группы. На сенсорном экране область нажатия может быть больше. [Segment button 3.1 в Figma](https://www.figma.com/design/kldVs3ebNRcxsgYGttpDbU/NLMK-UI?node-id=248-92301).
 
 ## Важные примечания
 

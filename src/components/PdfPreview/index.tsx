@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useMemo, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 
 import Spinner from '@components/Spinner';
 import Typography from '@components/Typography';
@@ -27,33 +27,22 @@ const PdfPreview: FC<TPdfPreviewProps> = ({
   errorMessage,
   emptyMessage = 'Выберите PDF файл для просмотра'
 }) => {
-  const [pdfError, setPdfError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ src?: string; error?: string }>({});
 
-  const src = useMemo(() => {
-    if (!data) return undefined;
-
+  useEffect(() => {
+    if (!data) {
+      setPreview({});
+      return;
+    }
     try {
-      const blob = new Blob([data], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-
-      if (blob.type !== 'application/pdf') {
-        throw new Error('Неверный формат файла');
-      }
-
-      return url;
+      const src = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
+      setPreview({ src });
+      return () => URL.revokeObjectURL(src);
     } catch (error) {
-      setPdfError(error instanceof Error ? error.message : 'Ошибка обработки файла');
-      return undefined;
+      setPreview({ error: error instanceof Error ? error.message : 'Ошибка обработки файла' });
     }
   }, [data]);
 
-  useEffect(() => {
-    return () => {
-      if (src) {
-        URL.revokeObjectURL(src);
-      }
-    };
-  }, [src]);
   if (loading) {
     return (
       <div
@@ -67,7 +56,7 @@ const PdfPreview: FC<TPdfPreviewProps> = ({
     );
   }
 
-  if (pdfError && errorMessage) {
+  if (preview.error) {
     return (
       <div
         className={clsx(styles['pdf-viewer'], styles['pdf-viewer--error'])}
@@ -76,7 +65,7 @@ const PdfPreview: FC<TPdfPreviewProps> = ({
         data-ui-pdf
       >
         <Typography color="var(--spectrum-red-50)" variant="Body1-Bold">
-          {pdfError || errorMessage}
+          {errorMessage || preview.error}
         </Typography>
       </div>
     );
@@ -99,7 +88,7 @@ const PdfPreview: FC<TPdfPreviewProps> = ({
 
   return (
     <div className={styles['pdf-viewer']} style={style} data-testid="PDF_PREVIEW" data-ui-pdf>
-      <embed src={src} type="application/pdf" width="100%" height="100%" />
+      <embed src={preview.src} type="application/pdf" width="100%" height="100%" />
     </div>
   );
 };

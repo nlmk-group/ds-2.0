@@ -39,8 +39,9 @@ export const AccordionDefault = (argTypes: IAccordionProps): JSX.Element => {
     </div>
   );
 };
-AccordionDefault.storyName = 'Аккордеон по умолчанию';
+AccordionDefault.storyName = 'Аккордеон · Accordion';
 AccordionDefault.args = {
+  endIcon: EIconsAccordion.arrow,
   items: ACCORDION_ITEMS_MOCK
 };
 

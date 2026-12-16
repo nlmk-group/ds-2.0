@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 
 import { argsTypes } from './_stories/argsTypes';
 import { EStatusColor, EStatusFill, EStatusSize } from './enums';
@@ -27,10 +27,9 @@ describe('src/components/Status', () => {
   });
 
   // Check Status icon
-  test('Проверка на наличие иконки внутри компонента', () => {
+  test('Проверка на наличие иконки внутри компонента', async () => {
     const { container } = render(<Status icon={iconName}>{text}</Status>);
-    const icon = container.getElementsByTagName('svg')[0];
-    expect(icon).toBeInTheDocument();
+    await waitFor(() => expect(container.querySelector('svg')).toBeInTheDocument());
   });
 
   // Check Status fill

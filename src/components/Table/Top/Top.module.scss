@@ -4,19 +4,26 @@ $default-padding: 4px 8px;
   position: relative;
   box-sizing: border-box;
   background: var(--steel-10);
-  cursor: pointer;
+  cursor: default;
 
   border-bottom: 1px solid var(--unique-divider);
 
-  &.filtered {
+  &:has(> .wrapper > [data-ui-table-filter][data-highlighted="true"]) {
     border-bottom-color: var(--brand-sapphire-60);
   }
 
+  &.filtered {
+    border-bottom: 2px solid var(--brand-sapphire-60);
+  }
+
+  .wrapper > [data-ui-table-filter] {
+    box-shadow: none;
+  }
+
   &.disabled {
-    // вот почему все через opactity в фигме? Если заголовок закреплен
-    // и неактивен то все просвечивается, а надо всего
-    // то текст изменить и/или другой background
-    // opacity: 0.5;
+    .content {
+      opacity: 0.5;
+    }
     pointer-events: none;
     cursor: default;
   }
@@ -31,18 +38,18 @@ $default-padding: 4px 8px;
 }
 
 .m {
-  height: 56px;
+  height: var(--ds-table-row-height-m, 56px);
   padding: $default-padding;
 }
 
 .s {
-  height: 40px;
+  height: var(--ds-table-row-height-s, 40px);
   padding: $default-padding;
 }
 
 .xs {
-  height: 32px;
-  padding: 2px 6px;
+  height: var(--ds-table-row-height-xs, 32px);
+  padding: 2px 8px;
 }
 
 .wrapper {
@@ -75,14 +82,18 @@ $default-padding: 4px 8px;
   }
 
   &.number {
-    justify-content: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding-right: 24px;
   }
 
   &.sort-with-number {
     justify-content: end;
     gap: 2px;
+    padding-right: 8px;
   }
 
+  &.clickable:hover,
   &.sort:hover {
     .label {
       color: var(--brand-sapphire-60);
@@ -108,8 +119,6 @@ $default-padding: 4px 8px;
   height: 100%;
   cursor: col-resize;
   z-index: 1;
-  will-change: background-color;
-  transition: background-color 0.15s ease;
 
   &:hover {
     background-color: var(--unique-divider);
@@ -117,4 +126,8 @@ $default-padding: 4px 8px;
   &:active {
     background-color: var(--brand-sapphire-60);
   }
+}
+
+.clickable {
+  cursor: pointer;
 }

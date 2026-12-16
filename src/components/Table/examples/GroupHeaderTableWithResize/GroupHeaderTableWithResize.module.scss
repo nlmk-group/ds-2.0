@@ -1,0 +1,16 @@
+.grip {
+  position: absolute;
+  z-index: 1;
+  inset-block: -4px;
+  inset-inline-end: -9px;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+
+  &:hover,
+  &:active,
+  &:focus-visible {
+    box-shadow: inset -2px 0 var(--foreground-accent);
+  }
+}

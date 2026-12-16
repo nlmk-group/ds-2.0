@@ -22,6 +22,7 @@ import { Checkbox, ECheckboxColors } from '@nlmk/ds-2.0';
 | disabled  | boolean         | false                 | Флаг, указывающий, отключен ли чекбокс            |
 | color     | ECheckboxColors | ECheckboxColors.brand | Цветовой вариант компонента                       |
 | multiple  | boolean         | false                 | Флаг множественного выбора (минус вместо галочки) |
+| indeterminate | boolean | false | Частичный выбор. Флажок показывает минус. |
 | colored   | boolean         | false                 | Флаг для цветовой индикации                       |
 | onChange  | function        | -                     | Функция обработки изменения состояния             |
 | value     | string          | -                     | Значение чекбокса                                 |

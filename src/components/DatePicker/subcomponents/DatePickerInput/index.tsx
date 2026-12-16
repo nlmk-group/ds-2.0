@@ -1,11 +1,11 @@
 import React, {
   ChangeEvent,
+  ClipboardEvent,
   forwardRef,
   KeyboardEvent,
   RefObject,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState
@@ -13,6 +13,7 @@ import React, {
 import { useIMask } from 'react-imask';
 
 import {
+  dateDigitOffsetByLevel,
   dateFormat,
   dateFormatByLevel,
   dateFormatWithoutYear,
@@ -35,7 +36,6 @@ import {
   numberedDateByLevel,
   onlyYearFormat,
   onlyYearMask,
-  periodDefaultMask,
   periodInnerMaskByLevel,
   periodMaskByLevel,
   periodMaskByLeveWithOneDate,
@@ -55,6 +55,19 @@ import { format, isValid, parse, set } from 'date-fns';
 import { IDatePickerInputProps } from './types';
 
 import styles from './DatePickerInput.module.scss';
+
+import { DateInputResult, parsePeriodInput } from './parsePeriodInput';
+
+const PERIOD_SEPARATOR = ' — ';
+
+const replaceAt = (str: string, pos: number, chars: string) =>
+  str.substring(0, pos) + chars + str.substring(pos + chars.length);
+
+const clearDigits = (str: string, from: number, to: number) =>
+  str.substring(0, from) + str.substring(from, to).replace(/[0-9]/g, '_') + str.substring(to);
+
+const isValidPair = (first: string, second: string, isDay: boolean) =>
+  !(first === '0' && second === '0') && !(isDay ? first === '3' && +second > 1 : first === '1' && +second > 2);
 
 export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerInputProps>(
   (
@@ -100,7 +113,6 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
     const [focused, setFocused] = React.useState(false);
     const _inputRef = useRef<HTMLInputElement>(null);
     const prevValueRef = useRef<string>('');
-    const cursorPosRef = useRef<number | null>(null);
     const isEnterPressedRef = useRef<boolean>(false);
 
     const getEmptyMaskForLevel = useCallback(() => {
@@ -127,13 +139,8 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
     }, [level, language]);
 
     const getEmptyMaskForPeriod = useCallback(() => {
-      const emptyMask = getEmptyMask();
-      const separator = withShift ? '/' : ' — ';
-
-      if (withShift) {
-        return `${emptyMask}/_${separator}${emptyMask}/_`;
-      }
-      return `${emptyMask}${separator}${emptyMask}`;
+      const emptyDate = withShift ? `${getEmptyMask()}/_` : getEmptyMask();
+      return `${emptyDate}${PERIOD_SEPARATOR}${emptyDate}`;
     }, [getEmptyMask, withShift]);
 
     const onInputFocus = () => {
@@ -248,7 +255,9 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
           return oneDateMask;
         }
         if (focused && valueFrom && valueTo && isEqualDatesAfterLevel(level, valueFrom, valueTo)) {
-          setInnerMaskedValue(`${valueFromFormatted} — ${periodInnerMask}`);
+          const equalDatesValue = `${valueFromFormatted} — ${periodInnerMask}`;
+          setInnerMaskedValue(equalDatesValue);
+          prevValueRef.current = equalDatesValue;
           return periodMask;
         } else {
           return periodMask;
@@ -267,10 +276,10 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       ref: maskRef,
       value: maskedValue,
       setValue: setMaskedValue
-    } = useIMask(
+    } = useIMask<HTMLInputElement>(
       withPeriod
         ? {
-            mask: false as any,
+            mask: '',
             lazy: false
           }
         : {
@@ -311,205 +320,41 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
     const isValueMatchesTheMask = (mask: string, value: string) => mask.replace(/9/gi, '_') === value;
 
-    const applyIfEnabled: (
-      dateFrom?: Date | null,
-      dateTo?: Date | null,
-      shiftFrom?: number,
-      shiftTo?: number
-    ) => [any, any, any, any] = (dateFrom: Date | null = null, dateTo: Date | null = null, shiftFrom, shiftTo) => {
-      const args = [shiftFrom, shiftTo];
-      const referenceDate = dateFrom || value || new Date();
-      const hourFrom = enabledHourFrom && referenceDate && Number(enabledHourFrom(referenceDate));
-      const hourTo = enabledHourTo && referenceDate && Number(enabledHourTo(referenceDate));
-      const minuteFrom = enabledMinuteFrom && referenceDate && Number(enabledMinuteFrom(referenceDate));
-      const minuteTo = enabledMinuteTo && referenceDate && Number(enabledMinuteTo(referenceDate));
-      const withHoursRange = Boolean(enabledHourFrom || enabledHourTo || enabledHourFrom === 0);
-      const withMinutesRange = Boolean(enabledMinuteFrom || enabledMinuteFrom === 0 || enabledMinuteTo);
-
-      const hourFromValue = hourFrom || 0;
-      const hourToValue = hourTo || 23;
-      const minuteFromValue = minuteFrom && minuteFrom > 0 ? minuteFrom : 0;
-      const minuteToValue = minuteTo && minuteTo < 60 ? minuteTo : 59;
-
-      const enabledHoursRange = Array.from({ length: hourToValue - hourFromValue + 1 }, (_, i) => hourFromValue + i);
-      const enabledMinutesRange = Array.from(
-        { length: minuteToValue - minuteFromValue + 1 },
-        (_, i) => minuteFromValue + i
-      );
-      const makeEnabledTimeRangeDate = (date: Date) => {
-        if (!date) return null;
-        const isEnabledHour = enabledHoursRange.includes(new Date(date).getHours());
-        const isEnabledMinute = enabledMinutesRange.includes(new Date(date).getMinutes());
-        return set(new Date(date), {
-          hours: isEnabledHour ? new Date(date).getHours() : enabledHoursRange[0],
-          minutes: isEnabledMinute ? new Date(date).getMinutes() : enabledMinutesRange[0]
-        });
-      };
-      if (enabledFrom && !enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          (dateFrom && numberedDateByLevel(dateFrom, level) >= numberedDateByLevel(enabledFrom, level)) ||
-          (dateTo && numberedDateByLevel(dateTo, level) >= numberedDateByLevel(enabledFrom, level))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, args[0] as any, args[1] as any];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, args[0] as any, args[1] as any];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, args[0] as any, args[1] as any];
-          } else {
-            return [value ? new Date(value) : null, null, args[0] as any, args[1] as any];
-          }
-        }
+    const applyIfEnabled = (
+      dateFrom: Date | null = null,
+      dateTo: Date | null = null,
+      startShift?: number,
+      endShift?: number
+    ): DateInputResult => {
+      const endpoints = [dateFrom, dateTo]
+        .filter((date): date is Date => date !== null)
+        .map(date => numberedDateByLevel(date, level));
+      const allowed =
+        !dateFrom ||
+        ((!enabledFrom || endpoints.some(n => n >= numberedDateByLevel(enabledFrom, level))) &&
+          (!enabledTo || endpoints.some(n => n <= numberedDateByLevel(enabledTo, level))));
+      if (withPeriod) {
+        const start = allowed ? dateFrom : valueFrom;
+        const end = allowed ? dateTo : valueTo;
+        return [start ? new Date(start) : null, end ? new Date(end) : null, startShift, endShift];
       }
-      if (!enabledFrom && enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          (dateFrom && numberedDateByLevel(dateFrom, level) <= numberedDateByLevel(enabledTo, level)) ||
-          (dateTo && numberedDateByLevel(dateTo, level) <= numberedDateByLevel(enabledTo, level))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, null, null];
-          } else {
-            return [value ? new Date(value) : null, null, null, null];
-          }
-        }
-      }
-      if (enabledFrom && enabledTo) {
-        if (!dateFrom) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [null, null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        }
-        if (
-          ((dateFrom && numberedDateByLevel(dateFrom, level) >= numberedDateByLevel(enabledFrom, level)) ||
-            (dateTo && numberedDateByLevel(dateTo, level) >= numberedDateByLevel(enabledFrom, level))) &&
-          ((dateFrom && numberedDateByLevel(dateFrom, level) <= numberedDateByLevel(enabledTo, level)) ||
-            (dateTo && numberedDateByLevel(dateTo, level) <= numberedDateByLevel(enabledTo, level)))
-        ) {
-          if (withPeriod) {
-            return [
-              dateFrom ? new Date(dateFrom) : null,
-              dateTo ? new Date(dateTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [makeEnabledTimeRangeDate(dateFrom), null, null, null];
-          } else {
-            return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-          }
-        } else {
-          if (withPeriod) {
-            return [
-              valueFrom ? new Date(valueFrom) : null,
-              valueTo ? new Date(valueTo) : null,
-              args[0] as any,
-              args[1] as any
-            ];
-          } else if (withHoursRange || withMinutesRange) {
-            return [value ? makeEnabledTimeRangeDate(value) : null, null, null, null];
-          } else {
-            return [value ? new Date(value) : null, null, null, null];
-          }
-        }
-      }
-      if (!enabledFrom && !enabledTo) {
-        if (withPeriod) {
-          return [
-            dateFrom ? new Date(dateFrom) : null,
-            dateTo ? new Date(dateTo) : null,
-            args[0] as any,
-            args[1] as any
-          ];
-        } else if (withHoursRange || withMinutesRange) {
-          return [dateFrom ? makeEnabledTimeRangeDate(dateFrom) : null, null, null, null];
-        } else {
-          return [dateFrom ? new Date(dateFrom) : null, null, null, null];
-        }
-      }
-      return [
-        dateFrom ? new Date(dateFrom) : dateFrom,
-        dateTo ? new Date(dateTo) : dateTo,
-        args[0] as any,
-        args[1] as any
-      ];
+      const chosen = allowed ? dateFrom : value;
+      if (!chosen) return [null, null, undefined, undefined];
+      const reference = dateFrom ?? chosen;
+      const firstHour = Number(enabledHourFrom?.(reference) ?? 0);
+      const lastHour = Number(enabledHourTo?.(reference) ?? 23);
+      const firstMinute = enabledMinuteFrom?.(reference) ?? 0;
+      const lastMinute = enabledMinuteTo?.(reference) ?? 59;
+      const hour = chosen.getHours();
+      const minute = chosen.getMinutes();
+      const result = set(chosen, {
+        hours: hour >= firstHour && hour <= lastHour ? hour : firstHour,
+        minutes: minute >= firstMinute && minute <= lastMinute ? minute : firstMinute
+      });
+      return [result, null, undefined, undefined];
     };
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    const computeNewDate: () => [Date | null, Date | null, number | undefined, number | undefined] = useCallback(() => {
+    const computeNewDate = useCallback((): DateInputResult => {
       try {
         if (!withPeriod) {
           const numOfPlaceholders = innerMaskedValue.match(/_/gi);
@@ -518,7 +363,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
             if (level === LEVEL_MAPPING_ENUM.quarter) {
               const [quarter, , year] = innerMaskedValue.split(' ');
-              newDate = new Date(+year, quarterMonthKeys[quarter as unknown as keyof typeof quarterMonthKeys]);
+              newDate = new Date(+year, quarterMonthKeys[Number(quarter) as keyof typeof quarterMonthKeys]);
             } else {
               const formats = {
                 date: isHideYear ? dateFormatWithoutYear : dateFormat,
@@ -564,93 +409,25 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             return [value === undefined || value === null ? null : value, undefined, undefined, undefined];
           }
         } else {
-          let [maskedValueFrom, maskedValueTo] = innerMaskedValue.split(' — ');
-          let shiftFrom, shiftTo;
-
-          if (withShift) {
-            [maskedValueFrom, shiftFrom] = maskedValueFrom.split('/');
-            [maskedValueTo, shiftTo] = maskedValueTo.split('/');
-          }
-
-          const fromPlaceholders = maskedValueFrom.match(/_/gi);
-          const toPlaceholders = maskedValueTo.match(/_/gi);
-          const shiftToInt = shiftTo ? parseInt(shiftTo, 10) : undefined;
-
-          if (!fromPlaceholders && maskedValueFrom && !toPlaceholders && maskedValueTo) {
-            let parsedFrom, parsedTo;
-
-            if (level === LEVEL_MAPPING_ENUM.quarter) {
-              const [quarterFrom, , yearFrom] = maskedValueFrom.split(' ');
-              const [quarterTo, , yearTo] = maskedValueTo.split(' ');
-
-              parsedFrom = new Date(
-                +yearFrom,
-                quarterMonthKeys[quarterFrom as unknown as keyof typeof quarterMonthKeys]
-              );
-              parsedTo = new Date(+yearTo, quarterMonthKeys[quarterTo as unknown as keyof typeof quarterMonthKeys]);
-            } else {
-              const dateFormat = dateFormatByLevel[level];
-              parsedFrom = parse(maskedValueFrom, dateFormat, new Date());
-              parsedTo = parse(maskedValueTo, dateFormat, new Date());
-            }
-
-            if (isValid(parsedFrom) && isValid(parsedTo)) {
-              const [dateFrom, dateTo] = +parsedFrom > +parsedTo ? [parsedTo, parsedFrom] : [parsedFrom, parsedTo];
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (!fromPlaceholders && maskedValueFrom && toPlaceholders) {
-            const dateFormat = dateFormatByLevel[level];
-            const parsedFrom = parse(maskedValueFrom, dateFormat, new Date());
-
-            if (isValid(parsedFrom)) {
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [parsedFrom, null, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (!toPlaceholders && maskedValueTo && fromPlaceholders) {
-            const dateFormat = dateFormatByLevel[level];
-            const parsedTo = parse(maskedValueTo, dateFormat, new Date());
-
-            if (isValid(parsedTo)) {
-              const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-              return [null, parsedTo, shiftFromInt, shiftToInt];
-            }
-
-            const dateFrom = valueFrom ? new Date(valueFrom) : null;
-            const dateTo = valueTo ? new Date(valueTo) : null;
-            const shiftFromInt = shiftFrom ? parseInt(shiftFrom, 10) : undefined;
-
-            return [dateFrom, dateTo, shiftFromInt, shiftToInt];
-          }
-
-          if (innerMaskedValue.replace(/_/gi, '9') === periodDefaultMask) {
-            return [null, null, undefined, undefined];
-          }
+          return parsePeriodInput(innerMaskedValue, level, withShift, valueFrom, valueTo);
         }
-      } catch (e) {
-        console.error(e);
+      } catch {
+        return [valueFrom ?? value ?? null, valueTo ?? null, undefined, undefined];
       }
       return [null, null, undefined, undefined];
-    }, [innerMaskedValue, level, showTime, value, valueFrom, valueTo, withPeriod, withSeconds, withShift]);
+    }, [
+      innerMaskedValue,
+      isHideYear,
+      language,
+      level,
+      showTime,
+      value,
+      valueFrom,
+      valueTo,
+      withPeriod,
+      withSeconds,
+      withShift
+    ]);
 
     const rollbackPeriodValue = useCallback(() => {
       const emptyMask = getEmptyMask();
@@ -683,17 +460,6 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       }
     }, [valueFrom, valueTo, level, withShift, shiftFrom, shiftTo, getEmptyMask]);
 
-    useLayoutEffect(() => {
-      if (cursorPosRef.current !== null) {
-        const inputElement = (maskRef.current as any)?.input || maskRef.current;
-        if (inputElement) {
-          const pos = cursorPosRef.current;
-          inputElement.setSelectionRange(pos, pos);
-          cursorPosRef.current = null;
-        }
-      }
-    });
-
     const isPartFullyEmpty = useCallback((part: string): boolean => {
       if (!part) return true;
       const digitsOnly = part.replace(/[^0-9_]/g, '');
@@ -710,65 +476,111 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       [isPartFullyEmpty]
     );
 
-    const handleChange = useCallback(
-      (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const newValue = e.target.value;
-        const prevValue = prevValueRef.current;
+    const insertPeriodDigits = useCallback(
+      (value: string, selectionStart: number, selectionEnd: number, digits: string) => {
+        const template = getEmptyMaskForPeriod();
+        const rightDateStart = template.indexOf(PERIOD_SEPARATOR) + PERIOD_SEPARATOR.length;
+        const isWholePeriod = digits.length === template.split('_').length - 1;
+        const getNextPos = (pos: number) => {
+          const nextPos = template.indexOf('_', pos);
+          return nextPos === -1 ? template.length : nextPos;
+        };
 
-        if (withPeriod && prevValue && newValue.length < prevValue.length) {
-          let deleteStart = -1;
-          let deleteEnd = -1;
+        let result = isWholePeriod
+          ? template
+          : clearDigits(value + template.substring(value.length), selectionStart, selectionEnd);
+        let caret = isWholePeriod ? 0 : selectionStart;
 
-          for (let i = 0; i < prevValue.length; i++) {
-            if (i >= newValue.length || newValue[i] !== prevValue[i]) {
-              deleteStart = i;
-              break;
+        const findEmptySlot = (from: number) => {
+          for (let i = from; i < template.length; i++) {
+            if (template[i] === '_' && result[i] === '_') {
+              return i;
             }
           }
+        };
 
-          if (deleteStart >= 0) {
-            let prevIdx = prevValue.length - 1;
-            let newIdx = newValue.length - 1;
-
-            while (prevIdx > deleteStart && newIdx >= deleteStart) {
-              if (prevValue[prevIdx] !== newValue[newIdx]) {
-                break;
-              }
-              prevIdx--;
-              newIdx--;
-            }
-
-            deleteEnd = prevIdx + 1;
-
-            let result = prevValue;
-            let hasDigitDeleted = false;
-
-            for (let i = deleteStart; i < deleteEnd; i++) {
-              if (/[0-9]/.test(result[i])) {
-                result = result.substring(0, i) + '_' + result.substring(i + 1);
-                hasDigitDeleted = true;
-              }
-            }
-
-            if (hasDigitDeleted) {
-              cursorPosRef.current = deleteStart;
-            } else {
-              const input = e.target as HTMLInputElement;
-              setTimeout(() => {
-                input.setSelectionRange(deleteStart, deleteStart);
-              }, 0);
-            }
-
-            setInnerMaskedValue(result);
-            prevValueRef.current = result;
-            return;
+        for (const digit of digits) {
+          const targetPos = template[caret] === '_' ? caret : (findEmptySlot(caret) ?? findEmptySlot(0));
+          if (targetPos === undefined) {
+            break;
           }
+
+          const dateStart = targetPos < rightDateStart ? 0 : rightDateStart;
+          const dotsBeforePos = template.substring(dateStart, targetPos).split('.').length - 1;
+          const normalizedPos = targetPos - dateStart - dotsBeforePos + dateDigitOffsetByLevel[level];
+          const isDay = normalizedPos < 2;
+          const isFirstDigit = normalizedPos === 0 || normalizedPos === 2;
+
+          if (isFirstDigit && +digit > (isDay ? 3 : 1)) {
+            result = replaceAt(result, targetPos, `0${digit}`);
+            caret = getNextPos(targetPos + 2);
+            continue;
+          }
+
+          if ((normalizedPos === 1 || normalizedPos === 3) && !isValidPair(result[targetPos - 1], digit, isDay)) {
+            continue;
+          }
+
+          result = replaceAt(result, targetPos, digit);
+
+          if (isFirstDigit && !isValidPair(digit, result[targetPos + 1], isDay)) {
+            result = replaceAt(result, targetPos + 1, '_');
+          }
+
+          caret = getNextPos(targetPos + 1);
         }
 
-        setInnerMaskedValue(newValue);
-        prevValueRef.current = newValue;
+        return { value: result, caret };
       },
-      [withPeriod]
+      [getEmptyMaskForPeriod, level]
+    );
+
+    const applyPeriodInput = useCallback(
+      (input: HTMLInputElement, { value, caret }: { value: string; caret: number }) => {
+        if (input.readOnly) {
+          return;
+        }
+
+        input.value = value;
+        input.setSelectionRange(caret, caret);
+        setInnerMaskedValue(value);
+        prevValueRef.current = value;
+      },
+      []
+    );
+
+    const typePeriodDigits = (input: HTMLInputElement, digits: string) =>
+      applyPeriodInput(
+        input,
+        insertPeriodDigits(innerMaskedValue, input.selectionStart || 0, input.selectionEnd || 0, digits)
+      );
+
+    const handleChange = useCallback(
+      (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const input = e.target as HTMLInputElement;
+        const newValue = input.value;
+        const prevValue = prevValueRef.current;
+
+        if (!withPeriod) {
+          setInnerMaskedValue(newValue);
+          prevValueRef.current = newValue;
+          return;
+        }
+
+        const suffix = newValue.substring(input.selectionEnd ?? newValue.length);
+        const keptLength = prevValue.endsWith(suffix) ? suffix.length : 0;
+        const prevEnd = prevValue.length - keptLength;
+        const newEnd = newValue.length - keptLength;
+
+        let changeStart = 0;
+        while (changeStart < prevEnd && changeStart < newEnd && prevValue[changeStart] === newValue[changeStart]) {
+          changeStart++;
+        }
+
+        const digits = newValue.substring(changeStart, newEnd).replace(/[^0-9]/g, '');
+        applyPeriodInput(input, insertPeriodDigits(prevValue, changeStart, prevEnd, digits));
+      },
+      [applyPeriodInput, insertPeriodDigits, withPeriod]
     );
 
     const hasValue = withPeriod ? Boolean(valueFrom || valueTo) : Boolean(value);
@@ -777,7 +589,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
     return (
       <Input
-        inputRef={maskRef as any}
+        inputRef={maskRef}
         value={innerMaskedValue}
         onChange={handleChange}
         onFocus={() => {
@@ -842,21 +654,29 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
           }
           onInputBlur();
         }}
+        onPaste={(e: ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+          if (!withPeriod) {
+            return;
+          }
+
+          e.preventDefault();
+          const digits = e.clipboardData.getData('text/plain').replace(/[^0-9]/g, '');
+
+          if (digits) {
+            typePeriodDigits(e.target as HTMLInputElement, digits);
+          }
+        }}
         onKeyDown={(e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+          const input = e.target as HTMLInputElement;
+
           if ((e.key === 'Backspace' || e.key === 'Delete') && withPeriod) {
-            const input = e.target as HTMLInputElement;
             const cursorStart = input.selectionStart || 0;
             const cursorEnd = input.selectionEnd || 0;
 
             // Полное выделение всего текста
             if (cursorStart === 0 && cursorEnd === innerMaskedValue.length) {
               e.preventDefault();
-              const emptyMask = getEmptyMaskForPeriod();
-              setInnerMaskedValue(emptyMask);
-              prevValueRef.current = emptyMask;
-              setTimeout(() => {
-                input.setSelectionRange(0, 0);
-              }, 0);
+              applyPeriodInput(input, { value: getEmptyMaskForPeriod(), caret: 0 });
               return;
             }
 
@@ -864,21 +684,11 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             if (cursorStart < cursorEnd) {
               e.preventDefault();
 
-              const selectedText = innerMaskedValue.substring(cursorStart, cursorEnd);
-              const hasDigits = /\d/.test(selectedText);
-
-              if (hasDigits) {
-                // Заменяем выделенные цифры на подчеркивания, сохраняя структуру
-                let newValue = innerMaskedValue;
-                for (let i = cursorStart; i < cursorEnd; i++) {
-                  if (/\d/.test(newValue[i])) {
-                    newValue = newValue.substring(0, i) + '_' + newValue.substring(i + 1);
-                  }
-                }
-
-                setInnerMaskedValue(newValue);
-                prevValueRef.current = newValue;
-                cursorPosRef.current = cursorStart;
+              if (/\d/.test(innerMaskedValue.substring(cursorStart, cursorEnd))) {
+                applyPeriodInput(input, {
+                  value: clearDigits(innerMaskedValue, cursorStart, cursorEnd),
+                  caret: cursorStart
+                });
               }
               return;
             }
@@ -887,139 +697,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
           // Обработка ввода цифр в режиме периода
           if (/^[0-9]$/.test(e.key) && withPeriod) {
             e.preventDefault();
-
-            const input = e.target as HTMLInputElement;
-            const cursorPos = input.selectionStart || 0;
-
-            const template = getEmptyMaskForPeriod();
-
-            // Находим первую доступную позицию для ввода
-            let targetPos = -1;
-
-            // Сначала проверяем текущую позицию
-            if (cursorPos < template.length && template[cursorPos] === '_') {
-              targetPos = cursorPos;
-            } else {
-              // Ищем вперёд от курсора
-              for (let i = cursorPos; i < template.length; i++) {
-                if (template[i] === '_' && innerMaskedValue[i] === '_') {
-                  targetPos = i;
-                  break;
-                }
-              }
-
-              // Если не нашли, ищем с начала
-              if (targetPos === -1) {
-                for (let i = 0; i < cursorPos; i++) {
-                  if (template[i] === '_' && innerMaskedValue[i] === '_') {
-                    targetPos = i;
-                    break;
-                  }
-                }
-              }
-            }
-
-            if (targetPos !== -1) {
-              let currentValue = innerMaskedValue;
-              if (currentValue.length < template.length) {
-                currentValue = currentValue + template.substring(currentValue.length);
-                setInnerMaskedValue(currentValue);
-              }
-
-              // Определяем позицию в дате (для валидации)
-              // Для формата DD.MM.YYYY: позиции 0,1 - день, 3,4 - месяц, 6,7,8,9 - год
-              const separator = withShift ? '/' : ' — ';
-              const separatorIndex = currentValue.indexOf(separator);
-
-              let posInDate: number;
-              if (targetPos < separatorIndex) {
-                // Левая дата
-                posInDate = targetPos;
-              } else {
-                // Правая дата - вычитаем длину левой части с разделителем
-                posInDate = targetPos - separatorIndex - separator.length;
-              }
-
-              // Нормализуем позицию относительно формата даты (убираем точки)
-              const dotsBeforePos = currentValue.substring(0, targetPos).split('.').length - 1;
-              const normalizedPos = posInDate - dotsBeforePos;
-
-              // Валидация для дня (позиции 0-1)
-              if (normalizedPos === 0 && parseInt(e.key) > 3) {
-                // Первая цифра дня > 3, добавляем 0 перед ней
-                const nextPos = targetPos + 1;
-                if (currentValue[nextPos] === '_') {
-                  const newValue =
-                    currentValue.substring(0, targetPos) + '0' + e.key + currentValue.substring(targetPos + 2);
-                  let nextCursorPos = targetPos + 2;
-                  while (nextCursorPos < template.length && template[nextCursorPos] !== '_') {
-                    nextCursorPos++;
-                  }
-                  cursorPosRef.current = nextCursorPos;
-                  setInnerMaskedValue(newValue);
-                  prevValueRef.current = newValue;
-                  return;
-                }
-              }
-
-              if (normalizedPos === 1) {
-                // Вторая цифра дня - проверяем первую
-                const firstDayDigit = currentValue[targetPos - 1];
-                if (firstDayDigit === '3' && parseInt(e.key) > 1) {
-                  // День не может быть больше 31
-                  return;
-                }
-                if (firstDayDigit === '0' && e.key === '0') {
-                  // День не может быть 00
-                  return;
-                }
-              }
-
-              // Валидация для месяца (позиции 2-3 после нормализации)
-              if (normalizedPos === 2 && parseInt(e.key) > 1) {
-                // Первая цифра месяца > 1, добавляем 0 перед ней
-                const nextPos = targetPos + 1;
-                if (currentValue[nextPos] === '_') {
-                  const newValue =
-                    currentValue.substring(0, targetPos) + '0' + e.key + currentValue.substring(targetPos + 2);
-                  let nextCursorPos = targetPos + 2;
-                  while (nextCursorPos < template.length && template[nextCursorPos] !== '_') {
-                    nextCursorPos++;
-                  }
-                  cursorPosRef.current = nextCursorPos;
-                  setInnerMaskedValue(newValue);
-                  prevValueRef.current = newValue;
-                  return;
-                }
-              }
-
-              if (normalizedPos === 3) {
-                // Вторая цифра месяца - проверяем первую
-                const firstMonthDigit = currentValue[targetPos - 1];
-                if (firstMonthDigit === '1' && parseInt(e.key) > 2) {
-                  // Месяц не может быть больше 12
-                  return;
-                }
-                if (firstMonthDigit === '0' && e.key === '0') {
-                  // Месяц не может быть 00
-                  return;
-                }
-              }
-
-              // Вставляем цифру
-              const newValue = currentValue.substring(0, targetPos) + e.key + currentValue.substring(targetPos + 1);
-
-              // Находим следующую позицию для курсора
-              let nextPos = targetPos + 1;
-              while (nextPos < template.length && template[nextPos] !== '_') {
-                nextPos++;
-              }
-
-              cursorPosRef.current = nextPos;
-              setInnerMaskedValue(newValue);
-              prevValueRef.current = newValue;
-            }
-
+            typePeriodDigits(input, e.key);
             return;
           }
 

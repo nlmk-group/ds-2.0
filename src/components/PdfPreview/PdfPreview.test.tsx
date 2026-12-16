@@ -67,4 +67,33 @@ describe('src/components/PdfPreview', () => {
     unmount();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith(mockObjectUrl);
   });
+
+  it('сохраняет действующий URL в StrictMode и освобождает каждый созданный URL', () => {
+    let sequence = 0;
+    const create = jest.spyOn(URL, 'createObjectURL').mockImplementation(() => 'blob:' + ++sequence);
+    const revoke = jest.spyOn(URL, 'revokeObjectURL');
+    const { container, unmount } = render(
+      <React.StrictMode>
+        <PdfPreview data={mockPdfBlob} />
+      </React.StrictMode>
+    );
+    const src = container.querySelector('embed')?.getAttribute('src');
+    expect(src).toBeTruthy();
+    expect(revoke).not.toHaveBeenCalledWith(src);
+    unmount();
+    expect(revoke.mock.calls.map(([url]) => url)).toEqual(create.mock.results.map(result => result.value));
+  });
+
+  it('показывает новый PDF после ошибки обработки предыдущего файла', () => {
+    jest
+      .spyOn(URL, 'createObjectURL')
+      .mockImplementationOnce(() => {
+        throw new Error('Ошибка файла');
+      })
+      .mockReturnValueOnce('blob:replacement');
+    const { container, rerender } = render(<PdfPreview data="first" />);
+    expect(screen.getByText('Ошибка файла')).toBeInTheDocument();
+    rerender(<PdfPreview data="second" />);
+    expect(container.querySelector('embed')).toHaveAttribute('src', 'blob:replacement');
+  });
 });

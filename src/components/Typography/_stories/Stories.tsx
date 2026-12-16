@@ -33,7 +33,7 @@ const Stories = (): JSX.Element => {
     <div className={styles.wrapper}>
       <Header
         title={COMPONENT_NAME}
-        description={`Компонент для стандартизации текста и относящимся к нему свойствам стилизации.`}
+        description={`Стили заголовков, основного текста и подписей.`}
         isStable
         codeLink={`https://github.com/nlmk-group/ds-2.0/tree/main/src/components/${COMPONENT_NAME}`}
         figmaLink={FIGMA_LINK}
@@ -50,21 +50,24 @@ const Stories = (): JSX.Element => {
       {activeTab == TabIds.dev && (
         <>
           <Editor
-            description="Типография по умолчанию (Body1)"
-            code={`import { Typography } from '@nlmk/ds-2.0';
+            description="Иерархия текста в производственной сводке"
+            code={`import { Box, Typography } from '@nlmk/ds-2.0';
 
 const App = () => (
-  <Typography color="var(--steel-90)">
-    Компонент Typography с вариантом по умолчанию
-  </Typography>
+  <Box flexDirection="column" gap={12}>
+    <Typography variant="Caption">Сменный отчёт · 08:00–20:00</Typography>
+    <Typography variant="Heading2">Выпуск стали</Typography>
+    <Typography variant="Body1">За смену выплавлено 2 450 тонн стали. Все партии прошли контроль качества.</Typography>
+    <Typography variant="Body1-Medium">Следующая проба в 20:30</Typography>
+  </Box>
 );
 
 export default App;`}
           />
           <Editor
-            minHeight={1700}
-            description="Все варианты типографии, сгруппированные по категориям. Варианты различаются размером (font-size), межстрочным интервалом (line-height) и насыщенностью шрифта (font-weight)."
-            code={`import { Box, Card, Typography } from '@nlmk/ds-2.0';
+            description="Выберите стиль, чтобы сравнить размер, интерлиньяж и начертание на одном тексте."
+            code={`import { useState } from 'react';
+import { Box, Typography } from '@nlmk/ds-2.0';
 
 const SECTIONS = [
   { title: 'Заголовки (Headings)', variants: ['Heading1', 'Heading2', 'Heading3', 'Heading4'] },
@@ -88,31 +91,23 @@ const SECTIONS = [
   { title: 'Дополнительный (Additional)', variants: ['Additional-Bold'] }
 ];
 
-const sectionStyle = { marginBottom: 32, paddingBottom: 24, borderBottom: '1px solid var(--steel-70)' };
-const sectionTitleStyle = { fontSize: 14, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--steel-60)', marginBottom: 16 };
-const labelStyle = { fontSize: 14, color: 'var(--steel-60)', fontFamily: 'monospace', minWidth: 180 };
-
-const App = () => (
-  <Box flexDirection="column" gap={0} style={{ padding: 20, background: 'var(--steel-10)', borderRadius: 10 }}>
-    {SECTIONS.map((section) => (
-      <div key={section.title} style={sectionStyle}>
-        <div style={sectionTitleStyle}>{section.title}</div>
-        <Box flexDirection="column" gap={12}>
-          {section.variants.map((variant) => (
-            <Card key={variant} orientation="horizontal" indicatorStatus="info" indicatorSize="m">
-              <Box display="flex" alignItems="center" gap={24} st={{ width: '100%' }}>
-                <span style={labelStyle}>{variant}</span>
-                <Typography variant={variant} color="var(--steel-90)">
-                  Пример текста для {variant}
-                </Typography>
-              </Box>
-            </Card>
+const App = () => {
+  const [variant, setVariant] = useState('Body1');
+  return (
+    <Box flexDirection="column" gap={20}>
+      <label>Стиль текста{' '}
+        <select value={variant} onChange={event => setVariant(event.target.value)}>
+          {SECTIONS.map(section => (
+            <optgroup key={section.title} label={section.title}>
+              {section.variants.map(value => <option key={value}>{value}</option>)}
+            </optgroup>
           ))}
-        </Box>
-      </div>
-    ))}
-  </Box>
-);
+        </select>
+      </label>
+      <Typography variant={variant}>Участок непрерывного литья стали</Typography>
+    </Box>
+  );
+};
 
 export default App;`}
           />

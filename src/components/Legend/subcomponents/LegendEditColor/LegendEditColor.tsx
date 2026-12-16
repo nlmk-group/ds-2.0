@@ -1,6 +1,7 @@
 import React, { FC, MouseEventHandler, useContext, useRef, useState } from 'react';
 
-import Icon from '@components/Icon';
+import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import clsx from 'clsx';
 
 import styles from '../../Legend.module.scss';
@@ -50,11 +51,11 @@ export const LegendEditColor: FC = () => {
         onMouseEnter={onMouseEnter}
         style={{ backgroundColor }}
       >
-        <Icon
+        <StaticIcon
           data-ui-legend-edit-icon
           htmlColor="var(--steel-90)"
           style={isDisabled ? { opacity: '0.3' } : undefined}
-          name="IconChevronArrowDownOutlined24"
+          glyph={IconChevronArrowDownOutlined24}
         />
       </div>
       {isOpen ? <Menu divRef={divRef} setIsOpen={setIsOpen} /> : null}

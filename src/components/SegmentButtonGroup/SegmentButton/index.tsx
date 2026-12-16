@@ -48,6 +48,7 @@ const SegmentButton: FC<ISegmentButtonProps> = ({
       type="button"
       onClick={handleClick}
       disabled={isDisabled}
+      aria-pressed={active}
       className={clsx(
         styles.segmentButton,
         active && styles.active,
@@ -57,7 +58,7 @@ const SegmentButton: FC<ISegmentButtonProps> = ({
       data-ui-segment-button
       data-testid="SEGMENT_BUTTON"
     >
-      {children}
+      <span className={styles.content}>{children}</span>
     </button>
   );
 };

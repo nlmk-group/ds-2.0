@@ -1,6 +1,7 @@
 import React, { FC, ReactElement, ReactNode } from 'react';
 
-import { Button, IconCloseOutlined24, Typography } from '@components/index';
+import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
+import { Button, Typography } from '@components/index';
 import { clsx } from 'clsx';
 
 import { IAlertProps } from './types';

@@ -1,6 +1,10 @@
 import React, { FC, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-import { Cell, Icon, Row, Table, Tbody, Thead, Top } from '@components/index';
+import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Cell, Row, Table, Tbody, Thead, Top } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import {
   DndContext,
   DragEndEvent,
@@ -21,7 +25,7 @@ import { IOperationRow } from './types';
 
 import styles from './DraggableRowsIndicator.module.scss';
 
-import { getCellProps } from '..';
+import { getCellProps } from '../utils';
 import { columns, initialData } from './constants';
 
 const HANDLE_COL_WIDTH = 40;
@@ -56,7 +60,7 @@ const DraggableRow: FC<IDraggableRowProps> = ({ row, isActive, rowRefs }) => {
     <Row ref={composedRef} className={clsx(styles.row, isActive && styles.ghost)}>
       <Cell>
         <span {...listeners} {...attributes} className={styles.handle}>
-          <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+          <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
         </span>
       </Cell>
       {row.getVisibleCells().map((cell, colIdx) => (
@@ -78,13 +82,13 @@ interface IDragOverlayPreviewProps {
 }
 
 const DragOverlayPreview: FC<IDragOverlayPreviewProps> = ({ row, width, height }) => (
-  <div className={styles.dragPreview} style={{ width, height }}>
+  <div aria-hidden="true" data-drag-preview className={styles.dragPreview} style={{ width, height }}>
     <Table horizontalBorders verticalBorders className={styles.dragPreviewTable}>
       <Tbody>
         <Row>
           <Cell>
             <span className={styles.handle}>
-              <Icon name="IconDragIndicatorDotsOutlined24" containerSize={24} />
+              <StaticIcon glyph={IconDragIndicatorDotsOutlined24} containerSize={24} />
             </span>
           </Cell>
           {row.getVisibleCells().map((cell, colIdx) => (
@@ -110,6 +114,8 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<Map<string, HTMLTableRowElement>>(new Map());
 
+  const grabOffset = useRef(0);
+
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
   const handleDragStart = (event: DragStartEvent) => {
@@ -118,6 +124,8 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
     const node = rowRefs.current.get(id);
     if (node) {
       const rect = node.getBoundingClientRect();
+      grabOffset.current =
+        event.activatorEvent instanceof PointerEvent ? event.activatorEvent.clientY - rect.top : rect.height / 2;
       sourceSize.current = { width: rect.width, height: rect.height };
     }
   };
@@ -136,13 +144,13 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
     const activeRect = active.rect.current.translated;
     const hoveredRect = over.rect;
     const containerRect = containerRef.current.getBoundingClientRect();
-    const activeCenterY = activeRect.top + activeRect.height / 2;
+    const pointerY = activeRect.top + grabOffset.current;
     const hoveredMiddleY = hoveredRect.top + hoveredRect.height / 2;
-    const position: 'before' | 'after' = activeCenterY < hoveredMiddleY ? 'before' : 'after';
+    const position: 'before' | 'after' = pointerY < hoveredMiddleY ? 'before' : 'after';
     const lineY =
       position === 'before'
-        ? hoveredRect.top - containerRect.top
-        : hoveredRect.top + hoveredRect.height - containerRect.top;
+        ? hoveredRect.top - containerRect.top + containerRef.current.scrollTop - containerRef.current.clientTop
+        : hoveredRect.bottom - containerRect.top + containerRef.current.scrollTop - containerRef.current.clientTop;
     updateIndicator({ overId: String(over.id), position, lineY });
   };
 
@@ -151,7 +159,7 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
     const ind = indicatorRef.current;
     setActiveId(null);
     updateIndicator(null);
-    if (!ind) return;
+    if (!ind || !event.over || event.over.id === active.id) return;
     const sourceIndex = data.findIndex(d => d.id === active.id);
     const targetIndex = data.findIndex(d => d.id === ind.overId);
     if (sourceIndex === -1 || targetIndex === -1) return;
@@ -185,11 +193,12 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
       sensors={sensors}
       collisionDetection={pointerWithin}
       onDragStart={handleDragStart}
+      onDragOver={handleDragMove}
       onDragMove={handleDragMove}
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div ref={containerRef} className={styles.tableContainer}>
+      <Scrollbar ref={containerRef} className={styles.tableContainer}>
         <Table horizontalBorders verticalBorders style={{ width: '100%' }}>
           <Thead>
             {table.getHeaderGroups().map(hg => (
@@ -212,13 +221,18 @@ const DraggableRowsIndicatorDndKitExample: FC = () => {
             ))}
           </Tbody>
         </Table>
-        {indicator && <div className={styles.insertLine} style={{ top: indicator.lineY }} />}
-      </div>
-      <DragOverlay dropAnimation={null}>
-        {activeRow ? (
-          <DragOverlayPreview row={activeRow} width={sourceSize.current.width} height={sourceSize.current.height} />
-        ) : null}
-      </DragOverlay>
+        {indicator && (
+          <div aria-hidden="true" data-insert-line className={styles.insertLine} style={{ top: indicator.lineY }} />
+        )}
+      </Scrollbar>
+      {createPortal(
+        <DragOverlay dropAnimation={null}>
+          {activeRow ? (
+            <DragOverlayPreview row={activeRow} width={sourceSize.current.width} height={sourceSize.current.height} />
+          ) : null}
+        </DragOverlay>,
+        document.body
+      )}
     </DndContext>
   );
 };

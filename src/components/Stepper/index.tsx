@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
 import Box from '@components/Box';
-import { Divider } from '@components/index';
+import Divider from '@components/Divider';
 import clsx from 'clsx';
 
 import { IStepperProps } from './types';
@@ -40,7 +40,7 @@ const Stepper: FC<IStepperProps> = ({
       justifyContent="center"
       gap={8}
       width={showStep ? '100%' : 'auto'}
-      onClick={() => onClick && onClick({ state: state, index: index })}
+      onClick={state === 'disabled' ? undefined : () => onClick?.({ state, index })}
       key={index}
       data-ui-stepper
     >

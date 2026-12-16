@@ -1,8 +1,12 @@
 import React, { FC, useContext } from 'react';
 
 import { ELocaleMapping } from '@components/declaration';
+import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
+import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
+import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
 import { LogoSvgIcon } from '@components/Icon/IconsInternal';
-import { Button, Icon, Scrollbar, Typography } from '@components/index';
+import StaticIcon from '@components/Icon/StaticIcon';
+import { Button, Scrollbar, Typography } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './AdaptiveMenu.module.scss';
@@ -37,12 +41,12 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
 
   const actionProps = isLoggedIn
     ? {
-        iconName: 'IconExitOutlined24' as const,
+        glyph: IconExitOutlined24,
         title: 'Выйти',
         onClick: onLogout
       }
     : {
-        iconName: 'IconEnterOutlined24' as const,
+        glyph: IconEnterOutlined24,
         title: 'Войти',
         onClick: onLogin
       };
@@ -51,7 +55,7 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
     <div className={styles.drawer} data-ui-sidebar-adaptive-menu>
       <button type="button" className={styles.collapseRow} onClick={collapseSidebar} data-ui-sidebar-collapse-button>
         <span className={styles.collapseIcon}>
-          <Icon name="IconChevronArrowLeftOutlined24" containerSize={24} htmlColor="var(--unique-white)" />
+          <StaticIcon glyph={IconChevronArrowLeftOutlined24} containerSize={24} htmlColor="var(--unique-white)" />
         </span>
         <Typography variant="Body1-Medium" color="var(--unique-white)">
           {COLLAPSE_TEXTS[locale].collapse}
@@ -84,7 +88,7 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
             variant="secondary"
             onClick={actionProps.onClick}
             className={styles.companyAction}
-            iconButton={<Icon name={actionProps.iconName} htmlColor="var(--unique-white)" />}
+            iconButton={<StaticIcon glyph={actionProps.glyph} htmlColor="var(--unique-white)" />}
             title={actionProps.title}
             data-ui-sidebar-action-button
           />

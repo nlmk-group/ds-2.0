@@ -17,7 +17,7 @@ Storybook использует этот же CSS: Canvas включает кла
 «Цвета» включает класс при выборе акцентной палитры. Значения цветовых
 токенов больше не копируются в inline-стили этих контейнеров.
 
-Вкладки страницы «Цвета» и верхний селект Storybook используют один global
+Вкладки страницы «Цвета» и переключатель палитры в верхней панели Storybook используют один global
 `colorPalette`: переключение любого из них обновляет второй. Локального
 независимого состояния палитры у страницы нет.
 
@@ -32,8 +32,9 @@ Storybook использует этот же CSS: Canvas включает кла
 Для Modal, Drawer и других порталов контейнер палитры должен охватывать также
 место монтирования порталов (например, класс можно поставить на `html`).
 
-Alert, Avatar, Badge, Button, Checkbox, ErrorPage, FilterInput, Input, OptionItem,
-PseudoInput, Sidebar, Snackbar, Stepper, Table, ToggleButtonGroup и TreeList используют переменные для отдельных элементов и состояний.
+Alert, Avatar, Badge, Button, Checkbox, ErrorPage, FilterInput, FilterTip, Input,
+OptionItem, Pagination, PseudoInput, Sidebar, Snackbar, Status, Stepper, Table,
+ToggleButtonGroup и TreeList используют переменные для отдельных элементов и состояний.
 Иллюстрации ErrorPage учитывают тёмную тему и без акцентной палитры.
 Остальные компоненты получают цвета через базовые
 `--steel-*`, `--spectrum-*`, `--brand-*`, `--mnemo-*` и `--unique-*`.

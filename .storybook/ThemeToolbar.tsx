@@ -1,11 +1,10 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 
-import { ContrastIcon, MoonIcon, PaintBrushIcon, SunIcon } from '@storybook/icons';
+import { MoonIcon, SunIcon } from '@storybook/icons';
 import { Button } from 'storybook/internal/components';
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api';
-import { styled } from 'storybook/theming';
 
-import { ToolbarSegments } from '../src/components/_storybook/DensitySegments';
+import { ToolbarSegments } from '../src/components/_storybook/ToolbarSegments';
 import { storybookDarkTheme, storybookLightTheme } from './storybookTheme';
 
 const subscribe = (notify: () => void) => {
@@ -61,27 +60,48 @@ function ThemeToolbar() {
   );
 }
 
-const PaletteSegments = styled(ToolbarSegments)(({ theme }) => ({
-  'colorScheme': theme.base,
-  '& button': { color: theme.color.defaultText, backgroundColor: theme.background.app },
-  '& button[aria-pressed="true"]': {
-    color: theme.base === 'dark' ? theme.color.defaultText : 'var(--brand-sapphire-60)',
-    backgroundColor: 'color-mix(in srgb, var(--brand-sapphire-60) 10%, ' + theme.background.app + ')'
-  },
-  '& button:hover': {
-    backgroundColor: 'color-mix(in srgb, var(--brand-sapphire-60) 16%, ' + theme.background.app + ')'
-  }
-}));
+function FactoryIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+    >
+      <path d="M1.5 14.5V2h2.6l.6 6 4.8-3v3l5-3v9.5z" />
+      <path d="M4 10.5v2m4-2v2m4-2v2" />
+    </svg>
+  );
+}
+
+function PaletteIcon() {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+      <path
+        fill="none"
+        stroke="currentColor"
+        d="M8 1.5a6.5 6.5 0 0 0 0 13c1.4 0 2-1.3 1.2-2.4-.9-1.3-.2-2.6 1.3-2.6h1a3 3 0 0 0 3-3c0-2.7-3-5-6.5-5Z"
+      />
+      <circle cx="4.3" cy="8.5" r="1" />
+      <circle cx="5.6" cy="5.4" r="1" />
+      <circle cx="8.8" cy="4.4" r="1" />
+      <circle cx="11.6" cy="6.3" r="1" />
+    </svg>
+  );
+}
 
 const palettes = [
-  { id: 'low', label: 'Для цехов', name: 'Палитра для цехов', icon: PaintBrushIcon },
-  { id: 'high', label: 'Акцентная', name: 'Акцентная палитра', icon: ContrastIcon }
+  { id: 'low', label: 'Для цехов', name: 'Палитра для цехов', icon: FactoryIcon },
+  { id: 'high', label: 'Акцентная', name: 'Акцентная палитра', icon: PaletteIcon }
 ];
 
 function PaletteToolbar() {
   const [globals, updateGlobals] = useGlobals();
   return (
-    <PaletteSegments role="group" aria-label="Цветовая палитра">
+    <ToolbarSegments role="group" aria-label="Цветовая палитра">
       {palettes.map(({ id, label, name, icon: Icon }) => {
         const active = (globals.colorPalette ?? 'low') === id;
         return (
@@ -95,12 +115,12 @@ function PaletteToolbar() {
             tooltip={name}
             onClick={() => updateGlobals({ colorPalette: id })}
           >
-            <Icon aria-hidden={true} />
+            <Icon />
             <span>{label}</span>
           </Button>
         );
       })}
-    </PaletteSegments>
+    </ToolbarSegments>
   );
 }
 

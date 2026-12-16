@@ -1,4 +1,5 @@
 import { expect, Page, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 async function story(page: Page, id: string, args?: string) {
   const params = new URLSearchParams({ id, viewMode: 'story' });
@@ -263,15 +264,30 @@ test('Заголовки таблицы с пагинацией выровнен
 });
 
 test('Версия пакета закреплена внизу боковой панели', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile-width', 'На телефоне боковая панель изначально свёрнута');
   await page.goto('/?path=/story/components-radio-stories--radio-default');
   const sidebar = page.locator('#storybook-sidebar-region');
+  const openMenu = page.getByRole('button', { name: 'Open navigation menu', exact: true });
+  if (info.project.name === 'mobile-width') {
+    await expect(sidebar).not.toBeVisible();
+    await openMenu.click();
+  }
+  await expect(sidebar).toBeVisible();
   const label = sidebar.locator(':scope > .ds-package-label');
-  await expect(label).toHaveText(/^@nlmk\/ds-2\.0 — v\d+\.\d+\.\d+$/);
+  const { name, version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  await expect(label).toBeVisible();
+  await expect(label).toHaveText(`${name} — v${version}`);
   const panel = (await sidebar.boundingBox())!;
   const badge = (await label.boundingBox())!;
   expect(Math.abs(panel.y + panel.height - badge.y - badge.height)).toBeLessThan(16);
   expect(badge.height).toBeLessThan(30);
+  if (info.project.name === 'mobile-width') {
+    await page.getByRole('button', { name: 'Close menu', exact: true }).click();
+    await expect(sidebar).not.toBeVisible();
+    await openMenu.click();
+    await expect(sidebar).toBeVisible();
+    await expect(label).toHaveCount(1);
+    await expect(label).toHaveText(`${name} — v${version}`);
+  }
 });
 
 test('Обводка маркера заполнения совпадает с поверхностью таблицы', async ({ page }) => {

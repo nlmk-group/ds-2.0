@@ -198,7 +198,9 @@ for (const theme of ['light', 'dark']) {
         await expect(popup).toBeVisible();
       }
 
-      await popup.getByRole('option', { name: '15 записей', exact: true }).click();
+      const option = popup.getByRole('option', { name: '15 записей', exact: true });
+      await expect(option).toHaveAttribute('data-ui-pagination-select-item');
+      await option.click();
       await expect(page.locator('input[value="15 записей"]')).toBeVisible();
       await expect(popup).toHaveCount(0);
     });

@@ -126,10 +126,10 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--badge-warning-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',
   '--tree-drop-color': 'var(--steel-90)',
   '--table-warning-selected-background': dark
-    ? 'color-mix(in srgb, var(--spectrum-yellow-30) 57%, var(--never-changes-black))'
+    ? 'color-mix(in srgb, var(--spectrum-yellow-30) 50%, var(--unique-black))'
     : 'var(--spectrum-yellow-60)',
   '--table-warning-selected-hover-background': dark
-    ? 'color-mix(in srgb, var(--spectrum-yellow-20) 46%, var(--never-changes-black))'
+    ? 'color-mix(in srgb, var(--spectrum-yellow-20) 33%, var(--unique-black))'
     : 'var(--spectrum-yellow-40)',
   '--table-warning-cell-active-outline': dark ? 'var(--steel-90)' : 'var(--brand-sapphire-60)',
   '--table-editable-delete-icon': 'var(--foreground-error)',
@@ -196,10 +196,10 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
     '--button-success-primary-color': 'var(--unique-black)',
     '--button-success-primary-badge-background': 'var(--spectrum-green-40)',
     '--button-success-primary-badge-color': 'var(--unique-black)',
-    '--button-error-primary-background': 'var(--spectrum-red-60)',
+    '--button-error-primary-background': 'color-mix(in srgb, var(--spectrum-red-60) 90%, var(--spectrum-red-50))',
     '--button-error-primary-hover-background': 'color-mix(in srgb, var(--spectrum-red-60) 45%, var(--spectrum-red-50))',
     '--button-error-primary-active-background': 'var(--foreground-error)',
-    '--button-error-primary-color': 'var(--never-changes-black)',
+    '--button-error-primary-color': 'var(--unique-black)',
     '--button-error-primary-active-color': 'var(--unique-white)',
     '--button-error-primary-badge-background': 'var(--spectrum-red-10)',
     '--button-error-primary-badge-color': 'var(--steel-90)'

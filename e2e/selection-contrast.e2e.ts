@@ -156,7 +156,6 @@ for (const theme of ['light-theme', 'dark-theme']) {
           if (mobileSheet) await expect(sheet).toBeVisible();
           await page.mouse.move(0, 0);
           const surfaceBg = await bg(list);
-          const otherBg = await bg(other);
           await expect(selected).toHaveCSS(
             'background-color',
             await tokenColor(selected, high ? '--brand-sapphire-30' : '--brand-sapphire-10')
@@ -164,27 +163,16 @@ for (const theme of ['light-theme', 'dark-theme']) {
           const selectedBg = await bg(selected);
           await other.hover();
           const hoverBg = await bg(other);
-          if (mobileSheet) {
-            expect(hoverBg).toBe(otherBg);
-            expect(selectedBg).not.toBe(otherBg);
-            expect(selectedBg).not.toBe(surfaceBg);
-          } else {
-            expect(new Set([surfaceBg, hoverBg, selectedBg]).size).toBe(3);
-          }
+          expect(new Set([surfaceBg, hoverBg, selectedBg]).size).toBe(3);
           expect(await other.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none');
           await selected.hover();
           const selectedHoverBg = await bg(selected);
-          if (mobileSheet) {
-            expect(selectedHoverBg).toBe(selectedBg);
-          } else {
-            expect(new Set([surfaceBg, hoverBg, selectedBg, selectedHoverBg]).size).toBe(4);
-          }
+          expect(new Set([surfaceBg, hoverBg, selectedBg, selectedHoverBg]).size).toBe(4);
 
           await page.emulateMedia({ contrast: 'more' });
           await other.hover();
           const surface = await luminance(list, 'backgroundColor');
-          // У прозрачной строки в шторке виден фон списка.
-          const hover = mobileSheet ? surface : await luminance(other, 'backgroundColor');
+          const hover = await luminance(other, 'backgroundColor');
           const row = await luminance(selected, 'backgroundColor');
           const indicator = await luminance(selected, 'borderInlineStartColor', '::before');
           expect(await selected.evaluate(el => getComputedStyle(el, '::before').borderInlineStartWidth)).toBe('4px');

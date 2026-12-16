@@ -142,7 +142,7 @@
   --button-grey-secondary-active-color: var(--steel-90);
   --button-warning-secondary-badge-background: var(--spectrum-yellow-60);
   --button-warning-secondary-active-background: var(--spectrum-yellow-30);
-  --button-error-primary-color: var(--never-changes-black);
+  --button-error-primary-color: var(--unique-black);
   --button-error-primary-active-background: var(--foreground-error);
   --button-warning-primary-color: var(--steel-90);
   --button-success-primary-color: var(--unique-black);
@@ -207,7 +207,7 @@
   --pagination-page-size-trigger-border: var(--steel-60);
   --button-grey-secondary-hover-background: color-mix(in srgb, var(--steel-50) 55%, var(--steel-60));
   --button-success-primary-badge-color: var(--unique-black);
-  --button-error-primary-background: var(--spectrum-red-60);
+  --button-error-primary-background: color-mix(in srgb, var(--spectrum-red-60) 90%, var(--spectrum-red-50));
   --button-error-primary-hover-background: color-mix(in srgb, var(--spectrum-red-60) 45%, var(--spectrum-red-50));
   --button-error-primary-active-color: var(--unique-white);
   --button-error-primary-badge-background: var(--spectrum-red-10);
@@ -384,8 +384,8 @@
   --badge-grey-text: var(--unique-white);
   --badge-warning-text: var(--unique-black);
   --tree-drop-color: var(--steel-90);
-  --table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 57%, var(--never-changes-black));
-  --table-warning-selected-hover-background: color-mix(in srgb, var(--spectrum-yellow-20) 46%, var(--never-changes-black));
+  --table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 50%, var(--unique-black));
+  --table-warning-selected-hover-background: color-mix(in srgb, var(--spectrum-yellow-20) 33%, var(--unique-black));
   --table-warning-cell-active-outline: var(--steel-90);
   --table-editable-delete-icon: var(--foreground-error);
   --checkbox-brand-border: var(--steel-70);

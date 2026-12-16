@@ -1,4 +1,4 @@
-import React, { FC, Ref, useEffect, useId, useRef, useState } from 'react';
+import React, { FC, Ref, useId, useRef } from 'react';
 
 import { customInputColors, sizesMappingInput } from '@components/declaration';
 import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
@@ -43,7 +43,6 @@ import styles from './Input.module.scss';
 const Input: FC<TInputProps> = ({
   'id': suppliedId,
   value,
-  defaultValue,
   disabled = false,
   label,
   pseudo = false,
@@ -69,23 +68,11 @@ const Input: FC<TInputProps> = ({
   ...props
 }) => {
   const localRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [uncontrolledValue, setUncontrolledValue] = useState<string>();
   const ref = inputRef || localRef;
   const generatedId = useId();
   const id = suppliedId ?? `Input-${generatedId}`;
   const helperId = helperText ? `${id}-helper-text` : undefined;
   const descriptionIds = [describedBy, helperId].filter(Boolean).join(' ') || undefined;
-  const previewValue = value ?? uncontrolledValue ?? String(defaultValue ?? '');
-  const showPreview = multiline && !resize && !props.style && props.wrap !== 'off' && Boolean(previewValue);
-
-  useEffect(() => {
-    if (!multiline || pseudo || value !== undefined) return;
-    const form = containerRef.current?.querySelector('textarea')?.form;
-    const resetPreview = () => setUncontrolledValue(undefined);
-    form?.addEventListener('reset', resetPreview);
-    return () => form?.removeEventListener('reset', resetPreview);
-  }, [multiline, props.form, pseudo, value]);
 
   const sizeStyles = {
     [sizesMappingInput.m]: undefined,
@@ -116,7 +103,7 @@ const Input: FC<TInputProps> = ({
   const hasReset = isResetIconVisible;
 
   return (
-    <div ref={containerRef} className={clsx(styles.input, colored && styles.colored, className)} data-ui-input>
+    <div className={clsx(styles.input, colored && styles.colored, className)} data-ui-input>
       {multiline ? (
         <textarea
           ref={ref as Ref<HTMLTextAreaElement>}
@@ -124,7 +111,6 @@ const Input: FC<TInputProps> = ({
           className={clsx(
             styles.textfield,
             styles.textarea,
-            showPreview && styles['textarea-with-preview'],
             resize && styles.resize,
             {
               [styles['textarea--with-reset']]: hasReset
@@ -137,11 +123,7 @@ const Input: FC<TInputProps> = ({
           data-ui-textfield
           disabled={disabled}
           value={value}
-          defaultValue={defaultValue}
-          onChange={event => {
-            if (value === undefined) setUncontrolledValue(event.currentTarget.value);
-            onChange?.(event);
-          }}
+          onChange={onChange}
           onBlur={onBlur}
           placeholder={placeholder}
           {...props}
@@ -168,21 +150,11 @@ const Input: FC<TInputProps> = ({
           disabled={disabled}
           type="text"
           value={value}
-          defaultValue={defaultValue}
           onChange={onChange}
           onBlur={onBlur}
           placeholder={placeholder}
           {...props}
         />
-      )}
-      {showPreview && (
-        <div
-          aria-hidden="true"
-          className={clsx(styles['textarea-preview'], hasReset && styles['textarea-preview-with-reset'])}
-          data-ui-textarea-preview
-        >
-          {previewValue}
-        </div>
       )}
       {isStartIconVisible && (
         <div className={clsx(styles['start-icon'])} data-ui-input-start-icon>

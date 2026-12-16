@@ -142,10 +142,10 @@ test('light accent Error Primary has accessible red states without a border', as
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
   const expectedFills = {
-    normal: '#e53935',
+    normal: '#e63d38',
     hover: '#ea4f48',
     active: '#a42136',
-    focus: '#e53935'
+    focus: '#e63d38'
   };
   const originalBox = (await button.boundingBox())!;
   for (const state of ['normal', 'hover', 'active', 'focus'] as const) {
@@ -164,7 +164,7 @@ test('light accent Error Primary has accessible red states without a border', as
       await expect(page.locator('[data-ui-button]:focus-visible')).toHaveCount(1);
     }
     try {
-      const expectedText = state === 'active' ? '#ffffff' : '#000000';
+      const expectedText = state === 'active' ? '#ffffff' : '#111111';
       await expect(button).toHaveCSS('box-shadow', 'none');
       await expect(button).toHaveCSS('border-top-width', '0px');
       const { width, height } = (await button.boundingBox())!;
@@ -222,77 +222,38 @@ test('light accent Error Primary has accessible red states without a border', as
   }
 });
 
-test('only the light accent Error Primary color scheme example uses the white label style', async ({ page }) => {
+test('Button Info renders the same Error Primary as Canvas', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto(
-    '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:high;density:touch'
-  );
+  await page.goto('/?path=/docs/components-button-info--docs&globals=colorPalette:high');
   const preview = page.frameLocator('#storybook-preview-iframe');
   await preview.getByText('Цветовые схемы и варианты отображения кнопки.', { exact: true }).scrollIntoViewIfNeeded();
   const button = preview.getByRole('button', { name: 'Ошибка · сплошная', exact: true });
-  const neighbor = preview.getByRole('button', { name: 'Ошибка · вторичная', exact: true });
-  await expect(button).toHaveAttribute('data-button-info-error-primary', '');
-  await expect(preview.locator('[data-button-info-error-primary]')).toHaveCount(1);
-  await expect(neighbor).not.toHaveAttribute('data-button-info-error-primary');
-  await expect(neighbor).toHaveCSS('background-color', 'rgb(254, 189, 181)');
-  await expect(neighbor).toHaveCSS('color', 'rgb(0, 23, 41)');
-  const readColors = () =>
-    button.evaluate(element => {
-      const context = document.createElement('canvas').getContext('2d')!;
-      const style = getComputedStyle(element);
-      context.fillStyle = style.backgroundColor;
-      context.fillRect(0, 0, 1, 1);
-      return {
-        fill: `#${Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
-          .map(channel => channel.toString(16).padStart(2, '0'))
-          .join('')}`,
-        surfaces: ['--unique-background', '--steel-10', '--mnemo-10'].map(name => style.getPropertyValue(name).trim())
-      };
-    });
-  for (const [mode, expectedFill] of [
-    ['normal', '#bf322f'],
-    ['hover', '#d43632'],
-    ['active', '#a42136'],
-    ['focus', '#bf322f']
-  ]) {
-    await page.mouse.move(0, 0);
-    if (mode === 'hover' || mode === 'active') await button.hover();
-    if (mode === 'active') await page.mouse.down();
-    if (mode === 'focus') {
-      await neighbor.focus();
-      await page.keyboard.press('Shift+Tab');
-      await expect(button).toBeFocused();
-      await expect(button).toHaveCSS('outline-color', 'rgb(25, 82, 182)');
-    }
-    try {
-      await expect.poll(async () => (await readColors()).fill).toBe(expectedFill);
-      await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
-      await expect(button).toHaveCSS('box-shadow', 'none');
-      await expect(button).toHaveCSS('border-top-width', '0px');
-      const { fill, surfaces } = await readColors();
-      expect(contrastRatio('#ffffff', fill)).toBeGreaterThanOrEqual(4.5);
-      for (const surface of surfaces) expect(contrastRatio(fill, surface)).toBeGreaterThanOrEqual(3);
-    } finally {
-      if (mode === 'active') await page.mouse.up();
-    }
-  }
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark-theme');
-  await expect(button).toHaveCSS('background-color', 'rgb(198, 55, 50)');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByRole('button', { name: 'Палитра для цехов', exact: true }).click();
-  await expect(button).toHaveCSS('background-color', 'rgb(237, 69, 88)');
-
-  await page.goto(
-    '/iframe.html?id=components-button-stories--button-default&args=color:error;variant:primary&globals=colorPalette:high'
+  await expect(button).not.toHaveAttribute('data-button-info-error-primary');
+  await expect(button).toHaveCSS('background-color', await tokenColor(button, '--button-error-primary-background'));
+  await expect(button).toHaveCSS('color', await tokenColor(button, '--unique-black'));
+  await button.hover();
+  await expect(button).toHaveCSS(
+    'background-color',
+    await tokenColor(button, '--button-error-primary-hover-background')
   );
-  const canvasButton = page.getByRole('button', { name: 'Сохранить', exact: true });
-  await expect(canvasButton).not.toHaveAttribute('data-button-info-error-primary');
-  await expect(canvasButton).toHaveCSS('background-color', 'rgb(229, 57, 53)');
-  await expect(canvasButton).toHaveCSS('color', 'rgb(0, 0, 0)');
 });
 
-test('Grey Secondary has distinct hover in the light accent palette without replacing other themes', async ({ page }) => {
+test('Pagination leaves the workshop active page and arrow hover unchanged', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=components-pagination-stories--pagination-default&viewMode=story&globals=colorPalette:low'
+  );
+  const current = page.locator('[aria-current="page"]');
+  const rightArrow = page.getByRole('button', { name: 'Следующая страница' });
+  await current.hover();
+  const fill = () => current.evaluate(element => getComputedStyle(element, '::before').backgroundColor);
+  expect(await fill()).toBe(await tokenColor(current, '--steel-50'));
+  await rightArrow.hover();
+  await expect(rightArrow).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
+
+test('Grey Secondary has distinct hover in the light accent palette without replacing other themes', async ({
+  page
+}) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(
     '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:high;density:touch'

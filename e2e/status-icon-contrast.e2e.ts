@@ -64,7 +64,7 @@ for (const theme of ['light', 'dark']) {
       const ordered = row.locator('[data-ui-status]').filter({ hasText: 'Под заказ' });
       const matchingGlyph = accent ? 'filled' : 'outlined';
       const svg = ordered.locator(`[data-status-process-glyph="${matchingGlyph}"] svg`);
-      await expect(ordered.locator('svg:visible')).toHaveCount(1);
+      await expect(ordered.locator('[data-ui-status-icon] svg:visible')).toHaveCount(1);
       await expect(svg).toBeVisible();
       await expect(svg).toHaveAttribute('viewBox', '0 0 16 16');
       await expect(svg).toHaveCSS('width', '16px');

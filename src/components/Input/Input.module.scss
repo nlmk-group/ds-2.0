@@ -249,46 +249,6 @@
   }
 }
 
-.textarea-preview {
-  display: none;
-}
-
-@supports (-webkit-line-clamp: 3) {
-  @include down($ds-bp-sm) {
-    .textarea-with-preview {
-      min-height: calc(3 * var(--body1-medium-16-lineHeight) + var(--ds-control-height-m, 40px) / 2);
-    }
-
-    .textarea-with-preview:not(:focus) {
-      -webkit-text-fill-color: transparent;
-      overflow: hidden;
-    }
-
-    .textarea-with-preview:not(:focus) ~ .textarea-preview {
-      @include font-styles;
-      position: absolute;
-      top: calc(1px + (var(--ds-control-height-m, 40px) - 20px) / 2);
-      inset-inline: 13px 9px;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      overflow: hidden;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-      pointer-events: none;
-      color: var(--steel-90);
-    }
-
-    .textarea-with-preview:disabled ~ .textarea-preview {
-      color: var(--steel-70);
-    }
-
-    .textarea-with-preview ~ .textarea-preview-with-reset {
-      inset-inline-end: calc(1px + var(--ds-input-with-icon-padding-right, 32px));
-    }
-  }
-}
-
 .label {
   position: absolute;
   padding: calc((var(--ds-control-height-m, 40px) - 20px) / 2) 0;

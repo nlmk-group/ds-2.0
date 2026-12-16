@@ -24,9 +24,9 @@ for (const theme of ['light', 'dark']) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     const before = await button.evaluate(element => getComputedStyle(element).backgroundColor);
     await page.locator('html').evaluate(element => element.classList.add('high-contrast-palette'));
-    const background = theme === 'dark' ? '--spectrum-red-50' : '--spectrum-red-60';
+    const background = theme === 'dark' ? '--spectrum-red-50' : '--button-error-primary-background';
     await expect(button).toHaveCSS('background-color', await tokenColor(button, background));
-    const text = theme === 'dark' ? '--unique-white' : '--never-changes-black';
+    const text = theme === 'dark' ? '--unique-white' : '--unique-black';
     await expect(button).toHaveCSS('color', await tokenColor(button, text));
     // Цветовой токен доступен и порталам вне корня React.
     expect(

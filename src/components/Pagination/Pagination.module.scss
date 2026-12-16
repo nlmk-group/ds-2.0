@@ -84,7 +84,7 @@
 
 .selected {
   &:hover::before {
-    background-color: var(--pagination-selected-hover-background, var(--steel-30));
+    background-color: var(--pagination-selected-hover-background, var(--steel-50));
   }
 
   &::before {
@@ -116,7 +116,7 @@
   background: none;
 
   &:hover:not(:disabled, :active) {
-    background-color: var(--pagination-hover-background, var(--steel-30));
+    background-color: var(--pagination-hover-background, transparent);
   }
 }
 

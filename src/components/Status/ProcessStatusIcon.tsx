@@ -26,13 +26,13 @@ export default function ProcessStatusIcon({
   const [outlined, filled] = glyphs[glyphSize];
 
   return (
-    <>
+    <div className={styles['process-icon']} data-ui-status-icon>
       <span className={styles['process-icon-outline']} data-status-process-glyph="outlined" aria-hidden="true">
         <StaticIcon glyph={outlined} containerSize={containerSize} htmlColor={solidIconColors.default} />
       </span>
       <span className={styles['process-icon-filled']} data-status-process-glyph="filled" aria-hidden="true">
         <StaticIcon glyph={filled} containerSize={containerSize} htmlColor={solidIconColors.default} />
       </span>
-    </>
+    </div>
   );
 }

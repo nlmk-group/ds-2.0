@@ -7,3 +7,11 @@ export const iconColors: Record<EStatusColor, string> = {
   [EStatusColor.warning]: 'var(--spectrum-yellow-60)',
   [EStatusColor.grey]: 'var(--steel-70)'
 };
+
+export const solidIconColors: Record<EStatusColor, string> = {
+  ...iconColors,
+  [EStatusColor.default]: `var(--status-default-solid-icon, ${iconColors.default})`,
+  [EStatusColor.error]: `var(--status-error-solid-icon, ${iconColors.error})`,
+  [EStatusColor.success]: `var(--status-success-solid-icon, ${iconColors.success})`,
+  [EStatusColor.warning]: `var(--status-warning-solid-icon, ${iconColors.warning})`
+};

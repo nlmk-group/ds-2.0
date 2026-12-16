@@ -67,8 +67,17 @@ export default () => (
             description="Цветовые схемы и варианты отображения кнопки."
             code={`import { Button, Box } from '@nlmk/ds-2.0';
 
+const exampleStyles = \`
+  html[data-theme="light-theme"] .high-contrast-palette [data-button-info-error-primary] {
+    --button-error-primary-background: color-mix(in srgb, var(--spectrum-red-60) 82%, var(--unique-black));
+    --button-error-primary-hover-background: color-mix(in srgb, var(--spectrum-red-60) 92%, var(--unique-black));
+    --button-error-primary-color: var(--unique-white);
+  }
+\`;
+
 export default () => (
   <Box display="flex" flexDirection="column" gap={12}>
+    <style>{exampleStyles}</style>
     <Box display="flex" gap={8}>
       <Button type="button" color="brand">Основная · сплошная</Button>
       <Button type="button" color="brand" variant="secondary">Основная · вторичная</Button>
@@ -85,7 +94,7 @@ export default () => (
     </Box>
 
     <Box display="flex" gap={8}>
-      <Button type="button" color="error">Ошибка · сплошная</Button>
+      <Button type="button" color="error" data-button-info-error-primary="">Ошибка · сплошная</Button>
       <Button type="button" color="error" variant="secondary">Ошибка · вторичная</Button>
     </Box>
 

@@ -1,12 +1,12 @@
 import React from 'react';
 
-import IconInProcessOutlined16 from '@components/Icon/IconsDirectory/MES/InProcessOutlined/16';
 import IconBlockCloseOutlined16 from '@components/Icon/IconsDirectory/System/BlockCloseOutlined/16';
 import IconDoneCheckOutlined16 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/16';
 import IconScheduleTimeWatchOutlined16 from '@components/Icon/IconsDirectory/System/ScheduleTimeWatchOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
 import Status from '@components/Status';
-import { iconColors } from '@components/Status/iconColors';
+import { solidIconColors } from '@components/Status/iconColors';
+import ProcessStatusIcon from '@components/Status/ProcessStatusIcon';
 import type { IStatusProps } from '@components/Status/types';
 import Typography from '@components/Typography';
 import { flexRender } from '@tanstack/react-table';
@@ -32,8 +32,7 @@ const statusColors: Partial<Record<string, TableStatusColor>> = {
 const statusIcons = {
   success: IconDoneCheckOutlined16,
   warning: IconScheduleTimeWatchOutlined16,
-  error: IconBlockCloseOutlined16,
-  default: IconInProcessOutlined16
+  error: IconBlockCloseOutlined16
 } as const;
 
 export const getCellProps = (cell: any) => {
@@ -62,7 +61,13 @@ export const getCellProps = (cell: any) => {
             size="s"
             fill="solid"
             color={color}
-            icon={<StaticIcon glyph={statusIcons[color]} containerSize={16} htmlColor={iconColors[color]} />}
+            icon={
+              color === 'default' ? (
+                <ProcessStatusIcon />
+              ) : (
+                <StaticIcon glyph={statusIcons[color]} containerSize={16} htmlColor={solidIconColors[color]} />
+              )
+            }
           >
             {label}
           </Status>

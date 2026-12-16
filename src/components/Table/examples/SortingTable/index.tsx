@@ -61,6 +61,7 @@ const SortableTableExample = () => {
                   <Top
                     key={header.id}
                     disable={!canSort}
+                    data-ui-table-static-heading={!canSort || undefined}
                     sort={canSort}
                     sortDirection={isSorted}
                     style={{

@@ -17,6 +17,13 @@
 
 .select {
   max-width: 164px;
+  --input-border-color: var(--pagination-page-size-trigger-border, var(--steel-50));
+}
+
+// Меню SimpleSelect отрисовывается в портале, вне контейнера Pagination.
+:global([data-ui-select-options][data-popper-placement]:has([data-ui-pagination-select-item])) {
+  outline: var(--pagination-page-size-outline, none);
+  outline-offset: var(--pagination-page-size-outline-offset, 0);
 }
 
 .controls {

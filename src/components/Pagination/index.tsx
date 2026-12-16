@@ -105,13 +105,8 @@ const Pagination: FC<IPaginationProps> = ({
               data-ui-pagination-select
             >
               {pageSizes.map(pageSize => (
-                <OptionItem
-                  key={pageSize}
-                  value={pageSize.toString()}
-                  label={pageSize.toString()}
-                  data-ui-pagination-select-item
-                >
-                  <Typography variant="Body1-Medium">
+                <OptionItem key={pageSize} value={pageSize.toString()} label={pageSize.toString()}>
+                  <Typography variant="Body1-Medium" data-ui-pagination-select-item>
                     {pageSize} {itemsLabel}
                   </Typography>
                 </OptionItem>

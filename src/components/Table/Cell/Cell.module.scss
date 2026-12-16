@@ -19,7 +19,7 @@
 
   // Состояния
   &.active {
-    outline: 2px solid var(--brand-sapphire-60);
+    outline: 2px solid var(--cell-active-outline, var(--brand-sapphire-60));
     outline-offset: -2px;
   }
 
@@ -36,6 +36,14 @@
       --cell-selected: var(--table-#{$status}-selected-background, var(--spectrum-#{$color}-30));
       --cell-selected-hover: color-mix(in srgb, var(--spectrum-#{$color}-40) 45%, var(--steel-10));
     }
+  }
+
+  &.warning {
+    --cell-selected-hover: var(
+      --table-warning-selected-hover-background,
+      color-mix(in srgb, var(--spectrum-yellow-40) 45%, var(--steel-10))
+    );
+    --cell-active-outline: var(--table-warning-cell-active-outline, var(--brand-sapphire-60));
   }
 
   &.selected {

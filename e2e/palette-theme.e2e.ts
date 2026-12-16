@@ -134,14 +134,21 @@ test('brand secondary accent fills and badges meet contrast in both themes', asy
   }
 });
 
-test('light accent error primary has accessible red fills and badges without a border', async ({ page }) => {
+test('light accent Error Primary has accessible red states without a border', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(
     '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:error;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high'
   );
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
-  for (const state of ['normal', 'hover', 'active', 'focus']) {
+  const expectedFills = {
+    normal: '#e53935',
+    hover: '#ea4f48',
+    active: '#a42136',
+    focus: '#e53935'
+  };
+  const originalBox = (await button.boundingBox())!;
+  for (const state of ['normal', 'hover', 'active', 'focus'] as const) {
     await page.mouse.move(0, 0);
     await button.evaluate(element => element.blur());
     if (state === 'hover' || state === 'active') await button.hover();
@@ -157,43 +164,221 @@ test('light accent error primary has accessible red fills and badges without a b
       await expect(page.locator('[data-ui-button]:focus-visible')).toHaveCount(1);
     }
     try {
+      const expectedText = state === 'active' ? '#ffffff' : '#000000';
       await expect(button).toHaveCSS('box-shadow', 'none');
       await expect(button).toHaveCSS('border-top-width', '0px');
+      const { width, height } = (await button.boundingBox())!;
+      expect({ width, height }).toEqual({ width: originalBox.width, height: originalBox.height });
+      if (state === 'focus') {
+        await expect(button).toHaveCSS('outline-width', '2px');
+        await expect(button).toHaveCSS('outline-offset', '2px');
+        await expect(button).toHaveCSS('outline-color', 'rgb(25, 82, 182)');
+      }
       await expect
         .poll(
           async () => {
             const colors = await button.evaluate(element => {
-              const hex = (color: string) =>
-                `#${color
-                  .match(/\d+/g)!
-                  .slice(0, 3)
-                  .map(channel => Number(channel).toString(16).padStart(2, '0'))
+              const context = document.createElement('canvas').getContext('2d')!;
+              const hex = (color: string) => {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = color;
+                context.fillRect(0, 0, 1, 1);
+                return `#${Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
+                  .map(channel => channel.toString(16).padStart(2, '0'))
                   .join('')}`;
+              };
               const style = getComputedStyle(element);
               const badge = element.querySelector('[class*="Button-module__badge"]')!;
               const badgeStyle = getComputedStyle(badge);
+              const token = (name: string) => style.getPropertyValue(name).trim().toLowerCase();
               return {
                 text: hex(style.color),
                 background: hex(style.backgroundColor),
                 icon: hex(getComputedStyle(element.querySelector('path')!).fill),
                 badge: hex(badgeStyle.color),
                 badgeBackground: hex(badgeStyle.backgroundColor),
-                surface: hex(getComputedStyle(document.body).backgroundColor)
+                focus: hex(style.outlineColor),
+                surfaces: ['--unique-background', '--steel-10', '--mnemo-10'].map(token)
               };
             });
-            return Math.min(
-              contrastRatio(colors.text, colors.background) / 4.5,
-              contrastRatio(colors.icon, colors.background) / 3,
-              contrastRatio(colors.badge, colors.badgeBackground) / 4.5,
-              contrastRatio(colors.background, colors.surface) / 3
-            );
+            return {
+              background: colors.background,
+              text: colors.text,
+              icon: colors.icon,
+              accessible:
+                contrastRatio(colors.text, colors.background) >= 4.5 &&
+                contrastRatio(colors.icon, colors.background) >= 3 &&
+                contrastRatio(colors.badge, colors.badgeBackground) >= 4.5 &&
+                colors.surfaces.every(surface => contrastRatio(colors.background, surface) >= 3) &&
+                (state !== 'focus' || colors.surfaces.every(surface => contrastRatio(colors.focus, surface) >= 3))
+            };
           },
           { message: `${state}: text, icon, badges and button boundary` }
         )
-        .toBeGreaterThanOrEqual(1);
+        .toEqual({ background: expectedFills[state], text: expectedText, icon: expectedText, accessible: true });
     } finally {
       if (state === 'active') await page.mouse.up();
     }
+  }
+});
+
+test('only the light accent Error Primary color scheme example uses the white label style', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(
+    '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:high;density:touch'
+  );
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  await preview.getByText('Цветовые схемы и варианты отображения кнопки.', { exact: true }).scrollIntoViewIfNeeded();
+  const button = preview.getByRole('button', { name: 'Ошибка · сплошная', exact: true });
+  const neighbor = preview.getByRole('button', { name: 'Ошибка · вторичная', exact: true });
+  await expect(button).toHaveAttribute('data-button-info-error-primary', '');
+  await expect(preview.locator('[data-button-info-error-primary]')).toHaveCount(1);
+  await expect(neighbor).not.toHaveAttribute('data-button-info-error-primary');
+  await expect(neighbor).toHaveCSS('background-color', 'rgb(254, 189, 181)');
+  await expect(neighbor).toHaveCSS('color', 'rgb(0, 23, 41)');
+  const readColors = () =>
+    button.evaluate(element => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      const style = getComputedStyle(element);
+      context.fillStyle = style.backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return {
+        fill: `#${Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
+          .map(channel => channel.toString(16).padStart(2, '0'))
+          .join('')}`,
+        surfaces: ['--unique-background', '--steel-10', '--mnemo-10'].map(name => style.getPropertyValue(name).trim())
+      };
+    });
+  for (const [mode, expectedFill] of [
+    ['normal', '#bf322f'],
+    ['hover', '#d43632'],
+    ['active', '#a42136'],
+    ['focus', '#bf322f']
+  ]) {
+    await page.mouse.move(0, 0);
+    if (mode === 'hover' || mode === 'active') await button.hover();
+    if (mode === 'active') await page.mouse.down();
+    if (mode === 'focus') {
+      await neighbor.focus();
+      await page.keyboard.press('Shift+Tab');
+      await expect(button).toBeFocused();
+      await expect(button).toHaveCSS('outline-color', 'rgb(25, 82, 182)');
+    }
+    try {
+      await expect.poll(async () => (await readColors()).fill).toBe(expectedFill);
+      await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await expect(button).toHaveCSS('box-shadow', 'none');
+      await expect(button).toHaveCSS('border-top-width', '0px');
+      const { fill, surfaces } = await readColors();
+      expect(contrastRatio('#ffffff', fill)).toBeGreaterThanOrEqual(4.5);
+      for (const surface of surfaces) expect(contrastRatio(fill, surface)).toBeGreaterThanOrEqual(3);
+    } finally {
+      if (mode === 'active') await page.mouse.up();
+    }
+  }
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark-theme');
+  await expect(button).toHaveCSS('background-color', 'rgb(198, 55, 50)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Палитра для цехов', exact: true }).click();
+  await expect(button).toHaveCSS('background-color', 'rgb(237, 69, 88)');
+
+  await page.goto(
+    '/iframe.html?id=components-button-stories--button-default&args=color:error;variant:primary&globals=colorPalette:high'
+  );
+  const canvasButton = page.getByRole('button', { name: 'Сохранить', exact: true });
+  await expect(canvasButton).not.toHaveAttribute('data-button-info-error-primary');
+  await expect(canvasButton).toHaveCSS('background-color', 'rgb(229, 57, 53)');
+  await expect(canvasButton).toHaveCSS('color', 'rgb(0, 0, 0)');
+});
+
+test('Grey Secondary has distinct hover in the light accent palette without replacing other themes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(
+    '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:high;density:touch'
+  );
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  await preview.getByText('Цветовые схемы и варианты отображения кнопки.', { exact: true }).scrollIntoViewIfNeeded();
+  const button = preview.getByRole('button', { name: 'Нейтральная · вторичная', exact: true });
+  const neighbor = preview.getByRole('button', { name: 'Нейтральная · сплошная', exact: true });
+  await expect(button).toHaveCSS('background-color', 'rgb(204, 211, 217)');
+  await expect(neighbor).toHaveCSS('background-color', 'rgb(79, 98, 114)');
+  const fill = () =>
+    button.evaluate(element => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.fillStyle = getComputedStyle(element).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return `#${Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
+        .map(channel => channel.toString(16).padStart(2, '0'))
+        .join('')}`;
+    });
+  await button.hover();
+  await expect.poll(fill).toBe('#8997a4');
+  await expect(button).toHaveCSS('color', 'rgb(0, 23, 41)');
+  expect(contrastRatio('#001729', '#8997a4')).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio('#304454', '#8997a4')).toBeGreaterThanOrEqual(3);
+  await page.mouse.down();
+  try {
+    await expect(button).toHaveCSS('background-color', 'rgb(155, 168, 179)');
+  } finally {
+    await page.mouse.up();
+  }
+  await page.mouse.move(0, 0);
+  await neighbor.focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS('outline-color', 'rgb(25, 82, 182)');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark-theme');
+  await button.hover();
+  await expect(button).toHaveCSS('background-color', 'rgb(52, 63, 77)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Палитра для цехов', exact: true }).click();
+  await button.hover();
+  await expect(button).toHaveCSS('background-color', await tokenColor(button, '--steel-30'));
+});
+
+test('light accent Brand Primary has distinct hover and pressed fills', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:primary;startIcon:IconArticleOutlined24&globals=colorPalette:high'
+  );
+  const button = page.locator('[data-ui-button="true"]');
+  await expect(button).toBeVisible();
+  await page.addStyleTag({ content: '* { transition: none !important }' });
+  const readColors = () =>
+    button.evaluate(element => {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      const resolve = (color: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return `#${Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
+          .map(channel => channel.toString(16).padStart(2, '0'))
+          .join('')}`;
+      };
+      const style = getComputedStyle(element);
+      return {
+        fill: resolve(style.backgroundColor),
+        text: resolve(style.color),
+        icon: resolve(getComputedStyle(element.querySelector('path')!).fill)
+      };
+    });
+  const normal = await readColors();
+  await button.hover();
+  const hover = await readColors();
+  await page.mouse.down();
+  try {
+    const active = await readColors();
+    expect([normal.fill, hover.fill, active.fill]).toEqual(['#3d6fc8', '#295fbe', '#1952b6']);
+    for (const { fill, text, icon } of [normal, hover, active]) {
+      expect(contrastRatio(text, fill)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(icon, fill)).toBeGreaterThanOrEqual(3);
+    }
+  } finally {
+    await page.mouse.up();
   }
 });
 

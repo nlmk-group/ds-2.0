@@ -108,7 +108,7 @@
   --unique-section: #E5E8EB;
   --unique-divider: #00172929;
   --snackbar-sky-text: #001729;
-  --button-brand-primary-hover-background: var(--brand-sapphire-50);
+  --button-brand-primary-hover-background: color-mix(in srgb, var(--brand-sapphire-60) 55%, var(--brand-sapphire-50));
   --button-brand-primary-active-background: var(--brand-sapphire-60);
   --button-brand-primary-badge-background: var(--brand-sapphire-30);
   --button-brand-primary-badge-color: var(--steel-90);
@@ -142,7 +142,7 @@
   --button-grey-secondary-active-color: var(--steel-90);
   --button-warning-secondary-badge-background: var(--spectrum-yellow-60);
   --button-warning-secondary-active-background: var(--spectrum-yellow-30);
-  --button-error-primary-color: var(--unique-white);
+  --button-error-primary-color: var(--never-changes-black);
   --button-error-primary-active-background: var(--foreground-error);
   --button-warning-primary-color: var(--steel-90);
   --button-success-primary-color: var(--unique-black);
@@ -152,6 +152,10 @@
   --status-error-text: var(--foreground-error);
   --status-success-text: var(--foreground-success);
   --status-warning-text: var(--foreground-warning);
+  --status-default-solid-icon: var(--brand-jeans-20);
+  --status-error-solid-icon: var(--foreground-error);
+  --status-success-solid-icon: var(--foreground-success);
+  --status-warning-solid-icon: var(--foreground-warning);
   --status-success-solid-background: var(--spectrum-green-50);
   --status-success-solid-text: var(--steel-90);
   --status-error-solid-text: var(--steel-90);
@@ -163,10 +167,15 @@
   --badge-grey-text: var(--steel-90);
   --badge-warning-text: var(--steel-90);
   --tree-drop-color: var(--steel-90);
-  --table-warning-selected-background: var(--spectrum-yellow-30);
+  --table-warning-selected-background: var(--spectrum-yellow-60);
+  --table-warning-selected-hover-background: var(--spectrum-yellow-40);
+  --table-warning-cell-active-outline: var(--brand-sapphire-60);
+  --table-editable-delete-icon: var(--foreground-error);
   --checkbox-brand-border: var(--steel-70);
   --option-selected-background: var(--brand-sapphire-30);
   --pagination-selected-color: var(--steel-90);
+  --pagination-page-size-outline: initial;
+  --pagination-page-size-outline-offset: initial;
   --filter-tip-active-icon-color: var(--unique-bluewhite);
   --filter-icon-color: var(--steel-80);
   --button-error-secondary-icon-color: var(--steel-90);
@@ -195,9 +204,12 @@
   --button-success-primary-hover-background: var(--spectrum-green-50);
   --pagination-hover-background: var(--brand-sapphire-20);
   --pagination-selected-hover-background: var(--brand-sapphire-30);
+  --pagination-page-size-trigger-border: var(--steel-60);
+  --button-grey-secondary-hover-background: color-mix(in srgb, var(--steel-50) 55%, var(--steel-60));
   --button-success-primary-badge-color: var(--unique-black);
-  --button-error-primary-background: var(--error-red-800);
-  --button-error-primary-hover-background: var(--error-red-900);
+  --button-error-primary-background: var(--spectrum-red-60);
+  --button-error-primary-hover-background: color-mix(in srgb, var(--spectrum-red-60) 45%, var(--spectrum-red-50));
+  --button-error-primary-active-color: var(--unique-white);
   --button-error-primary-badge-background: var(--spectrum-red-10);
   --button-error-primary-badge-color: var(--steel-90);
 }
@@ -357,6 +369,10 @@
   --status-error-text: var(--foreground-error);
   --status-success-text: var(--foreground-success);
   --status-warning-text: var(--foreground-warning);
+  --status-default-solid-icon: var(--brand-sapphire-60);
+  --status-error-solid-icon: var(--foreground-error);
+  --status-success-solid-icon: var(--foreground-success);
+  --status-warning-solid-icon: var(--spectrum-yellow-60);
   --status-success-solid-background: var(--spectrum-green-40);
   --status-success-solid-text: var(--unique-white);
   --status-error-solid-text: var(--unique-white);
@@ -368,7 +384,10 @@
   --badge-grey-text: var(--unique-white);
   --badge-warning-text: var(--unique-black);
   --tree-drop-color: var(--steel-90);
-  --table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 70%, var(--spectrum-yellow-20));
+  --table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 57%, var(--never-changes-black));
+  --table-warning-selected-hover-background: color-mix(in srgb, var(--spectrum-yellow-20) 46%, var(--never-changes-black));
+  --table-warning-cell-active-outline: var(--steel-90);
+  --table-editable-delete-icon: var(--foreground-error);
   --checkbox-brand-border: var(--steel-70);
   --option-selected-background: var(--brand-sapphire-30);
   --pagination-selected-color: var(--unique-white);
@@ -400,9 +419,14 @@
   --button-success-primary-hover-background: var(--spectrum-green-20);
   --pagination-hover-background: initial;
   --pagination-selected-hover-background: initial;
+  --pagination-page-size-trigger-border: initial;
+  --button-grey-secondary-hover-background: initial;
   --button-success-primary-badge-color: initial;
   --button-error-primary-background: initial;
   --button-error-primary-hover-background: initial;
+  --button-error-primary-active-color: initial;
   --button-error-primary-badge-background: initial;
   --button-error-primary-badge-color: initial;
+  --pagination-page-size-outline: 1px solid var(--steel-60);
+  --pagination-page-size-outline-offset: -1px;
 }

@@ -54,7 +54,9 @@ const makeTokens = (scales: Record<string, string>, dark: boolean): Record<strin
   '--unique-divider': dark ? '#F2F3F43D' : '#00172929',
   '--snackbar-sky-text': '#001729',
   // Роли кнопок применяются только в области высококонтрастной палитры.
-  '--button-brand-primary-hover-background': dark ? 'var(--brand-sapphire-40)' : 'var(--brand-sapphire-50)',
+  '--button-brand-primary-hover-background': dark
+    ? 'var(--brand-sapphire-40)'
+    : 'color-mix(in srgb, var(--brand-sapphire-60) 55%, var(--brand-sapphire-50))',
   '--button-brand-primary-active-background': dark ? 'var(--brand-sapphire-30)' : 'var(--brand-sapphire-60)',
   '--button-brand-primary-badge-background': 'var(--brand-sapphire-30)',
   '--button-brand-primary-badge-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
@@ -108,6 +110,10 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--status-error-text': 'var(--foreground-error)',
   '--status-success-text': 'var(--foreground-success)',
   '--status-warning-text': 'var(--foreground-warning)',
+  '--status-default-solid-icon': dark ? 'var(--brand-sapphire-60)' : 'var(--brand-jeans-20)',
+  '--status-error-solid-icon': 'var(--foreground-error)',
+  '--status-success-solid-icon': 'var(--foreground-success)',
+  '--status-warning-solid-icon': dark ? 'var(--spectrum-yellow-60)' : 'var(--foreground-warning)',
   '--status-success-solid-background': dark ? 'var(--spectrum-green-40)' : 'var(--spectrum-green-50)',
   '--status-success-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--status-error-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
@@ -120,11 +126,20 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--badge-warning-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',
   '--tree-drop-color': 'var(--steel-90)',
   '--table-warning-selected-background': dark
-    ? 'color-mix(in srgb, var(--spectrum-yellow-30) 70%, var(--spectrum-yellow-20))'
-    : 'var(--spectrum-yellow-30)',
+    ? 'color-mix(in srgb, var(--spectrum-yellow-30) 57%, var(--never-changes-black))'
+    : 'var(--spectrum-yellow-60)',
+  '--table-warning-selected-hover-background': dark
+    ? 'color-mix(in srgb, var(--spectrum-yellow-20) 46%, var(--never-changes-black))'
+    : 'var(--spectrum-yellow-40)',
+  '--table-warning-cell-active-outline': dark ? 'var(--steel-90)' : 'var(--brand-sapphire-60)',
+  '--table-editable-delete-icon': 'var(--foreground-error)',
   '--checkbox-brand-border': 'var(--steel-70)',
   '--option-selected-background': 'var(--brand-sapphire-30)',
   '--pagination-selected-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  ...(dark && {
+    '--pagination-page-size-outline': '1px solid var(--steel-60)',
+    '--pagination-page-size-outline-offset': '-1px'
+  }),
   '--filter-tip-active-icon-color': 'var(--unique-bluewhite)',
   '--filter-icon-color': 'var(--steel-80)',
   '--button-error-secondary-icon-color': 'var(--steel-90)',
@@ -175,14 +190,17 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   ...(!dark && {
     '--pagination-hover-background': 'var(--brand-sapphire-20)',
     '--pagination-selected-hover-background': 'var(--brand-sapphire-30)',
+    '--pagination-page-size-trigger-border': 'var(--steel-60)',
+    '--button-grey-secondary-hover-background': 'color-mix(in srgb, var(--steel-50) 55%, var(--steel-60))',
     '--button-success-primary-background': 'var(--spectrum-green-60)',
     '--button-success-primary-color': 'var(--unique-black)',
     '--button-success-primary-badge-background': 'var(--spectrum-green-40)',
     '--button-success-primary-badge-color': 'var(--unique-black)',
-    '--button-error-primary-background': 'var(--error-red-800)',
-    '--button-error-primary-hover-background': 'var(--error-red-900)',
+    '--button-error-primary-background': 'var(--spectrum-red-60)',
+    '--button-error-primary-hover-background': 'color-mix(in srgb, var(--spectrum-red-60) 45%, var(--spectrum-red-50))',
     '--button-error-primary-active-background': 'var(--foreground-error)',
-    '--button-error-primary-color': 'var(--unique-white)',
+    '--button-error-primary-color': 'var(--never-changes-black)',
+    '--button-error-primary-active-color': 'var(--unique-white)',
     '--button-error-primary-badge-background': 'var(--spectrum-red-10)',
     '--button-error-primary-badge-color': 'var(--steel-90)'
   })

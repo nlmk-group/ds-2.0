@@ -225,7 +225,7 @@
   @include badgeStyles(var(--steel-50), var(--button-grey-secondary-badge-color, var(--steel-90)));
 
   &:hover:not(:disabled) {
-    background: var(--steel-30);
+    background: var(--button-grey-secondary-hover-background, var(--steel-30));
   }
 
   &:active:not(:disabled) {
@@ -310,6 +310,12 @@
 
   &:active:not(:disabled) {
     background: var(--button-error-primary-active-background, var(--spectrum-red-60));
+    color: var(--button-error-primary-active-color, var(--button-error-primary-color, var(--unique-white)));
+
+    svg {
+      color: var(--button-error-primary-active-color, var(--button-error-primary-color, var(--unique-white)));
+    }
+
     @include badgeStyles(
       var(--button-error-primary-badge-background, var(--spectrum-red-40)),
       var(--button-error-primary-badge-color, var(--button-error-primary-color, var(--unique-white)))

@@ -10,7 +10,8 @@ import { IStatusProps } from './types';
 import styles from './Status.module.scss';
 
 import { EStatusColor, EStatusFill, EStatusSize } from './enums';
-import { iconColors } from './iconColors';
+import { iconColors, solidIconColors } from './iconColors';
+import ProcessStatusIcon from './ProcessStatusIcon';
 
 const childrenVariants: Record<EStatusSize, ETypographyVariants> = {
   [EStatusSize.l]: ETypographyVariants['Subheading3-Medium'],
@@ -21,6 +22,11 @@ const childrenVariants: Record<EStatusSize, ETypographyVariants> = {
 const iconContainerSizes: Record<EStatusFill, Record<EStatusSize, TContainerSize>> = {
   [EStatusFill.clear]: { [EStatusSize.l]: 24, [EStatusSize.m]: 16, [EStatusSize.s]: 16 },
   [EStatusFill.solid]: { [EStatusSize.l]: 24, [EStatusSize.m]: 24, [EStatusSize.s]: 16 }
+};
+
+const processGlyphSizes: Partial<Record<Extract<IStatusProps['icon'], string>, 16 | 24>> = {
+  IconInProcessOutlined16: 16,
+  IconInProcessOutlined24: 24
 };
 
 /**
@@ -51,19 +57,27 @@ export const Status: FC<IStatusProps> = ({
     styles[`color-${color}`],
     styles[`size-${size}`]
   );
-
-  return (
-    <div className={classes} data-ui-status>
-      {typeof icon === 'string' ? (
+  let renderedIcon = icon;
+  if (typeof icon === 'string') {
+    const processGlyphSize =
+      color === EStatusColor.default && fill === EStatusFill.solid ? processGlyphSizes[icon] : undefined;
+    if (processGlyphSize) {
+      renderedIcon = <ProcessStatusIcon glyphSize={processGlyphSize} containerSize={iconContainerSizes[fill][size]} />;
+    } else {
+      renderedIcon = (
         <Icon
           name={icon}
           containerSize={iconContainerSizes[fill][size]}
-          htmlColor={iconColors[color]}
+          htmlColor={(fill === EStatusFill.solid ? solidIconColors : iconColors)[color]}
           data-ui-status-icon
         />
-      ) : (
-        icon
-      )}
+      );
+    }
+  }
+
+  return (
+    <div className={classes} data-ui-status data-ui-status-solid-color={fill === EStatusFill.solid ? color : undefined}>
+      {renderedIcon}
       {children && (
         <Typography variant={childrenVariants[size]} className={styles.content} data-ui-status-content>
           {children}

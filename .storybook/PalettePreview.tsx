@@ -5,16 +5,16 @@ import type { Decorator } from '@storybook/react-vite';
 interface IPalettePreviewProps {
   canvasElement: HTMLElement;
   standalone: boolean;
-  high: boolean;
+  accent: boolean;
   background?: string;
   children: React.ReactNode;
 }
 
-const paletteClass = 'high-contrast-palette';
+const paletteClass = 'accent-palette';
 
-export const PalettePreview = ({ canvasElement, standalone, high, background, children }: IPalettePreviewProps) => {
+export const PalettePreview = ({ canvasElement, standalone, accent, background, children }: IPalettePreviewProps) => {
   useLayoutEffect(() => {
-    if (!high) return;
+    if (!accent) return;
     // В Canvas включаем и порталы. В Docs ограничиваем палитру областью одного примера.
     const scope = standalone
       ? canvasElement.ownerDocument.documentElement
@@ -22,7 +22,7 @@ export const PalettePreview = ({ canvasElement, standalone, high, background, ch
     if (scope.classList.contains(paletteClass)) return;
     scope.classList.add(paletteClass);
     return () => scope.classList.remove(paletteClass);
-  }, [canvasElement, standalone, high]);
+  }, [canvasElement, standalone, accent]);
 
   useLayoutEffect(() => {
     if (!standalone) return;
@@ -43,7 +43,7 @@ export const withPalette: Decorator = (Story, { canvasElement, viewMode, globals
   <PalettePreview
     canvasElement={canvasElement}
     standalone={viewMode === 'story'}
-    high={(globals.colorPalette ?? args.colorPalette) === 'high'}
+    accent={(globals.colorPalette ?? args.colorPalette) === 'accent'}
     background={globals.backgrounds?.value}
   >
     <Story />

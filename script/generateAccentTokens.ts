@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 
-import { getPreviewPaletteTokens } from '../src/components/Theme/palettes/highContrastPalette';
+import { getPreviewPaletteTokens } from '../src/components/Theme/palettes/accentPalette';
 
 // Генерируем CSS из того же источника, что использует страница «Цвета».
 const block = (selectors: string[], dark: boolean) =>
@@ -13,18 +13,20 @@ const block = (selectors: string[], dark: boolean) =>
     .join('\n')}\n}`;
 
 const css = [
-  '/* Создано командой yarn token:high-contrast. Не редактировать вручную. */',
-  block(['.high-contrast-palette', '.high-contrast-palette .light-theme-wrapper'], false),
+  '/* Создано командой yarn token:accent. Не редактировать вручную. */',
+  block(['.accent-palette', '.accent-palette .light-theme-wrapper'], false),
   block(
     [
-      '.dark-theme-wrapper .high-contrast-palette',
-      '.dark-theme-wrapper.high-contrast-palette',
-      '.high-contrast-palette .dark-theme-wrapper',
-      '[data-theme="dark-theme"] .high-contrast-palette',
-      '[data-theme="dark-theme"].high-contrast-palette'
+      '.dark-theme-wrapper .accent-palette',
+      '.dark-theme-wrapper.accent-palette',
+      '.accent-palette .dark-theme-wrapper',
+      '[data-theme="dark-theme"] .accent-palette',
+      '[data-theme="dark-theme"].accent-palette',
+      '[data-ds-theme="dark"] .accent-palette',
+      '[data-ds-theme="dark"].accent-palette'
     ],
     true
   )
 ].join('\n\n');
 
-writeFileSync(new URL('../public/css/tokens/high-contrast-tokens.css', import.meta.url), `${css}\n`);
+writeFileSync(new URL('../public/css/tokens/accent-tokens.css', import.meta.url), `${css}\n`);

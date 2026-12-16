@@ -17,13 +17,13 @@
 
 .select {
   max-width: 164px;
-  --input-border-color: var(--pagination-page-size-trigger-border, var(--steel-50));
+  --ds-accent-input-border-color: var(--ds-accent-pagination-page-size-trigger-border, var(--steel-50));
 }
 
 // Меню SimpleSelect отрисовывается в портале, вне контейнера Pagination.
 :global([data-ui-select-options][data-popper-placement]:has([data-ui-pagination-select-item])) {
-  outline: var(--pagination-page-size-outline, none);
-  outline-offset: var(--pagination-page-size-outline-offset, 0);
+  outline: var(--ds-accent-pagination-page-size-outline, none);
+  outline-offset: var(--ds-accent-pagination-page-size-outline-offset, 0);
 }
 
 .controls {
@@ -68,7 +68,7 @@
 
   &:where(button):hover::before {
     opacity: 1;
-    background-color: var(--pagination-hover-background, var(--steel-30));
+    background-color: var(--ds-accent-pagination-hover-background, var(--steel-30));
   }
 }
 
@@ -84,7 +84,7 @@
 
 .selected {
   &:hover::before {
-    background-color: var(--pagination-selected-hover-background, var(--steel-50));
+    background-color: var(--ds-accent-pagination-selected-hover-background, var(--steel-50));
   }
 
   &::before {
@@ -116,7 +116,7 @@
   background: none;
 
   &:hover:not(:disabled, :active) {
-    background-color: var(--pagination-hover-background, transparent);
+    background-color: var(--ds-accent-pagination-hover-background, transparent);
   }
 }
 

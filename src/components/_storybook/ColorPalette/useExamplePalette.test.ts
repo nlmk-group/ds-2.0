@@ -33,17 +33,17 @@ jest.mock(
 
 it('читает новые globals после обновления кэша канала Storybook', async () => {
   mockHistory.clear();
-  mockHistory.set('globalsUpdated', [{ globals: { colorPalette: 'low' } }]);
+  mockHistory.set('globalsUpdated', [{ globals: { colorPalette: 'default' } }]);
   const { result, unmount } = renderHook(useExamplePalette);
   expect(result.current).toBe(false);
-  for (const palette of ['high', 'low', 'high', 'low']) {
+  for (const palette of ['accent', 'default', 'accent', 'default']) {
     await act(async () => {
       // Реальный Channel вызывает слушателей перед записью last(event).
       mockListeners.get('globalsUpdated')?.forEach(listener => listener());
       mockHistory.set('globalsUpdated', [{ globals: { colorPalette: palette } }]);
       await Promise.resolve();
     });
-    expect(result.current).toBe(palette === 'high');
+    expect(result.current).toBe(palette === 'accent');
   }
   unmount();
   expect(mockListeners.get('globalsUpdated')?.size).toBe(0);

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { contrast, luminance, tokenColor } from './contrast';
 
 for (const theme of ['light', 'dark']) {
-  for (const palette of ['low', 'high']) {
+  for (const palette of ['default', 'accent']) {
     const story = (name: string) => `/iframe.html?id=${name}&viewMode=story&globals=colorPalette:${palette}`;
 
     test(`Состояния и контраст ячеек Table · ${theme} · ${palette}`, async ({ page }) => {
@@ -15,10 +15,10 @@ for (const theme of ['light', 'dark']) {
       const selected = table.getByRole('row').filter({ has: page.getByText('Выбрана', { exact: true }) });
       const plainWarning = plain.getByRole('cell').nth(3);
       const selectedWarning = selected.getByRole('cell').nth(3);
-      const lightAccent = theme === 'light' && palette === 'high';
+      const lightAccent = theme === 'light' && palette === 'accent';
       await plain.getByRole('cell').first().hover();
       await expect(plainWarning).toHaveCSS('background-color', await tokenColor(plainWarning, '--spectrum-yellow-20'));
-      if (palette === 'low') {
+      if (palette === 'default') {
         await expect(selectedWarning).toHaveCSS(
           'background-color',
           await tokenColor(selectedWarning, '--spectrum-yellow-30')
@@ -128,8 +128,8 @@ for (const theme of ['light', 'dark']) {
         }
         return opacity;
       });
-      expect(effectiveOpacity).toBe(palette === 'high' ? 1 : 0.5);
-      if (palette === 'high') {
+      expect(effectiveOpacity).toBe(palette === 'accent' ? 1 : 0.5);
+      if (palette === 'accent') {
         expect(
           contrast(await luminance(label, 'color'), await luminance(status, 'backgroundColor'))
         ).toBeGreaterThanOrEqual(4.5);
@@ -154,8 +154,8 @@ for (const theme of ['light', 'dark']) {
         .locator('[data-ui-select-options]')
         .filter({ has: page.getByText('15 записей', { exact: true }) });
       const mobile = page.viewportSize()!.width < 600;
-      const darkAccent = theme === 'dark' && palette === 'high';
-      const lightAccent = theme === 'light' && palette === 'high';
+      const darkAccent = theme === 'dark' && palette === 'accent';
+      const lightAccent = theme === 'light' && palette === 'accent';
       await expect(input).toHaveCSS(
         'border-top-color',
         await tokenColor(input, lightAccent ? '--steel-60' : '--steel-50')
@@ -213,7 +213,7 @@ for (const theme of ['light', 'dark']) {
         const status = table.locator('[data-ui-status]').filter({ hasText: label }).first();
         const text = status.getByText(label, { exact: true });
         await expect(text).toBeVisible();
-        if (palette === 'high') {
+        if (palette === 'accent') {
           expect(
             contrast(await luminance(text, 'color'), await luminance(status, 'backgroundColor')),
             label
@@ -228,7 +228,7 @@ for (const theme of ['light', 'dark']) {
       const header = page.locator('thead').getByRole('checkbox').first();
       await expect(checkbox).not.toBeChecked();
       const cell = checkbox.locator('xpath=ancestor::td').first();
-      if (palette === 'high') {
+      if (palette === 'accent') {
         expect(
           contrast(await luminance(checkbox, 'borderInlineStartColor'), await luminance(cell, 'backgroundColor'))
         ).toBeGreaterThanOrEqual(3);
@@ -248,9 +248,9 @@ for (const theme of ['light', 'dark']) {
       const remove = page.getByRole('button', { name: 'Удалить', exact: true }).first();
       const icon = remove.locator('svg path').first();
       await expect(remove).toBeVisible();
-      const activeColor = await tokenColor(remove, palette === 'high' ? '--foreground-error' : '--spectrum-red-60');
+      const activeColor = await tokenColor(remove, palette === 'accent' ? '--foreground-error' : '--spectrum-red-60');
       await expect(icon).toHaveCSS('fill', activeColor);
-      if (palette === 'high') {
+      if (palette === 'accent') {
         expect(
           contrast(await luminance(icon, 'fill'), await luminance(remove, 'backgroundColor'))
         ).toBeGreaterThanOrEqual(3);
@@ -261,7 +261,7 @@ for (const theme of ['light', 'dark']) {
 
       await expect(outside).toHaveCSS(
         'border-top-color',
-        await tokenColor(outside, palette === 'high' ? '--steel-70' : '--steel-60')
+        await tokenColor(outside, palette === 'accent' ? '--steel-70' : '--steel-60')
       );
     });
   }

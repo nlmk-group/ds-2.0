@@ -12,7 +12,6 @@
 @import './tokens/typography-tokens.css';
 @import './tokens/z-index.css';
 @import './tokens/density.css';
-@import './tokens/high-contrast-tokens.css';
 
 * {
   -webkit-font-smoothing: antialiased;

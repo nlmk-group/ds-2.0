@@ -10815,10 +10815,10 @@ saxes@^5.0.1:
   dependencies:
     xmlchars "^2.2.0"
 
-sb-theme-switcher@1.0.1:
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/sb-theme-switcher/-/sb-theme-switcher-1.0.1.tgz#60e71e72bc45f7dbc35977b4cea678770feb6f78"
-  integrity sha512-5MJo7q4ewQqu8MCuI35mc6t7UZLYheaEHLG6xh56O4p5wefcBLzpbuZMg5G7w//qDeDy4OABQretk9BZcUEfTA==
+sb-theme-switcher@1.2.0:
+  version "1.2.0"
+  resolved "https://registry.npmjs.org/sb-theme-switcher/-/sb-theme-switcher-1.2.0.tgz#03daadd33d25930e91da5f47437972dd31a3f570"
+  integrity sha512-y/oTJRNxGKSd1iTlBIXQoXTDTe7P5up1+Kik5Ep3NRCiavQn6JsIQeW1ZhiFMOmST03VstNVHF7ncR8ejGI7rQ==
 
 scheduler@^0.26.0:
   version "0.26.0"

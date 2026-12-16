@@ -28,7 +28,7 @@ $default-padding: 4px 8px;
     cursor: default;
   }
 
-  :global(.high-contrast-palette) &.disabled[data-ui-table-static-heading] .content {
+  :global(.accent-palette) &.disabled[data-ui-table-static-heading] .content {
     opacity: 1;
   }
 

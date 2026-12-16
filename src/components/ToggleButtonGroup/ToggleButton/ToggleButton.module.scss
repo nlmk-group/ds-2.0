@@ -49,9 +49,9 @@
   margin: auto 0;
 }
 
-:global(.high-contrast-palette) .button-wrapper .badge-wrapper {
-  background-color: var(--toggle-button-badge-background, var(--brand-sapphire-30));
-  color: var(--toggle-button-badge-color, var(--steel-90));
+:global(.accent-palette) .button-wrapper .badge-wrapper {
+  background-color: var(--ds-accent-toggle-button-badge-background, var(--brand-sapphire-30));
+  color: var(--ds-accent-toggle-button-badge-color, var(--steel-90));
 
   [data-ui-badge-content] {
     color: inherit;
@@ -94,29 +94,29 @@
 
   &:active {
     @include button-helper(
-      var(--button-brand-secondary-active-color, var(--brand-sapphire-60)),
-      var(--button-brand-secondary-active-background, var(--brand-sapphire-20))
+      var(--ds-accent-button-brand-secondary-active-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }
 }
 
 .button-active-default {
   @include button-helper(
-    var(--button-brand-secondary-color, var(--brand-sapphire-60)),
-    var(--button-brand-secondary-background, var(--brand-sapphire-20))
+    var(--ds-accent-button-brand-secondary-color, var(--brand-sapphire-60)),
+    var(--ds-accent-button-brand-secondary-background, var(--brand-sapphire-20))
   );
 
   &:hover {
     @include button-helper(
-      var(--button-brand-secondary-hover-color, var(--brand-sapphire-60)),
-      var(--button-brand-secondary-hover-background, var(--brand-sapphire-20))
+      var(--ds-accent-button-brand-secondary-hover-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-hover-background, var(--brand-sapphire-20))
     );
   }
 
   &:active {
     @include button-helper(
-      var(--button-brand-secondary-active-color, var(--brand-sapphire-60)),
-      var(--button-brand-secondary-active-background, var(--brand-sapphire-20))
+      var(--ds-accent-button-brand-secondary-active-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }
 }

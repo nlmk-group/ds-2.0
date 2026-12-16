@@ -3,13 +3,13 @@ import { expect, test } from '@playwright/test';
 import { contrast, luminance, tokenColor } from './contrast';
 
 for (const theme of ['light', 'dark']) {
-  for (const palette of ['low', 'high']) {
+  for (const palette of ['default', 'accent']) {
     const story = (name: string) => `/iframe.html?id=${name}&viewMode=story&globals=colorPalette:${palette}`;
 
     test(`Контраст сплошных иконок Status вне и внутри таблицы · ${theme} · ${palette}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
       const dark = theme === 'dark';
-      const accent = palette === 'high';
+      const accent = palette === 'accent';
       const warningIcon = accent && !dark ? '--foreground-warning' : '--spectrum-yellow-60';
       const defaultIcon = accent && !dark ? '--brand-jeans-20' : '--brand-sapphire-60';
       const errorIcon = accent ? '--foreground-error' : '--spectrum-red-60';

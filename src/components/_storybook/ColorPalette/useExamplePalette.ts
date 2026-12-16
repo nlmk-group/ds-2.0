@@ -9,7 +9,7 @@ const readPalette = () => {
   const payload: unknown = Array.isArray(events) ? events[0] : undefined;
   if (!payload || typeof payload !== 'object' || !('globals' in payload)) return false;
   const globals = payload.globals;
-  return !!globals && typeof globals === 'object' && 'colorPalette' in globals && globals.colorPalette === 'high';
+  return !!globals && typeof globals === 'object' && 'colorPalette' in globals && globals.colorPalette === 'accent';
 };
 
 const subscribe = (notify: () => void) => {
@@ -30,10 +30,10 @@ const subscribe = (notify: () => void) => {
   };
 };
 
-/** React-live examples are outside story decorators and subscribe to the shared palette. */
+/** Примеры live-редактора находятся вне декораторов историй и подписываются на общую палитру. */
 export const useExamplePalette = () => useSyncExternalStore(subscribe, readPalette, () => false);
 
-/** Вкладки страницы «Цвета» меняют тот же global, что и селект в toolbar. */
-export const setExamplePalette = (high: boolean) => {
-  addons.getChannel().emit(UPDATE_GLOBALS, { globals: { colorPalette: high ? 'high' : 'low' } });
+/** Вкладки страницы «Цвета» меняют тот же global, что и переключатель в верхней панели. */
+export const setExamplePalette = (accent: boolean) => {
+  addons.getChannel().emit(UPDATE_GLOBALS, { globals: { colorPalette: accent ? 'accent' : 'default' } });
 };

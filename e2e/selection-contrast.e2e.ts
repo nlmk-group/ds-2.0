@@ -23,9 +23,9 @@ for (const theme of ['light-theme', 'dark-theme']) {
     test.info().annotations.push({ type: 'outline / surface', description: ratio.toFixed(2) });
   });
 
-  for (const palette of ['low', 'high']) {
-    const high = palette === 'high';
-    const globals = high ? '&globals=colorPalette:high' : '';
+  for (const palette of ['default', 'accent']) {
+    const accent = palette === 'accent';
+    const globals = accent ? '&globals=colorPalette:accent' : '';
     test.describe(`Палитра ${palette}`, () => {
       test.beforeEach(async ({ page }) => {
         await page.emulateMedia({ colorScheme: theme === 'dark-theme' ? 'dark' : 'light' });
@@ -43,7 +43,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
           const mark = input.locator('..').locator('svg path').first();
           await expect(input).toHaveCSS('border-width', '0px');
           await expect(mark).toHaveCSS('stroke', 'none');
-          if (!high) await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
+          if (!accent) await expect(mark).toHaveCSS('fill', 'rgb(255, 255, 255)');
           else
             expect(
               contrast(await luminance(mark, 'fill'), await luminance(input, 'backgroundColor'))
@@ -62,17 +62,12 @@ for (const theme of ['light-theme', 'dark-theme']) {
             const args = new URLSearchParams({
               id: 'components-checkbox-stories--checkbox-default',
               viewMode: 'story',
-              ...(high ? { globals: 'colorPalette:high' } : {}),
+              ...(accent ? { globals: 'colorPalette:accent' } : {}),
               args: `color:${color};indeterminate:${mixed}`
             });
             await page.goto('/iframe.html?' + args);
             const input = page.getByRole('checkbox');
             await expect(input).toHaveAttribute('data-color', color);
-            await page.evaluate(theme => {
-              window.dispatchEvent(
-                new CustomEvent('nlmk-theme-preference', { detail: theme === 'dark-theme' ? 'dark' : 'light' })
-              );
-            }, theme);
             await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
             const surface = await luminance(page.locator('#storybook-root > div').first(), 'backgroundColor');
             const list = await luminance(page.locator('body'), 'backgroundColor');
@@ -94,7 +89,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
             await input.hover();
             const glyph = await luminance(mark.locator('svg path').first(), 'fill');
             const border = await luminance(input, 'borderInlineStartColor');
-            const markSurface = high
+            const markSurface = accent
               ? await luminance(input, 'backgroundColor')
               : await luminance(mark.locator('svg path').first(), 'stroke');
             const ratios = [contrast(border, list), contrast(border, surface), contrast(glyph, markSurface)];
@@ -127,11 +122,6 @@ for (const theme of ['light-theme', 'dark-theme']) {
           await page.goto('/iframe.html?id=components-' + story + '&viewMode=story' + globals);
           const toggle = page.getByRole('button');
           await toggle.click();
-          await page.evaluate(theme => {
-            window.dispatchEvent(
-              new CustomEvent('nlmk-theme-preference', { detail: theme === 'dark-theme' ? 'dark' : 'light' })
-            );
-          }, theme);
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
           const options = page.locator('[data-ui-option-item]');
           const selected = options.filter({ hasText: 'Aluminum' });
@@ -158,7 +148,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
           const surfaceBg = await bg(list);
           await expect(selected).toHaveCSS(
             'background-color',
-            await tokenColor(selected, high ? '--brand-sapphire-30' : '--brand-sapphire-10')
+            await tokenColor(selected, accent ? '--brand-sapphire-30' : '--brand-sapphire-10')
           );
           const selectedBg = await bg(selected);
           await other.hover();

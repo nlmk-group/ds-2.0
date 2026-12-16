@@ -1,26 +1,20 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 
+import 'sb-theme-switcher/preview';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
 import '../public/css/main.css';
+import '../public/css/tokens/accent-tokens.css';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
 import { isDensity } from '../src/components/Density/context';
 import { devices } from './devices';
 import { withPalette } from './PalettePreview';
-import { storybookDarkTheme, storybookLightTheme } from './storybookTheme';
+import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
-const docsThemes = [
-  { id: 'light', title: 'Светлая', class: 'light-theme', storybookTheme: storybookLightTheme },
-  { id: 'dark', title: 'Тёмная', class: 'dark-theme', storybookTheme: storybookDarkTheme }
-];
-
-const loadDocs = () =>
-  import('sb-theme-switcher/docs').then(module => {
-    return { default: module.DocsContainer };
-  });
+const loadDocs = () => import('sb-theme-switcher/docs').then(module => ({ default: module.DocsContainer }));
 const LazyDocsContainer = React.lazy(loadDocs);
 if (new URLSearchParams(window.location.search).get('viewMode') === 'docs') {
   void loadDocs().catch(() => {
@@ -40,7 +34,7 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     )
 ];
 
-export const args = { colorPalette: 'low' };
+export const args = { colorPalette: 'default' };
 export const globalTypes = {
   colorPalette: { description: 'Палитра только для примеров компонентов' }
 };
@@ -48,7 +42,7 @@ export const argTypes = {
   colorPalette: {
     name: 'Цветовая палитра',
     description: 'Палитры со страницы «Цвета»: палитра для цехов и акцентная палитра со значениями из Figma.',
-    options: ['low', 'high'],
+    options: ['default', 'accent'],
     control: false,
     table: { disable: true }
   }
@@ -76,10 +70,10 @@ export const parameters = {
     }
   },
   docs: {
-    // Используем только контейнер документации, без второй кнопки темы в панели Storybook.
+    // Темы берутся автоматически из опций аддона sb-theme-switcher (main.js)
     container: (props: React.ComponentProps<DocsModule['DocsContainer']>) => (
       <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
-        <LazyDocsContainer {...props} themes={docsThemes} />
+        <LazyDocsContainer {...props} />
       </React.Suspense>
     ),
     source: { type: 'code' },

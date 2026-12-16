@@ -4,12 +4,11 @@ import path from 'path';
 import { mergeConfig } from 'vite';
 import { fileURLToPath, URL } from 'url';
 import { renderPreviewSkeleton } from './previewSkeleton.js';
+import { storybookLightTheme, storybookDarkTheme } from './storybookTheme.js';
 
 const dirname = fileURLToPath(new URL('.', import.meta.url));
 
-const themeController = readFileSync(new URL('./systemTheme.js', import.meta.url), 'utf8')
-  .replace('export function installSystemTheme', 'function installSystemTheme');
-const withLoadingTheme = head => `<script>${themeController}\ninstallSystemTheme(window);</script>` + readFileSync(new URL('./loading-head.html', import.meta.url), 'utf8') + head;
+const withLoadingTheme = head => readFileSync(new URL('./loading-head.html', import.meta.url), 'utf8') + head;
 
 let skeletonMarkup;
 
@@ -76,7 +75,37 @@ export default {
 
   plugins: [react()],
 
-  addons: ['@storybook/addon-links', '@storybook/addon-docs', '@storybook/addon-a11y'],
+  addons: [
+    '@storybook/addon-links',
+    '@storybook/addon-docs',
+    '@storybook/addon-a11y',
+    {
+      name: 'sb-theme-switcher',
+      options: {
+        themes: [
+          {
+            id: 'light',
+            title: 'Светлая',
+            class: 'light-theme',
+            storybookTheme: storybookLightTheme
+          },
+          {
+            id: 'dark',
+            title: 'Тёмная',
+            class: 'dark-theme',
+            storybookTheme: storybookDarkTheme
+          }
+        ],
+        storageKey: 'nlmk-storybook-theme',
+        placement: 'left',
+        labels: {
+          switchTheme: 'Переключить тему',
+          selectTheme: 'Выбрать тему',
+          switchToTheme: '{theme} тема'
+        }
+      }
+    }
+  ],
 
   framework: {
     name: '@storybook/react-vite',

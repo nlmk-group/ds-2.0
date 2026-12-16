@@ -9,22 +9,22 @@ declare global {
   }
 }
 
-for (const theme of ['light', 'dark']) {
+for (const theme of ['light', 'dark'] as const) {
   for (const variant of ['primary', 'secondary']) {
     for (const color of ['brand', 'grey', 'ghost', 'error', 'warning', 'success']) {
       test(`${theme} ${variant} ${color}: text and badge contrast`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: theme });
         await page.goto(
-          `/iframe.html?id=components-button-stories--button-default&viewMode=story&globals=colorPalette:high&args=variant:${variant};color:${color};startBadge:12`
+          `/iframe.html?id=components-button-stories--button-default&viewMode=story&globals=colorPalette:accent&args=variant:${variant};color:${color};startBadge:12`
         );
         const button = page.getByRole('button', { name: /Сохранить/ });
         await expect(button).toBeVisible();
-        await page.evaluate(async selected => {
-          window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: selected }));
+        await page.evaluate(async () => {
           for (const weight of [400, 500, 700]) {
             const faces = await document.fonts.load(`${weight} 16px "PT Root UI"`, 'Сохранить');
             if (!faces.length || faces.some(face => face.status !== 'loaded')) throw new Error('PT Root UI missing');
           }
-        }, theme);
+        });
         await expect(page.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
         await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
 
@@ -42,7 +42,7 @@ for (const theme of ['light', 'dark']) {
           }
           if (state === 'active') await page.mouse.down();
           try {
-            // Allow theme, React token scopes and 100ms color transitions to settle.
+            // Ждём применения темы, переменных палитры и 100ms переходов цвета.
             await page.waitForTimeout(300);
             const result = await page.evaluate(() => {
               if (!window.axe) throw new Error('axe-core was not loaded');
@@ -59,14 +59,13 @@ for (const theme of ['light', 'dark']) {
   }
 
   test(`${theme}: workshop palette retains original button colors`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
     await page.goto(
-      '/iframe.html?id=components-button-stories--button-default&viewMode=story&globals=colorPalette:low'
+      '/iframe.html?id=components-button-stories--button-default&viewMode=story&globals=colorPalette:default'
     );
     const button = page.getByRole('button', { name: 'Сохранить' });
     await expect(button).toBeVisible();
-    await page.evaluate(selected => {
-      window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: selected }));
-    }, theme);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     await page.waitForTimeout(300);
     for (const state of ['default', 'hover', 'active']) {
       await page.mouse.move(0, 0);
@@ -90,7 +89,7 @@ for (const theme of ['light', 'dark']) {
           return {
             actual: getComputedStyle(element).backgroundColor,
             expected,
-            accentOverride: root.getPropertyValue('--button-brand-primary-hover-background')
+            accentOverride: root.getPropertyValue('--ds-accent-button-brand-primary-hover-background')
           };
         }, state);
         expect(result.actual).toBe(result.expected);

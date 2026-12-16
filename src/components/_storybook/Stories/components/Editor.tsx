@@ -85,7 +85,7 @@ const Editor: FC<{
   );
 
   const theme = usePreviewTheme();
-  const high = useExamplePalette();
+  const accent = useExamplePalette();
   const contentRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setNearViewport] = useState(false);
   const [editorCode, setEditorCode] = useState(code);
@@ -214,7 +214,7 @@ const Editor: FC<{
               <div
                 className={clsx(
                   'preview-container',
-                  high && 'high-contrast-palette',
+                  accent && 'accent-palette',
                   styles['preview-pane'],
                   theme === Themes.DARK && 'dark-theme-wrapper'
                 )}
@@ -228,7 +228,7 @@ const Editor: FC<{
               <div className={styles['editor-pane']}>
                 <PreviewSkeleton kind="code" />
               </div>
-              <div className={clsx(styles['preview-pane'], high && 'high-contrast-palette')} data-theme={theme}>
+              <div className={clsx(styles['preview-pane'], accent && 'accent-palette')} data-theme={theme}>
                 <PreviewSkeleton kind="component" />
               </div>
             </>

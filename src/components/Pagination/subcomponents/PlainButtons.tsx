@@ -24,7 +24,9 @@ const PlainButtons = ({ maxPageCount, currentPage, setCurrentPage, start, zoomOu
             <Typography
               variant={ETypographyVariants['Body1Mono-Medium']}
               color={
-                currentPage === pageNumber ? 'var(--pagination-selected-color, var(--steel-90))' : 'var(--steel-90)'
+                currentPage === pageNumber
+                  ? 'var(--ds-accent-pagination-selected-color, var(--steel-90))'
+                  : 'var(--steel-90)'
               }
               className={clsx(styles.btnTitle, zoomOut && styles.zoomOut)}
             >

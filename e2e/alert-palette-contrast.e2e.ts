@@ -27,15 +27,15 @@ for (const theme of ['light', 'dark'] as const) {
     });
 
     test(`Alert ${severity}, ${theme}: текст и иконки контрастны`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
       await page.goto(
-        `/iframe.html?id=components-alert-stories--alert-default&viewMode=story&args=severity:${severity};showCloseButton:true&globals=colorPalette:high`
+        `/iframe.html?id=components-alert-stories--alert-default&viewMode=story&args=severity:${severity};showCloseButton:true&globals=colorPalette:accent`
       );
       const alert = page.locator('[data-ui-alert-container]');
       await expect(alert).toBeVisible();
-      await page.evaluate(async selected => {
-        window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: selected }));
+      await page.evaluate(async () => {
         await document.fonts.ready;
-      }, theme);
+      });
 
       const background = await luminance(alert, 'backgroundColor');
       const text = await luminance(alert.getByText('Alert по умолчанию'), 'color');

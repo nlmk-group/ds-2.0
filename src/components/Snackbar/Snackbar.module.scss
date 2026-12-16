@@ -53,14 +53,23 @@
   }
 }
 
-@include solid-snackbar("sky", var(--spectrum-sky-50), var(--snackbar-sky-text, var(--unique-white)), var(--steel-90));
+@include solid-snackbar(
+  "sky",
+  var(--spectrum-sky-50),
+  var(--ds-accent-snackbar-sky-text, var(--unique-white)),
+  var(--steel-90)
+);
 @include solid-snackbar(
   "green",
-  var(--status-success-solid-background, var(--spectrum-green-50)),
-  var(--status-success-solid-text, var(--unique-white))
+  var(--ds-accent-status-success-solid-background, var(--spectrum-green-50)),
+  var(--ds-accent-status-success-solid-text, var(--unique-white))
 );
-@include solid-snackbar("red", var(--spectrum-red-50), var(--status-error-solid-text, var(--unique-white)));
-@include solid-snackbar("yellow", var(--spectrum-yellow-50), var(--status-warning-solid-text, var(--unique-white)));
+@include solid-snackbar("red", var(--spectrum-red-50), var(--ds-accent-status-error-solid-text, var(--unique-white)));
+@include solid-snackbar(
+  "yellow",
+  var(--spectrum-yellow-50),
+  var(--ds-accent-status-warning-solid-text, var(--unique-white))
+);
 
 .snackbar-light-sky {
   @include content-helper(var(--spectrum-sky-10), var(--steel-90));

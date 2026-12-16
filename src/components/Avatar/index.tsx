@@ -117,7 +117,7 @@ const Avatar: IAvatarComponent = ({
       {size === EAvatarSize.xxxl && (
         <div className={styles.overlay} data-ui-avatar-xxxl-overlay>
           <div style={{ opacity: '100%' }}>
-            <IconCameraAvatar htmlColor="var(--avatar-overlay-color, var(--unique-white))" />
+            <IconCameraAvatar htmlColor="var(--ds-accent-avatar-overlay-color, var(--unique-white))" />
           </div>
         </div>
       )}
@@ -146,12 +146,15 @@ const Avatar: IAvatarComponent = ({
       {shouldShowIcon && (
         <div className={styles['user-icon']} data-testid="AVATAR_ICON">
           {size === EAvatarSize.xxxl ? (
-            <IconPersonFilled110 htmlColor="var(--avatar-placeholder-color, var(--unique-white))" data-ui-avatar-icon-xxxl />
+            <IconPersonFilled110
+              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
+              data-ui-avatar-icon-xxxl
+            />
           ) : (
             <StaticIcon
               glyph={IconPersonFilled32}
               containerSize={iconSize}
-              htmlColor="var(--avatar-placeholder-color, var(--unique-white))"
+              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
               data-ui-avatar-icon-default
             />
           )}

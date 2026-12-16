@@ -5,24 +5,27 @@ import { contrastRatio } from '../src/components/_storybook/ColorPalette/contras
 import { contrast, luminance, tokenColor } from './contrast';
 
 function paletteButton(group: Locator, value: string) {
-  return group.getByRole('button', { name: value === 'high' ? 'Акцентная палитра' : 'Палитра для цехов', exact: true });
+  return group.getByRole('button', {
+    name: value === 'accent' ? 'Акцентная палитра' : 'Палитра для цехов',
+    exact: true
+  });
 }
 
 test('вкладки страницы «Цвета» и переключатель палитры синхронизированы в обе стороны', async ({ page }) => {
-  await page.goto('/?path=/docs/introduction-colors--docs&globals=colorPalette:high');
+  await page.goto('/?path=/docs/introduction-colors--docs&globals=colorPalette:accent');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   // При смене темы проверяем конечные цвета кнопок.
   await page.addStyleTag({ content: '[aria-label="Цветовая палитра"] button { transition: none !important }' });
-  const highTab = preview.getByRole('tab', { name: 'Акцентная палитра', exact: true });
-  const lowTab = preview.getByRole('tab', { name: 'Палитра для цехов', exact: true });
-  await expect(highTab).toHaveAttribute('aria-selected', 'true');
-  await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
+  const accentTab = preview.getByRole('tab', { name: 'Акцентная палитра', exact: true });
+  const defaultTab = preview.getByRole('tab', { name: 'Палитра для цехов', exact: true });
+  await expect(accentTab).toHaveAttribute('aria-selected', 'true');
+  await expect(paletteButton(palette, 'accent')).toHaveAttribute('aria-pressed', 'true');
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(palette).toHaveCSS('color-scheme', theme);
     const checkOptions = async (unselectedValue: string) => {
-      for (const value of ['low', 'high']) {
+      for (const value of ['default', 'accent']) {
         const option = paletteButton(palette, value);
         await expect(option).toHaveAttribute('aria-pressed', String(value !== unselectedValue));
         await expect(option.locator('svg')).toBeVisible();
@@ -31,26 +34,26 @@ test('вкладки страницы «Цвета» и переключател
         ).toBeGreaterThanOrEqual(4.5);
       }
     };
-    await checkOptions('low');
-    await paletteButton(palette, 'low').click();
-    await expect(lowTab).toHaveAttribute('aria-selected', 'true');
-    await checkOptions('high');
-    await highTab.click();
-    await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
-    await expect(highTab).toHaveAttribute('aria-selected', 'true');
-    await lowTab.click();
-    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
-    await paletteButton(palette, 'high').click();
-    await expect(highTab).toHaveAttribute('aria-selected', 'true');
+    await checkOptions('default');
+    await paletteButton(palette, 'default').click();
+    await expect(defaultTab).toHaveAttribute('aria-selected', 'true');
+    await checkOptions('accent');
+    await accentTab.click();
+    await expect(paletteButton(palette, 'accent')).toHaveAttribute('aria-pressed', 'true');
+    await expect(accentTab).toHaveAttribute('aria-selected', 'true');
+    await defaultTab.click();
+    await expect(paletteButton(palette, 'default')).toHaveAttribute('aria-pressed', 'true');
+    await paletteButton(palette, 'accent').click();
+    await expect(accentTab).toHaveAttribute('aria-selected', 'true');
   }
   await page.reload();
-  await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
-  await expect(highTab).toHaveAttribute('aria-selected', 'true');
+  await expect(paletteButton(palette, 'accent')).toHaveAttribute('aria-pressed', 'true');
+  await expect(accentTab).toHaveAttribute('aria-selected', 'true');
 });
 
 test('brand secondary accent fills and badges meet contrast in both themes', async ({ page }) => {
   await page.goto(
-    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:secondary;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high'
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:secondary;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:accent'
   );
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
@@ -137,7 +140,7 @@ test('brand secondary accent fills and badges meet contrast in both themes', asy
 test('light accent Error Primary has accessible red states without a border', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(
-    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:error;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:high'
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:error;startBadge:1;endBadge:1;startIcon:IconArticleOutlined24;endIcon:IconArticleOutlined24&globals=colorPalette:accent'
   );
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
@@ -223,9 +226,9 @@ test('light accent Error Primary has accessible red states without a border', as
 });
 
 for (const [theme, palette] of [
-  ['light', 'low'],
-  ['dark', 'low'],
-  ['dark', 'high']
+  ['light', 'default'],
+  ['dark', 'default'],
+  ['dark', 'accent']
 ] as const) {
   test(`Error Primary keeps its existing fills in ${theme} ${palette}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
@@ -237,7 +240,7 @@ for (const [theme, palette] of [
     const fills = [
       ['normal', '--spectrum-red-50'],
       ['hover', '--spectrum-red-40'],
-      ['pressed', palette === 'high' ? '--spectrum-red-50' : '--spectrum-red-60']
+      ['pressed', palette === 'accent' ? '--spectrum-red-50' : '--spectrum-red-60']
     ] as const;
     for (const [state, token] of fills) {
       if (state !== 'normal') await button.hover();
@@ -245,7 +248,7 @@ for (const [theme, palette] of [
       try {
         await expect(button).toHaveCSS('background-color', await tokenColor(button, token));
         await expect(button).toHaveCSS('color', text);
-        if (palette === 'high') {
+        if (palette === 'accent') {
           expect(
             contrast(await luminance(button, 'color'), await luminance(button, 'backgroundColor'))
           ).toBeGreaterThanOrEqual(4.5);
@@ -259,23 +262,23 @@ for (const [theme, palette] of [
 
 test('Button Info renders the same Error Primary as Canvas', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/?path=/docs/components-button-info--docs&globals=colorPalette:high');
+  await page.goto('/?path=/docs/components-button-info--docs&globals=colorPalette:accent');
   const preview = page.frameLocator('#storybook-preview-iframe');
   await preview.getByText('Цветовые схемы и варианты отображения кнопки.', { exact: true }).scrollIntoViewIfNeeded();
   const button = preview.getByRole('button', { name: 'Ошибка · сплошная', exact: true });
   await expect(button).not.toHaveAttribute('data-button-info-error-primary');
-  await expect(button).toHaveCSS('background-color', await tokenColor(button, '--button-error-primary-background'));
+  await expect(button).toHaveCSS('background-color', await tokenColor(button, '--ds-accent-button-error-primary-background'));
   await expect(button).toHaveCSS('color', await tokenColor(button, '--unique-white'));
   await button.hover();
   await expect(button).toHaveCSS(
     'background-color',
-    await tokenColor(button, '--button-error-primary-hover-background')
+    await tokenColor(button, '--ds-accent-button-error-primary-hover-background')
   );
 });
 
 test('Pagination leaves the workshop active page and arrow hover unchanged', async ({ page }) => {
   await page.goto(
-    '/iframe.html?id=components-pagination-stories--pagination-default&viewMode=story&globals=colorPalette:low'
+    '/iframe.html?id=components-pagination-stories--pagination-default&viewMode=story&globals=colorPalette:default'
   );
   const current = page.locator('[aria-current="page"]');
   const rightArrow = page.getByRole('button', { name: 'Следующая страница' });
@@ -291,7 +294,7 @@ test('Grey Secondary has distinct hover in the light accent palette without repl
 }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(
-    '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:high;density:touch'
+    '/?path=/docs/components-button-info--docs&globals=backgrounds.value:steel10;backgrounds.grid:!false;colorPalette:accent;density:touch'
   );
   const preview = page.frameLocator('#storybook-preview-iframe');
   await preview.getByText('Цветовые схемы и варианты отображения кнопки.', { exact: true }).scrollIntoViewIfNeeded();
@@ -338,7 +341,7 @@ test('Grey Secondary has distinct hover in the light accent palette without repl
 test('light accent Brand Primary has distinct hover and pressed fills', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(
-    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:primary;startIcon:IconArticleOutlined24&globals=colorPalette:high'
+    '/iframe.html?id=components-button-stories--button-default&viewMode=story&args=color:brand;variant:primary;startIcon:IconArticleOutlined24&globals=colorPalette:accent'
   );
   const button = page.locator('[data-ui-button="true"]');
   await expect(button).toBeVisible();
@@ -390,9 +393,9 @@ test('error secondary сохраняет красную иконку в обыч
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
-    for (const value of ['low', 'high']) {
+    for (const value of ['default', 'accent']) {
       await paletteButton(palette, value).click();
-      await expect.poll(() => button.evaluate(el => !!el.closest('.high-contrast-palette'))).toBe(value === 'high');
+      await expect.poll(() => button.evaluate(el => !!el.closest('.accent-palette'))).toBe(value === 'accent');
       for (const state of ['normal', 'hover', 'active', 'focus']) {
         await page.mouse.move(0, 0);
         await button.evaluate(element => element.blur());
@@ -401,7 +404,7 @@ test('error secondary сохраняет красную иконку в обыч
         if (state === 'focus') await button.focus();
         try {
           const icon = button.locator('path').first();
-          if (value === 'low') {
+          if (value === 'default') {
             await expect(icon).toHaveCSS('fill', await tokenColor(button, '--spectrum-red-60'));
           } else {
             await expect(icon).toHaveCSS('fill', await tokenColor(button, '--steel-90'));
@@ -420,7 +423,7 @@ test('error secondary сохраняет красную иконку в обыч
 });
 
 test('live editor previews follow the palette without recoloring code or documentation', async ({ page }) => {
-  await page.goto('/?path=/docs/components-box-info--docs&globals=colorPalette:high');
+  await page.goto('/?path=/docs/components-box-info--docs&globals=colorPalette:accent');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const pane = preview.locator('.preview-container').first();
   await pane.scrollIntoViewIfNeeded();
@@ -434,15 +437,15 @@ test('live editor previews follow the palette without recoloring code or documen
     const docsBackground = await preview
       .locator('.sbdocs-wrapper')
       .evaluate(element => getComputedStyle(element).backgroundColor);
-    await paletteButton(palette, 'high').click();
+    await paletteButton(palette, 'accent').click();
     await expect(pane).toHaveCSS('background-color', theme === 'dark' ? 'rgb(24, 32, 42)' : 'rgb(240, 242, 244)');
     await expect
       .poll(() => pane.evaluate(element => getComputedStyle(element).getPropertyValue('--spectrum-red-10').trim()))
       .toBe(theme === 'dark' ? '#532622' : '#FFDAD5');
     await expect(code).toHaveCSS('background-color', codeBackground);
     await expect(preview.locator('.sbdocs-wrapper')).toHaveCSS('background-color', docsBackground);
-    await paletteButton(palette, 'low').click();
-    await expect(pane).not.toHaveClass(/high-contrast-palette/);
+    await paletteButton(palette, 'default').click();
+    await expect(pane).not.toHaveClass(/accent-palette/);
     const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
       .match(/--spectrum-red-10:\s*([^;]+)/)![1]
       .trim();
@@ -462,7 +465,7 @@ test('canvas background fills the viewport without stretching the component', as
     for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme });
       await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
-      for (const value of ['high', 'low']) {
+      for (const value of ['accent', 'default']) {
         await paletteButton(palette, value).click();
         await expect
           .poll(() =>
@@ -488,20 +491,20 @@ test('canvas background fills the viewport without stretching the component', as
   }
 });
 
-test('global palette affects examples only; theme icons are on the right', async ({ page }) => {
+test('global palette affects examples only; theme toggle stays in the left toolbar', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/?path=/docs/components-accordion-stories--docs');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
   const surface = example.locator('.docs-story');
-  await expect(surface).toBeVisible();
+  await expect(example.locator('[data-ui-accordion]').first()).toBeVisible();
   const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   const docs = preview.locator('.sbdocs-wrapper');
   const originalDocsBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
   const originalManagerBackground = await page
     .locator('body')
     .evaluate(element => getComputedStyle(element).backgroundColor);
-  await paletteButton(palette, 'high').click();
+  await paletteButton(palette, 'accent').click();
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
   await expect(docs).toHaveCSS('background-color', originalDocsBackground);
   await expect(page.locator('body')).toHaveCSS('background-color', originalManagerBackground);
@@ -509,7 +512,8 @@ test('global palette affects examples only; theme icons are on the right', async
   const darkTheme = page.getByRole('button', { name: 'Тёмная тема', exact: true });
   const paletteBox = await palette.boundingBox();
   const themeBox = await darkTheme.boundingBox();
-  expect(themeBox!.x).toBeGreaterThan(paletteBox!.x + paletteBox!.width);
+  expect(Math.abs(themeBox!.y - paletteBox!.y)).toBeLessThan(12);
+  expect(themeBox!.x + themeBox!.width).toBeLessThanOrEqual(paletteBox!.x + 1);
   await darkTheme.click();
   await expect(page.getByRole('button', { name: 'Светлая тема', exact: true })).toBeVisible();
   await expect(surface).toHaveCSS('background-color', 'rgb(24, 32, 42)');
@@ -518,7 +522,7 @@ test('global palette affects examples only; theme icons are on the right', async
 });
 
 test('standalone story background follows the palette in both themes', async ({ page }) => {
-  await page.goto('/?path=/story/components-alert-stories--alert-default&args=colorPalette:high;severity:error');
+  await page.goto('/?path=/story/components-alert-stories--alert-default&args=colorPalette:accent;severity:error');
   const preview = page.frameLocator('#storybook-preview-iframe');
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
@@ -540,7 +544,7 @@ for (const theme of ['light', 'dark'] as const) {
     const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
     const accordion = example.locator('[data-ui-accordion]').first();
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
-    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
+    await expect(paletteButton(palette, 'default')).toHaveAttribute('aria-pressed', 'true');
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
       .match(/--brand-sapphire-60:\s*([^;]+)/)![1]
@@ -551,8 +555,8 @@ for (const theme of ['light', 'dark'] as const) {
       )
       .toBe(original);
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
-    await paletteButton(palette, 'high').click();
-    await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
+    await paletteButton(palette, 'accent').click();
+    await expect(paletteButton(palette, 'accent')).toHaveAttribute('aria-pressed', 'true');
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     await expect(example.locator('.docs-story')).toHaveCSS(
       'background-color',
@@ -567,8 +571,8 @@ for (const theme of ['light', 'dark'] as const) {
         accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
       )
       .toBe(theme === 'dark' ? '#619EFF' : '#1952B6');
-    await paletteButton(palette, 'low').click();
-    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
+    await paletteButton(palette, 'default').click();
+    await expect(paletteButton(palette, 'default')).toHaveAttribute('aria-pressed', 'true');
     await expect
       .poll(() =>
         accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
@@ -577,11 +581,11 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
-test('system theme, persistent manual override, reset and unchanged low-contrast tokens', async ({ page }) => {
+test('system theme, persistent manual override, reset and unchanged default tokens', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/?path=/story/components-button-stories--button-default');
   const preview = page.frameLocator('#storybook-preview-iframe');
-  await expect(page.locator('html')).toHaveAttribute('data-theme-preference', 'system');
+  expect(await page.evaluate(() => localStorage.getItem('nlmk-storybook-theme'))).toBeNull();
   await expect(preview.locator('[data-ui-button="true"]')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
@@ -607,7 +611,7 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   const next = await page.context().newPage();
   await next.emulateMedia({ colorScheme: 'dark' });
   await next.goto('/?path=/story/components-button-stories--button-default');
-  await expect(next.locator('html')).toHaveAttribute('data-theme-preference', 'light');
+  expect(await next.evaluate(() => localStorage.getItem('nlmk-storybook-theme'))).toBe('light');
   await expect(next.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await next.close();
   await page.reload();
@@ -615,12 +619,16 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   await expect(preview.locator('[data-ui-button="true"]')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Тёмная тема', exact: true })).toBeVisible();
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: 'system' })));
+  await page.evaluate(() => {
+    localStorage.removeItem('nlmk-storybook-theme');
+    localStorage.removeItem('nlmk-storybook-theme-class');
+    window.dispatchEvent(new StorageEvent('storage', { key: 'nlmk-storybook-theme', newValue: null }));
+  });
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark-theme');
 
   const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
-  await paletteButton(palette, 'high').click();
-  await expect(preview.locator('html')).toHaveClass(/high-contrast-palette/);
+  await paletteButton(palette, 'accent').click();
+  await expect(preview.locator('html')).toHaveClass(/accent-palette/);
   await expect
     .poll(() =>
       preview
@@ -633,8 +641,8 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   );
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
-  await paletteButton(palette, 'low').click();
-  await expect(preview.locator('html')).not.toHaveClass(/high-contrast-palette/);
+  await paletteButton(palette, 'default').click();
+  await expect(preview.locator('html')).not.toHaveClass(/accent-palette/);
   await expect
     .poll(() =>
       preview
@@ -693,7 +701,7 @@ test('high contrast keeps the same palette families and variable-only labels wit
   for (const family of families) await expect(panel.getByText(family, { exact: true })).toBeVisible();
   await expect(panel.locator('details')).toHaveCount(0);
   await preview.getByRole('tab', { name: 'Акцентная палитра', exact: true }).click();
-  const colorScope = preview.locator('.high-contrast-palette').filter({ has: panel });
+  const colorScope = preview.locator('.accent-palette').filter({ has: panel });
   await expect(colorScope).toBeVisible();
   expect(
     await colorScope.evaluate(element => (element as HTMLElement).style.getPropertyValue('--spectrum-red-10'))

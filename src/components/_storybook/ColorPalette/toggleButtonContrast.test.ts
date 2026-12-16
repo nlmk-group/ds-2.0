@@ -1,5 +1,5 @@
+import { getFigmaPaletteTokens } from '../../Theme/palettes/accentPalette';
 import { contrastRatio } from './contrast';
-import { getFigmaPaletteTokens } from '../../Theme/palettes/highContrastPalette';
 
 const resolveToken = (tokens: Record<string, string>, name: string): string => {
   const value = tokens[name];
@@ -24,8 +24,8 @@ describe('ToggleButtonGroup badge contrast in the accent palette', () => {
     }
   ])('keeps badge text and fills distinct in $theme theme', ({ dark, activeSurface, groupSurface }) => {
     const tokens = getFigmaPaletteTokens(dark);
-    const badgeBackground = resolveToken(tokens, '--toggle-button-badge-background');
-    const badgeColor = resolveToken(tokens, '--toggle-button-badge-color');
+    const badgeBackground = resolveToken(tokens, '--ds-accent-toggle-button-badge-background');
+    const badgeColor = resolveToken(tokens, '--ds-accent-toggle-button-badge-color');
 
     expect(contrastRatio(badgeColor, badgeBackground)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(badgeBackground, activeSurface)).toBeGreaterThanOrEqual(3);

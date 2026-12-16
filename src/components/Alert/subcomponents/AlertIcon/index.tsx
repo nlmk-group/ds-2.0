@@ -11,10 +11,10 @@ import { IAlertIconProps } from './types';
 import { EAlertSeverity } from '../../enums';
 
 const severityStyles: Record<EAlertSeverity, string> = {
-  [EAlertSeverity.success]: 'var(--alert-success-icon-color, var(--spectrum-green-60))',
-  [EAlertSeverity.error]: 'var(--alert-error-icon-color, var(--spectrum-red-60))',
-  [EAlertSeverity.warning]: 'var(--alert-warning-icon-color, var(--spectrum-orange-60))',
-  [EAlertSeverity.info]: 'var(--alert-info-icon-color, var(--spectrum-sky-60))'
+  [EAlertSeverity.success]: 'var(--ds-accent-alert-success-icon-color, var(--spectrum-green-60))',
+  [EAlertSeverity.error]: 'var(--ds-accent-alert-error-icon-color, var(--spectrum-red-60))',
+  [EAlertSeverity.warning]: 'var(--ds-accent-alert-warning-icon-color, var(--spectrum-orange-60))',
+  [EAlertSeverity.info]: 'var(--ds-accent-alert-info-icon-color, var(--spectrum-sky-60))'
 };
 
 const severityIcons: Record<EAlertSeverity, TIconComponent> = {

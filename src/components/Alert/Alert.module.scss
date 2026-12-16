@@ -13,31 +13,31 @@
   justify-content: center;
 
   &-success {
-    --alert-close-icon-color: var(--alert-success-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--alert-success-icon-color, var(--spectrum-green-60));
-    background: var(--alert-success-background, var(--spectrum-green-10));
-    color: var(--alert-success-content-color, var(--spectrum-green-60));
+    --alert-close-icon-color: var(--ds-accent-alert-success-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--ds-accent-alert-success-icon-color, var(--spectrum-green-60));
+    background: var(--ds-accent-alert-success-background, var(--spectrum-green-10));
+    color: var(--ds-accent-alert-success-content-color, var(--spectrum-green-60));
   }
 
   &-error {
-    --alert-close-icon-color: var(--alert-error-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--alert-error-icon-color, var(--spectrum-red-60));
-    background: var(--alert-error-background, var(--spectrum-red-10));
-    color: var(--alert-error-content-color, var(--spectrum-red-60));
+    --alert-close-icon-color: var(--ds-accent-alert-error-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--ds-accent-alert-error-icon-color, var(--spectrum-red-60));
+    background: var(--ds-accent-alert-error-background, var(--spectrum-red-10));
+    color: var(--ds-accent-alert-error-content-color, var(--spectrum-red-60));
   }
 
   &-warning {
-    --alert-close-icon-color: var(--alert-warning-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--alert-warning-icon-color, var(--spectrum-orange-60));
-    background: var(--alert-warning-background, var(--spectrum-yellow-10));
-    color: var(--alert-warning-content-color, var(--spectrum-orange-60));
+    --alert-close-icon-color: var(--ds-accent-alert-warning-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--ds-accent-alert-warning-icon-color, var(--spectrum-orange-60));
+    background: var(--ds-accent-alert-warning-background, var(--spectrum-yellow-10));
+    color: var(--ds-accent-alert-warning-content-color, var(--spectrum-orange-60));
   }
 
   &-info {
-    --alert-close-icon-color: var(--alert-info-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--alert-info-icon-color, var(--spectrum-sky-60));
-    background: var(--alert-info-background, var(--spectrum-sky-10));
-    color: var(--alert-info-content-color, var(--spectrum-sky-60));
+    --alert-close-icon-color: var(--ds-accent-alert-info-close-icon-color, var(--steel-70));
+    --alert-action-icon-color: var(--ds-accent-alert-info-icon-color, var(--spectrum-sky-60));
+    background: var(--ds-accent-alert-info-background, var(--spectrum-sky-10));
+    color: var(--ds-accent-alert-info-content-color, var(--spectrum-sky-60));
   }
 }
 
@@ -59,7 +59,7 @@
     gap: 8px;
     margin-left: auto;
 
-    :global(.high-contrast-palette) & > button[data-ui-icon-button] svg path {
+    :global(.accent-palette) & > button[data-ui-icon-button] svg path {
       fill: var(--alert-action-icon-color);
     }
 

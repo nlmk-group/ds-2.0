@@ -67,12 +67,12 @@
 
   :global(.rc-tree-treenode.drop-target) {
     background-color: var(--brand-sapphire-20);
-    color: var(--steel-40);
+    color: var(--tree-drop-color, var(--steel-40));
   }
 
   :global(.rc-tree .rc-tree-treenode.drop-container) {
     background-color: var(--brand-sapphire-30);
-    color: var(--steel-30);
+    color: var(--tree-drop-color, var(--steel-30));
   }
 
   :global(.rc-tree-treenode.drop-container ~ .rc-tree-treenode) {

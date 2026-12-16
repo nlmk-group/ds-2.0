@@ -2,6 +2,7 @@ import React, { useEffect, useSyncExternalStore } from 'react';
 
 import { MoonIcon, SunIcon } from '@storybook/icons';
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api';
+import { styled } from 'storybook/theming';
 
 import { storybookDarkTheme, storybookLightTheme } from './storybookTheme';
 
@@ -58,26 +59,35 @@ function ThemeToolbar() {
   );
 }
 
+const PaletteSelect = styled.select(({ theme }) => ({
+  'height': 32,
+  'margin': '0 8px',
+  'padding': '0 8px',
+  'maxWidth': 200,
+  'borderRadius': theme.appBorderRadius,
+  'border': '1px solid color-mix(in srgb, currentColor 60%, transparent)',
+  'font': 'inherit',
+  'cursor': 'pointer',
+  'colorScheme': theme.base,
+  'color': theme.color.defaultText,
+  'backgroundColor': theme.background.app,
+  '&:hover, &:focus-visible': { borderColor: 'var(--brand-sapphire-60)' },
+  '&:focus-visible': { outline: '2px solid var(--brand-sapphire-60)', outlineOffset: 1 },
+  '& option': { color: theme.color.defaultText, backgroundColor: theme.background.app },
+  '& option:checked': { color: theme.color.inverseText, backgroundColor: 'var(--brand-sapphire-60)' }
+}));
+
 function PaletteToolbar() {
   const [globals, updateGlobals] = useGlobals();
   return (
-    <select
+    <PaletteSelect
       aria-label="Цветовая палитра"
       value={globals.colorPalette ?? 'low'}
       onChange={event => updateGlobals({ colorPalette: event.target.value })}
-      style={{
-        borderRadius: 4,
-        margin: '0 8px',
-        padding: '4px 8px',
-        font: 'inherit',
-        color: 'inherit',
-        background: 'transparent',
-        maxWidth: 200
-      }}
     >
       <option value="low">Палитра для цехов</option>
       <option value="high">Акцентная палитра</option>
-    </select>
+    </PaletteSelect>
   );
 }
 

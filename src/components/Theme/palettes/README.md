@@ -32,8 +32,8 @@ Storybook использует этот же CSS: Canvas включает кла
 Для Modal, Drawer и других порталов контейнер палитры должен охватывать также
 место монтирования порталов (например, класс можно поставить на `html`).
 
-Alert, Button, Checkbox, ErrorPage, FilterInput, OptionItem, Snackbar и
-ToggleButtonGroup используют переменные для отдельных элементов и состояний.
+Alert, Avatar, Badge, Button, Checkbox, ErrorPage, FilterInput, Input, OptionItem,
+PseudoInput, Sidebar, Snackbar, Stepper, Table, ToggleButtonGroup и TreeList используют переменные для отдельных элементов и состояний.
 Иллюстрации ErrorPage учитывают тёмную тему и без акцентной палитры.
 Остальные компоненты получают цвета через базовые
 `--steel-*`, `--spectrum-*`, `--brand-*`, `--mnemo-*` и `--unique-*`.

@@ -14,6 +14,15 @@ test('вкладки страницы «Цвета» и селект toolbar с�
   await expect(palette).toHaveValue('high');
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
+    await expect(palette).toHaveCSS('color-scheme', theme);
+    const text = await luminance(palette, 'color');
+    const background = await luminance(palette, 'backgroundColor');
+    expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+    for (const option of await palette.locator('option').all()) {
+      expect(
+        contrast(await luminance(option, 'color'), await luminance(option, 'backgroundColor'))
+      ).toBeGreaterThanOrEqual(4.5);
+    }
     await palette.selectOption('low');
     await expect(lowTab).toHaveAttribute('aria-selected', 'true');
     await highTab.click();

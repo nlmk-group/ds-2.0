@@ -26,15 +26,15 @@
 
 @mixin input-color-states {
   &.error {
-    color: var(--spectrum-red-60);
+    color: var(--status-error-text, var(--spectrum-red-60));
   }
 
   &.warning {
-    color: var(--spectrum-yellow-60);
+    color: var(--status-warning-text, var(--spectrum-yellow-60));
   }
 
   &.success {
-    color: var(--spectrum-green-60);
+    color: var(--status-success-text, var(--spectrum-green-60));
   }
 }
 
@@ -360,7 +360,7 @@
   }
 }
 .required {
-  color: var(--spectrum-red-60);
+  color: var(--status-error-text, var(--spectrum-red-60));
 }
 
 @include touch {

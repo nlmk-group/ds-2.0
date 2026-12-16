@@ -105,6 +105,23 @@ export const getFigmaPaletteTokens = (dark: boolean): Record<string, string> => 
 /** Роли компонентов; значения шкал образцов Figma выше остаются неизменными. */
 export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> => ({
   ...getFigmaPaletteTokens(dark),
+  '--status-error-text': 'var(--foreground-error)',
+  '--status-success-text': 'var(--foreground-success)',
+  '--status-warning-text': 'var(--foreground-warning)',
+  '--status-success-solid-background': dark ? 'var(--spectrum-green-40)' : 'var(--spectrum-green-50)',
+  '--status-success-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--status-error-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--status-warning-solid-text': 'var(--unique-black)',
+  '--avatar-placeholder-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--sidebar-company-opacity': '0.75',
+  '--avatar-overlay-background': 'var(--brand-sapphire-60)',
+  '--avatar-overlay-color': dark ? 'var(--unique-black)' : 'var(--unique-white)',
+  '--badge-grey-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--badge-warning-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',
+  '--tree-drop-color': 'var(--steel-90)',
+  '--table-warning-selected-background': dark
+    ? 'color-mix(in srgb, var(--spectrum-yellow-30) 70%, var(--spectrum-yellow-20))'
+    : 'var(--spectrum-yellow-30)',
   '--checkbox-brand-border': 'var(--steel-70)',
   '--option-selected-background': 'var(--brand-sapphire-30)',
   '--filter-icon-color': 'var(--steel-80)',
@@ -147,23 +164,17 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--alert-info-icon-color': dark
     ? 'color-mix(in srgb, var(--brand-sapphire-60) 30%, var(--unique-white))'
     : 'var(--brand-sapphire-60)',
-  '--button-warning-secondary-badge-background': '#FDD835',
-  '--button-warning-secondary-badge-color': '#001729',
-  ...(dark && {
-    '--button-success-primary-hover-background': 'var(--spectrum-green-20)',
-    '--button-success-secondary-icon-color': '#D5EFD4',
-    '--button-warning-secondary-color': '#FFD3AE',
-    '--button-warning-secondary-icon-color': '#FFD3AE'
-  }),
+  '--button-warning-secondary-badge-background': 'var(--spectrum-yellow-60)',
+  '--button-warning-secondary-badge-color': dark ? lightTokens['--steel-90'] : 'var(--steel-90)',
+  '--button-success-secondary-icon-color': dark ? lightTokens['--spectrum-green-10'] : 'var(--foreground-success)',
+  '--button-warning-secondary-color': dark ? lightTokens['--spectrum-orange-20'] : 'var(--foreground-warning)',
+  '--button-warning-secondary-icon-color': dark ? lightTokens['--spectrum-orange-20'] : 'var(--foreground-warning)',
+  '--button-success-primary-hover-background': dark ? 'var(--spectrum-green-20)' : 'var(--spectrum-green-50)',
   ...(!dark && {
-    '--button-success-secondary-icon-color': '#326233',
-    '--button-warning-secondary-color': '#8D5219',
-    '--button-warning-secondary-icon-color': '#8D5219',
-    '--button-success-primary-background': '#43A047',
-    '--button-success-primary-hover-background': '#63B064',
-    '--button-success-primary-color': '#000000',
-    '--button-success-primary-badge-background': '#81C080',
-    '--button-success-primary-badge-color': '#000000',
+    '--button-success-primary-background': 'var(--spectrum-green-60)',
+    '--button-success-primary-color': 'var(--unique-black)',
+    '--button-success-primary-badge-background': 'var(--spectrum-green-40)',
+    '--button-success-primary-badge-color': 'var(--unique-black)',
     '--button-error-primary-background': 'var(--error-red-800)',
     '--button-error-primary-hover-background': 'var(--error-red-900)',
     '--button-error-primary-active-background': 'var(--foreground-error)',

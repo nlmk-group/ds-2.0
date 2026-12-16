@@ -42,45 +42,25 @@
   }
 }
 
-.snackbar-sky {
-  @include content-helper(var(--spectrum-sky-50), var(--snackbar-sky-text, var(--unique-white)));
-
-  .text-light {
-    color: var(--snackbar-sky-text, var(--unique-white));
+@mixin solid-snackbar($name, $bg, $text, $indicator: $text) {
+  .snackbar-#{$name} {
+    --snackbar-content-color: #{$text};
+    @include content-helper($bg, $text);
   }
 
-  .close-light path {
-    fill: var(--snackbar-sky-text, var(--unique-white));
+  .indicator-#{$name}:before {
+    @include content-helper($bg, $indicator);
   }
 }
 
-.indicator-sky:before {
-  @include content-helper(var(--spectrum-sky-50), var(--steel-90));
-}
-
-.snackbar-green {
-  @include content-helper(var(--spectrum-green-50), var(--unique-white));
-}
-
-.indicator-green:before {
-  @include content-helper(var(--spectrum-green-50), var(--unique-white));
-}
-
-.snackbar-red {
-  @include content-helper(var(--spectrum-red-50), var(--unique-white));
-}
-
-.indicator-red:before {
-  @include content-helper(var(--spectrum-red-50), var(--unique-white));
-}
-
-.snackbar-yellow {
-  @include content-helper(var(--spectrum-yellow-50), var(--unique-white));
-}
-
-.indicator-yellow:before {
-  @include content-helper(var(--spectrum-yellow-50), var(--unique-white));
-}
+@include solid-snackbar("sky", var(--spectrum-sky-50), var(--snackbar-sky-text, var(--unique-white)), var(--steel-90));
+@include solid-snackbar(
+  "green",
+  var(--status-success-solid-background, var(--spectrum-green-50)),
+  var(--status-success-solid-text, var(--unique-white))
+);
+@include solid-snackbar("red", var(--spectrum-red-50), var(--status-error-solid-text, var(--unique-white)));
+@include solid-snackbar("yellow", var(--spectrum-yellow-50), var(--status-warning-solid-text, var(--unique-white)));
 
 .snackbar-light-sky {
   @include content-helper(var(--spectrum-sky-10), var(--steel-90));
@@ -129,7 +109,7 @@
 
     &-light {
       path {
-        fill: var(--unique-white);
+        fill: var(--snackbar-content-color, var(--unique-white));
       }
     }
 
@@ -163,7 +143,7 @@
 
 .text {
   &-light {
-    color: var(--unique-white);
+    color: var(--snackbar-content-color, var(--unique-white));
   }
 
   &-dark {
@@ -191,7 +171,7 @@
 
   &-light {
     path {
-      fill: var(--unique-white);
+      fill: var(--snackbar-content-color, var(--unique-white));
     }
   }
   &-red {

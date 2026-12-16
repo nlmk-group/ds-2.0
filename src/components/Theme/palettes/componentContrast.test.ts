@@ -49,6 +49,20 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     expect(contrastRatio(color(text), color(background))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('сохраняет контраст номеров и стрелок Pagination при наведении', () => {
+    const hover = tokens['--pagination-hover-background'] ? '--pagination-hover-background' : '--steel-30';
+    const selected = tokens['--pagination-selected-hover-background']
+      ? '--pagination-selected-hover-background'
+      : '--steel-30';
+    expect(contrastRatio(color('--steel-90'), color(hover))).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(color('--steel-80'), color(hover))).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(color('--pagination-selected-color'), color(selected))).toBeGreaterThanOrEqual(4.5);
+    if (theme === 'light') {
+      expect(color(hover)).not.toBe(color(selected));
+      expect(color(selected)).not.toBe(color('--steel-50'));
+    }
+  });
+
   it('сохраняет контраст счётчика Success Primary', () => {
     const text = tokens['--button-success-primary-badge-color']
       ? '--button-success-primary-badge-color'

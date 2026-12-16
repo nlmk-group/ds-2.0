@@ -173,6 +173,8 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--button-warning-secondary-icon-color': dark ? lightTokens['--spectrum-orange-20'] : 'var(--foreground-warning)',
   '--button-success-primary-hover-background': dark ? 'var(--spectrum-green-20)' : 'var(--spectrum-green-50)',
   ...(!dark && {
+    '--pagination-hover-background': 'var(--brand-sapphire-20)',
+    '--pagination-selected-hover-background': 'var(--brand-sapphire-30)',
     '--button-success-primary-background': 'var(--spectrum-green-60)',
     '--button-success-primary-color': 'var(--unique-black)',
     '--button-success-primary-badge-background': 'var(--spectrum-green-40)',

@@ -1,9 +1,11 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 
-import { MoonIcon, SunIcon } from '@storybook/icons';
+import { ContrastIcon, MoonIcon, PaintBrushIcon, SunIcon } from '@storybook/icons';
+import { Button } from 'storybook/internal/components';
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api';
 import { styled } from 'storybook/theming';
 
+import { ToolbarSegments } from '../src/components/_storybook/DensitySegments';
 import { storybookDarkTheme, storybookLightTheme } from './storybookTheme';
 
 const subscribe = (notify: () => void) => {
@@ -59,38 +61,46 @@ function ThemeToolbar() {
   );
 }
 
-const PaletteSelect = styled.select(({ theme }) => ({
-  'height': 32,
-  'margin': '0 8px',
-  'padding': '0 8px',
-  'maxWidth': 200,
-  'borderRadius': theme.appBorderRadius,
-  'border': '1px solid color-mix(in srgb, currentColor 60%, transparent)',
-  'font': 'inherit',
-  'cursor': 'pointer',
+const PaletteSegments = styled(ToolbarSegments)(({ theme }) => ({
   'colorScheme': theme.base,
-  'color': theme.color.defaultText,
-  'backgroundColor': theme.background.app,
-  '&:hover, &:focus-visible': { borderColor: 'var(--brand-sapphire-60)' },
-  '&:focus-visible': { outline: '2px solid var(--brand-sapphire-60)', outlineOffset: 1 },
-  // Нативное меню может не отрисовать фон выбранной строки. Сохраняем читаемый текст на обеих.
-  '& option': { color: theme.color.defaultText, backgroundColor: theme.background.app },
-  '& option:checked': {
+  '& button': { color: theme.color.defaultText, backgroundColor: theme.background.app },
+  '& button[aria-pressed="true"]': {
+    color: theme.base === 'dark' ? theme.color.defaultText : 'var(--brand-sapphire-60)',
+    backgroundColor: 'color-mix(in srgb, var(--brand-sapphire-60) 10%, ' + theme.background.app + ')'
+  },
+  '& button:hover': {
     backgroundColor: 'color-mix(in srgb, var(--brand-sapphire-60) 16%, ' + theme.background.app + ')'
   }
 }));
 
+const palettes = [
+  { id: 'low', label: 'Для цехов', name: 'Палитра для цехов', icon: PaintBrushIcon },
+  { id: 'high', label: 'Акцентная', name: 'Акцентная палитра', icon: ContrastIcon }
+];
+
 function PaletteToolbar() {
   const [globals, updateGlobals] = useGlobals();
   return (
-    <PaletteSelect
-      aria-label="Цветовая палитра"
-      value={globals.colorPalette ?? 'low'}
-      onChange={event => updateGlobals({ colorPalette: event.target.value })}
-    >
-      <option value="low">Палитра для цехов</option>
-      <option value="high">Акцентная палитра</option>
-    </PaletteSelect>
+    <PaletteSegments role="group" aria-label="Цветовая палитра">
+      {palettes.map(({ id, label, name, icon: Icon }) => {
+        const active = (globals.colorPalette ?? 'low') === id;
+        return (
+          <Button
+            key={id}
+            variant="ghost"
+            size="small"
+            active={active}
+            aria-pressed={active}
+            ariaLabel={name}
+            tooltip={name}
+            onClick={() => updateGlobals({ colorPalette: id })}
+          >
+            <Icon aria-hidden={true} />
+            <span>{label}</span>
+          </Button>
+        );
+      })}
+    </PaletteSegments>
   );
 }
 

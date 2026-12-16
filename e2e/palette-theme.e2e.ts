@@ -1,51 +1,50 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { readFileSync } from 'fs';
 
 import { contrastRatio } from '../src/components/_storybook/ColorPalette/contrast';
 import { contrast, luminance, tokenColor } from './contrast';
 
-test('вкладки страницы «Цвета» и селект toolbar синхронизированы в обе стороны', async ({ page }) => {
+function paletteButton(group: Locator, value: string) {
+  return group.getByRole('button', { name: value === 'high' ? 'Акцентная палитра' : 'Палитра для цехов', exact: true });
+}
+
+test('вкладки страницы «Цвета» и переключатель палитры синхронизированы в обе стороны', async ({ page }) => {
   await page.goto('/?path=/docs/introduction-colors--docs&globals=colorPalette:high');
   const preview = page.frameLocator('#storybook-preview-iframe');
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
+  // При смене темы проверяем конечные цвета кнопок.
+  await page.addStyleTag({ content: '[aria-label="Цветовая палитра"] button { transition: none !important }' });
   const highTab = preview.getByRole('tab', { name: 'Акцентная палитра', exact: true });
   const lowTab = preview.getByRole('tab', { name: 'Палитра для цехов', exact: true });
   await expect(highTab).toHaveAttribute('aria-selected', 'true');
-  await expect(palette).toHaveValue('high');
+  await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(palette).toHaveCSS('color-scheme', theme);
-    const text = await luminance(palette, 'color');
-    const background = await luminance(palette, 'backgroundColor');
-    expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
     const checkOptions = async (unselectedValue: string) => {
-      const unselected = palette.locator('option:not(:checked)');
-      await expect(unselected).toHaveAttribute('value', unselectedValue);
-      await expect(unselected).toHaveCSS('color', await palette.evaluate(el => getComputedStyle(el).color));
-      await expect(unselected).toHaveCSS(
-        'background-color',
-        await palette.evaluate(el => getComputedStyle(el).backgroundColor)
-      );
-      for (const option of [unselected, palette.locator('option:checked')]) {
+      for (const value of ['low', 'high']) {
+        const option = paletteButton(palette, value);
+        await expect(option).toHaveAttribute('aria-pressed', String(value !== unselectedValue));
+        await expect(option.locator('svg')).toBeVisible();
         expect(
           contrast(await luminance(option, 'color'), await luminance(option, 'backgroundColor'))
         ).toBeGreaterThanOrEqual(4.5);
       }
     };
     await checkOptions('low');
-    await palette.selectOption('low');
+    await paletteButton(palette, 'low').click();
     await expect(lowTab).toHaveAttribute('aria-selected', 'true');
     await checkOptions('high');
     await highTab.click();
-    await expect(palette).toHaveValue('high');
+    await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
     await expect(highTab).toHaveAttribute('aria-selected', 'true');
     await lowTab.click();
-    await expect(palette).toHaveValue('low');
-    await palette.selectOption('high');
+    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
+    await paletteButton(palette, 'high').click();
     await expect(highTab).toHaveAttribute('aria-selected', 'true');
   }
   await page.reload();
-  await expect(palette).toHaveValue('high');
+  await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
   await expect(highTab).toHaveAttribute('aria-selected', 'true');
 });
 
@@ -206,12 +205,12 @@ test('error secondary сохраняет красную иконку в обыч
     .evaluate(element => element.scrollIntoView({ block: 'center' }));
   const button = preview.getByRole('button', { name: 'Удалить', exact: true });
   await expect(button).toBeVisible();
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
     for (const value of ['low', 'high']) {
-      await palette.selectOption(value);
+      await paletteButton(palette, value).click();
       await expect.poll(() => button.evaluate(el => !!el.closest('.high-contrast-palette'))).toBe(value === 'high');
       for (const state of ['normal', 'hover', 'active', 'focus']) {
         await page.mouse.move(0, 0);
@@ -244,7 +243,7 @@ test('live editor previews follow the palette without recoloring code or documen
   const preview = page.frameLocator('#storybook-preview-iframe');
   const pane = preview.locator('.preview-container').first();
   await pane.scrollIntoViewIfNeeded();
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
@@ -254,14 +253,14 @@ test('live editor previews follow the palette without recoloring code or documen
     const docsBackground = await preview
       .locator('.sbdocs-wrapper')
       .evaluate(element => getComputedStyle(element).backgroundColor);
-    await palette.selectOption('high');
+    await paletteButton(palette, 'high').click();
     await expect(pane).toHaveCSS('background-color', theme === 'dark' ? 'rgb(24, 32, 42)' : 'rgb(240, 242, 244)');
     await expect
       .poll(() => pane.evaluate(element => getComputedStyle(element).getPropertyValue('--spectrum-red-10').trim()))
       .toBe(theme === 'dark' ? '#532622' : '#FFDAD5');
     await expect(code).toHaveCSS('background-color', codeBackground);
     await expect(preview.locator('.sbdocs-wrapper')).toHaveCSS('background-color', docsBackground);
-    await palette.selectOption('low');
+    await paletteButton(palette, 'low').click();
     await expect(pane).not.toHaveClass(/high-contrast-palette/);
     const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
       .match(/--spectrum-red-10:\s*([^;]+)/)![1]
@@ -276,14 +275,14 @@ test('canvas background fills the viewport without stretching the component', as
   await page.goto('/?path=/story/components-accordion-stories--accordion-sizes&globals=backgrounds.grid:!true');
   const preview = page.frameLocator('#storybook-preview-iframe');
   await expect(preview.locator('[data-ui-accordion]').first()).toBeVisible();
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   for (const width of [768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme });
       await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
       for (const value of ['high', 'low']) {
-        await palette.selectOption(value);
+        await paletteButton(palette, value).click();
         await expect
           .poll(() =>
             preview.locator('body').evaluate(element => {
@@ -315,13 +314,13 @@ test('global palette affects examples only; theme icons are on the right', async
   const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
   const surface = example.locator('.docs-story');
   await expect(surface).toBeVisible();
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   const docs = preview.locator('.sbdocs-wrapper');
   const originalDocsBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
   const originalManagerBackground = await page
     .locator('body')
     .evaluate(element => getComputedStyle(element).backgroundColor);
-  await palette.selectOption('high');
+  await paletteButton(palette, 'high').click();
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
   await expect(docs).toHaveCSS('background-color', originalDocsBackground);
   await expect(page.locator('body')).toHaveCSS('background-color', originalManagerBackground);
@@ -357,10 +356,10 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('/?path=/docs/components-accordion-stories--docs');
     const preview = page.frameLocator('#storybook-preview-iframe');
     const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
-    const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
+    const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
     const accordion = example.locator('[data-ui-accordion]').first();
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
-    await expect(palette).toHaveValue('low');
+    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     const original = readFileSync(`public/css/tokens/${theme}-tokens.css`, 'utf8')
       .match(/--brand-sapphire-60:\s*([^;]+)/)![1]
@@ -371,8 +370,8 @@ for (const theme of ['light', 'dark'] as const) {
       )
       .toBe(original);
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
-    await palette.selectOption('high');
-    await expect(palette).toHaveValue('high');
+    await paletteButton(palette, 'high').click();
+    await expect(paletteButton(palette, 'high')).toHaveAttribute('aria-pressed', 'true');
     await expect(preview.locator('.docs-story [role="status"]')).toHaveCount(0);
     await expect(example.locator('.docs-story')).toHaveCSS(
       'background-color',
@@ -387,8 +386,8 @@ for (const theme of ['light', 'dark'] as const) {
         accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
       )
       .toBe(theme === 'dark' ? '#619EFF' : '#1952B6');
-    await palette.selectOption('low');
-    await expect(palette).toHaveValue('low');
+    await paletteButton(palette, 'low').click();
+    await expect(paletteButton(palette, 'low')).toHaveAttribute('aria-pressed', 'true');
     await expect
       .poll(() =>
         accordion.evaluate(element => getComputedStyle(element).getPropertyValue('--brand-sapphire-60').trim())
@@ -438,8 +437,8 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('nlmk-theme-preference', { detail: 'system' })));
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'dark-theme');
 
-  const palette = page.getByRole('combobox', { name: 'Цветовая палитра', exact: true });
-  await palette.selectOption({ label: 'Акцентная палитра' });
+  const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
+  await paletteButton(palette, 'high').click();
   await expect(preview.locator('html')).toHaveClass(/high-contrast-palette/);
   await expect
     .poll(() =>
@@ -453,7 +452,7 @@ test('system theme, persistent manual override, reset and unchanged low-contrast
   );
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
-  await palette.selectOption({ label: 'Палитра для цехов' });
+  await paletteButton(palette, 'low').click();
   await expect(preview.locator('html')).not.toHaveClass(/high-contrast-palette/);
   await expect
     .poll(() =>

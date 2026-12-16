@@ -55,9 +55,13 @@
     transition: opacity 0.2s ease;
   }
 
-  &:hover::before {
+  &:not(button) {
+    cursor: default;
+  }
+
+  &:where(button):hover::before {
     opacity: 1;
-    background-color: var(--steel-30);
+    background-color: var(--pagination-hover-background, var(--steel-30));
   }
 }
 
@@ -72,6 +76,10 @@
 }
 
 .selected {
+  &:hover::before {
+    background-color: var(--pagination-selected-hover-background, var(--steel-30));
+  }
+
   &::before {
     opacity: 1;
     background-color: var(--steel-50);
@@ -99,6 +107,10 @@
 
 .chevron {
   background: none;
+
+  &:hover:not(:disabled, :active) {
+    background-color: var(--pagination-hover-background, var(--steel-30));
+  }
 }
 
 @mixin pagination-compact-layout {

@@ -23,7 +23,7 @@ const options: Array<{
   { id: EDensity.touch, name: 'Touch', tooltip: 'Сенсорная плотность (48 / 44 / 40px)', icon: PointerHandIcon }
 ];
 
-const Segments = styled.div(({ theme }) => ({
+export const ToolbarSegments = styled.div(({ theme }) => ({
   'display': 'inline-flex',
   'alignItems': 'center',
   'gap': 2,
@@ -44,7 +44,7 @@ export default function DensitySegments({
   onChange: (density: TToolbarDensity) => void;
 }) {
   return (
-    <Segments role="group" aria-label="Плотность контролов">
+    <ToolbarSegments role="group" aria-label="Плотность контролов">
       {options.map(option => {
         const Icon = option.icon;
         const isActive = selected === option.id;
@@ -65,6 +65,6 @@ export default function DensitySegments({
           </Button>
         );
       })}
-    </Segments>
+    </ToolbarSegments>
   );
 }

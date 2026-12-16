@@ -97,11 +97,11 @@
         border-right: 1px solid var(--border-bar-color);
     }
 
-    li[id$="-opt-steel10"] > div:first-child {
+    li:is([id$="-opt-default"], [id$="-opt-steel10"], [id$="-opt-mnemo10"]) > div:first-child {
         position: relative;
     }
 
-    li[id$="-opt-steel10"] > div:first-child::after {
+    li:is([id$="-opt-default"], [id$="-opt-steel10"], [id$="-opt-mnemo10"]) > div:first-child::after {
         position: absolute;
         inset: 0;
         border: 1px solid #4F6272;

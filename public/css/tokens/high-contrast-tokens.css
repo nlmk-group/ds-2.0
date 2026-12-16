@@ -166,6 +166,8 @@
   --table-warning-selected-background: var(--spectrum-yellow-30);
   --checkbox-brand-border: var(--steel-70);
   --option-selected-background: var(--brand-sapphire-30);
+  --pagination-selected-color: var(--steel-90);
+  --filter-tip-active-icon-color: var(--unique-bluewhite);
   --filter-icon-color: var(--steel-80);
   --button-error-secondary-icon-color: var(--steel-90);
   --button-warning-primary-badge-background: var(--spectrum-yellow-20);
@@ -367,6 +369,8 @@
   --table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 70%, var(--spectrum-yellow-20));
   --checkbox-brand-border: var(--steel-70);
   --option-selected-background: var(--brand-sapphire-30);
+  --pagination-selected-color: var(--unique-white);
+  --filter-tip-active-icon-color: var(--unique-bluewhite);
   --filter-icon-color: var(--steel-80);
   --button-error-secondary-icon-color: var(--steel-90);
   --button-warning-primary-badge-background: var(--spectrum-yellow-20);

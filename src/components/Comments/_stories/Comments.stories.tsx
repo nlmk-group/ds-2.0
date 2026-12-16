@@ -9,30 +9,25 @@ import styles from './Comments.stories.module.scss';
 
 import { argsTypes } from './argsTypes';
 
-const createWrapper =
-  (height = '100%') =>
-  (Story: any) => {
-    return (
-      <Box className={styles.wrapper} justifyContent="center">
-        <Box
-          p={16}
-          background="var(--steel-10)"
-          borderRadius={8}
-          flexDirection="column"
-          gap={20}
-          alignItems="flex-start"
-          width="100%"
-          height={height}
-        >
-          <Typography variant="Heading4">Комментарии</Typography>
-          <Story />
-        </Box>
+const withWrapper = (Story: any) => {
+  return (
+    <Box className={styles.wrapper} justifyContent="center">
+      <Box
+        p={16}
+        background="var(--steel-10)"
+        borderRadius={8}
+        flexDirection="column"
+        gap={20}
+        alignItems="flex-start"
+        width="100%"
+        height="100%"
+      >
+        <Typography variant="Heading4">Комментарии</Typography>
+        <Story />
       </Box>
-    );
-  };
-
-const withWrapper = createWrapper();
-const withFixedHeightWrapper = createWrapper('700px');
+    </Box>
+  );
+};
 
 export default {
   title: 'Components/Comments/Stories',
@@ -154,7 +149,7 @@ CommentsRefresh.args = {
   handleAddRootComment: () => {},
   handleAddReply: () => {}
 };
-CommentsRefresh.decorators = [withFixedHeightWrapper];
+CommentsRefresh.decorators = [withWrapper];
 
 export const CommentsOnlyView = (argTypes: ICommentsProps): JSX.Element => {
   return (

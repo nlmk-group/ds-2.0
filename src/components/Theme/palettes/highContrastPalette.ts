@@ -124,6 +124,8 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
     : 'var(--spectrum-yellow-30)',
   '--checkbox-brand-border': 'var(--steel-70)',
   '--option-selected-background': 'var(--brand-sapphire-30)',
+  '--pagination-selected-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--filter-tip-active-icon-color': 'var(--unique-bluewhite)',
   '--filter-icon-color': 'var(--steel-80)',
   '--button-error-secondary-icon-color': 'var(--steel-90)',
   '--button-warning-primary-badge-background': 'var(--spectrum-yellow-20)',

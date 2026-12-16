@@ -18,13 +18,24 @@ test('вкладки страницы «Цвета» и селект toolbar с�
     const text = await luminance(palette, 'color');
     const background = await luminance(palette, 'backgroundColor');
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
-    for (const option of await palette.locator('option').all()) {
-      expect(
-        contrast(await luminance(option, 'color'), await luminance(option, 'backgroundColor'))
-      ).toBeGreaterThanOrEqual(4.5);
-    }
+    const checkOptions = async (unselectedValue: string) => {
+      const unselected = palette.locator('option:not(:checked)');
+      await expect(unselected).toHaveAttribute('value', unselectedValue);
+      await expect(unselected).toHaveCSS('color', await palette.evaluate(el => getComputedStyle(el).color));
+      await expect(unselected).toHaveCSS(
+        'background-color',
+        await palette.evaluate(el => getComputedStyle(el).backgroundColor)
+      );
+      for (const option of [unselected, palette.locator('option:checked')]) {
+        expect(
+          contrast(await luminance(option, 'color'), await luminance(option, 'backgroundColor'))
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    };
+    await checkOptions('low');
     await palette.selectOption('low');
     await expect(lowTab).toHaveAttribute('aria-selected', 'true');
+    await checkOptions('high');
     await highTab.click();
     await expect(palette).toHaveValue('high');
     await expect(highTab).toHaveAttribute('aria-selected', 'true');

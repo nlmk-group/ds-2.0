@@ -73,8 +73,11 @@ const PaletteSelect = styled.select(({ theme }) => ({
   'backgroundColor': theme.background.app,
   '&:hover, &:focus-visible': { borderColor: 'var(--brand-sapphire-60)' },
   '&:focus-visible': { outline: '2px solid var(--brand-sapphire-60)', outlineOffset: 1 },
+  // Нативное меню может не отрисовать фон выбранной строки. Сохраняем читаемый текст на обеих.
   '& option': { color: theme.color.defaultText, backgroundColor: theme.background.app },
-  '& option:checked': { color: theme.color.inverseText, backgroundColor: 'var(--brand-sapphire-60)' }
+  '& option:checked': {
+    backgroundColor: 'color-mix(in srgb, var(--brand-sapphire-60) 16%, ' + theme.background.app + ')'
+  }
 }));
 
 function PaletteToolbar() {

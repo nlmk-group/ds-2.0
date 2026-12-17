@@ -5,7 +5,6 @@ import 'sb-theme-switcher/preview';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
 import '../public/css/main.css';
-import '../public/css/tokens/accent-tokens.css';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
 import { isDensity } from '../src/components/Density/context';

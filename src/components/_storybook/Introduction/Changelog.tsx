@@ -46,6 +46,58 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.35.0 - <span className={styles.date}>17.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Colors" page="introduction-colors--docs" />}>
+              <li>
+                Добавлена opt-in акцентная палитра: подключается отдельным CSS @nlmk/ds-2.0/css/tokens/accent-tokens.css
+                (светлая и тёмная темы в одном файле, в main.css не входит) и включается классом .accent-palette на
+                корне приложения или контейнере.
+              </li>
+              <li>
+                Улучшен контраст в акцентной палитре для Button, Alert, Badge, Checkbox, Status, Snackbar, Table,
+                Pagination, Avatar, Stepper, Input, PseudoInput, Filter, FilterTip, OptionItem, ToggleButtonGroup,
+                Sidebar и TreeList. Внутренние ролевые переменные палитры переведены на префикс --ds-accent-*.
+              </li>
+              <li>Без подключения accent-tokens.css и класса .accent-palette базовая палитра для цехов не меняется.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Theme" page="introduction-theme--docs" />}>
+              <li>
+                Хук useThemeSwitcher выставляет на html атрибут data-ds-theme=&quot;dark&quot; вместо data-theme, чтобы
+                не конфликтовать с @nlmk/mes-theme и другими темами, использующими data-theme.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem
+              title={
+                <>
+                  <ComponentLink name="ErrorPage" />, <ComponentLink name="Pagination" /> и{' '}
+                  <ComponentLink name="ToggleButtonGroup" />
+                </>
+              }
+            >
+              <li>
+                ErrorPage: контуры SVG-иллюстраций 403, 404 и ошибки по умолчанию переведены на CSS-переменные, в тёмной
+                теме иллюстрации стали читаемыми.
+              </li>
+              <li>
+                Pagination: убран hover и курсор-указатель с некликабельного разделителя «…», активная страница
+                сохраняет свой фон при наведении.
+              </li>
+              <li>ToggleButtonGroup: исправлено вертикальное выравнивание кнопок с подсказкой (Tooltip).</li>
+            </ReleaseItem>
+            <ReleaseItem title="Storybook и разработка">
+              <li>
+                Обновлён sb-theme-switcher до 1.2.0: автоматическое отслеживание системной темы без записи в
+                localStorage, кнопка переключения темы перенесена в правый тулбар.
+              </li>
+              <li>
+                Добавлен переключатель палитры («Для цехов» / «Акцентная»), синхронизированный со страницей
+                Introduction/Colors; палитра применяется только к примерам и live-превью.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.34.0 - <span className={styles.date}>14.12.26</span>
           </Typography>
           <ul className={styles.list}>

@@ -26,15 +26,15 @@
 
 @mixin input-color-states {
   &.error {
-    color: var(--spectrum-red-60);
+    color: var(--ds-accent-status-error-text, var(--spectrum-red-60));
   }
 
   &.warning {
-    color: var(--spectrum-yellow-60);
+    color: var(--ds-accent-status-warning-text, var(--spectrum-yellow-60));
   }
 
   &.success {
-    color: var(--spectrum-green-60);
+    color: var(--ds-accent-status-success-text, var(--spectrum-green-60));
   }
 }
 
@@ -153,7 +153,7 @@
   @include font-styles;
   border-radius: 4px;
   z-index: 2;
-  border: 1px solid var(--steel-50);
+  border: 1px solid var(--ds-accent-input-border-color, var(--steel-50));
   outline: none;
   background: var(--steel-10);
   font-variant-numeric: tabular-nums lining-nums;
@@ -360,7 +360,7 @@
   }
 }
 .required {
-  color: var(--spectrum-red-60);
+  color: var(--ds-accent-status-error-text, var(--spectrum-red-60));
 }
 
 @include touch {

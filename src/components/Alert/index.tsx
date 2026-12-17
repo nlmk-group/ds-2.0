@@ -58,7 +58,7 @@ const Alert: FC<IAlertProps> = ({
               onClick={close}
               className={styles.close}
               size="m"
-              iconButton={<IconCloseOutlined24 htmlColor="var(--steel-70)" />}
+              iconButton={<IconCloseOutlined24 htmlColor="var(--alert-close-icon-color, var(--steel-70))" />}
               data-ui-alert-close-button
             />
           )}

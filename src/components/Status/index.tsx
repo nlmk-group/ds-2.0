@@ -10,7 +10,7 @@ import { IStatusProps } from './types';
 import styles from './Status.module.scss';
 
 import { EStatusColor, EStatusFill, EStatusSize } from './enums';
-import { iconColors } from './iconColors';
+import { iconColors, solidIconColors } from './iconColors';
 
 const childrenVariants: Record<EStatusSize, ETypographyVariants> = {
   [EStatusSize.l]: ETypographyVariants['Subheading3-Medium'],
@@ -51,14 +51,13 @@ export const Status: FC<IStatusProps> = ({
     styles[`color-${color}`],
     styles[`size-${size}`]
   );
-
   return (
-    <div className={classes} data-ui-status>
+    <div className={classes} data-ui-status data-ui-status-solid-color={fill === EStatusFill.solid ? color : undefined}>
       {typeof icon === 'string' ? (
         <Icon
           name={icon}
           containerSize={iconContainerSizes[fill][size]}
-          htmlColor={iconColors[color]}
+          htmlColor={(fill === EStatusFill.solid ? solidIconColors : iconColors)[color]}
           data-ui-status-icon
         />
       ) : (

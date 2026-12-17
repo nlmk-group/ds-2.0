@@ -1,22 +1,19 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 
+import 'sb-theme-switcher/preview';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
 
 import '../public/css/main.css';
-import { isDensity } from '../src/components/Density/context';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
+import { isDensity } from '../src/components/Density/context';
 import { devices } from './devices';
+import { withPalette } from './PalettePreview';
 import { storybookLightTheme } from './storybookTheme';
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
-let docsModule: DocsModule | undefined;
-const loadDocs = () =>
-  import('sb-theme-switcher/docs').then(module => {
-    docsModule = module;
-    return { default: module.DocsContainer };
-  });
+const loadDocs = () => import('sb-theme-switcher/docs').then(module => ({ default: module.DocsContainer }));
 const LazyDocsContainer = React.lazy(loadDocs);
 if (new URLSearchParams(window.location.search).get('viewMode') === 'docs') {
   void loadDocs().catch(() => {
@@ -29,10 +26,26 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     Object.fromEntries(
       Object.entries(argTypes).map(([key, arg]) => [
         key,
-        isStyleProp(key, arg, title.split('/')[1]) ? { ...arg, control: false, table: { ...arg.table, disable: true } } : arg
+        isStyleProp(key, arg, title.split('/')[1])
+          ? { ...arg, control: false, table: { ...arg.table, disable: true } }
+          : arg
       ])
     )
 ];
+
+export const args = { colorPalette: 'default' };
+export const globalTypes = {
+  colorPalette: { description: 'Палитра только для примеров компонентов' }
+};
+export const argTypes = {
+  colorPalette: {
+    name: 'Цветовая палитра',
+    description: 'Палитры со страницы «Цвета»: палитра для цехов и акцентная палитра со значениями из Figma.',
+    options: ['default', 'accent'],
+    control: false,
+    table: { disable: true }
+  }
+};
 
 export const parameters = {
   viewport: { options: devices },
@@ -50,21 +63,18 @@ export const parameters = {
   layout: 'centered',
   backgrounds: {
     options: {
-      default: { name: 'default', value: 'var(--background-default, #edeeef)' },
-      info: { name: 'info', value: 'var(--background-info, #636f7f)' },
-      blue: { name: 'blue', value: 'var(--background-blue, #4c5f73)' }
+      default: { name: 'unique-background', value: 'var(--unique-background, #edeeef)' },
+      steel10: { name: 'steel-10', value: 'var(--steel-10, #ffffff)' },
+      mnemo10: { name: 'mnemo-10', value: 'var(--mnemo-10, #f2f6fb)' }
     }
   },
   docs: {
     // Темы берутся автоматически из опций аддона sb-theme-switcher (main.js)
-    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) =>
-      docsModule ? (
-        <docsModule.DocsContainer {...props} />
-      ) : (
-        <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
-          <LazyDocsContainer {...props} />
-        </React.Suspense>
-      ),
+    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) => (
+      <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
+        <LazyDocsContainer {...props} />
+      </React.Suspense>
+    ),
     source: { type: 'code' },
     theme: storybookLightTheme
   },
@@ -106,6 +116,7 @@ const DensityDecorator = ({ density, children }: { density?: unknown; children: 
 };
 
 export const decorators = [
+  withPalette,
   (Story: React.ComponentType, context: { globals?: { density?: unknown } }) => (
     <DensityDecorator density={context.globals?.density}>
       <BrowserRouter>

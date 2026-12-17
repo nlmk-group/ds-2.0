@@ -17,7 +17,8 @@ const OptionItem: FC<IOptionItemProps> = ({
   isFocused,
   isSelected = false,
   onSelect,
-  size = sizesMappingOptionItem.m
+  size = sizesMappingOptionItem.m,
+  ...attributes
 }) => {
   const itemRef = useRef<HTMLDivElement>(null);
 
@@ -70,6 +71,7 @@ const OptionItem: FC<IOptionItemProps> = ({
       style={itemStyles}
       data-size={size}
       data-ui-option-item
+      {...Object.fromEntries(Object.entries(attributes).filter(([name]) => name.startsWith('data-')))}
     >
       {enhancedChildren ?? label}
     </ListItem>

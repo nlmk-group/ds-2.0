@@ -66,7 +66,7 @@
 
 .companyName {
   flex: 1;
-  opacity: 0.5;
+  opacity: var(--ds-accent-sidebar-company-opacity, 0.5);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

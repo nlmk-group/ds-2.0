@@ -24,6 +24,7 @@ const ToggleButtonTooltip: FC<ITooltipProps> = props => {
     <Tooltip
       {...props}
       className={clsx(
+        styles['tooltip-button'],
         size === 's' && styles['tooltip-s'],
         (placement === 'left' || placement === 'right') && compactSideHelperStyle,
         compactTopHelperStyle && styles['tooltip-top-helper-s'],

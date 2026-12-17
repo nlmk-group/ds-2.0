@@ -23,4 +23,5 @@ export interface IOptionItemProps {
   isSelected?: boolean;
   onSelect?: () => void;
   size?: TOptionItemSize;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
 }

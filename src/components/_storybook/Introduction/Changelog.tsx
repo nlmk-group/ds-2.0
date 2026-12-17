@@ -93,106 +93,69 @@ export const Changelog = () => {
           <ul className={styles.list}>
             <ReleaseItem title={<ComponentLink name="Density" page="introduction-density--docs" />}>
               <li>
-                Добавлены DensityProvider, хук useDensity и атрибут data-density со значениями default, touch и auto.
-                Высоты контролов задаются токенами <code>--ds-*</code>: 40 / 32 / 28 пикселей в default и 48 / 44 / 40
-                пикселей в touch.
+                Добавлена настройка плотности через <code>DensityProvider</code>, <code>useDensity</code> и атрибут{' '}
+                <code>data-density</code> со значениями <code>default</code>, <code>touch</code> и <code>auto</code>.
               </li>
               <li>
-                На токены переведены Button, Input, Checkbox, Radio, Switch, Tabs, SimpleSelect, MultiSelect,
-                DatePicker, TimePicker, Autocomplete, ComboBox, Filter, Dropdown, ToggleButtonGroup, SegmentButtonGroup,
-                Accordion, Pagination, ListItem и OptionItem. У Button также добавлены токены отступов{' '}
-                <code>--ds-button-padding-*</code>.
+                Размеры Button, контролов форм, селектов, пикеров, навигации и строк Table переведены на токены{' '}
+                <code>--ds-*</code>, отступы Button — на <code>--ds-button-padding-*</code>.
               </li>
               <li>
-                Без явного включения плотности ничего не меняется. При заданном data-density прежнее увеличение
-                контролов на сенсорных экранах отключается.
-              </li>
-            </ReleaseItem>
-            <ReleaseItem title={<ComponentLink name="Table" page="table-stories--docs" />}>
-              <li>Высоты строк переведены на токены: 56 / 40 / 32 пикселя в default и 64 / 48 / 44 пикселя в touch.</li>
-            </ReleaseItem>
-            <ReleaseItem title="Нижние шторки">
-              <li>
-                На экранах уже 600 пикселей DatePicker, TimePicker, SimpleSelect и MultiSelect открываются нижней
-                шторкой, а Modal — нижним листом. Прежний вид возвращается через{' '}
-                <code>presentation=&quot;popover&quot;</code> у пикеров и списков выбора или{' '}
-                <code>mobileVariant=&quot;center&quot;</code> у Modal.
-              </li>
-              <li>
-                Шторки закрываются свайпом вниз, учитывают prefers-reduced-motion и не прыгают по высоте при поиске. В
-                селектах работает выбор с клавиатуры. В DatePicker со временем добавлены вкладки «Календарь» и «Время» с
-                кнопкой «Далее».
+                По умолчанию ничего не меняется. При включённой плотности отключается прежнее увеличение контролов на
+                сенсорных экранах.
               </li>
             </ReleaseItem>
             <ReleaseItem
               title={
                 <>
-                  <ComponentLink name="SimpleSelect" /> и <ComponentLink name="MultiSelect" />
+                  <ComponentLink name="DatePicker" />, <ComponentLink name="TimePicker" />,{' '}
+                  <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" /> и{' '}
+                  <ComponentLink name="Modal" />
                 </>
               }
             >
               <li>
-                Добавлено свойство loading. В readOnly и loading усилена защита от открытия списка, выбора и сброса
-                значения.
+                На экранах уже 600 пикселей селекты, пикеры и Modal открываются нижней шторкой с закрытием свайпом вниз.
+                Прежний вид возвращается через <code>presentation=&quot;popover&quot;</code> или{' '}
+                <code>mobileVariant=&quot;center&quot;</code>.
               </li>
-              <li>
-                В touch высота пунктов совпадает с высотой поля. Длинный текст в закрытом поле обрезается многоточием.
-              </li>
+              <li>В DatePicker с выбором времени шторка разделена на вкладки «Календарь» и «Время».</li>
             </ReleaseItem>
             <ReleaseItem
               title={
                 <>
-                  <ComponentLink name="Input" /> и <ComponentLink name="Filter" />
-                </>
-              }
-            >
-              <li>
-                Кнопка сброса в Input теперь выводится элементом button с aria-label и доступна с клавиатуры. В тестах с{' '}
-                <code>getByRole(&apos;button&apos;)</code> может понадобиться уточнить имя кнопки.
-              </li>
-              <li>
-                Длинный текст в Input обрезается многоточием. В touch добавлен зазор между кнопкой сброса и правой
-                иконкой. Отступы Textarea выровнены с Input, а крестик в Filter больше не прилипает к краю.
-              </li>
-            </ReleaseItem>
-            <ReleaseItem title={<ComponentLink name="Modal" />}>
-              <li>
-                Добавлено необязательное свойство initialFocusRef для управления начальным фокусом и поддержка
-                prefers-reduced-motion. Исправлен отступ кнопки закрытия на планшетах в touch.
-              </li>
-            </ReleaseItem>
-            <ReleaseItem
-              title={
-                <>
-                  <ComponentLink name="Card" />, <ComponentLink name="Header" />, <ComponentLink name="Pagination" /> и{' '}
-                  <ComponentLink name="Accordion" />
+                  <ComponentLink name="Card" />, <ComponentLink name="Header" /> и <ComponentLink name="Pagination" />
                 </>
               }
             >
               <li>
                 Card, Header и Pagination подстраиваются под ширину родителя через <code>@container</code>, если задать
-                родителю <code>container-type: inline-size</code>. Прежние правила <code>@media</code> сохранены.
-              </li>
-              <li>
-                В Accordion и Header длинные заголовки больше не распирают контейнер. Заголовок Header не сжимается до
-                одной буквы.
+                ему <code>container-type: inline-size</code>. Прежние правила <code>@media</code> сохранены.
               </li>
             </ReleaseItem>
             <ReleaseItem
               title={
                 <>
-                  <ComponentLink name="Tabs" />, <ComponentLink name="TimePicker" /> и <ComponentLink name="Button" />
+                  <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" />,{' '}
+                  <ComponentLink name="Input" />, <ComponentLink name="Modal" />, <ComponentLink name="Tabs" /> и{' '}
+                  <ComponentLink name="TimePicker" />
                 </>
               }
             >
               <li>
-                В Tabs свойство label у Tab теперь принимает ReactNode. Добавлена защита при отсутствии ResizeObserver.
+                В SimpleSelect и MultiSelect добавлено свойство <code>loading</code> и усилена защита от изменения
+                значения в состояниях <code>readOnly</code> и <code>loading</code>.
               </li>
               <li>
-                В TimePicker прокрутка к выбранному времени рассчитывается по реальной высоте элементов вместо 40
-                пикселей. Открытая панель закрывается по Escape с откатом несохранённого значения.
+                Кнопка сброса Input теперь выводится элементом <code>button</code> с <code>aria-label</code> и доступна
+                с клавиатуры. В тестах с <code>getByRole(&apos;button&apos;)</code> может понадобиться уточнить имя
+                кнопки.
               </li>
-              <li>Исправлена высота Button размера m на сенсорных экранах — теперь она не меньше высоты s и xs.</li>
+              <li>
+                В Modal добавлено свойство <code>initialFocusRef</code>, в Tabs свойство <code>label</code> у Tab теперь
+                принимает <code>ReactNode</code>.
+              </li>
+              <li>В TimePicker открытая панель закрывается по Escape с откатом несохранённого значения.</li>
             </ReleaseItem>
           </ul>
           <Typography variant="Subheading3-Medium">

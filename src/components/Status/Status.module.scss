@@ -17,25 +17,6 @@
   overflow: hidden;
 }
 
-.process-icon,
-.process-icon-outline {
-  display: contents;
-}
-
-.process-icon-filled {
-  display: none;
-}
-
-:global(.accent-palette) {
-  .process-icon-outline {
-    display: none;
-  }
-
-  .process-icon-filled {
-    display: contents;
-  }
-}
-
 .size-s.fill-solid {
   padding: 4px 12px 4px 8px;
   border-radius: 13px;

@@ -62,9 +62,8 @@ for (const theme of ['light', 'dark']) {
       const stock = page.getByRole('table', { name: 'Остатки на складе' });
       const row = stock.getByRole('row').filter({ has: page.getByText('Лист оцинкованный', { exact: true }) });
       const ordered = row.locator('[data-ui-status]').filter({ hasText: 'Под заказ' });
-      const matchingGlyph = accent ? 'filled' : 'outlined';
-      const svg = ordered.locator(`[data-status-process-glyph="${matchingGlyph}"] svg`);
-      await expect(ordered.locator('[data-ui-status-icon] svg:visible')).toHaveCount(1);
+      const svg = ordered.locator('svg');
+      await expect(svg).toHaveCount(1);
       await expect(svg).toBeVisible();
       await expect(svg).toHaveAttribute('viewBox', '0 0 16 16');
       await expect(svg).toHaveCSS('width', '16px');
@@ -82,8 +81,8 @@ for (const theme of ['light', 'dark']) {
         `${story('components-status-stories--status-default')}&args=icon:IconInProcessOutlined16;size:s;fill:solid`
       );
       const standalone = page.locator('[data-ui-status]');
-      await expect(standalone.locator('svg:visible')).toHaveCount(1);
-      await expect(standalone.locator(`[data-status-process-glyph="${matchingGlyph}"] svg`)).toBeVisible();
+      await expect(standalone.locator('svg')).toHaveCount(1);
+      await expect(standalone.locator('svg')).toBeVisible();
 
       for (const [color, iconToken] of [
         ['default', '--brand-sapphire-60'],

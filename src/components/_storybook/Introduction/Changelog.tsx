@@ -59,16 +59,6 @@ export const Changelog = () => {
                 <code>--steel-*</code>, <code>--brand-sapphire-*</code>, <code>--unique-*</code> и{' '}
                 <code>--spectrum-*</code>.
               </li>
-              <li>Объём CSS-токенов в сборке уменьшен с 303 КБ до 59 КБ.</li>
-            </ReleaseItem>
-            <ReleaseItem title="Экспорты пакета">
-              <li>
-                Вместо <code>./css/*</code> в <code>package.json</code> указан явный список CSS-файлов — импорт CSS из
-                пакета доступен только по этим путям.
-              </li>
-              <li>
-                Удалён внутренний подпуть <code>@nlmk/ds-2.0/Colors</code> — импорты по нему больше не работают.
-              </li>
             </ReleaseItem>
           </ul>
           <Typography variant="Subheading3-Medium">

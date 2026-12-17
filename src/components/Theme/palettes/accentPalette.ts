@@ -126,7 +126,7 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--ds-accent-status-warning-solid-text': 'var(--unique-black)',
   '--ds-accent-avatar-placeholder-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--ds-accent-sidebar-company-opacity': '0.75',
-  '--ds-accent-avatar-overlay-background': 'var(--brand-sapphire-60)',
+  '--ds-accent-avatar-overlay-background': 'color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent)',
   '--ds-accent-avatar-overlay-color': dark ? 'var(--unique-black)' : 'var(--unique-white)',
   '--ds-accent-badge-grey-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--ds-accent-badge-warning-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',

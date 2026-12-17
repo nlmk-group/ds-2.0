@@ -955,3 +955,28 @@ test('Сегменты сохраняют плотность и различаю
     }
   }
 });
+
+test('Breadcrumbs подсвечивает текст пункта меню при наведении на всю строку', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-breadcrumbs-stories--breadcrumbs-default&viewMode=story&args=width:250px');
+  await page.getByTestId('HIDDEN_OPTIONS_BUTTON').click();
+
+  const item = page.locator('[data-ui-crumbs-list-item]').filter({ hasText: 'Производство' }).first();
+  const link = item.getByRole('link', { name: 'Производство', exact: true });
+  await expect(link).toBeVisible();
+
+  const itemBox = await item.boundingBox();
+  const linkBox = await link.boundingBox();
+  expect(linkBox!.width).toBeGreaterThanOrEqual(itemBox!.width - 1);
+
+  const hoverColor = await link.evaluate(element => {
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--brand-sapphire-60)';
+    document.body.appendChild(probe);
+    const resolved = getComputedStyle(probe).color;
+    probe.remove();
+    return resolved;
+  });
+
+  await item.hover({ position: { x: itemBox!.width - 12, y: itemBox!.height / 2 } });
+  await expect(link).toHaveCSS('color', hoverColor);
+});

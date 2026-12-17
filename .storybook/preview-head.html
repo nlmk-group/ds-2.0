@@ -21,6 +21,7 @@
 
     html[data-sb-surface] {
         --sb-canvas-background: var(--unique-background);
+        --sb-example-surface: var(--sb-canvas-background);
     }
 
     html[data-sb-surface="steel10"] {
@@ -42,16 +43,9 @@
         --background-default: var(--unique-background);
     }
 
-    .docs-story {
-        background-color: var(--unique-background) !important;
-    }
-
-    html.accent-palette[data-sb-surface="steel10"] {
-        --unique-background: var(--steel-10);
-    }
-
-    html.accent-palette[data-sb-surface="mnemo10"] {
-        --unique-background: var(--mnemo-10);
+    body #storybook-docs .docs-story {
+        background: var(--unique-background) !important;
+        background-blend-mode: normal !important;
     }
 
     input, button, select, textarea {

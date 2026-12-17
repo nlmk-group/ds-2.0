@@ -63,7 +63,7 @@ $outline-colors: (
 @each $variant in $variants {
   .#{"" + $variant} {
     background-color: map.get($bg-colors, $variant);
-    color: var(--steel-90);
+    color: var(--ds-accent-badge-#{$variant}-text, var(--steel-90));
   }
 
   .outline-#{"" + $variant} {

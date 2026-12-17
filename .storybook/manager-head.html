@@ -96,6 +96,20 @@
         flex-direction: column;
         border-right: 1px solid var(--border-bar-color);
     }
+
+    li:is([id$="-opt-default"], [id$="-opt-steel10"], [id$="-opt-mnemo10"]) > div:first-child {
+        position: relative;
+    }
+
+    li:is([id$="-opt-default"], [id$="-opt-steel10"], [id$="-opt-mnemo10"]) > div:first-child::after {
+        position: absolute;
+        inset: 0;
+        border: 1px solid #4F6272;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+    }
+
 </style>
 
 <!-- Yandex.Metrika counter -->

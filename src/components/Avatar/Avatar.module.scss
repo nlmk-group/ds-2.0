@@ -17,14 +17,14 @@ $white: var(--unique-white);
   flex-shrink: 0;
   position: relative;
   background-color: var(--steel-50);
-  color: var(--unique-white);
+  color: var(--ds-accent-avatar-placeholder-color, var(--unique-white));
 
   &:hover:has(.letters, .user-icon) {
     background-color: var(--steel-40);
   }
 
   &:hover {
-    color: var(--unique-white);
+    color: var(--ds-accent-avatar-placeholder-color, var(--unique-white));
     cursor: pointer;
   }
 
@@ -94,13 +94,16 @@ $white: var(--unique-white);
   justify-content: center;
   background-color: var(--brand-sapphire-60);
   opacity: 0;
-  color: var(--unique-white);
+  color: var(--ds-accent-avatar-overlay-color, var(--unique-white));
   cursor: pointer;
   z-index: var(--z-base);
 
   .avatar:hover & {
     opacity: 1;
-    background-color: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
+    background-color: var(
+      --ds-accent-avatar-overlay-background,
+      color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent)
+    );
   }
   inset: 0;
 }
@@ -123,7 +126,7 @@ $white: var(--unique-white);
 }
 
 .letters {
-  color: var(--ac-avatar-placeholder-default-initials, var(--unique-white));
+  color: var(--ds-accent-avatar-placeholder-color, var(--ac-avatar-placeholder-default-initials, var(--unique-white)));
   @include flex-center;
   cursor: default;
   width: 100%;

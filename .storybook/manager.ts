@@ -1,5 +1,6 @@
 import './DeviceToolbar';
 import './DensityToolbar';
+import './PaletteToolbar';
 
 const metadata = document.querySelector<HTMLMetaElement>('meta[name="ds-package"]')!;
 
@@ -14,7 +15,7 @@ function mountPackageLabel() {
   document.getElementById('storybook-sidebar-region')?.append(label);
 }
 
-// The manager remounts the sidebar when switching between mobile navigation and fullscreen.
+// Мобильное меню монтируется в портале вне #root.
 const observer = new MutationObserver(mountPackageLabel);
-observer.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
+observer.observe(document.body, { childList: true, subtree: true });
 mountPackageLabel();

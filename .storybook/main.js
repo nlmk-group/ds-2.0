@@ -91,16 +91,17 @@ export default {
           },
           {
             id: 'dark',
-            title: 'Темная',
+            title: 'Тёмная',
             class: 'dark-theme',
             storybookTheme: storybookDarkTheme
           }
         ],
         storageKey: 'nlmk-storybook-theme',
+        placement: 'right',
         labels: {
           switchTheme: 'Переключить тему',
           selectTheme: 'Выбрать тему',
-          switchToTheme: 'Переключить на тему {theme}'
+          switchToTheme: '{theme} тема'
         }
       }
     }

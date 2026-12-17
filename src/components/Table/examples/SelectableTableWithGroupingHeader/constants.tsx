@@ -5,7 +5,7 @@ import IconScheduleTimeWatchOutlined24 from '@components/Icon/IconsDirectory/Sys
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Checkbox, Status } from '@components/index';
 import { EStatusColor } from '@components/Status/enums';
-import { iconColors } from '@components/Status/iconColors';
+import { solidIconColors } from '@components/Status/iconColors';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 
 import { EStatus, ISelectionWithGrouping } from './types';
@@ -99,7 +99,7 @@ export const columns: ColumnDef<ISelectionWithGrouping>[] = [
       return (
         <Status
           color={color}
-          icon={<StaticIcon glyph={icon} containerSize={16} htmlColor={iconColors[color]} />}
+          icon={<StaticIcon glyph={icon} containerSize={16} htmlColor={solidIconColors[color]} />}
           size="s"
           fill="solid"
         >

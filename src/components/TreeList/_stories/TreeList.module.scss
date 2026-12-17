@@ -1,4 +1,6 @@
 .wrapper {
+  box-sizing: border-box;
+  max-width: 100%;
   background-color: var(--steel-10);
   padding: clamp(12px, 3vw, 30px);
   border-radius: 10px;

@@ -1,6 +1,6 @@
 {
   "name": "@nlmk/ds-2.0",
-  "version": "2.34.0",
+  "version": "2.35.0",
   "author": "NLMK IT",
   "public": false,
   "type": "module",
@@ -16,6 +16,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "token:accent": "tsx script/generateAccentTokens.ts",
     "check-types": "tsc --noemit",
     "convert:dark-theme-tokens": "node script/creatingDarkThemeConst.js",
     "start": "yarn convert:dark-theme-tokens && vite",
@@ -157,7 +158,7 @@
     "rimraf": "^6.0.1",
     "rollup-plugin-typescript-paths": "^1.5.0",
     "sass-loader": "10.1.0",
-    "sb-theme-switcher": "1.0.1",
+    "sb-theme-switcher": "1.2.0",
     "storybook": "^10.6.9",
     "storybook-addon-turbo-build": "2.0.1",
     "style-dictionary": "3.7.1",

@@ -96,7 +96,6 @@ test('MultiSelect в режиме шторки выбирает нескольк
     .first()
     .boundingBox())!;
   expect(Math.abs(selectAllBox.x - firstOptionBox.x)).toBeLessThanOrEqual(1);
-
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Aluminum' }).click();
   await dialog.locator('[data-ui-option-item]').filter({ hasText: 'Nickel' }).click();
   await expect(dialog.locator('[data-ui-overlay-sheet-footer]')).toContainText('Выбрано: 2');
@@ -144,6 +143,15 @@ test('DatePicker и TimePicker открываются шторкой и корр
   const timeDialogBox = (await timeDialog.boundingBox())!;
   const selectorBox = (await selector.boundingBox())!;
   expect(selectorBox.width).toBeGreaterThanOrEqual(timeDialogBox.width - 36);
+  if (info.project.name === 'mobile-width') {
+    const columnWidths = await selector.evaluate(element =>
+      getComputedStyle(element).gridTemplateColumns.split(' ').map(Number.parseFloat)
+    );
+    expect(columnWidths).toHaveLength(2);
+    expect(Math.abs(columnWidths[0] - columnWidths[1])).toBeLessThanOrEqual(1);
+    expect(selectorBox.height).toBeCloseTo(page.viewportSize()!.height * 0.42, 0);
+    await expect(selector).toHaveCSS('box-shadow', 'none');
+  }
 
   const cancelButton = timeDialog.getByRole('button', { name: 'Отмена' });
   const applyButton = timeDialog.getByRole('button', { name: 'Применить' });

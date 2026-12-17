@@ -44,9 +44,7 @@ const dropdownOptionsComponent = (
         }}
       >
         <Box display="flex" alignItems="center" gap="8px">
-          <div style={{ position: 'relative', top: '2px' }}>
-            <IconStarOutlined24 htmlColor="var(--brand-sapphire-60)" />
-          </div>
+          <IconStarOutlined24 htmlColor="var(--brand-sapphire-60)" />
           <Typography variant="Body1-Medium">{value}</Typography>
         </Box>
       </DropdownMenuItem>

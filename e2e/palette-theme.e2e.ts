@@ -75,6 +75,8 @@ test('палитра в Docs влияет только на примеры, а �
   const example = preview.locator('#anchor--primary--components-accordion-stories--accordion-default');
   const surface = example.locator('.docs-story');
   await expect(example.locator('[data-ui-accordion]').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Preview background/ })).toHaveCount(0);
+  await expect(page.getByRole('switch', { name: 'Grid visibility', exact: true })).toHaveCount(0);
 
   const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
   const docs = preview.locator('.sbdocs-wrapper');
@@ -106,6 +108,8 @@ test('системная тема, ручное переключение, сох
   const preview = page.frameLocator('#storybook-preview-iframe');
   expect(await page.evaluate(() => localStorage.getItem('nlmk-storybook-theme'))).toBeNull();
   await expect(preview.locator('[data-ui-button="true"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Preview background/ })).toBeVisible();
+  await expect(page.getByRole('switch', { name: 'Grid visibility', exact: true })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light-theme');
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
 
@@ -120,6 +124,8 @@ test('системная тема, ручное переключение, сох
 
   await page.reload();
   await expect(preview.locator('[data-ui-button="true"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Preview background/ })).toBeVisible();
+  await expect(page.getByRole('switch', { name: 'Grid visibility', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Тёмная тема', exact: true })).toBeVisible();
   await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
 
@@ -163,4 +169,55 @@ test('страница «Цвета» в акцентной палитре со�
     await expect(panel.getByText(family, { exact: true })).toBeVisible();
   }
   await expect(panel.getByText('var(--spectrum-red-10)', { exact: true })).toBeVisible();
+});
+
+test('история «Тема рабочего места» не зависит от тёмной темы Storybook в акцентной палитре', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => {
+    window.localStorage.setItem('theme', 'light');
+  });
+  await page.goto('/?path=/story/introduction-theme--settings&globals=colorPalette:accent');
+
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  const heading = preview.getByText('Тема рабочего места', { exact: true });
+  const panel = heading.locator('..');
+  const toggle = preview.getByRole('switch', { name: 'Тёмная тема', exact: true });
+
+  await expect(heading).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  await expect(preview.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+
+  const lightBackground = await panel.evaluate(element => getComputedStyle(element).backgroundColor);
+  expect(contrast(await luminance(heading, 'color'), await luminance(panel, 'backgroundColor'))).toBeGreaterThanOrEqual(
+    4.5
+  );
+
+  await toggle.press('Space');
+  await expect(toggle).toBeChecked();
+  await expect(panel).not.toHaveCSS('background-color', lightBackground);
+  expect(contrast(await luminance(heading, 'color'), await luminance(panel, 'backgroundColor'))).toBeGreaterThanOrEqual(
+    4.5
+  );
+
+  await page.getByRole('button', { name: 'Светлая тема', exact: true }).click();
+  await expect(preview.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+
+  const welcomeLink = page.locator('#introduction-welcome');
+  if (await welcomeLink.isVisible()) {
+    await welcomeLink.click();
+    await expect(preview.locator('html')).toHaveAttribute('data-theme', 'light-theme');
+  }
+});
+
+test('подложка примера подстраивается под выбранный фон холста в обеих палитрах', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  for (const palette of ['default', 'accent'] as const) {
+    await page.goto(
+      `/iframe.html?id=components-accordion-stories--accordion-default&viewMode=story&globals=backgrounds.value:mnemo10;colorPalette:${palette}`
+    );
+    const wrapper = page.locator('#storybook-root > div > div').first();
+    await expect(wrapper).toBeVisible();
+    const canvasColor = await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
+    await expect(wrapper).toHaveCSS('background-color', canvasColor);
+  }
 });

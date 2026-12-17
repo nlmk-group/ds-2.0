@@ -100,10 +100,7 @@ $white: var(--unique-white);
 
   .avatar:hover & {
     opacity: 1;
-    background-color: var(
-      --ds-accent-avatar-overlay-background,
-      color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent)
-    );
+    background-color: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
   }
   inset: 0;
 }

@@ -30,7 +30,7 @@ const pairs = [
   ['--ds-accent-filter-tip-active-icon-color', '--spectrum-sky-10'],
   ['--ds-accent-avatar-placeholder-color', '--steel-50'],
   ['--ds-accent-avatar-placeholder-color', '--steel-40'],
-  ['--ds-accent-avatar-overlay-color', '--ds-accent-avatar-overlay-background'],
+  ['--ds-accent-avatar-overlay-color', '--brand-sapphire-60'],
   ['--ds-accent-status-success-solid-text', '--ds-accent-status-success-solid-background'],
   ['--ds-accent-status-error-solid-text', '--spectrum-red-50'],
   ['--ds-accent-status-warning-solid-text', '--spectrum-yellow-50'],

@@ -113,5 +113,18 @@ for (const theme of ['light', 'dark'] as const) {
       ),
       'Table status icon'
     ).toBeGreaterThanOrEqual(3);
+
+    await page.goto(story('components-avatar-stories--default-avatars-with-sizes', true));
+    const avatar = page.locator('[data-ui-avatar]').first();
+    const overlay = avatar.locator('[data-ui-avatar-xxxl-overlay]');
+    await avatar.hover();
+    await expect(overlay).toHaveCSS('opacity', '1');
+    const overlayAlpha = await overlay.evaluate(element => {
+      const value = getComputedStyle(element).backgroundColor;
+      const match = value.match(/rgba\([^)]*,\s*([0-9.]+)\)|\/\s*([0-9.]+)\)/);
+      return match ? Number(match[1] ?? match[2]) : 1;
+    });
+    expect(overlayAlpha, 'Avatar hover overlay stays translucent').toBeLessThan(0.95);
+    expect(overlayAlpha, 'Avatar hover overlay remains visible').toBeGreaterThan(0.5);
   });
 }

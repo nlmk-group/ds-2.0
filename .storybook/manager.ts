@@ -1,3 +1,4 @@
+import './BackgroundToolbar';
 import './DeviceToolbar';
 import './DensityToolbar';
 import './PaletteToolbar';

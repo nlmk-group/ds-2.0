@@ -104,14 +104,25 @@
 }
 
 .option {
-  padding: 8px 8px 8px 12px !important;
+  padding: 0 !important;
   min-width: 200px;
 
-  &:first-child {
-    padding-top: 12px;
+  .crumb {
+    width: 100%;
+    min-height: inherit;
+
+    > .link {
+      width: 100%;
+      min-height: inherit;
+      padding: 8px 8px 8px 12px;
+      box-sizing: border-box;
+    }
   }
 
-  &:last-child {
-    padding-bottom: 12px;
+  &:hover,
+  &:focus-within {
+    .crumb > .link {
+      color: var(--brand-sapphire-60);
+    }
   }
 }

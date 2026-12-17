@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { contrastRatio } from '../../_storybook/ColorPalette/contrast';
+import { composite, contrastRatio } from '../../_storybook/ColorPalette/contrast';
 import { getPreviewPaletteTokens } from './accentPalette';
 
 const pairs = [
@@ -30,7 +30,6 @@ const pairs = [
   ['--ds-accent-filter-tip-active-icon-color', '--spectrum-sky-10'],
   ['--ds-accent-avatar-placeholder-color', '--steel-50'],
   ['--ds-accent-avatar-placeholder-color', '--steel-40'],
-  ['--ds-accent-avatar-overlay-color', '--brand-sapphire-60'],
   ['--ds-accent-status-success-solid-text', '--ds-accent-status-success-solid-background'],
   ['--ds-accent-status-error-solid-text', '--spectrum-red-50'],
   ['--ds-accent-status-warning-solid-text', '--spectrum-yellow-50'],
@@ -94,6 +93,19 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
       .toString(16)
       .padStart(2, '0');
     expect(contrastRatio(color('--unique-white') + alpha, color('--brand-jeans-30'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('учитывает прозрачность оверлея Avatar и контраст иконки на нём', () => {
+    const match = tokens['--ds-accent-avatar-overlay-background'].match(
+      /^color-mix\(in srgb,\s*var\((--[\w-]+)\)\s+(\d+)%,\s*transparent\)$/
+    );
+    expect(match).not.toBeNull();
+    const [, baseToken, percent] = match!;
+    const alpha = Math.round((Number(percent) / 100) * 255)
+      .toString(16)
+      .padStart(2, '0');
+    const overlay = composite(color(baseToken) + alpha, color('--steel-40'));
+    expect(contrastRatio(color('--ds-accent-avatar-overlay-color'), overlay)).toBeGreaterThanOrEqual(3);
   });
 
   it('сохраняет разделение бейджа ToggleButtonGroup на активном и групповом фоне', () => {

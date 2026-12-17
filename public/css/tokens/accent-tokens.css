@@ -162,6 +162,7 @@
   --ds-accent-status-warning-solid-text: var(--unique-black);
   --ds-accent-avatar-placeholder-color: var(--steel-90);
   --ds-accent-sidebar-company-opacity: 0.75;
+  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
   --ds-accent-avatar-overlay-color: var(--unique-white);
   --ds-accent-badge-grey-text: var(--steel-90);
   --ds-accent-badge-warning-text: var(--steel-90);
@@ -380,6 +381,7 @@
   --ds-accent-status-warning-solid-text: var(--unique-black);
   --ds-accent-avatar-placeholder-color: var(--unique-white);
   --ds-accent-sidebar-company-opacity: 0.75;
+  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
   --ds-accent-avatar-overlay-color: var(--unique-black);
   --ds-accent-badge-grey-text: var(--unique-white);
   --ds-accent-badge-warning-text: var(--unique-black);

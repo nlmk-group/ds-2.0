@@ -36,7 +36,10 @@ const Error403 = () => (
       strokeWidth={1.227}
       d="m381.715 276.465 2.744-5.82 5.835 2.738-2.744 5.819-5.835-2.737Z"
     />
-    <path fill="var(--error-page-illustration-ink)" d="m174.389 296.605-3.363 24.591h42.03s2.802-10.479-7.845-12.854l.56-11.737h-31.382Z" />
+    <path
+      fill="var(--error-page-illustration-ink)"
+      d="m174.389 296.605-3.363 24.591h42.03s2.802-10.479-7.845-12.854l.56-11.737h-31.382Z"
+    />
     <path
       stroke="var(--error-page-illustration-detail)"
       strokeLinecap="round"
@@ -44,10 +47,13 @@ const Error403 = () => (
       strokeMiterlimit={10}
       d="m203.388 304.01-6.445 6.428m6.445 0-6.445-6.428"
     />
-    <path fill="var(--error-page-illustration-ink)" d="m77.435 296.605-6.304 24.591h43.571s4.484-9.92-7.285-12.156l2.522-12.435H77.435Z" />
+    <path
+      fill="var(--error-page-illustration-ink)"
+      d="m77.435 296.605-6.304 24.591h43.571s4.484-9.92-7.285-12.156l2.522-12.435H77.435Z"
+    />
     <path
       fill="var(--error-page-illustration-accent)"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-accent-stroke)"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeMiterlimit={10}
@@ -84,13 +90,13 @@ const Error403 = () => (
     />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       d="m147.711 76.597 12.416 44.391-54.978-3.691c.498-7.655 1.421-18.48 2.226-27.47a2942.814 2942.814 0 0 1 1.401-15.17l.076-.793 38.859 2.733Z"
     />
     <path stroke="var(--error-page-illustration-detail)" d="M134.559 58.947v60.24" />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeMiterlimit={10}
@@ -98,22 +104,25 @@ const Error403 = () => (
     />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       d="M125.632 57.683c-15.551-.559-31.102.559-43.43 5.45 2.1 6.846 4.623 13.552 7.284 20.12 9.948-5.03 23.397-4.612 33.625-4.472 13.73.14 16.251-20.539 2.521-21.098Z"
     />
     <path fill="#fff" d="m109.247 85.55.651-10.641.873-15.962 45.836 4.018-3.267 23.779-44.093-1.194Z" />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeMiterlimit={10}
       d="M189.941 79.476c-9.527-12.575-24.097-16.766-39.088-18.303.28-2.794-.701-5.17-2.382-6.986-1.961.419-3.923.978-5.884 1.397-4.203 1.118-6.305 7.266-10.368 8.802-.56 1.817-9.807 59.801 38.948 55.33 19.615-1.537 30.402-25.01 18.774-40.24Zm-27.74 18.164c-5.884-1.257-9.527-7.405-10.648-14.251 8.546.419 13.73 2.515 18.213 5.589 7.146 4.61 2.102 10.618-7.565 8.662Z"
     />
-    <path stroke="var(--error-page-illustration-detail)" d="M82.704 64.624h50.229M87.704 78.818h43.389m1.843 14.372h-25.919m31.525 13.533h-32.525" />
+    <path
+      stroke="var(--error-page-illustration-detail)"
+      d="M82.704 64.624h50.229M87.704 78.818h43.389m1.843 14.372h-25.919m31.525 13.533h-32.525"
+    />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       d="M150.989 61.172c.14-1.118 0-2.096-.281-3.074-1.12 4.052-2.661 7.964-3.922 12.016.14.14.28.28.28.42.28.558.42 1.257.7 1.816.561.14.981.558 1.121 1.117.981 3.074 2.6 6.757 2.88 9.97 6.187.438 10.75 1.626 16.375 4.313 2.662-6.567 5.543-13.305 8.345-19.732-7.565-4.052-16.532-5.868-25.498-6.846Z"
     />
     <path
@@ -148,7 +157,7 @@ const Error403 = () => (
     <circle cx={420.035} cy={120.572} r={9.077} fill="var(--error-page-illustration-accent)" />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       d="m329.508 117.118-.001-24.925c0-18.466-14.971-33.436-33.437-33.435-18.466 0-33.435 14.97-33.434 33.437l.001 24.926h-16.645v-24.79c-.001-27.658 22.42-50.08 50.078-50.081 27.658-.001 50.08 22.42 50.081 50.078l.001 24.79h-16.644Z"
     />
     <path
@@ -161,7 +170,7 @@ const Error403 = () => (
     />
     <path
       fill="#fff"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeMiterlimit={10}

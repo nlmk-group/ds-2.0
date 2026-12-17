@@ -61,7 +61,7 @@ const Default = () => (
     <path
       d="M188.789 206.884C192.434 213.562 196.463 217.378 200.876 218.713L189.173 248.478L204.905 256.682L220.445 215.66C229.462 208.601 223.515 196.771 223.515 196.771L225.625 192.765C225.625 192.765 220.637 187.422 209.126 183.988C197.998 180.172 180.731 192.192 188.789 206.884Z"
       fill="white"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       strokeMiterlimit="10"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -73,7 +73,7 @@ const Default = () => (
     <path
       d="M194.784 233.727L188.837 248.609L204.569 256.814L210.9 240.023C205.72 237.734 200.348 235.635 194.784 233.727Z"
       fill="var(--error-page-illustration-accent)"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-accent-stroke)"
       strokeMiterlimit="10"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -93,7 +93,10 @@ const Default = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path d="M190.321 247.533L193.659 239.287L207.954 244.827L205.11 252.631L190.321 247.533Z" fill="var(--error-page-illustration-accent)" />
+    <path
+      d="M190.321 247.533L193.659 239.287L207.954 244.827L205.11 252.631L190.321 247.533Z"
+      fill="var(--error-page-illustration-accent)"
+    />
     <path
       d="M154.109 136.992C162.167 130.696 169.841 132.222 172.911 134.702C176.172 137.183 175.021 140.045 175.021 140.045"
       fill="white"
@@ -134,7 +137,11 @@ const Default = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path d="M264.569 293.843V279.893H306.928V293.843H264.569Z" fill="var(--error-page-illustration-accent)" stroke="var(--error-page-illustration-ink)" />
+    <path
+      d="M264.569 293.843V279.893H306.928V293.843H264.569Z"
+      fill="var(--error-page-illustration-accent)"
+      stroke="var(--error-page-illustration-accent-stroke)"
+    />
     <path d="M265.316 294.343V287.865V286.868H306.189V294.343H265.316Z" fill="var(--error-page-illustration-accent)" />
     <path
       d="M298.793 262.597C292.078 262.597 289.008 265.649 289.008 265.649"
@@ -180,7 +187,7 @@ const Default = () => (
     <path
       d="M424.402 95.5536L373.617 57.7363L342.99 98.4333L393.774 136.251L424.402 95.5536Z"
       fill="white"
-      stroke="var(--error-page-illustration-ink)"
+      stroke="var(--error-page-illustration-surface-stroke)"
       strokeMiterlimit="10"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -206,7 +213,10 @@ const Default = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path d="M390.79 92.6057L394.262 94.7194L392.434 97.9802L390.79 92.6057Z" fill="var(--error-page-illustration-ink)" />
+    <path
+      d="M390.79 92.6057L394.262 94.7194L392.434 97.9802L390.79 92.6057Z"
+      fill="var(--error-page-illustration-ink)"
+    />
     <path
       d="M255.497 183.172L300.997 135.922L309.247 135.922L328.997 203.172L321.997 206.172L255.497 188.172L255.497 183.172Z"
       fill="white"
@@ -225,7 +235,10 @@ const Default = () => (
       d="M382.713 92.3394C382.713 98.838 377.445 104.106 370.946 104.106C364.447 104.106 359.179 98.838 359.179 92.3394C359.179 85.8409 364.447 80.5728 370.946 80.5728C377.445 80.5728 382.713 85.8409 382.713 92.3394Z"
       stroke="var(--error-page-illustration-detail)"
     />
-    <path d="M366.353 96.9395L375.553 87.7395M366.353 87.7395L375.553 96.9395" stroke="var(--error-page-illustration-detail)" />
+    <path
+      d="M366.353 96.9395L375.553 87.7395M366.353 87.7395L375.553 96.9395"
+      stroke="var(--error-page-illustration-detail)"
+    />
     <path
       fillRule="evenodd"
       clipRule="evenodd"

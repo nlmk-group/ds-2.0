@@ -26,3 +26,17 @@ export async function luminance(
 export function contrast(a: number, b: number) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+// Браузер нормализует HEX, альфа-канал и color-mix так же, как при рендеринге компонента.
+export function tokenColor(locator: Locator, token: string) {
+  return locator.evaluate((element, name) => {
+    const value = getComputedStyle(element).getPropertyValue(name).trim();
+    if (!value) throw new Error(`Отсутствует переменная ${name}`);
+    const probe = document.createElement('span');
+    probe.style.color = value;
+    element.ownerDocument.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, token);
+}

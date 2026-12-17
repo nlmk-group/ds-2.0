@@ -10,7 +10,7 @@
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
 <style type="text/css">
     :root {
-        --sb-example-surface: var(--steel-20);
+        --sb-example-surface: var(--unique-background);
         --body-font-family: PT Root UI;
         --body-font-style: normal;
         --body-font-weight: 500;
@@ -19,8 +19,33 @@
     }
 
 
-    :root[data-theme="dark-theme"] {
-        --sb-example-surface: var(--background-default);
+    html[data-sb-surface] {
+        --sb-canvas-background: var(--unique-background);
+        --sb-example-surface: var(--sb-canvas-background);
+    }
+
+    html[data-sb-surface="steel10"] {
+        --sb-canvas-background: var(--steel-10);
+    }
+
+    html[data-sb-surface="mnemo10"] {
+        --sb-canvas-background: var(--mnemo-10);
+    }
+
+    html[data-sb-surface],
+    html[data-sb-surface] body.sb-show-main {
+        background-color: var(--sb-canvas-background) !important;
+    }
+
+    .docs-story,
+    .accent-palette {
+        --sb-example-surface: var(--unique-background);
+        --background-default: var(--unique-background);
+    }
+
+    body #storybook-docs .docs-story {
+        background: var(--unique-background) !important;
+        background-blend-mode: normal !important;
     }
 
     input, button, select, textarea {
@@ -145,6 +170,13 @@
 
     body {
         background-color: var(--background-default, var(--sb-loading-bg));
+    }
+
+    body.sb-show-main {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
     }
 
     .sbdocs-wrapper {

@@ -23,3 +23,12 @@
     }
   }
 }
+
+.tabs {
+  margin: 8px 0 24px;
+}
+
+.colors [role="tabpanel"]:focus-visible {
+  outline: 3px solid var(--brand-sapphire-60);
+  outline-offset: 3px;
+}

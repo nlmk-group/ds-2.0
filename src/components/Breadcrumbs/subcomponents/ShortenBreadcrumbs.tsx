@@ -41,20 +41,14 @@ const ShortenBreadcrumbs: FC<IShortenBreadcrumbsProps> = ({ crumbs }) => {
         {showItems && (
           <ClickAwayListener onClickAway={toggleShowItems}>
             <List className={styles.list} data-ui-crumbs-list data-testid="HIDDEN_OPTIONS_LIST">
-              {otherElementsArray.map((item: ReactElement, index: number) => {
-                const itemProps = item.props as any;
-                return (
-                  <ListItem key={index} className={styles.option} data-ui-crumbs-list-item>
-                    {cloneElement(item, {
-                      children: cloneElement(itemProps.children, {
-                        className: clsx(styles.link, itemProps.children.props.className)
-                      } as any),
-                      isLast: false,
-                      showSeparator: false
-                    } as any)}
-                  </ListItem>
-                );
-              })}
+              {otherElementsArray.map((item: ReactElement, index: number) => (
+                <ListItem key={index} className={styles.option} data-ui-crumbs-list-item>
+                  {cloneElement(item, {
+                    isLast: false,
+                    showSeparator: false
+                  } as any)}
+                </ListItem>
+              ))}
             </List>
           </ClickAwayListener>
         )}

@@ -96,7 +96,9 @@ const EditableCellsTableExample = () => {
               size="s"
               variant="secondary"
               color="error"
-              startIcon={<IconDeleteBinFilled24 />}
+              startIcon={
+                <IconDeleteBinFilled24 htmlColor="var(--ds-accent-table-editable-delete-icon, currentColor)" />
+              }
               onClick={() => handleDeleteRow(rowId)}
             >
               Удалить

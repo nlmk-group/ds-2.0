@@ -1,5 +1,9 @@
+import React from 'react';
+
 import { useThemeSwitcher } from '@components/Theme/hooks';
-import { act, renderHook } from '@testing-library/react';
+import ThemeSwitcher from '@components/ThemeSwitcher';
+import { act, fireEvent, render, renderHook } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
 
 import { Themes } from '../types';
 
@@ -77,4 +81,62 @@ test('local preference survives remount and can return to system mode', () => {
   expect(localStorage.getItem('theme')).toBeNull();
   expect(second.result.current.isSystem).toBe(true);
   expect(second.result.current.theme).toBe(Themes.LIGHT);
+});
+
+test('ThemeSwitcher меняет акцентную палитру на html и внутри приложения без Storybook', () => {
+  sessionStorage.clear();
+  const root = document.documentElement;
+  const css = document.createElement('style');
+  css.textContent = readFileSync('public/css/tokens/accent-tokens.css', 'utf8');
+  document.head.appendChild(css);
+  const app = document.createElement('div');
+  app.className = 'accent-palette';
+  document.body.appendChild(app);
+  const view = render(<ThemeSwitcher />);
+  const toggle = view.getByRole('checkbox', { name: 'Тёмная тема' });
+  const color = (element: HTMLElement) =>
+    getComputedStyle(element).getPropertyValue('--ds-accent-button-brand-secondary-background').trim();
+  try {
+    expect(color(root)).toBe('');
+    expect(color(app)).toBe('#AAC6F6');
+    fireEvent.click(toggle);
+    expect(root).toHaveAttribute('data-ds-theme', 'dark');
+    expect(root).not.toHaveAttribute('data-theme');
+    expect(color(root)).toBe('');
+    expect(color(app)).toBe('#283D61');
+    root.classList.add('accent-palette');
+    expect(color(root)).toBe('#283D61');
+    fireEvent.click(toggle);
+    expect(root).not.toHaveAttribute('data-ds-theme');
+    expect(color(root)).toBe('#AAC6F6');
+    expect(color(app)).toBe('#AAC6F6');
+  } finally {
+    view.unmount();
+    root.classList.remove('accent-palette');
+    css.remove();
+    app.remove();
+    sessionStorage.clear();
+  }
+});
+
+test('тёмная тема действует до отключения последнего хука и не перезаписывает data-theme приложений', () => {
+  const root = document.documentElement;
+  root.dataset.theme = 'mes-theme-dark';
+  try {
+    const first = renderHook(() => useThemeSwitcher(Themes.DARK));
+    const second = renderHook(() => useThemeSwitcher(Themes.DARK));
+    expect(document.querySelectorAll('style#dark')).toHaveLength(1);
+    expect(root.dataset.dsTheme).toBe('dark');
+    expect(root.dataset.theme).toBe('mes-theme-dark');
+    first.unmount();
+    expect(root.dataset.dsTheme).toBe('dark');
+    expect(root.dataset.theme).toBe('mes-theme-dark');
+    second.unmount();
+    expect(root.dataset.dsTheme).toBeUndefined();
+    expect(root.dataset.theme).toBe('mes-theme-dark');
+    expect(document.querySelector('style#dark')).toBeNull();
+  } finally {
+    delete root.dataset.theme;
+    delete root.dataset.dsTheme;
+  }
 });

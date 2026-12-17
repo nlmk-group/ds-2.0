@@ -40,7 +40,6 @@
     .docs-story,
     .accent-palette {
         --sb-example-surface: var(--unique-background);
-        --background-default: var(--unique-background);
     }
 
     body #storybook-docs .docs-story {
@@ -169,7 +168,7 @@
     }
 
     body {
-        background-color: var(--background-default, var(--sb-loading-bg));
+        background-color: var(--unique-background, var(--sb-loading-bg));
     }
 
     body.sb-show-main {

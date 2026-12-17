@@ -66,7 +66,7 @@ export const openCodeSandbox = (code: string, theme: Themes = Themes.LIGHT) => {
                  const [isDark, setIsDark] = React.useState(${theme === Themes.DARK});
                  
                  return (
-                   <div className={isDark ? 'dark-theme-wrapper' : ''} style={{backgroundColor: isDark ? 'var(--background-default)' : 'white', minHeight: '100vh', padding: '20px'}}>
+                   <div className={isDark ? 'dark-theme-wrapper' : ''} style={{backgroundColor: isDark ? 'var(--unique-background)' : 'white', minHeight: '100vh', padding: '20px'}}>
                       <style>{isDark ? darkThemeStyles : ''}</style>
                       <button style={{marginBottom: 20}} onClick={() => setIsDark(!isDark)}>Toggle Theme</button>
                       <App />

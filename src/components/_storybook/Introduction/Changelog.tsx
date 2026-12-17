@@ -46,6 +46,23 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.35.1 - <span className={styles.date}>17.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="Avatar" />}>
+              <li>
+                В акцентной палитре возвращён полупрозрачный оверлей при наведении, чтобы изображение аватара оставалось
+                видимым.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Breadcrumbs" />}>
+              <li>
+                В выпадающем списке скрытых пунктов ссылка занимает всю строку: цвет текста меняется при наведении на
+                любую область пункта, а переход срабатывает по клику в любом месте строки.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.35.0 - <span className={styles.date}>17.12.26</span>
           </Typography>
           <ul className={styles.list}>

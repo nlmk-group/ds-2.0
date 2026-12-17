@@ -27,7 +27,8 @@ for (const theme of ['light-theme', 'dark-theme']) {
     const accent = palette === 'accent';
     const globals = accent ? '&globals=colorPalette:accent' : '';
     test.describe(`Палитра ${palette}`, () => {
-      test.beforeEach(async ({ page }) => {
+      test.beforeEach(async ({ page }, testInfo) => {
+        test.skip(accent && testInfo.project.name === 'mobile-width', 'Акцентную палитру проверяем на desktop');
         await page.emulateMedia({ colorScheme: theme === 'dark-theme' ? 'dark' : 'light' });
       });
       test(`Checkbox, ${theme}: цветовые примеры в документации`, async ({ page }) => {

@@ -97,7 +97,7 @@ export default {
           }
         ],
         storageKey: 'nlmk-storybook-theme',
-        placement: 'left',
+        placement: 'right',
         labels: {
           switchTheme: 'Переключить тему',
           selectTheme: 'Выбрать тему',

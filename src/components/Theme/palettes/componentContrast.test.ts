@@ -11,10 +11,19 @@ const pairs = [
   ['--ds-accent-button-success-primary-color', '--ds-accent-button-success-primary-background'],
   ['--ds-accent-button-success-primary-color', '--ds-accent-button-success-primary-hover-background'],
   ['--ds-accent-button-success-primary-color', '--ds-accent-button-success-primary-active-background'],
+  ['--ds-accent-button-brand-secondary-color', '--ds-accent-button-brand-secondary-background'],
+  ['--ds-accent-button-brand-secondary-hover-color', '--ds-accent-button-brand-secondary-hover-background'],
+  ['--ds-accent-button-brand-secondary-active-color', '--ds-accent-button-brand-secondary-active-background'],
+  ['--ds-accent-button-brand-secondary-badge-color', '--ds-accent-button-brand-secondary-badge-background'],
+  ['--ds-accent-button-grey-primary-hover-color', '--ds-accent-button-grey-primary-background'],
+  ['--ds-accent-button-grey-primary-hover-color', '--ds-accent-button-grey-primary-hover-background'],
+  ['--ds-accent-button-warning-primary-color', '--spectrum-yellow-50'],
+  ['--ds-accent-button-warning-primary-badge-color', '--ds-accent-button-warning-primary-badge-background'],
   ['--ds-accent-button-warning-secondary-color', '--spectrum-yellow-20'],
   ['--ds-accent-button-warning-secondary-color', '--spectrum-yellow-10'],
   ['--ds-accent-button-warning-secondary-color', '--ds-accent-button-warning-secondary-active-background'],
   ['--ds-accent-button-warning-secondary-badge-color', '--ds-accent-button-warning-secondary-badge-background'],
+  ['--ds-accent-toggle-button-badge-color', '--ds-accent-toggle-button-badge-background'],
   ['--ds-accent-pagination-selected-color', '--steel-50'],
   ['--ds-accent-pagination-selected-color', '--steel-30'],
   ['--ds-accent-filter-tip-active-icon-color', '--spectrum-sky-20'],
@@ -85,5 +94,13 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
       .toString(16)
       .padStart(2, '0');
     expect(contrastRatio(color('--unique-white') + alpha, color('--brand-jeans-30'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('сохраняет разделение бейджа ToggleButtonGroup на активном и групповом фоне', () => {
+    const badgeBackground = color('--ds-accent-toggle-button-badge-background');
+    expect(
+      contrastRatio(badgeBackground, color('--ds-accent-button-brand-secondary-background'))
+    ).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(badgeBackground, color('--steel-10'))).toBeGreaterThanOrEqual(3);
   });
 });

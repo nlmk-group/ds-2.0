@@ -8,7 +8,11 @@ export default defineConfig({
   use: { baseURL: 'http://127.0.0.1:6010', trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
-    { name: 'mobile-width', use: { viewport: { width: 390, height: 800 } } }
+    {
+      name: 'mobile-width',
+      use: { viewport: { width: 390, height: 800 } },
+      testIgnore: /accent-palette\.e2e\.ts/
+    }
   ],
   webServer: {
     command: 'yarn vite preview . --outDir storybook-static --host 127.0.0.1 --port 6010 --strictPort',

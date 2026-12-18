@@ -46,7 +46,7 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
-            v2.36.0 - <span className={styles.date}>17.12.26</span>
+            v2.36.0 - <span className={styles.date}>18.12.26</span>
           </Typography>
           <Badge variant="outline" color="warning">
             Breaking Changes

@@ -13,8 +13,16 @@ const defaultProps = {
 describe('src/components/Avatar', () => {
   test('Avatar renders with default props', () => {
     render(<Avatar {...defaultProps} />);
-    expect(screen.getByTestId('AVATAR')).toBeInTheDocument();
+    const avatar = screen.getByTestId('AVATAR');
+    expect(avatar).toBeInTheDocument();
+    expect(avatar).toHaveStyle({ width: '40px', height: '40px' });
     expect(screen.getByTestId('AVATAR_ICON')).toBeInTheDocument();
+  });
+
+  test('Avatar applies explicit pixel sizes for small avatar and number indicator', () => {
+    render(<Avatar size={EAvatarSize.s} numberIndicator={8} />);
+    expect(screen.getByTestId('AVATAR')).toHaveStyle({ width: '32px', height: '32px' });
+    expect(screen.getByTestId('AVATAR_INDICATOR_NUMBER')).toHaveStyle({ minWidth: '16px', height: '16px' });
   });
 
   test("Avatar renders user's image", () => {

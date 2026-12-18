@@ -47,12 +47,17 @@ export async function checkSidebarStyles(directory) {
       const item = page.locator('[data-ui-sidebar-menu-item]');
       await expect(item.getByText('Грузы')).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Грузы' })).toHaveCount(withHeader ? 1 : 0);
-      const icon = await item.locator('svg').boundingBox();
-      const label = await item.getByText('Грузы').boundingBox();
-      expect(label.x - (icon.x + icon.width), `Отступ подписи Sidebar (Header=${withHeader})`).toBe(16);
-      const collapse = page.getByText('Свернуть', { exact: true });
-      await expect(collapse).toHaveCSS('margin-left', '16px');
-      await expect(collapse).toHaveCSS('color', 'rgb(255, 255, 255)');
+      const collapse = page.locator('[data-ui-sidebar-collapse-button]');
+      // Проверяем фактический отступ независимо от того, задан он через gap или margin.
+      for (const [control, text] of [
+        [item, 'Грузы'],
+        [collapse, 'Свернуть']
+      ]) {
+        const icon = await control.locator('svg').boundingBox();
+        const label = await control.getByText(text, { exact: true }).boundingBox();
+        expect(label.x - (icon.x + icon.width), `Отступ «${text}» в Sidebar (Header=${withHeader})`).toBe(16);
+      }
+      await expect(collapse.getByText('Свернуть')).toHaveCSS('color', 'rgb(255, 255, 255)');
       await expect(page.getByText('Система', { exact: true })).toHaveCSS('margin', '0px 4px');
       await page.close();
     }

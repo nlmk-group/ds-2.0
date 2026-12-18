@@ -71,6 +71,7 @@
   --spectrum-orange-40: #d18340ff;
   --spectrum-orange-50: #de8c45ff;
   --spectrum-orange-60: #ffac65ff;
+  --ac-avatar-placeholder-default-initials: var(--unique-white);
   --ac-segment-active-bg: var(--spectrum-sky-20);
   --ac-segment-hover-bg: var(--steel-40);
   --foreground-accent: #cee5ff;

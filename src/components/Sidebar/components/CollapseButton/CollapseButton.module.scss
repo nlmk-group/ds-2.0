@@ -13,6 +13,7 @@
   max-width: var(--collapse-button-max-width);
   display: flex;
   align-items: center;
+  gap: var(--collapse-button-padding);
   padding: 0 var(--collapse-button-padding);
   box-sizing: border-box;
   flex-shrink: 0;
@@ -29,7 +30,6 @@
 
   &-text {
     color: var(--unique-white);
-    margin-left: var(--collapse-button-padding);
     user-select: none;
   }
 }

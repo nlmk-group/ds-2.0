@@ -1,2 +1,2 @@
-const VERSION = '2.35.1';
+const VERSION = '2.36.0';
 export default VERSION;

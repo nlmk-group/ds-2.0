@@ -74,6 +74,7 @@
   --ac-avatar-placeholder-default-initials: var(--unique-white);
   --ac-segment-active-bg: var(--spectrum-sky-20);
   --ac-segment-hover-bg: var(--steel-40);
+  --table-warning-text: #000000;
   --foreground-accent: #cee5ff;
   --foreground-error: #ffbfca;
   --foreground-warning: #ffdd87;

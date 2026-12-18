@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { contrast, luminance } from './contrast';
+import { contrast, luminance, tokenColor } from './contrast';
 
 const story = (id: string, args = '', palette = 'default') =>
   `/iframe.html?viewMode=story&id=${id}&args=${args}&globals=colorPalette:${palette}`;
@@ -15,7 +15,9 @@ for (const [component, label] of [
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(`/iframe.html?id=components-${component}-info--docs&viewMode=docs`);
     if (component === 'header') {
-      await page.getByText('Шапка страницы с навигацией, датой и действиями.', { exact: true }).scrollIntoViewIfNeeded();
+      await page
+        .getByText('Шапка страницы с навигацией, датой и действиями.', { exact: true })
+        .scrollIntoViewIfNeeded();
     }
     const link = page.locator('.preview-container').getByRole('link', { name: label, exact: true });
     await link.scrollIntoViewIfNeeded();
@@ -82,6 +84,63 @@ test('Примеры загрузки, таблицы и подсказок не
 });
 
 for (const theme of ['light', 'dark'] as const) {
+  test(`Логотипы Sidebar контрастны на фоне шапки в обеих палитрах · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const variant of ['default', 'with-custom-logo']) {
+      await page.goto(story('components-sidebar-stories--sidebar-' + variant));
+      if (page.viewportSize()!.width < 768) await page.locator('[data-ui-sidebar-burger]').click();
+      const logo = page.locator('[data-ui-sidebar-logo]');
+      const paths = logo.locator('svg path');
+      await expect(paths.first()).toBeVisible();
+      for (const accent of [false, true]) {
+        await page.evaluate(enabled => document.documentElement.classList.toggle('accent-palette', enabled), accent);
+        const background = await luminance(logo, 'surface');
+        for (const path of await paths.all()) {
+          expect(contrast(await luminance(path, 'fill'), background), variant).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+
+  test(`Sidebar переключает цвета меню, наведения и выбранного раздела · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    const mobile = page.viewportSize()!.width < 768;
+    const variants = mobile ? ['adaptive'] : ['default', 'horizontal'];
+    for (const variant of variants) {
+      await page.goto(story('components-sidebar-stories--sidebar-' + variant));
+      const burger = page.locator('[data-ui-sidebar-burger]');
+      if (mobile) await burger.click();
+      const menu = page.locator(mobile ? '[data-ui-sidebar-adaptive-menu]' : '[data-ui-sidebar-menu]');
+      await expect(menu).toBeVisible();
+      const original = await tokenColor(menu, '--brand-jeans-20');
+      await expect(menu).toHaveCSS('background-color', original);
+      await page.evaluate(() => document.documentElement.classList.add('accent-palette'));
+      const background = await tokenColor(menu, '--ds-accent-sidebar-background');
+      expect(background).not.toEqual(original);
+      await expect(menu).toHaveCSS('background-color', background);
+
+      const disabled = menu.locator('[data-ui-sidebar-menu-item][aria-disabled="true"]');
+      const disabledColor = await tokenColor(menu, '--ds-accent-sidebar-disabled');
+      await expect(disabled.locator('svg path').first()).toHaveCSS('fill', disabledColor);
+      if (variant !== 'default') {
+        await expect(disabled.getByText('Отключенный раздел')).toHaveCSS('color', disabledColor);
+      }
+
+      const item = menu.locator('[data-ui-sidebar-menu-item][title="Раздел меню"]');
+      await item.hover();
+      await expect(item).toHaveCSS('background-color', await tokenColor(menu, '--ds-accent-sidebar-hover'));
+      await item.click();
+      if (mobile) await burger.click();
+      await page.mouse.move(0, 0);
+      await expect(item).toHaveAttribute('data-sidebar-current', 'true');
+      await expect(item).toHaveCSS('background-color', await tokenColor(menu, '--ds-accent-sidebar-selected'));
+      await item.hover();
+      await expect(item).toHaveCSS('background-color', await tokenColor(menu, '--ds-accent-sidebar-selected-hover'));
+      await page.evaluate(() => document.documentElement.classList.remove('accent-palette'));
+      await expect(menu).toHaveCSS('background-color', original);
+    }
+  });
+
   test(`Контраст текста уведомлений, кнопок и статусов в обычной палитре · ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     for (const color of ['warning', 'success', 'error']) {

@@ -118,7 +118,8 @@ export const argsTypes = {
   },
 
   logo: {
-    description: 'Кастомный логотип для отображения',
+    description:
+      'Пользовательский логотип. Для одноцветного SVG используйте fill="currentColor", чтобы наследовать цвет текста в шапке.',
     table: {
       type: {
         summary: 'ReactNode'

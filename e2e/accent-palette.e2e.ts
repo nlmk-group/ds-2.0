@@ -6,6 +6,23 @@ const story = (id: string, accent = false, args?: string) =>
   `/iframe.html?id=${id}&viewMode=story&globals=colorPalette:${accent ? 'accent' : 'default'}${args ? `&args=${args}` : ''}`;
 
 for (const theme of ['light', 'dark'] as const) {
+  test(`Шапка и меню Sidebar отделены от фона «Журнала смены» · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto('/iframe.html?id=components-sidebar-info--docs&viewMode=docs&globals=colorPalette:accent');
+    const preview = page.locator('.preview-container').first();
+    await preview.scrollIntoViewIfNeeded();
+    const menu = preview.locator('[data-ui-sidebar-menu]');
+    const company = menu.getByText('Рабочее место мастера');
+    await expect(company).toBeVisible();
+    const surfaces = await Promise.all([
+      luminance(preview, 'surface'),
+      luminance(company, 'surface'),
+      luminance(menu, 'surface')
+    ]);
+    expect(new Set(surfaces).size).toBe(3);
+    await expect(menu).toHaveCSS('box-shadow', 'none');
+  });
+
   test(`CSS-палитра работает без inline-переменных и data-ds-theme не затирает data-theme · ${theme}`, async ({
     page
   }) => {

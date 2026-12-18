@@ -4,6 +4,17 @@ import { composite, contrastRatio } from '../../_storybook/ColorPalette/contrast
 import { getPreviewPaletteTokens } from './accentPalette';
 
 const pairs = [
+  ...['background', 'header', 'hover', 'selected', 'selected-hover'].map(state => [
+    '--unique-white',
+    `--ds-accent-sidebar-${state}`
+  ]),
+  ['--ds-accent-sidebar-disabled', '--ds-accent-sidebar-background'],
+  ['--foreground-accent', '--steel-10'],
+  ['--foreground-accent', '--unique-background'],
+  ['--unique-white', '--calendar-selected-hover'],
+  ['--steel-90', '--ac-segment-active-bg'],
+  ['--steel-90', '--ac-segment-hover-bg'],
+  ['--table-warning-text', '--spectrum-yellow-20'],
   ...['error', 'warning', 'success'].flatMap(state => [
     [`--ds-accent-status-${state}-text`, '--steel-10'],
     [`--ds-accent-status-${state}-text`, '--unique-background']
@@ -57,6 +68,10 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     expect(contrastRatio(color(text), color(background))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('сохраняет контраст границы Input на фоне поля', () => {
+    expect(contrastRatio(color('--ds-accent-input-border-color'), color('--steel-10'))).toBeGreaterThanOrEqual(3);
+  });
+
   it('сохраняет контраст номеров и стрелок Pagination при наведении', () => {
     const hover = tokens['--ds-accent-pagination-hover-background']
       ? '--ds-accent-pagination-hover-background'
@@ -88,11 +103,23 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     ).toBeGreaterThanOrEqual(3);
   });
 
+  it('отделяет шапку и меню Sidebar от фона страницы и поверхности карточки', () => {
+    const colors = [
+      '--unique-background',
+      '--steel-10',
+      '--ds-accent-sidebar-header',
+      '--ds-accent-sidebar-background'
+    ];
+    expect(new Set(colors.map(color)).size).toBe(colors.length);
+  });
+
   it('учитывает прозрачность названия компании в мобильном меню', () => {
     const alpha = Math.round(Number(tokens['--ds-accent-sidebar-company-opacity']) * 255)
       .toString(16)
       .padStart(2, '0');
-    expect(contrastRatio(color('--unique-white') + alpha, color('--brand-jeans-30'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(color('--unique-white') + alpha, color('--ds-accent-sidebar-header'))).toBeGreaterThanOrEqual(
+      4.5
+    );
   });
 
   it('учитывает прозрачность оверлея Avatar и контраст иконки на нём', () => {

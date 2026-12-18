@@ -6,6 +6,14 @@ import userEvent from '@testing-library/user-event';
 
 import Sidebar from './index';
 
+const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+beforeAll(() => {
+  HTMLElement.prototype.scrollIntoView = jest.fn();
+});
+afterAll(() => {
+  HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+});
+
 describe('src/components/Sidebar', () => {
   test('Проверка рендера компонента в DOM дереве', () => {
     const { container } = render(
@@ -14,6 +22,25 @@ describe('src/components/Sidebar', () => {
     const sidebar = container.getElementsByTagName('div')[0];
 
     expect(sidebar).toBeInTheDocument();
+  });
+
+  test('горизонтальное меню без кнопки раскрытия остаётся доступным после выбора и клика вне меню', async () => {
+    render(
+      <Sidebar currentPath="" orientation="horizontal">
+        <Sidebar.MenuItem path="dashboard" label="Дашборд" />
+        <Sidebar.MenuItem path="reports" label="Отчёты">
+          <Sidebar.SubmenuItem path="daily" label="Ежедневные" />
+        </Sidebar.MenuItem>
+      </Sidebar>
+    );
+
+    fireEvent.click(screen.getByTitle('Дашборд'));
+    expect(screen.getByText('Отчёты')).toBeInTheDocument();
+    fireEvent.click(screen.getByTitle('Отчёты'));
+    expect(screen.getByText('Ежедневные')).toBeInTheDocument();
+    fireEvent.mouseUp(document.body);
+    await waitFor(() => expect(screen.queryByText('Ежедневные')).not.toBeInTheDocument());
+    expect(screen.getByText('Дашборд')).toBeInTheDocument();
   });
 
   test('manualExpansion: клик вне меню закрывает только подменю', async () => {
@@ -185,13 +212,6 @@ describe('Sidebar keyboardNavigation', () => {
     }
   );
 
-  const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
-  beforeAll(() => {
-    HTMLElement.prototype.scrollIntoView = jest.fn();
-  });
-  afterAll(() => {
-    HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
-  });
   afterEach(() => mockMatchMedia(false));
 
   const getItem = (label: string) =>

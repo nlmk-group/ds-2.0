@@ -92,11 +92,13 @@ const Sidebar: FC<ISidebarProps> &
   const isVertical = orientation === ESidebarOrientationMapping.vertical;
   const isAdaptive = useIsAdaptive();
 
-  const [isExpanded, setExpanded] = useState(() => {
+  const [expanded, setExpanded] = useState(() => {
     if (defaultMenuOpen) return true;
     if (isAdaptive) return false;
     return !isVertical && !isBurger;
   });
+  // У обычного горизонтального меню нет кнопки для повторного раскрытия.
+  const isExpanded = expanded || (!isVertical && !isAdaptive && !isBurger && !keyboardNavigation);
   const prevIsAdaptiveRef = useRef(isAdaptive);
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [submenuItems, setSubmenuItems] = useState<ReactNode | ReactNode[]>(null);
@@ -387,10 +389,6 @@ const Sidebar: FC<ISidebarProps> &
       }}
     >
       <ClickAwayListener
-        // TODO(DESIGNSYS-2536): дефолтное сворачивание по клику вне меню — обкатать на проектах.
-        // Известный риск: при orientation="horizontal" + variant="default" кнопки возврата на экране нет
-        // (обе CollapseButton под isVertical), после сворачивания панель остаётся 64px.
-        // Если до 01.01.2027 замечаний не придёт — убрать TODO и оставить поведение как есть.
         onClickAway={() => {
           if (manualExpansion) {
             closeSubmenu();
@@ -409,7 +407,7 @@ const Sidebar: FC<ISidebarProps> &
         )}
         style={style}
       >
-        <div className={clsx(styles.menu, styles[`menu-${orientation}`])}>
+        <div className={clsx(styles.menu, styles[`menu-${orientation}`])} data-ui-sidebar-menu>
           {!isVertical && (isBurger || keyboardNavigation) && (
             <button
               type="button"

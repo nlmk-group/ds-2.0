@@ -39,7 +39,7 @@
   }
 
   &.warning {
-    --cell-text: var(--ds-accent-table-warning-text, var(--never-changes-black));
+    --cell-text: var(--table-warning-text);
 
     &:not(.disableHover, .active, .disabled):hover {
       --cell-text: var(--steel-90);

@@ -14,6 +14,13 @@ describe('CSS акцентной палитры', () => {
     expect(blocks[dark ? 1 : 0]).toEqual({ ...resets, ...getPreviewPaletteTokens(dark) });
   });
 
+  it.each(['light', 'dark'])('определяет все цветовые роли темы %s', theme => {
+    const base = readFileSync(resolve(process.cwd(), `public/css/tokens/${theme}-tokens.css`), 'utf8');
+    const names = Array.from(base.matchAll(/(--[\w-]+):/g), match => match[1]);
+    const tokens = getPreviewPaletteTokens(theme === 'dark');
+    expect(names.filter(name => !tokens[name])).toEqual([]);
+  });
+
   it('изолирована от обычной палитры и поддерживает переключение тёмной темы', () => {
     expect(css).not.toContain(':root');
     expect(css).toContain('.dark-theme-wrapper.accent-palette');

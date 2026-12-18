@@ -23,7 +23,7 @@
   transition: background-color var(--collapse-button-transition);
 
   &:hover {
-    background-color: var(--brand-jeans-10);
+    background-color: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   @include focus-ring;

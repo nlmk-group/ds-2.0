@@ -44,7 +44,7 @@
 .menu {
   position: relative;
   z-index: calc(var(--z-sidebar) + 1);
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
   flex-shrink: 0;
   justify-content: space-between;
 
@@ -65,14 +65,14 @@
   justify-content: center;
   padding: 0;
   border: none;
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
 
   &:hover {
-    background: var(--brand-jeans-10);
+    background: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   &-expanded {
-    background: var(--brand-jeans-20);
+    background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
   }
 
   @include focus-ring;
@@ -88,7 +88,7 @@
     margin: 0 8px;
 
     &:hover {
-      background-color: var(--brand-jeans-10);
+      background-color: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
     }
   }
 }
@@ -98,7 +98,7 @@
   cursor: initial;
   justify-content: space-between;
   align-items: center;
-  background: var(--brand-jeans-30);
+  background: var(--ds-accent-sidebar-header, var(--brand-jeans-30));
   transition: padding-left 0.3s ease-in-out;
 
   &-left {
@@ -114,6 +114,7 @@
 
 .logo {
   display: flex;
+  color: var(--unique-white);
   align-items: center;
   justify-content: center;
   width: 64px;

@@ -60,6 +60,19 @@ export const Changelog = () => {
               <li>Удалены устаревшие CSS-файлы и legacy-токены — изменение нарушает обратную совместимость.</li>
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Sidebar" />}>
+              <li>
+                В акцентной палитре шапка и меню отличаются по цвету от фона страницы. Обновлены цвета наведения, фокуса
+                и выбранного раздела. В светлой теме улучшен контраст недоступных пунктов. Изменения действуют в
+                вертикальном, горизонтальном и мобильном меню.
+              </li>
+              <li>
+                Горизонтальное меню без кнопки раскрытия остаётся доступным после выбора раздела и клика за его
+                пределами.
+              </li>
+              <li>
+                Логотипы с <code>fill=&quot;currentColor&quot;</code> наследуют белый цвет текста шапки. Обновлены
+                пример с пользовательским логотипом и названия историй.
+              </li>
               <li>Исправлен отступ между иконкой и текстом у пунктов меню и кнопки сворачивания.</li>
             </ReleaseItem>
             <ReleaseItem title="Storybook">
@@ -106,6 +119,15 @@ export const Changelog = () => {
               </li>
             </ReleaseItem>
             <ReleaseItem title="Компоненты">
+              <li>
+                Акцентная палитра задаёт цвета ссылок <ComponentLink name="Link" />, текста статусов, границ{' '}
+                <ComponentLink name="Input" />, выбранных дат при наведении в <ComponentLink name="DatePicker" /> и
+                состояний <ComponentLink name="SegmentButtonGroup" />.
+              </li>
+              <li>
+                В тёмной теме <ComponentLink name="Table" page="table-stories--docs" /> восстановлен контраст текста в
+                ячейках с предупреждением.
+              </li>
               <li>
                 В <ComponentLink name="Avatar" /> размера <code>3xl</code> кнопка смены фотографии появляется при
                 передаче <code>onEdit</code>. Свойство <code>editLabel</code> задаёт её доступное имя.

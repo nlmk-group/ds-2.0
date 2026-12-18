@@ -132,10 +132,12 @@ test('Палитра в Docs меняет всю страницу и сохра�
   const docs = preview.locator('body');
   await paletteButton(palette, 'default').click();
   await expect(preview.locator('html')).not.toHaveClass(/accent-palette/);
-  const originalDocsBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
+  // При смене палитры iframe может перезагрузиться. Дожидаемся готовности примера и фона документа.
+  await expect(surface).toHaveCSS('background-color', 'rgb(237, 238, 239)');
+  await expect(docs).toHaveCSS('background-color', 'rgb(237, 238, 239)');
   await paletteButton(palette, 'accent').click();
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
-  await expect(docs).not.toHaveCSS('background-color', originalDocsBackground);
+  await expect(docs).toHaveCSS('background-color', 'rgb(240, 242, 244)');
 
   const darkTheme = page.getByRole('button', { name: 'Тёмная тема', exact: true });
   const paletteBox = await palette.boundingBox();

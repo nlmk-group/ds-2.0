@@ -48,6 +48,17 @@ describe('src/components/Avatar', () => {
     expect(screen.getByText('АВ')).toBeInTheDocument();
   });
 
+  test('показывает кнопку смены фото только у редактируемого Avatar размера 3xl', () => {
+    const onEdit = jest.fn();
+    const { rerender } = render(<Avatar size={EAvatarSize.xxxl} imageSrc="photo.jpg" />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Avatar size="m" onEdit={onEdit} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Avatar size={EAvatarSize.xxxl} onEdit={onEdit} editLabel="Загрузить фото" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Загрузить фото' }));
+    expect(onEdit).toHaveBeenCalledTimes(1);
+  });
+
   test('Avatar renders online indicator', () => {
     render(<Avatar {...defaultProps} online />);
     expect(screen.getByTestId('AVATAR_INDICATOR_ONLINE')).toBeInTheDocument();

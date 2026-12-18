@@ -91,6 +91,47 @@ describe('src/components/DragAndDrop', () => {
     expect(onUploadMockCallBack).toHaveBeenCalledTimes(1);
   });
 
+  test.each(['.xlsx,.csv', ' .xlsx,  .csv, '])('разделяет форматы запятой и пробелом для accept=%s', accept => {
+    const onUpload = jest.fn();
+    const { container } = render(<DragAndDrop accept={accept} onUpload={onUpload} />);
+    const input = container.querySelector('input')!;
+    fireEvent.change(input, { target: { files: [new File([], 'отчёт.txt')] } });
+    expect(screen.getByRole('alert').textContent).toContain('Допустимые форматы: .xlsx, .csv.');
+    expect(input).toHaveAttribute('accept', accept);
+    expect(onUpload).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { files: [new File([], 'отчёт.CSV')] } });
+    expect(onUpload).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  test('при перетаскивании разделяет расширения и MIME-типы одним пробелом после запятой', () => {
+    const onUpload = jest.fn();
+    const { container } = render(<DragAndDrop accept=".XLSX, text/csv,,image/*" onUpload={onUpload} />);
+    const form = container.querySelector('form')!;
+    const file = new File([], 'отчёт.txt', { type: 'text/plain' });
+    fireEvent.drop(form, { dataTransfer: { files: [file] } });
+    expect(screen.getByRole('alert').textContent).toContain('Допустимые форматы: .XLSX, text/csv, image/*.');
+    expect(onUpload).not.toHaveBeenCalled();
+
+    const image = new File([], 'фото.png', { type: 'image/png' });
+    fireEvent.drop(form, { dataTransfer: { files: [image] } });
+    expect(onUpload).toHaveBeenCalledWith([image]);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  test('компактная кнопка открывает выбор файла один раз и учитывает disabled', () => {
+    const onUpload = jest.fn();
+    const { container, rerender } = render(<DragAndDrop smallIcon onUpload={onUpload} />);
+    const open = jest.spyOn(container.querySelector('input')!, 'click');
+    const button = screen.getByRole('button', { name: 'Выбрать файл' });
+    fireEvent.click(button);
+    expect(open).toHaveBeenCalledTimes(1);
+    rerender(<DragAndDrop disabled smallIcon onUpload={onUpload} />);
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
   describe('while having different types to upload', () => {
     Object.values(EDnDFileType).forEach((key: EDnDFileType) => {
       const ComponentHelper = () => <DragAndDrop fileType={key} onUpload={onUploadMockCallBack} />;

@@ -7,7 +7,7 @@ import { FC } from 'react';
 export interface IProgressBarProps {
   /** Процент заполнения полосы прогресса */
   percentage: number;
-  /** Метка, отображаемая внутри полосы прогресса */
+  /** Подпись под полосой прогресса и доступное имя индикатора */
   label?: string;
   /** Дополнительный CSS-класс */
   className?: string;

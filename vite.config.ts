@@ -85,6 +85,8 @@ const buildPostProcessPlugin = () => ({
       sideEffects: ['./css/**/*.css', './index.js'],
       imports: {
         '#nlmk-icon-resolver': {
+          // Оптимизатор Vite 8 воспринимает суффикс ?nlmk-icon как часть имени файла.
+          development: './Icon/getIconSingleFile.js',
           'nlmk-single-file': './Icon/getIconSingleFile.js',
           default: './Icon/getIcon.js'
         }

@@ -1,10 +1,28 @@
 import React, { useState } from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import FilterTip from '.';
 
 describe('FilterTip Component', () => {
+  it('позволяет отдельно выбрать и удалить фильтр с клавиатуры', async () => {
+    const user = userEvent.setup(),
+      onClick = jest.fn(),
+      onDelete = jest.fn();
+    render(<FilterTip id="steel" text="Сталь" onClick={onClick} onDelete={onDelete} />);
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Сталь' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledWith('steel');
+    expect(onDelete).not.toHaveBeenCalled();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Удалить фильтр «Сталь»' })).toHaveFocus();
+    await user.keyboard(' ');
+    expect(onDelete).toHaveBeenCalledWith('steel');
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('renders correctly', () => {
     render(<FilterTip text="Filter Tip 1" />);
     expect(screen.getByText('Filter Tip 1')).toBeInTheDocument();

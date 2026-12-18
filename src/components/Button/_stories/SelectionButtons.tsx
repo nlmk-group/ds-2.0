@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Box, Button, IconAddPlusOutlined24, IconReplayOutlined24 } from '@components/index';
+import { Box, Button, IconAddPlusOutlined24, IconReplayOutlined24 } from './exampleComponents';
 
 export default function SelectionButtons() {
   const [count, setCount] = useState(0);

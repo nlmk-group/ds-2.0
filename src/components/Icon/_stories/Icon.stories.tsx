@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { loadExample } from '@components/_storybook/loadExample';
 import type { IIconUnitProps } from '@components/Icon/IconUnit/types';
 import type { TIconProps } from '@components/Icon/types';
 import { Box, Icon, IconUnit } from '@components/index';
@@ -8,7 +9,8 @@ import type { Meta } from '@storybook/react-vite';
 import styles from './Icon.module.scss';
 
 import { argsTypes, iconUnitArgsTypes } from './argsTypes';
-import IconCatalog from './IconCatalog';
+
+const IconCatalog = loadExample(() => import('./IconCatalog'), 'component');
 
 export default {
   title: 'Components/Icon/Stories',
@@ -56,7 +58,7 @@ export const IconUnitComponent = (argsTypes: IIconUnitProps): JSX.Element => {
     </Box>
   );
 };
-IconUnitComponent.storyName = 'Компонент иконки для единиц измерения';
+IconUnitComponent.storyName = 'Единица измерения · IconUnit';
 IconUnitComponent.args = { unit: 'кг' };
 IconUnitComponent.parameters = {
   controls: {

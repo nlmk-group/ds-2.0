@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import path from 'path';
 import { mergeConfig } from 'vite';
 import { fileURLToPath, URL } from 'url';
+import { devIcons, iconCatalog, iconChunk } from './iconCatalog.js';
+import { welcomeExamples } from './welcomeExamples.js';
 import { renderPreviewSkeleton } from './previewSkeleton.js';
 import { storybookLightTheme, storybookDarkTheme } from './storybookTheme.js';
 
@@ -31,7 +33,7 @@ export default {
     }
     return mergeConfig(config, {
       base: './',
-      plugins: [{
+      plugins: [iconCatalog, devIcons, welcomeExamples, {
         name: 'storybook-test-results',
         enforce: 'pre',
         transform(source, id) {
@@ -57,9 +59,8 @@ export default {
             warn(warning);
           },
           output: {
-            manualChunks(id) {
-              if (id.includes('/src/components/Icon/IconsDirectory/')) return 'icons';
-            }
+            onlyExplicitManualChunks: true,
+            manualChunks: iconChunk
           }
         }
       },

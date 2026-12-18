@@ -107,6 +107,8 @@ export const SlideToggleWithButton = (args: ISlideToggleWithButtonProps): JSX.El
         }}
         size="s"
         style={{ padding: '4px' }}
+        aria-label="Избранное"
+        aria-pressed={isCompactStarFilled}
         startIcon={isCompactStarFilled ? <IconStarFilled16 /> : <IconStarOutlined16 />}
         color="ghost"
         variant="secondary"
@@ -130,6 +132,8 @@ export const SlideToggleWithButton = (args: ISlideToggleWithButtonProps): JSX.El
         variant="secondary"
         size="m"
         style={{ padding: '4px' }}
+        aria-label="Избранное"
+        aria-pressed={isDefaultStarFilled}
         startIcon={isDefaultStarFilled ? <IconStarFilled24 /> : <IconStarOutlined24 />}
       />
       <Badge size="l" color={args.badgeColor}>

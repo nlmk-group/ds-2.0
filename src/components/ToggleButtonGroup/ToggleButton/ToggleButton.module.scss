@@ -82,19 +82,19 @@
 }
 
 .button-default {
-  @include button-helper(var(--brand-sapphire-60), transparent);
+  @include button-helper(var(--foreground-accent), transparent);
 
   path {
-    fill: var(--brand-sapphire-60);
+    fill: var(--foreground-accent);
   }
 
   &:hover {
-    @include button-helper(var(--brand-sapphire-60), var(--brand-sapphire-10));
+    @include button-helper(var(--foreground-accent), var(--brand-sapphire-10));
   }
 
   &:active {
     @include button-helper(
-      var(--ds-accent-button-brand-secondary-active-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-active-color, var(--foreground-accent)),
       var(--ds-accent-button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }
@@ -102,20 +102,20 @@
 
 .button-active-default {
   @include button-helper(
-    var(--ds-accent-button-brand-secondary-color, var(--brand-sapphire-60)),
+    var(--ds-accent-button-brand-secondary-color, var(--foreground-accent)),
     var(--ds-accent-button-brand-secondary-background, var(--brand-sapphire-20))
   );
 
   &:hover {
     @include button-helper(
-      var(--ds-accent-button-brand-secondary-hover-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-hover-color, var(--foreground-accent)),
       var(--ds-accent-button-brand-secondary-hover-background, var(--brand-sapphire-20))
     );
   }
 
   &:active {
     @include button-helper(
-      var(--ds-accent-button-brand-secondary-active-color, var(--brand-sapphire-60)),
+      var(--ds-accent-button-brand-secondary-active-color, var(--foreground-accent)),
       var(--ds-accent-button-brand-secondary-active-background, var(--brand-sapphire-20))
     );
   }

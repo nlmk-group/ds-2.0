@@ -7,9 +7,9 @@ const readPalette = () => {
   const channel = addons.getChannel();
   const events: unknown = channel.last(GLOBALS_UPDATED) ?? channel.last(SET_GLOBALS);
   const payload: unknown = Array.isArray(events) ? events[0] : undefined;
-  if (!payload || typeof payload !== 'object' || !('globals' in payload)) return false;
+  if (!payload || typeof payload !== 'object' || !('globals' in payload)) return true;
   const globals = payload.globals;
-  return !!globals && typeof globals === 'object' && 'colorPalette' in globals && globals.colorPalette === 'accent';
+  return !(globals && typeof globals === 'object' && 'colorPalette' in globals && globals.colorPalette === 'default');
 };
 
 const subscribe = (notify: () => void) => {
@@ -30,8 +30,8 @@ const subscribe = (notify: () => void) => {
   };
 };
 
-/** Примеры live-редактора находятся вне декораторов историй и подписываются на общую палитру. */
-export const useExamplePalette = () => useSyncExternalStore(subscribe, readPalette, () => false);
+/** Страницы Docs и вкладки «Цвета» читают общую палитру вне декораторов историй. */
+export const useExamplePalette = () => useSyncExternalStore(subscribe, readPalette, () => true);
 
 /** Вкладки страницы «Цвета» меняют тот же global, что и переключатель в верхней панели. */
 export const setExamplePalette = (accent: boolean) => {

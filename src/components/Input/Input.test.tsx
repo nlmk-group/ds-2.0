@@ -42,6 +42,7 @@ describe('src/components/Input', () => {
     const label = container.getElementsByTagName('label')[0];
     const text = getByLabelText(labelText);
     expect(label).toBeInTheDocument();
+    expect(label).toHaveAttribute('title', labelText);
     expect(text).toBeInTheDocument();
   });
 

@@ -3,6 +3,7 @@ import React, { ButtonHTMLAttributes, ClassAttributes, ReactNode } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import Dropdown from './index';
+import DropdownMenuItem from './subcomponents/DropdownMenuItem';
 
 jest.mock('@components/Button', () => {
   const MockButton = (
@@ -46,6 +47,24 @@ jest.mock('@components/ClickAwayListener', () => {
 describe('src/components/Dropdown', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+  });
+
+  test('подсказка пункта использует текст, учитывает hint и его отключение', () => {
+    render(
+      <Dropdown buttonChildren="Меню">
+        <DropdownMenuItem value="1">Документ</DropdownMenuItem>
+        <DropdownMenuItem value="2" hint="Открыть заявку">
+          Заявка
+        </DropdownMenuItem>
+        <DropdownMenuItem value="3" hint="">
+          Отмена
+        </DropdownMenuItem>
+      </Dropdown>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Меню' }));
+    expect(screen.getByRole('menuitem', { name: 'Документ' })).toHaveAttribute('title', 'Документ');
+    expect(screen.getByRole('menuitem', { name: 'Заявка' })).toHaveAttribute('title', 'Открыть заявку');
+    expect(screen.getByRole('menuitem', { name: 'Отмена' })).toHaveAttribute('title', '');
   });
 
   test('should open and close menu on button click', () => {

@@ -104,7 +104,8 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     const alpha = Math.round((Number(percent) / 100) * 255)
       .toString(16)
       .padStart(2, '0');
-    const overlay = composite(color(baseToken) + alpha, color('--steel-40'));
+    // Белая фотография даёт минимальный контраст белой камеры.
+    const overlay = composite(color(baseToken) + alpha, color('--unique-white'));
     expect(contrastRatio(color('--ds-accent-avatar-overlay-color'), overlay)).toBeGreaterThanOrEqual(3);
   });
 

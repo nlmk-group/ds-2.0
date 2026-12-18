@@ -144,7 +144,7 @@ const EditableCellsTableExample = () => {
       </Box>
 
       <Box gap={8} style={{ marginBottom: '16px' }} justifyContent="space-between" alignItems="center">
-        <Box gap={8}>
+        <Box gap={8} style={{ flexWrap: 'wrap' }}>
           <Button variant="primary" size="s" onClick={handleAddRow}>
             Добавить строку
           </Button>

@@ -11,7 +11,7 @@ import { Tabs } from '@components/index';
 import styles from '@components/_storybook/Stories/Stories.module.scss';
 
 import argsTypes from './argsTypes';
-import { loadingButtonExample } from './loadingButtonExample';
+import { saveReportExample } from './saveReportExample';
 
 const FIGMA_LINK = 'https://www.figma.com/design/kldVs3ebNRcxsgYGttpDbU/NLMK-UI?node-id=117-712';
 
@@ -58,9 +58,9 @@ export default () => (
           />
 
           <Editor
-            minHeight={200}
-            description="Компактная кнопка с индикатором 16 px. Нажмите «Сохранить», чтобы увидеть состояние загрузки."
-            code={loadingButtonExample}
+            minHeight={240}
+            description="Сохранение отчёта. Нажмите «Сохранить отчёт». Пока идёт запрос, loading показывает спиннер и блокирует повторное нажатие."
+            code={saveReportExample}
           />
           <Editor
             minHeight={500}

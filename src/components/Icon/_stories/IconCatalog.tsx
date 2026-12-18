@@ -9,25 +9,29 @@ import { Highlight, themes } from 'prism-react-renderer';
 
 import styles from './Icon.module.scss';
 
-import icons from '../IconsDirectory';
+import { getIcon } from '../getIcon';
+import { iconLoaders } from '../IconsDirectory/loaders';
 import type { TIconName } from '../IconsDirectory/unionType';
 
-const sizes = Object.keys(icons);
+const names = Object.keys(iconLoaders) as TIconName[];
+const sizes = Array.from(new Set(names.map(name => name.slice(-2)))).sort();
 const families = new Map<string, TIconName[]>();
-for (const size of sizes) {
-  for (const name of Object.keys(icons[size]) as TIconName[]) {
-    const family = name.slice(4, -size.length);
-    const variants = families.get(family) ?? [];
-    variants.push(name);
-    families.set(family, variants);
-  }
+for (const name of names) {
+  const family = name.slice(4, -2);
+  const variants = families.get(family) ?? [];
+  variants.push(name);
+  families.set(family, variants);
 }
 const entries = Array.from(families).sort(([a], [b]) => a.localeCompare(b, 'en'));
 const pageSize = 18;
 
 function Glyph({ name, color }: { name: TIconName; color?: string }) {
-  const Component = icons[name.slice(-2)][name]!;
-  return <Component htmlColor={color} />;
+  const Component = getIcon(name);
+  return (
+    <React.Suspense fallback={null}>
+      <Component htmlColor={color} />
+    </React.Suspense>
+  );
 }
 
 export default function IconCatalog() {

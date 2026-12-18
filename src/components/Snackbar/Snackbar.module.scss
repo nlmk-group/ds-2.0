@@ -37,7 +37,7 @@
 
   &-indication {
     background-color: var(--steel-10);
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
     padding-left: 18px;
   }
 }
@@ -56,19 +56,23 @@
 @include solid-snackbar(
   "sky",
   var(--spectrum-sky-50),
-  var(--ds-accent-snackbar-sky-text, var(--unique-white)),
+  var(--ds-accent-snackbar-sky-text, var(--unique-black)),
   var(--steel-90)
 );
 @include solid-snackbar(
   "green",
   var(--ds-accent-status-success-solid-background, var(--spectrum-green-50)),
-  var(--ds-accent-status-success-solid-text, var(--unique-white))
+  var(--ds-accent-status-success-solid-text, var(--unique-black))
 );
-@include solid-snackbar("red", var(--spectrum-red-50), var(--ds-accent-status-error-solid-text, var(--unique-white)));
+@include solid-snackbar(
+  "red",
+  var(--ds-accent-button-error-primary-background, color-mix(in srgb, var(--spectrum-red-50) 82%, var(--unique-black))),
+  var(--ds-accent-button-error-primary-color, var(--unique-white))
+);
 @include solid-snackbar(
   "yellow",
   var(--spectrum-yellow-50),
-  var(--ds-accent-status-warning-solid-text, var(--unique-white))
+  var(--ds-accent-status-warning-solid-text, var(--unique-black))
 );
 
 .snackbar-light-sky {

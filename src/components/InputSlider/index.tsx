@@ -66,6 +66,7 @@ const InputSlider: FC<IInputSliderProps> = ({
       </Typography>
       <Slider.InputWrapper>
         <Slider.Input
+          aria-label={label || 'Значение'}
           value={value}
           min={min}
           max={max}

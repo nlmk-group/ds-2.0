@@ -9,7 +9,18 @@
     } catch {
       // Embedded previews may have no storage access.
     }
-    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    const root = document.documentElement;
+    root.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    // До запуска React учитываем как прямую ссылку на iframe, так и палитру родительской страницы.
+    let globals = new URLSearchParams(location.search).get('globals') || '';
+    try {
+      if (window.parent !== window && !globals.includes('colorPalette:')) {
+        globals = new URLSearchParams(window.parent.location.search).get('globals') || '';
+      }
+    } catch {
+      // При встраивании с другого домена доступны только параметры самого iframe.
+    }
+    root.classList.toggle('accent-palette', !globals.split(';').includes('colorPalette:default'));
   })();
 </script>
 <link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -28,5 +39,9 @@
     --sb-loading-bg: #455161;
     --brand-sapphire-60: #619eff;
     --steel-40: #5e6d7e;
+  }
+
+  :root.accent-palette[data-theme] {
+    --sb-loading-bg: var(--steel-10);
   }
 </style>

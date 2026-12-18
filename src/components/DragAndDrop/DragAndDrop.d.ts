@@ -1,4 +1,4 @@
-import { ChangeEvent, PropsWithChildren, ReactNode } from 'react';
+import { ChangeEvent, MouseEvent, PropsWithChildren, ReactNode } from 'react';
 
 import { sizesDnD } from '@components/declaration';
 
@@ -164,6 +164,10 @@ export interface IDefaultDnDProps {
  * Интерфейс, описывающий свойства, принимаемые компонентом SmallIcon.
  */
 export interface ISmallIconProps {
+  /** Блокировка кнопки выбора файла */
+  disabled?: boolean;
+  /** Открытие диалога выбора файла */
+  onButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Показать индикатор загрузки */
   loading: boolean;
   /** Процент выполнения загрузки */

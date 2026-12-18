@@ -17,7 +17,7 @@ describe('CSS акцентной палитры', () => {
   it('изолирована от обычной палитры и поддерживает переключение тёмной темы', () => {
     expect(css).not.toContain(':root');
     expect(css).toContain('.dark-theme-wrapper.accent-palette');
-    expect(css).toContain('[data-theme="dark-theme"].accent-palette');
+    expect(css).toContain('html[data-theme="dark-theme"].accent-palette');
     expect(css).toContain('[data-ds-theme="dark"].accent-palette');
   });
 

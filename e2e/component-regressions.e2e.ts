@@ -1,0 +1,227 @@
+import { expect, test } from '@playwright/test';
+
+import { contrast, luminance } from './contrast';
+
+const story = (id: string, args = '', palette = 'default') =>
+  `/iframe.html?viewMode=story&id=${id}&args=${args}&globals=colorPalette:${palette}`;
+
+for (const [component, label] of [
+  ['link', 'Ссылка'],
+  ['header', 'Настройки']
+]) {
+  test(`В ${component} подчёркивание ссылки исчезает при наведении и возвращается после ухода указателя`, async ({
+    page
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(`/iframe.html?id=components-${component}-info--docs&viewMode=docs`);
+    if (component === 'header') {
+      await page.getByText('Шапка страницы с навигацией, датой и действиями.', { exact: true }).scrollIntoViewIfNeeded();
+    }
+    const link = page.locator('.preview-container').getByRole('link', { name: label, exact: true });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await link.hover();
+    await expect(link).toHaveCSS('text-decoration-line', 'none');
+    await page.mouse.move(0, 0);
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  });
+}
+
+test('Drawer оставляет кнопку закрытия в окне на узком экране', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 540 });
+  await page.goto(story('components-drawer-stories--drawer-default'));
+  await page.getByRole('button', { name: 'Открыть Drawer' }).click();
+  const close = page.locator('[data-ui-drawer-close-button]');
+  await expect(close).toBeInViewport({ ratio: 1 });
+  await close.click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+for (const id of ['default-dropdown', 'portal-dropdown']) {
+  test(`Dropdown управляется клавиатурой · ${id}`, async ({ page }) => {
+    await page.goto(story('components-dropdown-stories--' + id));
+    const trigger = page.locator('[data-ui-dropdown-button]').first();
+    await trigger.press('Enter');
+    const items = page.getByRole('menuitem');
+    await expect(items.first()).toBeVisible();
+    await trigger.press('ArrowDown');
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await expect(items.nth(3)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    for (const key of ['Escape', 'Tab']) {
+      await trigger.press('Enter');
+      await expect(items.first()).toBeVisible();
+      await trigger.press(key);
+      await expect(items).toHaveCount(0);
+    }
+  });
+}
+
+test('Примеры загрузки, таблицы и подсказок не расширяют узкую страницу', async ({ page }) => {
+  for (const id of [
+    'components-draganddrop-stories--dnd-loading',
+    'table-stories--editable-cells-table',
+    'components-tooltip-stories--tooltip-placements'
+  ]) {
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(story(id, '', 'accent;density:' + (width === 360 ? 'touch' : 'default')));
+      await expect(page.locator('#storybook-root > *').first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), {
+          message: id + ' ' + width
+        })
+        .toBe(0);
+    }
+  }
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`Контраст текста уведомлений, кнопок и статусов в обычной палитре · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const color of ['warning', 'success', 'error']) {
+      await page.goto(story('components-button-stories--button-default', 'color:' + color + ';variant:primary'));
+      const button = page.locator('[data-ui-button]').first();
+      await expect(button).toBeVisible();
+      expect(
+        contrast(await luminance(button, 'color'), await luminance(button, 'backgroundColor')),
+        color
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const severity of ['warning', 'success', 'info']) {
+      await page.goto(
+        story('components-alert-stories--alert-default', 'severity:' + severity + ';showCloseButton:true')
+      );
+      const alert = page.locator('[data-ui-alert-container]');
+      await expect(alert.locator('[data-ui-alert-close-button]')).toHaveAccessibleName('Закрыть');
+      expect(
+        contrast(await luminance(alert, 'color'), await luminance(alert, 'backgroundColor')),
+        severity
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const color of ['brand', 'grey']) {
+      await page.goto(story('components-badge-stories--badge-default', 'color:' + color + ';variant:solid;size:l'));
+      const badge = page.locator('[data-ui-badge]');
+      expect(
+        contrast(
+          await luminance(badge.locator('[data-ui-badge-content]'), 'color'),
+          await luminance(badge, 'backgroundColor')
+        ),
+        color
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    await page.goto(story('components-status-stories--status-colors'));
+    const status = page.locator('[data-ui-status-solid-color="warning"]');
+    expect(
+      contrast(
+        await luminance(status.locator('[data-ui-status-content]'), 'color'),
+        await luminance(status, 'backgroundColor')
+      )
+    ).toBeGreaterThanOrEqual(4.5);
+    await page.goto(story('components-snackbar-stories--snackbar-colors'));
+    const messages = page.locator('[data-ui-snackbar-color]');
+    await expect(messages.first()).toBeVisible();
+    for (const message of await messages.all()) {
+      expect(
+        contrast(
+          await luminance(message.locator('[data-ui-snackbar-children]'), 'color'),
+          await luminance(message, 'backgroundColor')
+        )
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
+test('Тёмная палитра сохраняет читаемость подписей и действий на фоне страницы', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const [id, text] of [
+    ['radio-stories--radio-default', 'Площадка отгрузки'],
+    ['notificationcard-stories--default-notification-card', 'Показать больше'],
+    ['togglebuttongroup-stories--default-btn-group', 'Месяц'],
+    ['segmentbuttongroup-stories--segment-button-group-with-default-active', 'Чугун'],
+    ['progressbar-stories--progress-bar-with-label', 'Общий прогресс'],
+    ['datepicker-stories--date-picker-default-with-error', 'Helper text'],
+    ['pseudoinput-stories--pseudo-input-colors', 'Label']
+  ]) {
+    await page.goto(story('components-' + id));
+    const labels = page.getByText(text, { exact: true });
+    await expect(labels.first()).toBeVisible();
+    for (const label of await labels.all()) {
+      const bg = await luminance(label, 'surface');
+      expect(contrast(await luminance(label, 'color'), bg), id + ' ' + text).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`Контраст инициалов, счётчиков и предупреждений таблицы · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const [id, selector] of [
+      ['components-avatar-stories--default-avatars-with-sizes', '[data-ui-avatar-letters]'],
+      [
+        'components-button-stories--buttons-with-elements',
+        ':is([data-ui-button-badge-left], [data-ui-button-badge-right]) [data-ui-badge-content]'
+      ],
+      ['components-status-stories--status-default', '[data-ui-status-content]'],
+      ['components-icon-stories--icon-unit-component', '[data-testid="typography-wrapper"]'],
+      ['components-snackbar-stories--snackbar-indication-colors', '[data-ui-snackbar-action]']
+    ]) {
+      await page.goto(story(id));
+      const labels = page.locator(selector);
+      await expect(labels.first()).toBeVisible();
+      for (const label of await labels.all()) {
+        expect(contrast(await luminance(label, 'color'), await luminance(label, 'surface')), id).toBeGreaterThanOrEqual(
+          4.5
+        );
+      }
+    }
+
+    await page.goto(story('table-stories--cell-states'));
+    const table = page.getByRole('table', { name: 'Состояния ячеек' });
+    for (const state of ['Обычная', 'Выбрана', 'Активна']) {
+      const row = table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) });
+      const cell = row.getByRole('cell').nth(3);
+      const label = cell.getByText('128', { exact: true });
+      await expect(label).toBeVisible();
+      expect(
+        contrast(await luminance(label, 'color'), await luminance(cell, 'backgroundColor')),
+        state
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
+test('ProgressBar резервирует место для подписи под полосой', async ({ page }) => {
+  await page.goto(story('components-progressbar-stories--progress-bar-with-label'));
+  const bar = page.getByRole('progressbar', { name: 'Общий прогресс' });
+  await expect(bar).toHaveAttribute('aria-valuenow', '50');
+  const root = page.locator('[data-ui-progress-bar]');
+  const label = root.getByText('Общий прогресс', { exact: true });
+  await expect(label).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const [track, caption, block] = await Promise.all([bar.boundingBox(), label.boundingBox(), root.boundingBox()]);
+  expect(caption!.y).toBeGreaterThanOrEqual(track!.y + track!.height);
+  expect(caption!.y + caption!.height).toBeLessThanOrEqual(block!.y + block!.height);
+});
+
+test('В узких полях и ячейках доступна полная подпись при наведении', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const [id, selector] of [
+    ['components-simpleselect-stories--select-with-custom-options', '[data-ui-input-label]'],
+    ['table-stories--group-header-table-with-resize', '[data-ui-status]']
+  ]) {
+    await page.goto(story(id));
+    const labels = page.locator(selector);
+    await expect(labels.first()).toBeVisible();
+    for (const label of await labels.all()) {
+      const text = (await label.innerText()).trim();
+      expect(text).not.toBe('');
+      await expect(label).toHaveAttribute('title', text);
+    }
+  }
+});

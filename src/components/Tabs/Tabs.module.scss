@@ -1,12 +1,14 @@
 .tabs-container {
   position: relative;
   width: 100%;
-  overflow: visible;
+  min-width: 0;
+  display: flex;
+  align-items: center;
   z-index: var(--z-raised);
 }
 
 .tabs-container--vertical {
-  display: flex;
+  align-items: stretch;
   width: auto;
 }
 
@@ -15,7 +17,8 @@
 }
 
 .scrollable {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -38,20 +41,7 @@
 
 .tabs-container .scroll-arrow-left,
 .tabs-container .scroll-arrow-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.scroll-arrow-left {
-  left: -40px;
-}
-
-.scroll-arrow-right {
-  right: -40px;
+  flex-shrink: 0;
 }
 
 .tabs-wrapper {

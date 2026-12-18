@@ -46,6 +46,20 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.36.0 - <span className={styles.date}>18.12.26</span>
+          </Typography>
+          <Badge variant="outline" color="warning">
+            Breaking Changes
+          </Badge>
+          <ul className={styles.list}>
+            <ReleaseItem title="Токены">
+              <li>Удалены устаревшие CSS-файлы и legacy-токены — изменение нарушает обратную совместимость.</li>
+            </ReleaseItem>
+            <ReleaseItem title={<ComponentLink name="Sidebar" />}>
+              <li>Исправлен отступ между иконкой и текстом у пунктов меню и кнопки сворачивания.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.35.1 - <span className={styles.date}>17.12.26</span>
           </Typography>
           <ul className={styles.list}>

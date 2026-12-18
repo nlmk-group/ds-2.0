@@ -12,7 +12,7 @@ export default function AppearanceSettings() {
       gap={16}
       maxWidth={520}
       p={20}
-      background="var(--background-default)"
+      background="var(--unique-background)"
       border="1px solid var(--unique-divider)"
       borderRadius={8}
     >

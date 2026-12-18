@@ -19,29 +19,21 @@ export const getSizingStyles = ({
     specialBadgeSize,
     badgeTranslate
   } = sizeParameters;
-  const getAvatarStyle = (): CSSProperties => {
-    const style: CSSProperties = {
-      width: `var(--${avatarSize}-size)`,
-      height: `var(--${avatarSize}-size)`
-    };
-    if (sizeVariant === EAvatarSize.xxxl) {
-      style.width = '220px';
-      style.height = '220px';
-    }
-
-    return style;
-  };
+  const getAvatarStyle = (): CSSProperties => ({
+    width: `${avatarSize}px`,
+    height: `${avatarSize}px`
+  });
 
   const getLettersStyle = (): CSSProperties => {
-    return { fontSize: `var(--${lettersSize}-size)` };
+    return { fontSize: `${lettersSize}px` };
   };
 
   const getNumberIndicatorStyle = (): CSSProperties => {
     const style: CSSProperties = {
-      minWidth: `var(--${numberIndicatorSize}-size)`,
-      height: `var(--${numberIndicatorSize}-size)`,
-      fontSize: `var(--${badgeNumbersSize}-size)`,
-      lineHeight: `var(--${badgeNumbersSize}-size)`,
+      minWidth: `${numberIndicatorSize}px`,
+      height: `${numberIndicatorSize}px`,
+      fontSize: `${badgeNumbersSize}px`,
+      lineHeight: `${badgeNumbersSize}px`,
       transform: 'translate(20%, 20%)'
     };
     if (sizeVariant === EAvatarSize.xxxl) {

@@ -128,7 +128,7 @@ export interface ISidebarProps extends PropsWithChildren {
   defaultMenuOpen?: boolean;
 
   /**
-   * Включает навигацию стрелками, активацию пунктов по Enter и сворачивание по Esc.
+   * Включает навигацию стрелками, активацию пунктов по Enter или пробелу и сворачивание по Esc.
    * При открытии с клавиатуры или мышью фокус остается на кнопке раскрытия/сворачивания.
    * В вертикальном меню стрелки вверх/вниз перемещают фокус между пунктами и кнопкой,
    * вправо/влево раскрывают/сворачивают подменю. На верхнем уровне горизонтального меню
@@ -241,7 +241,7 @@ export interface IUserControlProps extends PropsWithChildren {
  */
 export interface IMenuItemProps extends PropsWithChildren {
   /**
-   * Позиция элемента меню.
+   * Позиция элемента меню. По умолчанию top.
    */
   position?: `${ESidebarPositionMapping}`;
 
@@ -280,6 +280,9 @@ export interface IMenuItemProps extends PropsWithChildren {
  * Свойства подменю.
  */
 export interface ISubmenuProps extends PropsWithChildren {
+  /** Подпись кнопки возврата при показе подменю вместо основной панели. */
+  backLabel?: string;
+
   /**
    * Ориентация подменю.
    */

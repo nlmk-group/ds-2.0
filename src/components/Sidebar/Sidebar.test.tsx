@@ -15,6 +15,24 @@ afterAll(() => {
 });
 
 describe('src/components/Sidebar', () => {
+  test('пункт без position попадает в верхнюю группу и отмечает текущую страницу', () => {
+    const { container } = render(
+      <Sidebar currentPath="journal" defaultMenuOpen>
+        <Sidebar.MenuItem label="Журнал" path="journal" />
+        <Sidebar.MenuItem label="Помощь" path="help" position="bottom" />
+      </Sidebar>
+    );
+    const current = screen.getByTitle('Журнал');
+    expect(container.querySelector('[data-ui-sidebar-top-section]')).toContainElement(current);
+    expect(current).toHaveAttribute('aria-current', 'page');
+    expect(container.querySelector('[data-ui-sidebar-bottom-section]')).toContainElement(screen.getByTitle('Помощь'));
+  });
+
+  test('у авторизованного пользователя нет кнопки выхода, если передан только onLogin', () => {
+    const { container } = render(<Sidebar currentPath="" defaultMenuOpen isLoggedIn onLogin={jest.fn()} />);
+    expect(container.querySelector('[data-ui-sidebar-action-button]')).not.toBeInTheDocument();
+  });
+
   test('Проверка рендера компонента в DOM дереве', () => {
     const { container } = render(
       <Sidebar onOpenUser={() => {}} onLogout={() => {}} onLogin={() => {}} currentPath="" />
@@ -128,7 +146,30 @@ describe('Sidebar адаптив', () => {
     expect(container.querySelector('[data-ui-sidebar-top-section]')).toBeInTheDocument();
   });
 
-  test('в адаптивном режиме тап по пункту с детьми открывает fly-out подменю (как на десктопе)', () => {
+  test('на узком экране можно открыть подменю пробелом и вернуться к разделам', async () => {
+    mockMatchMedia(true);
+    const user = userEvent.setup();
+    const { container } = render(
+      <Sidebar currentPath="daily" defaultMenuOpen keyboardNavigation locale="en">
+        <Sidebar.MenuItem label="Reports" path="reports">
+          <Sidebar.SubmenuItem label="Daily" path="daily" />
+        </Sidebar.MenuItem>
+      </Sidebar>
+    );
+    const parent = screen.getByTitle('Reports');
+    parent.focus();
+    await user.keyboard(' ');
+    const child = screen.getByRole('button', { name: 'Daily' });
+    expect(child).toHaveFocus();
+    expect(child).toHaveAttribute('aria-current', 'page');
+    expect(container.querySelector('[data-ui-sidebar-adaptive-menu]')).toHaveAttribute('inert');
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(parent).toHaveFocus();
+    expect(parent).toHaveAttribute('aria-expanded', 'false');
+    expect(container.querySelector('[data-ui-sidebar-adaptive-menu]')).not.toHaveAttribute('inert');
+  });
+
+  test('в адаптивном режиме тап по пункту с детьми открывает подменю', () => {
     mockMatchMedia(true);
     const { container, getByText } = render(
       <Sidebar currentPath="/x">
@@ -242,31 +283,31 @@ describe('Sidebar keyboardNavigation', () => {
       const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
       const next = vertical ? 'ArrowDown' : 'ArrowRight';
       await user.keyboard(`{${previous}}`);
-      const favorites = screen.getByRole('switch', { name: 'Избранное' });
-      expect(favorites).toHaveFocus();
-      expect(favorites).toHaveAttribute('aria-checked', 'false');
+      const favorites = () => screen.getByRole('switch', { name: 'Избранное' });
+      expect(favorites()).toHaveFocus();
+      expect(favorites()).toHaveAttribute('aria-checked', 'false');
       await user.keyboard('{Enter}');
-      expect(favorites).toHaveAttribute('aria-checked', 'true');
-      expect(favorites).toHaveFocus();
+      expect(favorites()).toHaveAttribute('aria-checked', 'true');
+      expect(favorites()).toHaveFocus();
       expect(screen.getByText('Раздел избранного пуст')).toBeInTheDocument();
       await user.keyboard(`{${next}}`);
-      expect(favorites).toHaveFocus();
+      expect(favorites()).toHaveFocus();
       const close = vertical ? 'ArrowLeft' : 'ArrowUp';
       const open = orientation === 'vertical' || adaptive ? 'ArrowRight' : 'ArrowDown';
       await user.keyboard(`{${close}}`);
       expect(getItem('Parent')).toHaveFocus();
       await user.keyboard(`{${open}}`);
-      expect(favorites).toHaveFocus();
+      expect(favorites()).toHaveFocus();
       await user.keyboard(' ');
-      expect(favorites).toHaveAttribute('aria-checked', 'false');
+      expect(favorites()).toHaveAttribute('aria-checked', 'false');
       await user.keyboard(`{${next}}`);
       expect(getItem('Child')).toHaveFocus();
       await user.keyboard(`{${previous}}`);
-      expect(favorites).toHaveFocus();
+      expect(favorites()).toHaveFocus();
       await user.tab({ shift: true });
-      expect(favorites).not.toHaveFocus();
+      expect(favorites()).not.toHaveFocus();
       await user.tab();
-      expect(favorites).toHaveFocus();
+      expect(favorites()).toHaveFocus();
       expect(onClick).not.toHaveBeenCalled();
       await user.keyboard('{Escape}');
       expect(screen.getByRole('button', { name: 'Развернуть' })).toHaveFocus();
@@ -417,6 +458,25 @@ describe('Sidebar keyboardNavigation', () => {
       </Sidebar>
     );
     expect(link).not.toHaveAttribute('tabindex');
+  });
+
+  test('пробел активирует вложенный пункт один раз и не меняет избранное', async () => {
+    const user = userEvent.setup();
+    const onClick = jest.fn();
+    render(
+      <Sidebar currentPath="" defaultMenuOpen keyboardNavigation manualExpansion allowFavorites>
+        <Sidebar.MenuItem label="Отчёты" path="reports">
+          <Sidebar.SubmenuItem label="По сменам" path="shift" onClick={onClick} />
+        </Sidebar.MenuItem>
+      </Sidebar>
+    );
+    getItem('Отчёты').focus();
+    await user.keyboard(' ');
+    expect(getItem('По сменам')).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Избранное · По сменам' })).toHaveAttribute('aria-pressed', 'false');
+    await user.keyboard(' ');
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(getItem('Отчёты')).toHaveFocus();
   });
 
   test('Enter activates a leaf once', async () => {

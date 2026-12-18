@@ -26,7 +26,7 @@ import { IComponentWithType, IMenuItemProps, ISidebarProps, ISubmenuItemProps } 
 import styles from './Sidebar.module.scss';
 
 import { AdaptiveMenu, CollapseButton, MenuItem, Submenu, SubmenuItem, UserControl } from './components';
-import { COLLAPSE_TEXTS } from './constants';
+import { COLLAPSE_TEXTS, SIDEBAR_TWO_PANEL_WIDTH } from './constants';
 import { SidebarProperties } from './context';
 import { ESidebarOrientationMapping, ESidebarPositionMapping, ESidebarVariantMapping } from './enums';
 import { useIsAdaptive } from './hooks';
@@ -54,7 +54,7 @@ import useKeyboardNavigation from './hooks/useKeyboardNavigation';
  * @param {ReactNode} [props.logo] - Кастомный логотип. Если не передан, используется стандартный.
  * @param {boolean} [props.isShowUserControl=true] - Флаг для отображения управления пользователем.
  * @param {boolean} [props.manualExpansion=false] - Управление по кнопке; при keyboardNavigation доступно закрытие по Esc.
- * @param {boolean} [props.keyboardNavigation=false] - Навигация стрелками, активация по Enter и закрытие по Esc.
+ * @param {boolean} [props.keyboardNavigation=false] - Навигация стрелками, активация по Enter или пробелу и закрытие по Esc.
  * @param {string} [props.className] - Дополнительный класс для стилизации компонента.
  * @param {React.CSSProperties} [props.style] - Инлайн-стили для компонента.
  * @returns {JSX.Element} - Компонент Sidebar.
@@ -91,6 +91,7 @@ const Sidebar: FC<ISidebarProps> &
   const isBurger = variant === ESidebarVariantMapping.burger;
   const isVertical = orientation === ESidebarOrientationMapping.vertical;
   const isAdaptive = useIsAdaptive();
+  const singlePanel = useIsAdaptive(SIDEBAR_TWO_PANEL_WIDTH);
 
   const [expanded, setExpanded] = useState(() => {
     if (defaultMenuOpen) return true;
@@ -231,33 +232,20 @@ const Sidebar: FC<ISidebarProps> &
   const menuItems = useMemo(() => filterChildrenByComponentType(children, 'MenuItem'), [children]);
   const avatar = useMemo(() => filterChildrenByComponentType(children, 'Avatar'), [children]);
 
-  const topSectionItems = useMemo(
-    () =>
-      menuItems.filter(
-        child =>
-          isValidElement(child) &&
-          (
-            child.props as {
-              position: `${ESidebarPositionMapping}`;
-            }
-          ).position === ESidebarPositionMapping.top
-      ),
-    [menuItems]
-  );
-
-  const bottomSectionItems = useMemo(
-    () =>
-      menuItems.filter(
-        child =>
-          isValidElement(child) &&
-          (child.props as { position: `${ESidebarPositionMapping}` }).position === ESidebarPositionMapping.bottom
-      ),
-    [menuItems]
-  );
+  const { topSectionItems, bottomSectionItems } = useMemo(() => {
+    const topSectionItems: ReactElement[] = [];
+    const bottomSectionItems: ReactElement[] = [];
+    for (const item of menuItems) {
+      const { position } = item.props as IMenuItemProps;
+      if (position === ESidebarPositionMapping.bottom) bottomSectionItems.push(item);
+      else topSectionItems.push(item);
+    }
+    return { topSectionItems, bottomSectionItems };
+  }, [menuItems]);
 
   const actionIcon = isLoggedIn ? IconExitOutlined24 : IconEnterOutlined24;
   const actionTitle = isLoggedIn ? 'Выйти' : 'Войти';
-  const handleAction = isLoggedIn && onLogout ? onLogout : onLogin;
+  const handleAction = isLoggedIn ? onLogout : onLogin;
 
   const renderUserControl = () => {
     if (!isShowUserControl) return null;
@@ -334,10 +322,11 @@ const Sidebar: FC<ISidebarProps> &
             <div className={styles.adaptiveScrim} data-ui-sidebar-adaptive-scrim />
             <ClickAwayListener
               onClickAway={collapseSidebar}
-              className={clsx(styles.adaptiveContent, className)}
+              className={clsx(styles.adaptiveContent, singlePanel && activeItem && styles['single-panel'], className)}
               style={style}
             >
               <AdaptiveMenu
+                covered={singlePanel && Boolean(activeItem)}
                 logo={logo}
                 systemName={systemName}
                 locale={locale}
@@ -355,6 +344,7 @@ const Sidebar: FC<ISidebarProps> &
               )}
 
               <Submenu
+                backLabel={singlePanel ? COLLAPSE_TEXTS[locale].back : undefined}
                 title={activeItem ?? ''}
                 isOpen={Boolean(activeItem)}
                 orientation={ESidebarOrientationMapping.vertical}
@@ -441,7 +431,12 @@ const Sidebar: FC<ISidebarProps> &
                   {logo || <LogoSvgIcon />}
                 </div>
                 {isExpanded && systemName && (
-                  <Typography variant="Body1-Medium" color="var(--unique-white)" className={styles.company}>
+                  <Typography
+                    variant="Body1-Medium"
+                    color="var(--unique-white)"
+                    className={styles.company}
+                    title={systemName}
+                  >
                     {systemName}
                   </Typography>
                 )}

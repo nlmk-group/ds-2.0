@@ -173,6 +173,8 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
               color="ghost"
               variant="secondary"
               size={EButtonSize.s}
+              aria-label={`Избранное · ${label}`}
+              aria-pressed={isFavorite}
               onClick={() => handleFavorites(id, childrenIds)}
               disabled={disabled}
               iconButton={
@@ -188,6 +190,7 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
             className={styles.title}
             onClick={handleClick}
             data-ui-sidebar-submenu-item
+            aria-current={path === currentPath ? 'page' : undefined}
             tabIndex={keyboardNavigation && !disabled ? 0 : undefined}
             role={keyboardNavigation ? 'button' : undefined}
             aria-disabled={keyboardNavigation ? Boolean(disabled) : undefined}

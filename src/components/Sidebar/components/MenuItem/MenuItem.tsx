@@ -106,6 +106,7 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
       ref={targetRef}
       title={label}
       data-ui-sidebar-menu-item
+      aria-current={path === currentPath ? 'page' : undefined}
       tabIndex={keyboardNavigation && !disabled ? 0 : undefined}
       role={keyboardNavigation ? 'button' : undefined}
       aria-disabled={disabled || undefined}

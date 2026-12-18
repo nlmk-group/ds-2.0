@@ -55,6 +55,8 @@
 .text {
   flex-shrink: 1;
   max-width: 190px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 
   &-horizontal {
     white-space: nowrap;
@@ -64,6 +66,7 @@
 }
 
 .icon {
+  flex-shrink: 0;
   transition: transform 0.3s ease-in-out;
 
   &-vertical {

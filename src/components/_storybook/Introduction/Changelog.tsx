@@ -54,11 +54,6 @@ export const Changelog = () => {
           <ul className={styles.list}>
             <ReleaseItem title="Токены">
               <li>Удалены устаревшие CSS-файлы и legacy-токены — изменение нарушает обратную совместимость.</li>
-              <li>
-                Если вы используете удалённые токены, замените их актуальными токенами палитры DS 2.0:{' '}
-                <code>--steel-*</code>, <code>--brand-sapphire-*</code>, <code>--unique-*</code> и{' '}
-                <code>--spectrum-*</code>.
-              </li>
             </ReleaseItem>
           </ul>
           <Typography variant="Subheading3-Medium">

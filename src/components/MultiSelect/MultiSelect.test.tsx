@@ -48,6 +48,40 @@ describe('MultiSelect Component', () => {
     });
   });
 
+  test('сохраняет подсказки OptionItem при выборе нескольких значений', () => {
+    render(
+      <MultiSelect value={['steel', 'copper']} onChange={jest.fn()} label="Металлы">
+        <OptionItem value="steel" label="Высокопрочная низколегированная сталь">
+          <Typography>Сталь</Typography>
+        </OptionItem>
+        <OptionItem value="copper" label="Медь" title="Медь марки М1" />
+        <OptionItem value="nickel" label="Никель" title="" />
+      </MultiSelect>
+    );
+    fireEvent.focus(screen.getByRole('textbox'));
+    expect(screen.getByRole('option', { name: 'Сталь' })).toHaveAttribute(
+      'title',
+      'Высокопрочная низколегированная сталь'
+    );
+    expect(screen.getByRole('option', { name: 'Медь' })).toHaveAttribute('title', 'Медь марки М1');
+    expect(screen.getByRole('option', { name: 'Никель' })).toHaveAttribute('title', '');
+  });
+
+  test.each([false, true])('Tab закрывает список без выбора (shiftKey=%s)', shiftKey => {
+    const onChange = jest.fn();
+    render(
+      <MultiSelect value={[]} onChange={onChange}>
+        <OptionItem value="steel" label="Сталь" />
+      </MultiSelect>
+    );
+    const input = screen.getByRole('textbox');
+    fireEvent.focus(input);
+    expect(screen.getByRole('option')).toBeInTheDocument();
+    expect(fireEvent.keyDown(input, { key: 'Tab', shiftKey })).toBe(true);
+    expect(screen.queryByRole('option')).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   test('selects multiple options', async () => {
     const handleChange = jest.fn();
     render(

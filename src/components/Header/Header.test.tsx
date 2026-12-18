@@ -16,6 +16,7 @@ describe('src/components/Header', () => {
     render(<Header title={testTitle} />);
     const headerComponent = screen.getByRole('heading', { level: 1, name: testTitle });
     expect(headerComponent).toHaveTextContent(testTitle);
+    expect(headerComponent).toHaveClass('typography', 'typography--variant-Heading2', 'title');
   });
 
   describe('While rendering back button', () => {
@@ -25,7 +26,7 @@ describe('src/components/Header', () => {
     test('It should render a Header with back button', () => {
       render(<HeaderHelper />);
       const headerBackBtn = screen.getByTestId('HEADER_BACK');
-      expect(headerBackBtn).toBeInTheDocument();
+      expect(headerBackBtn).toHaveAccessibleName('Назад');
     });
 
     test('It should call function of back button', () => {

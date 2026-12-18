@@ -5,5 +5,6 @@ import { ReactNode } from 'react';
  */
 export interface IDropdownMenuProps {
   /** Элементы, которые будут отображаться в меню */
+  id?: string;
   children: ReactNode;
 }

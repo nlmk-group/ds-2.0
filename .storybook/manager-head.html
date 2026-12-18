@@ -3,6 +3,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
 <link rel="shortcut icon" href="img/favicon.ico" />
 
+<link rel="stylesheet" href="css/tokens/accent-tokens.css" />
+
 <style>
     #storybook-preview-wrapper [data-dragging][data-scale] {
         align-self: safe center;
@@ -36,6 +38,10 @@
 
     .dark {
         --border-bar-color: #6C7581;
+    }
+
+    html.accent-palette[data-theme] {
+        --border-bar-color: var(--steel-40);
     }
 
     .sidebar-header>div>a {

@@ -17,6 +17,7 @@ const ButtonNotification: FC<IButtonNotificationProps> = ({ onClick, notificatio
     <div className={styles['button-padding-unset']}>
       <Button
         type="button"
+        aria-label="Уведомления"
         data-testid="HEADER_NOTIFICATION"
         onClick={onClick}
         disabled={!onClick}

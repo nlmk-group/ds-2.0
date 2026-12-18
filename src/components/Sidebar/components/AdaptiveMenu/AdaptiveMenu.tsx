@@ -26,6 +26,7 @@ import { IAdaptiveMenuProps, ISidebarProperties } from '../../types';
  * @returns {JSX.Element} - Адаптивный drawer.
  */
 const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
+  covered,
   logo,
   systemName,
   locale = ELocaleMapping.ru,
@@ -52,7 +53,7 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
       };
 
   return (
-    <div className={styles.drawer} data-ui-sidebar-adaptive-menu>
+    <div className={styles.drawer} inert={covered} data-ui-sidebar-adaptive-menu>
       <button type="button" className={styles.collapseRow} onClick={collapseSidebar} data-ui-sidebar-collapse-button>
         <span className={styles.collapseIcon}>
           <StaticIcon glyph={IconChevronArrowLeftOutlined24} containerSize={24} htmlColor="var(--unique-white)" />

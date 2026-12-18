@@ -38,6 +38,20 @@
 
 .wrapper {
   display: flex;
+  max-width: 100%;
+  max-height: 100%;
+
+  &.with-close {
+    &.left,
+    &.right {
+      max-width: calc(100% - 56px);
+    }
+
+    &.top,
+    &.bottom {
+      max-height: calc(100% - 56px);
+    }
+  }
 
   &.left {
     transform: translateX(-100%);
@@ -96,12 +110,15 @@
 }
 
 .drawer {
+  min-width: 0;
+  min-height: 0;
   background: var(--steel-10);
   padding: 32px;
   box-sizing: border-box;
 }
 
 .drawerContent {
+  max-height: 100%;
   overflow-y: auto;
 
   &.left,
@@ -119,7 +136,10 @@
   position: absolute;
   display: flex;
   background: transparent;
-  padding: 12px;
+  width: 56px;
+  height: 56px;
+  justify-content: center;
+  align-items: center;
 
   &.left {
     top: 0;

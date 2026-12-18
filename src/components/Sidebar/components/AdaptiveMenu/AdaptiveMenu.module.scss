@@ -18,8 +18,9 @@
 .drawer {
   @include flex-column;
   width: 240px;
+  max-width: 100%;
   height: 100%;
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
 }
 
 .collapseRow {
@@ -28,11 +29,11 @@
   min-height: 48px;
   padding: 0 12px;
   border: none;
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
   cursor: pointer;
 
   &:hover {
-    background: var(--brand-jeans-10);
+    background: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   @include focus-ring;
@@ -50,11 +51,12 @@
   justify-content: space-between;
   height: 48px;
   padding: 0 4px;
-  background: var(--brand-jeans-30);
+  background: var(--ds-accent-sidebar-header, var(--brand-jeans-30));
 }
 
 .logo {
   @include flex-center;
+  color: var(--unique-white);
   width: 48px;
   height: 48px;
   flex-shrink: 0;

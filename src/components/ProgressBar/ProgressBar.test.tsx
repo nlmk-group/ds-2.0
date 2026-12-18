@@ -6,19 +6,20 @@ import { render } from '@testing-library/react';
 describe('<ProgressBar />', () => {
   it('renders correctly with given percentage', () => {
     const { getByRole, getByText } = render(<ProgressBar percentage={50} />);
-    const progressBar = getByRole('progressBar');
+    const progressBar = getByRole('progressbar');
     expect(progressBar).toBeInTheDocument();
     expect(getByText('50%')).toBeInTheDocument();
   });
 
   it('sets the correct width for progressBarFill based on percentage', () => {
     const { getByRole } = render(<ProgressBar percentage={75} />);
-    const progressBarFill = getByRole('progressBar').firstChild;
+    const progressBarFill = getByRole('progressbar').firstChild;
     expect(progressBarFill).toHaveStyle('width: 75%');
   });
 
   it('displays the label when provided', () => {
-    const { getByText } = render(<ProgressBar percentage={60} label="Loading..." />);
+    const { getByText, getByRole } = render(<ProgressBar percentage={60} label="Loading..." />);
+    expect(getByRole('progressbar', { name: 'Loading...' })).toHaveAttribute('aria-valuenow', '60');
     expect(getByText('Loading...')).toBeInTheDocument();
   });
 

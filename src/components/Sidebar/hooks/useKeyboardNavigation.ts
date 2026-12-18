@@ -82,7 +82,7 @@ const useKeyboardNavigation = ({
       event.key.startsWith('Arrow') && eventTarget.closest('a[href]')
         ? eventTarget.closest<HTMLElement>(itemSelector) || eventTarget
         : eventTarget;
-    if (event.key === 'Escape' && isExpanded) {
+    if (event.key === 'Escape' && (isExpanded || activeItem)) {
       event.preventDefault();
       pendingFocus.current = 'trigger';
       collapseSidebar();
@@ -106,13 +106,14 @@ const useKeyboardNavigation = ({
       } else if (inSubmenu) {
         const parent =
           parentGroup?.querySelector<HTMLElement>('[data-ui-sidebar-submenu-item]') ||
-          availableItems(event.currentTarget, '[data-ui-sidebar-menu-item]').find(item => item.title === activeItem);
+          event.currentTarget.querySelector<HTMLElement>('[data-ui-sidebar-menu-item][aria-expanded="true"]') ||
+          undefined;
         if (parent?.getAttribute('aria-expanded') === 'true') flushSync(() => parent.click());
         focusItem(parent);
       }
       return;
     }
-    if (!isTrigger && !isFavorites && (event.key === 'Enter' || event.key === openKey)) {
+    if (!isTrigger && !isFavorites && (event.key === 'Enter' || event.key === ' ' || event.key === openKey)) {
       const isArrow = event.key === openKey;
       if (isArrow && !target.hasAttribute('aria-expanded')) return;
       event.preventDefault();

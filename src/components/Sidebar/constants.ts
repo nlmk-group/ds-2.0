@@ -1,9 +1,11 @@
 export const COLLAPSE_TEXTS = {
   ru: {
+    back: 'Назад',
     collapse: 'Свернуть',
     expand: 'Развернуть'
   },
   en: {
+    back: 'Back',
     collapse: 'Collapse',
     expand: 'Expand'
   }
@@ -15,3 +17,6 @@ export const COLLAPSE_TEXTS = {
  * из src/components/_adaptive.scss.
  */
 export const SIDEBAR_ADAPTIVE_BREAKPOINT = 768;
+
+// Минимальная ширина для одновременного показа меню и подменю.
+export const SIDEBAR_TWO_PANEL_WIDTH = 240 + 363;

@@ -15,7 +15,7 @@ interface AutocompleteContextProps {
   currentItems: IAutocompleteValue[] | null;
   inputValue: string;
   highlightedIndex: number;
-  selectedItems: IAutocompleteValue[] | null;
+  isUnavailable: (item: IAutocompleteValue) => boolean;
   createItemText: (value: string) => string;
   onSelectMenuItem: (item: IAutocompleteValue) => void;
   noResultsText: string;
@@ -41,7 +41,7 @@ export const AutocompleteContext = createContext<AutocompleteContextProps>({
   currentItems: [],
   inputValue: '',
   highlightedIndex: -1,
-  selectedItems: [],
+  isUnavailable: () => false,
   createItemText: (value: string) => `Добавить: ${value}`,
   onSelectMenuItem: () => {},
   noResultsText: '',

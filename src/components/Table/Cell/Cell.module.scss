@@ -39,6 +39,12 @@
   }
 
   &.warning {
+    --cell-text: var(--table-warning-text);
+
+    &:not(.disableHover, .active, .disabled):hover {
+      --cell-text: var(--steel-90);
+    }
+
     --cell-selected-hover: var(
       --ds-accent-table-warning-selected-hover-background,
       color-mix(in srgb, var(--spectrum-yellow-40) 45%, var(--steel-10))

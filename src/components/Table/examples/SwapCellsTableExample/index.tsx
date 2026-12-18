@@ -71,7 +71,9 @@ const SwapCellsTableExample: FC = () => {
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <Typography variant="Body2-Medium">Перетащите заказ на другой заказ, чтобы поменять их местами.</Typography>
+      <Typography variant="Body2-Medium" color="var(--steel-90)">
+        Перетащите заказ на другой заказ, чтобы поменять их местами.
+      </Typography>
       <Scrollbar className={styles.tableContainer}>
         <Table horizontalBorders verticalBorders>
           <Thead>

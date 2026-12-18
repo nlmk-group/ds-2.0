@@ -41,6 +41,7 @@ describe('src/components/NotificationGroup', () => {
       </NotificationGroup>
     );
     expect(screen.getByText('Title 1')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Развернуть уведомления' })).toHaveAttribute('aria-expanded', 'false');
     expect(getRestWrap(container)?.getAttribute('data-rest-visible')).toBe('false');
     expect(screen.getByTestId('NOTIFICATION_GROUP_PEEK_1')).toBeInTheDocument();
     expect(screen.queryByTestId('NOTIFICATION_GROUP_PEEK_2')).not.toBeInTheDocument();

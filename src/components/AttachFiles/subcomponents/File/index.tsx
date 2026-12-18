@@ -89,7 +89,12 @@ const File: FC<IFileProps> = ({
     <div className={clsx(styles.wrapper, className)}>
       <div className={styles['container-info']} data-ui-file-container>
         <IconHelper data-ui-file-icon />
-        <div className={clsx(styles.title, styles['long-title-wrapper'])} data-ui-file-title data-testid="FILE_TITLE">
+        <div
+          title={label}
+          className={clsx(styles.title, styles['long-title-wrapper'])}
+          data-ui-file-title
+          data-testid="FILE_TITLE"
+        >
           <Typography variant="Body1-Medium" className={styles['long-title']}>
             {label}
           </Typography>
@@ -103,6 +108,7 @@ const File: FC<IFileProps> = ({
                 variant="secondary"
                 onClick={commentedOnClick}
                 iconButton={<IconCommentChatBubbleFullOutlined24 htmlColor={'var(--steel-70)'} />}
+                aria-label={label ? `Комментарий «${label}»` : 'Комментарий'}
                 data-ui-file-comment-button
               />
             </div>
@@ -115,6 +121,7 @@ const File: FC<IFileProps> = ({
                 variant="secondary"
                 onClick={savedOnClick}
                 iconButton={<IconDownloadOutlined24 htmlColor={'var(--brand-sapphire-60)'} />}
+                aria-label={label ? `Скачать «${label}»` : 'Скачать'}
                 data-ui-file-download-button
               />
             </div>
@@ -127,6 +134,7 @@ const File: FC<IFileProps> = ({
                 variant="secondary"
                 onClick={removedOnClick}
                 iconButton={<IconCloseOutlined24 htmlColor={'var(--steel-70)'} />}
+                aria-label={label ? `Удалить «${label}»` : 'Удалить'}
                 data-ui-file-close-button
               />
             </div>

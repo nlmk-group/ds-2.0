@@ -3,6 +3,7 @@ import React from 'react';
 import { customInputColors, sizesMappingInput } from '@components/declaration';
 import { OptionItem, SimpleSelect, Typography } from '@components/index';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 describe('SimpleSelect Component', () => {
   const options = [
@@ -27,6 +28,22 @@ describe('SimpleSelect Component', () => {
     expect(input).toBeInTheDocument();
   });
 
+  test('подсказка пункта берётся из label, её можно заменить или отключить', () => {
+    render(
+      <SimpleSelect value="" onChange={jest.fn()} label="Металл">
+        <OptionItem value="steel" label="Низколегированная сталь">
+          <Typography>Сталь</Typography>
+        </OptionItem>
+        <OptionItem value="copper" label="Медь" title="Медь марки М1" />
+        <OptionItem value="nickel" label="Никель" title="" />
+      </SimpleSelect>
+    );
+    fireEvent.focus(screen.getByRole('textbox'));
+    expect(screen.getByRole('option', { name: 'Сталь' })).toHaveAttribute('title', 'Низколегированная сталь');
+    expect(screen.getByRole('option', { name: 'Медь' })).toHaveAttribute('title', 'Медь марки М1');
+    expect(screen.getByRole('option', { name: 'Никель' })).toHaveAttribute('title', '');
+  });
+
   test('opens options on focus', async () => {
     render(
       <SimpleSelect value="" onChange={jest.fn()} label="Test SimpleSelect">
@@ -46,6 +63,30 @@ describe('SimpleSelect Component', () => {
         expect(screen.getByText(option.label)).toBeInTheDocument();
       });
     });
+  });
+
+  test.each([false, true])('закрывает список по Tab без выбора и перехвата фокуса (shift=%s)', async shift => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(
+      <>
+        <button>Назад</button>
+        <SimpleSelect value="" onChange={onChange} label="Металл">
+          <OptionItem value="steel" label="Сталь" />
+        </SimpleSelect>
+        <button>Далее</button>
+      </>
+    );
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('option')).toBeVisible();
+    // Вперёд уходим сразу после открытия, назад — с подсвеченным пунктом.
+    if (shift) await user.keyboard('{ArrowDown}');
+    await user.tab({ shift });
+    expect(screen.getByRole('button', { name: shift ? 'Назад' : 'Далее' })).toHaveFocus();
+    expect(screen.queryByRole('option')).not.toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   test('selects single option and closes dropdown', async () => {

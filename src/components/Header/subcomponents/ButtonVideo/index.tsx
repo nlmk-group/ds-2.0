@@ -11,6 +11,7 @@ const ButtonVideo: FC<IButtonVideoProps> = ({ onClick }) => {
   return (
     <Button
       type="button"
+      aria-label="Видео"
       data-testid="HEADER_VIDEO"
       onClick={onClick}
       disabled={!onClick}

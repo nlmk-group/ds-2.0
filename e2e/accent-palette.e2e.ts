@@ -3,9 +3,26 @@ import { expect, test } from '@playwright/test';
 import { contrast, luminance, tokenColor } from './contrast';
 
 const story = (id: string, accent = false, args?: string) =>
-  `/iframe.html?id=${id}&viewMode=story${accent ? '&globals=colorPalette:accent' : ''}${args ? `&args=${args}` : ''}`;
+  `/iframe.html?id=${id}&viewMode=story&globals=colorPalette:${accent ? 'accent' : 'default'}${args ? `&args=${args}` : ''}`;
 
 for (const theme of ['light', 'dark'] as const) {
+  test(`Шапка и меню Sidebar отделены от фона «Журнала смены» · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto('/iframe.html?id=components-sidebar-info--docs&viewMode=docs&globals=colorPalette:accent');
+    const preview = page.locator('.preview-container').first();
+    await preview.scrollIntoViewIfNeeded();
+    const menu = preview.locator('[data-ui-sidebar-menu]');
+    const company = menu.getByText('Рабочее место мастера');
+    await expect(company).toBeVisible();
+    const surfaces = await Promise.all([
+      luminance(preview, 'surface'),
+      luminance(company, 'surface'),
+      luminance(menu, 'surface')
+    ]);
+    expect(new Set(surfaces).size).toBe(3);
+    await expect(menu).toHaveCSS('box-shadow', 'none');
+  });
+
   test(`CSS-палитра работает без inline-переменных и data-ds-theme не затирает data-theme · ${theme}`, async ({
     page
   }) => {
@@ -48,12 +65,42 @@ for (const theme of ['light', 'dark'] as const) {
 
     await page.goto(story('components-alert-stories--alert-default', false, 'severity:error;showCloseButton:true'));
     const alert = page.locator('[data-ui-alert-container]');
-    await expect(alert.getByText('Alert по умолчанию')).toHaveCSS('color', await tokenColor(alert, '--spectrum-red-60'));
+    const message = alert.getByText('Alert по умолчанию');
+    await expect(message).toHaveCSS('color', await tokenColor(alert, '--foreground-error'));
+    expect(contrast(await luminance(message, 'color'), await luminance(alert, 'backgroundColor'))).toBeGreaterThanOrEqual(4.5);
 
     await page.goto(story('components-checkbox-stories--checkbox-default'));
     const checkbox = page.getByRole('checkbox');
     await expect(checkbox).toHaveCSS('border-top-color', await tokenColor(checkbox, '--steel-60'));
   });
+
+  for (const accent of [false, true]) {
+    test(`Контраст Link и Badge на фоне Card · ${theme} · ${accent ? 'акцентная' : 'для цехов'}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(story('components-card-stories--card-default', accent, 'indicatorStatus:default'));
+      const card = page.locator('[data-ui-card]').first();
+      await expect(card).toHaveCSS('border-top-width', '0px');
+      const background = await luminance(card, 'backgroundColor');
+      await page.goto(story('components-link-stories--default-link', accent));
+      const link = page.locator('[data-ui-link]');
+      await expect(link).toHaveCSS('text-decoration-line', 'underline');
+      expect(contrast(await luminance(link, 'color'), background)).toBeGreaterThanOrEqual(4.5);
+
+      for (const color of ['warning', 'success', 'brand', 'grey']) {
+        const outline = color === 'brand' || color === 'grey';
+        const args = `color:${color};variant:${outline ? 'outline' : 'solid'};size:l`;
+        await page.goto(story('components-badge-stories--badge-default', accent, args));
+        const badge = page.locator('[data-ui-badge]');
+        if (outline) {
+          await expect(badge).toHaveCSS('outline-style', 'solid');
+          expect(contrast(await luminance(badge, 'outlineColor'), background), color).toBeGreaterThanOrEqual(3);
+        } else {
+          const text = await luminance(badge.locator('[data-ui-badge-content]'), 'color');
+          expect(contrast(text, await luminance(badge, 'backgroundColor')), color).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+  }
 
   test(`Акцентная палитра обеспечивает контраст Alert, Status и Table · ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
@@ -113,12 +160,26 @@ for (const theme of ['light', 'dark'] as const) {
       ),
       'Table status icon'
     ).toBeGreaterThanOrEqual(3);
+  });
 
+  test(`Камера Avatar доступна только для смены фото · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
     await page.goto(story('components-avatar-stories--default-avatars-with-sizes', true));
+    await expect(page.locator('[data-ui-avatar]').first()).toBeVisible();
+    await expect(page.locator('[data-ui-avatar-xxxl-overlay]')).toHaveCount(0);
+    await page.goto(story('components-avatar-stories--avatar-editable', true));
     const avatar = page.locator('[data-ui-avatar]').first();
     const overlay = avatar.locator('[data-ui-avatar-xxxl-overlay]');
+    await expect(avatar.locator('img')).toBeVisible();
     await avatar.hover();
     await expect(overlay).toHaveCSS('opacity', '1');
+    await expect(overlay.locator('path').first()).toHaveCSS('fill', await tokenColor(overlay, '--unique-white'));
+    await overlay.focus();
+    await page.mouse.move(0, 0);
+    await expect(overlay).toHaveCSS('opacity', '1');
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), overlay.press('Enter')]);
+    await chooser.setFiles('public/img/avatar_mock.png');
+    await expect(avatar.locator('img')).toHaveAttribute('src', /^blob:/);
     const overlayAlpha = await overlay.evaluate(element => {
       const value = getComputedStyle(element).backgroundColor;
       const match = value.match(/rgba\([^)]*,\s*([0-9.]+)\)|\/\s*([0-9.]+)\)/);

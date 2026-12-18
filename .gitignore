@@ -43,3 +43,6 @@ GEMINI.md
 
 /test-results/
 /playwright-report/
+
+# Локальные результаты аудита компонентов
+/ds-audit-2026-12-18/

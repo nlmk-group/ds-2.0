@@ -80,6 +80,8 @@ export interface IDefaultDnDProps {
 }
 
 export interface ISmallIconProps {
+  disabled?: boolean;
+  onButtonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   loading: boolean;
   percentUpload: number;
   statusColor: `${EDnDStatusColor}`;

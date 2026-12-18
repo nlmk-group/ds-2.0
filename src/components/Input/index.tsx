@@ -168,6 +168,7 @@ const Input: FC<TInputProps> = ({
             [styles['label--with-start-icon']]: isStartIconVisible
           })}
           htmlFor={id}
+          title={typeof label === 'string' ? label : undefined}
           data-ui-input-label
         >
           <Typography variant="Body2-Medium" className={styles.typography}>

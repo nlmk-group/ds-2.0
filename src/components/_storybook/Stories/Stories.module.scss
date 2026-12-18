@@ -253,7 +253,6 @@ $sandpack-black: #21252b;
   left: 0;
   bottom: 0;
   width: calc(100% - var(--preview-pane-width, 50%));
-  border-right: 1px solid var(--steel-30);
   overflow: auto;
   display: flex;
 }
@@ -290,6 +289,8 @@ $sandpack-black: #21252b;
 .preview-pane {
   --sb-example-surface: var(--unique-background);
   background-color: var(--unique-background);
+  box-sizing: border-box;
+  border-left: 1px solid var(--steel-30);
   width: var(--preview-pane-width);
   margin-left: auto;
   min-height: var(--preview-min-height, 280px);
@@ -302,6 +303,7 @@ $sandpack-black: #21252b;
 
   .preview-pane {
     order: -1;
+    border-left: 0;
     width: 100%;
     min-height: 0;
   }
@@ -311,7 +313,6 @@ $sandpack-black: #21252b;
     width: 100%;
     height: var(--preview-min-height);
     box-sizing: border-box;
-    border-right: 0;
     border-top: 1px solid var(--steel-30);
   }
 }

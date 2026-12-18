@@ -95,14 +95,7 @@ export const SplitterDefault = (): ReactNode => {
         <Typography className={style.mgtop} variant="Heading4">
           Информация по рассмотрению
         </Typography>
-        <Button
-          type="button"
-          variant="secondary"
-          color="ghost"
-          style={{ pointerEvents: 'none' }}
-          size="s"
-          iconButton={<IconEyeOutlined24 htmlColor="var(--brand-sapphire-60)" />}
-        />
+        <IconEyeOutlined24 aria-hidden="true" htmlColor="var(--brand-sapphire-60)" />
       </Box>
       <Box justifyContent="center" alignItems="center">
         <Box justifyContent="center" alignItems="center" gap="16px">
@@ -182,7 +175,7 @@ export const SplitterWithSizes = (): ReactNode => (
     bottomComponentSize={320}
   />
 );
-SplitterWithSizes.storyName = 'Горизонтальный Splitter с начальными размерами';
+SplitterWithSizes.storyName = 'Splitter горизонтальный с начальными размерами';
 
 export const VerticalSplitterWithSizes = (): ReactNode => (
   <Splitter
@@ -193,7 +186,7 @@ export const VerticalSplitterWithSizes = (): ReactNode => (
     orientation={ESplitterOrientation.vertical}
   />
 );
-VerticalSplitterWithSizes.storyName = 'Вертикальный Splitter с начальными размерами';
+VerticalSplitterWithSizes.storyName = 'Splitter вертикальный с начальными размерами';
 
 export const SplitterWithOneSize = (): ReactNode => {
   return <Splitter topComponent={<TopComponent />} bottomComponent={<BottomComponent />} topComponentSize={450} />;
@@ -292,4 +285,4 @@ export const VerticalSplitterWithHiddenBottom = (): ReactNode => {
     </Box>
   );
 };
-VerticalSplitterWithHiddenBottom.storyName = 'Вертикальный Splitter с возможностью скрытия панели';
+VerticalSplitterWithHiddenBottom.storyName = 'Splitter вертикальный с возможностью скрытия панели';

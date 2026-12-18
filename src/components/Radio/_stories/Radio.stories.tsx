@@ -33,7 +33,7 @@ export const RadioDefault = ({ checked: initialChecked, ...args }: IRadioProps):
   const selectedLabel = checked === 'option 2' ? 'Москва' : args.label;
 
   return (
-    <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+    <fieldset style={{ border: 0, padding: 0, margin: 0, color: 'var(--steel-90)' }}>
       <legend>Площадка отгрузки</legend>
       <Box flexDirection="column" gap="8px">
         <Radio name={name} {...args} checked={checked === args.value} onChange={handleChange} />
@@ -70,7 +70,7 @@ export const RadioColors = (): JSX.Element => {
   ];
 
   return (
-    <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+    <fieldset style={{ border: 0, padding: 0, margin: 0, color: 'var(--steel-90)' }}>
       <legend>Результат контроля партии</legend>
       <Box flexDirection="column" gap={12}>
         {options.map(({ value, label }) => (

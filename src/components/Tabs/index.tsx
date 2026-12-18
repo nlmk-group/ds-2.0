@@ -19,13 +19,13 @@ import Tab from './subcomponents/Tab';
 import { ITabProps } from './subcomponents/Tab/types';
 
 /**
- * Компонент Tabs предоставляет вкладки с возможностью прокр��тки.
+ * Компонент Tabs предоставляет вкладки с возможностью прокрутки.
  * Поддерживает горизонтальную и вертикальную ориентацию.
  *
  * @param {object} props - Свойства компонента Tabs.
- * @param {JSX.Element | JSX.Element[]} props.children - Дочерние элементы (вкл��дки).
+ * @param {JSX.Element | JSX.Element[]} props.children - Дочерние элементы (вкладки).
  * @param {string} [props.className] - Дополнительный CSS-класс.
- * @param {boolean} [props.scrollable] - Включает возможность прокрутки вкладо��.
+ * @param {boolean} [props.scrollable] - Включает возможность прокрутки вкладок.
  * @param {ETabsOrientation} [props.orientation] - Ориентация табов.
  * @param {ETabsTabPosition} [props.tabPosition] - Позиция панели табов (для вертикального режима).
  * @param {number} [props.maxTabWidth] - Максимальная ширина таба в вертикальном режиме (px).
@@ -53,7 +53,7 @@ const Tabs: FC<ITabsProps> &
   const tabsContainerRef = useRef<HTMLDivElement>(null);
   const tabsWrapperRef = useRef<HTMLDivElement>(null);
   const [isScrolledLeft, setIsScrolledLeft] = useState(true);
-  const [isScrolledRight, setIsScrolledRight] = useState(false);
+  const [isScrolledRight, setIsScrolledRight] = useState(true);
   const [isOverflowing, setIsOverflowing] = useState(false);
 
   const scrollAmount = 200;
@@ -77,7 +77,9 @@ const Tabs: FC<ITabsProps> &
     const { scrollLeft, scrollWidth, clientWidth } = container;
     const maxScrollLeft = scrollWidth - clientWidth;
 
-    setIsOverflowing(scrollWidth > clientWidth);
+    // Сравниваем с полной шириной панели, чтобы стрелки не удерживали сами себя после расширения.
+    const availableWidth = container.parentElement?.clientWidth ?? clientWidth;
+    setIsOverflowing(scrollWidth > availableWidth);
     setIsScrolledLeft(scrollLeft <= 0);
     setIsScrolledRight(scrollLeft >= maxScrollLeft - 1);
   };
@@ -92,6 +94,7 @@ const Tabs: FC<ITabsProps> &
     if (!container || !wrapper || typeof ResizeObserver !== 'function') return;
 
     const observer = new ResizeObserver(updateScrollState);
+    if (container.parentElement) observer.observe(container.parentElement);
     observer.observe(container);
     observer.observe(wrapper);
 
@@ -100,7 +103,8 @@ const Tabs: FC<ITabsProps> &
 
   // Горизонтальный скролл включается автоматически при переполнении,
   // либо принудительно через prop scrollable (для обратной совместимости).
-  const showHorizontalScroll = !isVertical && (isOverflowing || scrollable === true);
+  const showHorizontalScroll =
+    !isVertical && (isOverflowing || (scrollable === true && (!isScrolledLeft || !isScrolledRight)));
 
   const tabs = React.Children.toArray(children).filter(
     child => isValidElement<ITabProps>(child) && child.type === Tab
@@ -171,7 +175,7 @@ const Tabs: FC<ITabsProps> &
       )}
       style={containerStyle}
     >
-      {showHorizontalScroll && !isScrolledLeft && (
+      {showHorizontalScroll && (
         <Button
           type="button"
           color="ghost"
@@ -179,6 +183,7 @@ const Tabs: FC<ITabsProps> &
           size="s"
           className={styles['scroll-arrow-left']}
           aria-label="Прокрутить вкладки влево"
+          disabled={isScrolledLeft}
           onClick={scrollLeft}
           iconButton={<IconChevronArrowLeftOutlined24 />}
           data-ui-tabs-button-scroll-left
@@ -208,7 +213,7 @@ const Tabs: FC<ITabsProps> &
           {childrenWithProps}
         </div>
       </div>
-      {showHorizontalScroll && !isScrolledRight && (
+      {showHorizontalScroll && (
         <Button
           type="button"
           color="ghost"
@@ -216,6 +221,7 @@ const Tabs: FC<ITabsProps> &
           size="s"
           className={styles['scroll-arrow-right']}
           aria-label="Прокрутить вкладки вправо"
+          disabled={isScrolledRight}
           onClick={scrollRight}
           iconButton={<IconChevronArrowRightOutlined24 />}
           data-ui-tabs-button-scroll-right

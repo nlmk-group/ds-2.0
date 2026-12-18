@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Badge } from '@components/index';
 
-import icons from '../IconsDirectory';
+import { iconLoaders } from '../IconsDirectory/loaders';
 
 const argsTypes = {
   name: {
@@ -16,7 +16,7 @@ const argsTypes = {
         catalog: { href: './?path=/story/components-icon-stories--all-icons', label: 'Открыть каталог' }
       }
     },
-    options: Object.values(icons).flatMap(group => Object.keys(group)),
+    options: Object.keys(iconLoaders),
     control: { type: 'select' }
   },
   color: {

@@ -19,11 +19,13 @@ import { OptionItem, SimpleSelect } from '@nlmk/ds-2.0';
   autoComplete="off"
   maxLength={50}
 >
-  <OptionItem value="option1">Option 1</OptionItem>
-  <OptionItem value="option2">Option 2</OptionItem>
-  <OptionItem value="option3">Option 3</OptionItem>
+  <OptionItem value="option1" label="Сталь" />
+  <OptionItem value="option2" label="Медь" title="Медь марки М1" />
+  <OptionItem value="option3" label="Никель" title="" />
 </SimpleSelect>;
 ```
+
+При наведении на `OptionItem` браузер показывает `label`. Свойство `title` задаёт свою подсказку, а `title=""` отключает её.
 
 ## Props
 

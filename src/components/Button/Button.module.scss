@@ -129,23 +129,23 @@
   background: var(--brand-sapphire-50);
   color: var(--unique-white);
   @include badgeStyles(
-    var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-40)),
-    var(--ds-accent-button-brand-primary-badge-color, var(--unique-white))
+    var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-20)),
+    var(--ds-accent-button-brand-primary-badge-color, var(--steel-90))
   );
 
   &:hover:not(:disabled) {
     background: var(--ds-accent-button-brand-primary-hover-background, var(--brand-sapphire-40));
     @include badgeStyles(
-      var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-50)),
-      var(--ds-accent-button-brand-primary-badge-color, var(--unique-white))
+      var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-20)),
+      var(--ds-accent-button-brand-primary-badge-color, var(--steel-90))
     );
   }
 
   &:active:not(:disabled) {
     background: var(--ds-accent-button-brand-primary-active-background, var(--brand-sapphire-60));
     @include badgeStyles(
-      var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-40)),
-      var(--ds-accent-button-brand-primary-badge-color, var(--unique-white))
+      var(--ds-accent-button-brand-primary-badge-background, var(--brand-sapphire-20)),
+      var(--ds-accent-button-brand-primary-badge-color, var(--steel-90))
     );
   }
 
@@ -158,7 +158,7 @@
   background: var(--ds-accent-button-brand-secondary-background, var(--brand-sapphire-20));
   color: var(--ds-accent-button-brand-secondary-color, var(--unique-bluewhite));
   @include badgeStyles(
-    var(--ds-accent-button-brand-secondary-badge-background, var(--brand-sapphire-30)),
+    var(--ds-accent-button-brand-secondary-badge-background, var(--brand-sapphire-10)),
     var(--ds-accent-button-brand-secondary-badge-color, var(--steel-90))
   );
 
@@ -275,14 +275,14 @@
 
 .ghost-secondary {
   background: transparent;
-  color: var(--brand-sapphire-60);
+  color: var(--foreground-accent);
 
   &:hover:not(:disabled) {
     color: var(--steel-90);
   }
 
   &:active:not(:disabled) {
-    color: var(--brand-sapphire-60);
+    color: var(--foreground-accent);
     @include badgeStyles(var(--brand-sapphire-10), var(--steel-90));
   }
 
@@ -293,17 +293,29 @@
 
 /* ERROR */
 .error-primary {
-  background: var(--ds-accent-button-error-primary-background, var(--spectrum-red-50));
+  background: var(
+    --ds-accent-button-error-primary-background,
+    color-mix(in srgb, var(--spectrum-red-50) 82%, var(--unique-black))
+  );
   color: var(--ds-accent-button-error-primary-color, var(--unique-white));
   @include badgeStyles(
-    var(--ds-accent-button-error-primary-badge-background, var(--spectrum-red-40)),
+    var(
+      --ds-accent-button-error-primary-badge-background,
+      color-mix(in srgb, var(--spectrum-red-50) 55%, var(--unique-black))
+    ),
     var(--ds-accent-button-error-primary-badge-color, var(--ds-accent-button-error-primary-color, var(--unique-white)))
   );
 
   &:hover:not(:disabled) {
-    background: var(--ds-accent-button-error-primary-hover-background, var(--spectrum-red-40));
+    background: var(
+      --ds-accent-button-error-primary-hover-background,
+      color-mix(in srgb, var(--spectrum-red-50) 74%, var(--unique-black))
+    );
     @include badgeStyles(
-      var(--ds-accent-button-error-primary-badge-background, var(--spectrum-red-50)),
+      var(
+        --ds-accent-button-error-primary-badge-background,
+        color-mix(in srgb, var(--spectrum-red-50) 55%, var(--unique-black))
+      ),
       var(
         --ds-accent-button-error-primary-badge-color,
         var(--ds-accent-button-error-primary-color, var(--unique-white))
@@ -312,7 +324,10 @@
   }
 
   &:active:not(:disabled) {
-    background: var(--ds-accent-button-error-primary-active-background, var(--spectrum-red-60));
+    background: var(
+      --ds-accent-button-error-primary-active-background,
+      color-mix(in srgb, var(--spectrum-red-50) 63%, var(--unique-black))
+    );
     color: var(
       --ds-accent-button-error-primary-active-color,
       var(--ds-accent-button-error-primary-color, var(--unique-white))
@@ -326,7 +341,10 @@
     }
 
     @include badgeStyles(
-      var(--ds-accent-button-error-primary-badge-background, var(--spectrum-red-40)),
+      var(
+        --ds-accent-button-error-primary-badge-background,
+        color-mix(in srgb, var(--spectrum-red-50) 55%, var(--unique-black))
+      ),
       var(
         --ds-accent-button-error-primary-badge-color,
         var(--ds-accent-button-error-primary-color, var(--unique-white))
@@ -361,17 +379,17 @@
 /* WARNING */
 .warning-primary {
   background: var(--spectrum-yellow-50);
-  color: var(--ds-accent-button-warning-primary-color, var(--unique-white));
+  color: var(--ds-accent-button-warning-primary-color, var(--unique-black));
   @include badgeStyles(
     var(--ds-accent-button-warning-primary-badge-background, var(--spectrum-yellow-40)),
-    var(--ds-accent-button-warning-primary-badge-color, var(--unique-white))
+    var(--ds-accent-button-warning-primary-badge-color, var(--unique-black))
   );
 
   &:hover:not(:disabled) {
     background: var(--spectrum-yellow-40);
     @include badgeStyles(
       var(--ds-accent-button-warning-primary-badge-background, var(--spectrum-yellow-50)),
-      var(--ds-accent-button-warning-primary-badge-color, var(--unique-white))
+      var(--ds-accent-button-warning-primary-badge-color, var(--unique-black))
     );
   }
 
@@ -379,12 +397,12 @@
     background: var(--spectrum-yellow-60);
     @include badgeStyles(
       var(--ds-accent-button-warning-primary-badge-background, var(--spectrum-yellow-40)),
-      var(--ds-accent-button-warning-primary-badge-color, var(--unique-white))
+      var(--ds-accent-button-warning-primary-badge-color, var(--unique-black))
     );
   }
 
   svg {
-    color: var(--ds-accent-button-warning-primary-color, var(--unique-white));
+    color: var(--ds-accent-button-warning-primary-color, var(--unique-black));
   }
 }
 
@@ -415,10 +433,16 @@
 
 /* SUCCESS */
 .success-primary {
-  background: var(--ds-accent-button-success-primary-background, var(--spectrum-green-50));
+  background: var(
+    --ds-accent-button-success-primary-background,
+    color-mix(in srgb, var(--spectrum-green-50) 70%, var(--unique-black))
+  );
   color: var(--ds-accent-button-success-primary-color, var(--unique-white));
   @include badgeStyles(
-    var(--ds-accent-button-success-primary-badge-background, var(--spectrum-green-40)),
+    var(
+      --ds-accent-button-success-primary-badge-background,
+      color-mix(in srgb, var(--spectrum-green-50) 55%, var(--unique-black))
+    ),
     var(
       --ds-accent-button-success-primary-badge-color,
       var(--ds-accent-button-success-primary-color, var(--unique-white))
@@ -426,9 +450,15 @@
   );
 
   &:hover:not(:disabled) {
-    background: var(--ds-accent-button-success-primary-hover-background, var(--spectrum-green-40));
+    background: var(
+      --ds-accent-button-success-primary-hover-background,
+      color-mix(in srgb, var(--spectrum-green-50) 64%, var(--unique-black))
+    );
     @include badgeStyles(
-      var(--ds-accent-button-success-primary-badge-background, var(--spectrum-green-50)),
+      var(
+        --ds-accent-button-success-primary-badge-background,
+        color-mix(in srgb, var(--spectrum-green-50) 55%, var(--unique-black))
+      ),
       var(
         --ds-accent-button-success-primary-badge-color,
         var(--ds-accent-button-success-primary-color, var(--unique-white))
@@ -437,9 +467,15 @@
   }
 
   &:active:not(:disabled) {
-    background: var(--ds-accent-button-success-primary-active-background, var(--spectrum-green-60));
+    background: var(
+      --ds-accent-button-success-primary-active-background,
+      color-mix(in srgb, var(--spectrum-green-50) 55%, var(--unique-black))
+    );
     @include badgeStyles(
-      var(--ds-accent-button-success-primary-badge-background, var(--spectrum-green-40)),
+      var(
+        --ds-accent-button-success-primary-badge-background,
+        color-mix(in srgb, var(--spectrum-green-50) 55%, var(--unique-black))
+      ),
       var(
         --ds-accent-button-success-primary-badge-color,
         var(--ds-accent-button-success-primary-color, var(--unique-white))

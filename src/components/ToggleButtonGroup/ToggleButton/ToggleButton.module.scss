@@ -1,7 +1,7 @@
 @mixin icon-size($size) {
   svg {
-    width: var(--#{$size}-size);
-    height: var(--#{$size}-size);
+    width: #{$size}px;
+    height: #{$size}px;
   }
 }
 

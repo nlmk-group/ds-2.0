@@ -55,16 +55,36 @@ function generateExports(components) {
     };
   });
 
+  exports['./declaration'] = {
+    import: './lib/declaration/index.js',
+    types: './lib/declaration/index.d.ts'
+  };
+
   exports['./*'] = {
     import: './lib/*/index.js',
     types: './lib/*/index.d.ts'
   };
 
-  exports['./css/main.css'] = './lib/css/main.css';
-  exports['./css/style.css'] = './lib/css/main.css';
-  exports['./css/*'] = './lib/css/*';
+  exports['./lib/*'] = {
+    import: './lib/*.js',
+    types: './lib/*.d.ts'
+  };
 
-  exports['./fonts/*'] = './lib/fonts/*';
+  // Явный список CSS вместо wildcard: удаление или переименование файла токенов
+  // становится видимым ломающим изменением, а не молчаливым 404 у потребителя.
+  const cssRoot = path.resolve(__dirname, '../public/css');
+  const collectCss = dir =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) return collectCss(full);
+      return entry.name.endsWith('.css') ? [path.relative(cssRoot, full).split(path.sep).join('/')] : [];
+    });
+
+  for (const file of collectCss(cssRoot).sort()) {
+    exports[`./css/${file}`] = `./lib/css/${file}`;
+  }
+
+  exports['./css/style.css'] = './lib/css/main.css';
 
   return exports;
 }

@@ -1,7 +1,7 @@
 @mixin body1mono-medium {
-  font-size: var(--body1-mono-medium-font-size);
-  line-height: var(--body1-mono-medium-line-height);
-  font-weight: var(--body1-mono-medium-font-weight);
+  font-size: var(--body1-mono-medium-16-fontSize);
+  line-height: var(--body1-mono-medium-16-lineHeight);
+  font-weight: var(--body1-mono-medium-16-fontWeight);
 }
 
 // Стили основного компонента

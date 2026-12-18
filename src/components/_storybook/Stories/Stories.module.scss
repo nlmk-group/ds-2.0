@@ -122,7 +122,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 10px;
-    border: 1px solid var(--success-green-400);
+    border: 1px solid var(--spectrum-green-50);
     border-radius: 4px;
     width: 300px;
     color: var(--steel-90);
@@ -289,8 +289,7 @@ $sandpack-black: #21252b;
 
 .preview-pane {
   --sb-example-surface: var(--unique-background);
-  --background-default: var(--unique-background);
-  background-color: var(--background-default);
+  background-color: var(--unique-background);
   width: var(--preview-pane-width);
   margin-left: auto;
   min-height: var(--preview-min-height, 280px);
@@ -329,11 +328,11 @@ $sandpack-black: #21252b;
 
 .live-error {
   font-family: monospace;
-  background-color: var(--error-red-50);
-  color: var(--error-red-600);
+  background-color: var(--spectrum-red-10);
+  color: var(--foreground-error);
   padding: 12px;
   white-space: pre-wrap;
   margin: 20px;
   border-radius: 4px;
-  border: 1px solid var(--error-red-200);
+  border: 1px solid var(--spectrum-red-30);
 }

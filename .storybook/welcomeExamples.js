@@ -21,7 +21,7 @@ export default function App() {
 }`;
 
 const components = `// Из корня пакета
-import { Button } from '@nlmk/ds-2.0';
+import { Button, IconSearchOutlined24 } from '@nlmk/ds-2.0';
 
 // По пути компонента
 import { Input } from '@nlmk/ds-2.0/Input';

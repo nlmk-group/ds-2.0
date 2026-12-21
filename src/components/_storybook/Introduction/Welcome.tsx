@@ -141,6 +141,10 @@ export const Footer: FC = () => {
           <Typography variant="Body1">
             Если используете только отдельные пути, <code>main.css</code> из шага 2 обязателен.
           </Typography>
+          <Typography variant="Body1">
+            Известные заранее иконки импортируйте по имени из <code>@nlmk/ds-2.0</code>, для ограниченного набора
+            используйте <code>createIconSet</code>, а для произвольного имени — <code>Icon</code>.
+          </Typography>
         </div>
       </Card>
       <FooterSection

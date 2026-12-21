@@ -31,6 +31,12 @@ jest.mock(
   { virtual: true }
 );
 
+it('показывает акцентную палитру до первого события Storybook', () => {
+  mockHistory.clear();
+  const { result } = renderHook(useExamplePalette);
+  expect(result.current).toBe(true);
+});
+
 it('читает новые globals после обновления кэша канала Storybook', async () => {
   mockHistory.clear();
   mockHistory.set('globalsUpdated', [{ globals: { colorPalette: 'default' } }]);

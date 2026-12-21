@@ -8,6 +8,7 @@
         : previewParams.get('id')?.startsWith('table-stories--') ? 'table' : 'component';
 </script>
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
+<link href="css/tokens/accent-tokens.css" rel="stylesheet" />
 <style type="text/css">
     :root {
         --sb-example-surface: var(--unique-background);
@@ -37,8 +38,7 @@
         background-color: var(--sb-canvas-background) !important;
     }
 
-    .docs-story,
-    .accent-palette {
+    .docs-story {
         --sb-example-surface: var(--unique-background);
     }
 
@@ -51,15 +51,16 @@
         font-family: inherit;
     }
 
+    /* Встроенные экраны Storybook перекрывают наш скелетон даже без содержимого. */
     .sb-preparing-story.sb-wrapper,
     .sb-preparing-docs.sb-wrapper {
-        background: var(--sb-loading-bg);
+        display: none;
     }
 
-    .sb-preparing-docs > *, .sb-preparing-story > .sb-loader { display: none; }
     #preview-loading {
         display: none;
         pointer-events: none;
+        background-color: var(--sb-loading-bg);
     }
 
 

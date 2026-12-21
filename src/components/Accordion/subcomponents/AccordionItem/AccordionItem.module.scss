@@ -20,6 +20,8 @@ $disclosure-transition: 300ms ease-out;
 .expandable {
   display: grid;
   grid-template-rows: 0fr;
+  // На промежуточных кадрах строка сетки может быть ниже самой панели.
+  overflow: hidden;
   transition: grid-template-rows $disclosure-transition;
 }
 
@@ -28,14 +30,13 @@ $disclosure-transition: 300ms ease-out;
 }
 
 .clip {
-  overflow: hidden;
   min-height: 0;
 }
 
 .content {
   display: block;
   background-color: var(--steel-30);
-  color: var(--steel-70);
+  color: var(--steel-80);
 
   &_paper {
     background-color: var(--steel-10);
@@ -86,6 +87,10 @@ $disclosure-transition: 300ms ease-out;
   }
 
   &.default {
+    .expandable {
+      background-color: var(--steel-30);
+    }
+
     .header {
       @include contentColorHelper(var(--steel-30), var(--steel-90), var(--steel-90));
 
@@ -100,6 +105,10 @@ $disclosure-transition: 300ms ease-out;
   }
 
   &.paper {
+    .expandable {
+      background-color: var(--steel-10);
+    }
+
     .header {
       @include contentColorHelper(var(--steel-10), var(--steel-90), var(--steel-90));
 

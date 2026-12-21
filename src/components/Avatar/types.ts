@@ -8,6 +8,9 @@ import { EAvatarSize } from './enums';
 export interface IAvatarProps {
   size?: `${EAvatarSize}`;
   imageSrc?: string;
+  /** Действие кнопки смены фотографии для размера 3xl. */
+  onEdit?: () => void;
+  editLabel?: string;
   userName?: string;
   userSurname?: string;
   online?: boolean;

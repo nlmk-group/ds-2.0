@@ -16,7 +16,9 @@ describe('src/components/Card', () => {
   Object.values(EOrientationMapping).forEach((orientation: EOrientationMapping) => {
     test(`It should render a Card with ${orientation} orientation`, () => {
       render(<Card orientation={orientation}>hello</Card>);
-      expect(screen.getByTestId('CARD_WRAPPER').classList.contains(`wrapper-${orientation}`)).toBe(true);
+      const card = screen.getByTestId('CARD_WRAPPER');
+      expect(card).toHaveClass(`wrapper-${orientation}`);
+      expect(card).not.toHaveClass(`indicator-${orientation}`);
     });
   });
 
@@ -34,7 +36,12 @@ describe('src/components/Card', () => {
   Object.values(EIndicatorStatusMapping).forEach((indicatorStatus: EIndicatorStatusMapping) => {
     test(`It should render a Card's indicator with ${indicatorStatus} status`, () => {
       render(<Card indicatorStatus={indicatorStatus}>hello</Card>);
-      expect(screen.getByTestId('CARD_WRAPPER').classList.contains(`indicator-${indicatorStatus}`)).toBe(true);
+      const card = screen.getByTestId('CARD_WRAPPER');
+      if (indicatorStatus === EIndicatorStatusMapping.default) {
+        expect(card.className).not.toContain('indicator-');
+      } else {
+        expect(card).toHaveClass('indicator-vertical', `indicator-${indicatorStatus}`);
+      }
     });
   });
 

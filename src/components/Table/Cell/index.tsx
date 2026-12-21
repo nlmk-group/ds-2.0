@@ -40,7 +40,7 @@ const Cell: FC<ICellProps> = ({
       return (
         <Typography
           variant="Body1Table-Medium"
-          color="var(--steel-90)"
+          color="var(--cell-text, var(--steel-90))"
           className={clsx(styles.text, styles[`align-${finalAlign}`])}
         >
           {text ?? number}

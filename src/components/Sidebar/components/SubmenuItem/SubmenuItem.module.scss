@@ -1,7 +1,8 @@
 .submenu-item {
   display: flex;
   flex-direction: column;
-  width: 363px;
+  width: var(--submenu-width);
+  max-width: 100%;
   flex-shrink: 0;
 }
 
@@ -128,6 +129,15 @@
     visibility 0s linear 0.3s;
   pointer-events: none;
 
+  @media (hover: none) {
+    &:not(:disabled) {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+
+  .head:focus-within &:not(:disabled),
   &--visible {
     opacity: 1;
     visibility: visible;

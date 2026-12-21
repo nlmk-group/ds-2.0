@@ -44,16 +44,16 @@ $variants: brand, grey, error, warning, success;
 
 // Соответствующие цвета для каждого варианта
 $bg-colors: (
-  brand: var(--brand-sapphire-30),
-  grey: var(--steel-50),
+  brand: var(--brand-sapphire-20),
+  grey: var(--steel-40),
   error: var(--spectrum-red-40),
   warning: var(--spectrum-yellow-40),
-  success: var(--spectrum-green-40)
+  success: var(--spectrum-green-30)
 );
 
 $outline-colors: (
-  brand: var(--brand-sapphire-40),
-  grey: var(--steel-60),
+  brand: var(--brand-sapphire-60),
+  grey: var(--steel-70),
   error: var(--spectrum-red-40),
   warning: var(--spectrum-yellow-40),
   success: var(--spectrum-green-40)
@@ -61,9 +61,11 @@ $outline-colors: (
 
 // Цикл для генерации стилей для каждого варианта
 @each $variant in $variants {
+  $text-color: if($variant == warning, var(--unique-black), var(--steel-90));
+
   .#{"" + $variant} {
     background-color: map.get($bg-colors, $variant);
-    color: var(--ds-accent-badge-#{$variant}-text, var(--steel-90));
+    color: var(--ds-accent-badge-#{$variant}-text, $text-color);
   }
 
   .outline-#{"" + $variant} {

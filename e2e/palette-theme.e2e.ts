@@ -10,6 +10,61 @@ function paletteButton(group: Locator, value: string) {
   });
 }
 
+test('Акцентная палитра включена по умолчанию на всех вводных страницах', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  const palette = page.getByRole('group', { name: 'Цветовая палитра' });
+  const expectPanels = async (background: string) => {
+    await expect(page.locator('body')).toHaveCSS('background-color', background);
+    await expect(palette).toHaveCSS('background-color', background);
+    await expect(preview.locator('.sbdocs-wrapper')).toHaveCSS('background-color', background);
+    if (await page.locator('.sidebar-container').isVisible()) {
+      await expect(page.locator('.sidebar-container')).toHaveCSS('background-color', background);
+      await expect(page.locator('.sb-bar').first()).toHaveCSS('background-color', background);
+    }
+  };
+  for (const id of ['welcome', 'changelog', 'contributing']) {
+    await page.goto('/?path=/docs/introduction-' + id + '--docs');
+    await expect(preview.locator('.sbdocs-wrapper')).toBeVisible();
+    await expect(paletteButton(palette, 'accent')).toHaveAttribute('aria-pressed', 'true');
+    await expect(preview.locator('html')).toHaveClass(/accent-palette/);
+    await expectPanels('rgb(32, 40, 51)');
+    if (id === 'welcome') {
+      const card = preview.locator('[data-ui-card]').first();
+      await expect(card).toHaveCSS('background-color', 'rgb(32, 40, 51)');
+      await paletteButton(palette, 'default').click();
+      await expect(card).toHaveCSS('background-color', 'rgb(69, 81, 97)');
+      await expectPanels('rgb(69, 81, 97)');
+      await expect(page).toHaveURL(/colorPalette(:|%3A)default/);
+      await page.reload();
+      await expect(paletteButton(palette, 'default')).toHaveAttribute('aria-pressed', 'true');
+      await expect(card).toHaveCSS('background-color', 'rgb(69, 81, 97)');
+      await expectPanels('rgb(69, 81, 97)');
+      await preview.getByRole('link', { name: /Сравнить цвета/ }).click();
+      await expect(preview.getByRole('tab', { name: 'Палитра для цехов' })).toHaveAttribute('aria-selected', 'true');
+      await expectPanels('rgb(69, 81, 97)');
+    }
+  }
+});
+
+test('В Changelog текст контрастен, а кнопка NPM открывает ссылку без подчёркивания', async ({ page }) => {
+  await page.goto('/iframe.html?id=introduction-changelog--docs&viewMode=docs');
+  const npm = page.getByRole('link', { name: 'NPM', exact: true }).first();
+  await expect(npm).toHaveAttribute('href', /npmjs\.com\/package\/@nlmk\/ds-2\.0/);
+  await expect(npm.locator('button')).toHaveCount(0);
+  await expect(npm).toHaveCSS('text-decoration-line', 'none');
+  const detail = page.locator('li ul li').first();
+  await expect(detail).toHaveCSS('opacity', '1');
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
+    const surface = page.locator('.sbdocs-wrapper');
+    expect(contrast(await luminance(detail, 'color'), await luminance(surface, 'backgroundColor'))).toBeGreaterThanOrEqual(
+      4.5
+    );
+  }
+});
+
 test('вкладки страницы «Цвета» и переключатель палитры синхронизированы в обе стороны', async ({ page }) => {
   await page.goto('/?path=/docs/introduction-colors--docs&globals=colorPalette:accent');
   const preview = page.frameLocator('#storybook-preview-iframe');
@@ -42,7 +97,7 @@ test('вкладки страницы «Цвета» и переключател
   await expect(accentTab).toHaveAttribute('aria-selected', 'true');
 });
 
-test('live-редактор в Docs красит только превью, без кода и фона документации', async ({ page }) => {
+test('Палитра меняет фон примера и документации в live-редакторе', async ({ page }) => {
   await page.goto('/?path=/docs/components-box-info--docs&globals=colorPalette:accent');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const pane = preview.locator('.preview-container').first();
@@ -52,23 +107,18 @@ test('live-редактор в Docs красит только превью, бе
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await expect(preview.locator('html')).toHaveAttribute('data-theme', `${theme}-theme`);
-    const code = preview.locator('[class*="Stories-module__editor-pane"]').first();
-    const codeBackground = await code.evaluate(element => getComputedStyle(element).backgroundColor);
-    const docsBackground = await preview
-      .locator('.sbdocs-wrapper')
-      .evaluate(element => getComputedStyle(element).backgroundColor);
-
+    const docs = preview.locator('body');
     await paletteButton(palette, 'accent').click();
     await expect(pane).toHaveCSS('background-color', theme === 'dark' ? 'rgb(24, 32, 42)' : 'rgb(240, 242, 244)');
-    await expect(code).toHaveCSS('background-color', codeBackground);
-    await expect(preview.locator('.sbdocs-wrapper')).toHaveCSS('background-color', docsBackground);
-
+    const accentBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
     await paletteButton(palette, 'default').click();
-    await expect(pane).not.toHaveClass(/accent-palette/);
+    await expect(preview.locator('html')).not.toHaveClass(/accent-palette/);
+    await expect(pane).toHaveCSS('background-color', theme === 'dark' ? 'rgb(60, 72, 84)' : 'rgb(237, 238, 239)');
+    await expect(docs).not.toHaveCSS('background-color', accentBackground);
   }
 });
 
-test('палитра в Docs влияет только на примеры, а кнопка темы расположена справа', async ({ page }) => {
+test('Палитра в Docs меняет всю страницу и сохраняется при переключении темы', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/?path=/docs/components-accordion-stories--docs');
   const preview = page.frameLocator('#storybook-preview-iframe');
@@ -79,16 +129,15 @@ test('палитра в Docs влияет только на примеры, а �
   await expect(page.getByRole('switch', { name: 'Grid visibility', exact: true })).toHaveCount(0);
 
   const palette = page.getByRole('group', { name: 'Цветовая палитра', exact: true });
-  const docs = preview.locator('.sbdocs-wrapper');
-  const originalDocsBackground = await docs.evaluate(element => getComputedStyle(element).backgroundColor);
-  const originalManagerBackground = await page
-    .locator('body')
-    .evaluate(element => getComputedStyle(element).backgroundColor);
-
+  const docs = preview.locator('body');
+  await paletteButton(palette, 'default').click();
+  await expect(preview.locator('html')).not.toHaveClass(/accent-palette/);
+  // При смене палитры iframe может перезагрузиться. Дожидаемся готовности примера и фона документа.
+  await expect(surface).toHaveCSS('background-color', 'rgb(237, 238, 239)');
+  await expect(docs).toHaveCSS('background-color', 'rgb(237, 238, 239)');
   await paletteButton(palette, 'accent').click();
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
-  await expect(docs).toHaveCSS('background-color', originalDocsBackground);
-  await expect(page.locator('body')).toHaveCSS('background-color', originalManagerBackground);
+  await expect(docs).toHaveCSS('background-color', 'rgb(240, 242, 244)');
 
   const darkTheme = page.getByRole('button', { name: 'Тёмная тема', exact: true });
   const paletteBox = await palette.boundingBox();
@@ -98,6 +147,7 @@ test('палитра в Docs влияет только на примеры, а �
   await darkTheme.click();
   await expect(page.getByRole('button', { name: 'Светлая тема', exact: true })).toBeVisible();
   await expect(surface).toHaveCSS('background-color', 'rgb(24, 32, 42)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(32, 40, 51)');
   await page.getByRole('button', { name: 'Светлая тема', exact: true }).click();
   await expect(surface).toHaveCSS('background-color', 'rgb(240, 242, 244)');
 });
@@ -158,12 +208,11 @@ test('страница «Цвета» в акцентной палитре со�
   await page.goto('/?path=/docs/introduction-colors--docs');
   const preview = page.frameLocator('#storybook-preview-iframe');
   const panel = preview.locator('#palette-panel');
-  await expect(preview.getByRole('tab', { name: 'Палитра для цехов', exact: true })).toHaveAttribute(
+  await expect(preview.getByRole('tab', { name: 'Акцентная палитра', exact: true })).toHaveAttribute(
     'aria-selected',
     'true'
   );
-  await preview.getByRole('tab', { name: 'Акцентная палитра', exact: true }).click();
-  const colorScope = preview.locator('.accent-palette').filter({ has: panel });
+  const colorScope = preview.locator('html.accent-palette').filter({ has: panel });
   await expect(colorScope).toBeVisible();
   for (const family of ['Spectrum Red', 'Steel', 'Brand Sapphire', 'Unique', 'Mnemo']) {
     await expect(panel.getByText(family, { exact: true })).toBeVisible();

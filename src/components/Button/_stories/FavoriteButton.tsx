@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Button, IconStarFilled24, IconStarOutlined24 } from '@components/index';
+import { Button, IconStarFilled24, IconStarOutlined24 } from './exampleComponents';
 
 export default function FavoriteButton() {
   const [favorite, setFavorite] = useState(false);

@@ -113,6 +113,19 @@ export const getFigmaPaletteTokens = (dark: boolean): Record<string, string> => 
 /** Роли компонентов; значения шкал образцов Figma выше остаются неизменными. */
 export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> => ({
   ...getFigmaPaletteTokens(dark),
+  // Подписи и статусы должны сохранять контраст на светлых и тёмных поверхностях.
+  '--foreground-accent': dark ? lightTokens['--brand-sapphire-20'] : 'var(--brand-sapphire-60)',
+  '--foreground-error': dark ? lightTokens['--spectrum-red-20'] : darkTokens['--spectrum-red-30'],
+  '--foreground-success': dark ? lightTokens['--spectrum-green-20'] : darkTokens['--spectrum-green-20'],
+  '--foreground-warning': dark ? lightTokens['--spectrum-yellow-20'] : darkTokens['--spectrum-yellow-20'],
+  '--calendar-selected-hover': dark ? 'var(--brand-sapphire-40)' : 'var(--brand-sapphire-60)',
+  '--segment-active-bg': dark ? 'var(--brand-sapphire-30)' : 'var(--brand-sapphire-20)',
+  '--segment-hover-bg': 'var(--steel-30)',
+  '--snackbar-success-bg': dark ? 'var(--spectrum-green-60)' : 'var(--spectrum-green-50)',
+  '--snackbar-success-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',
+  '--snackbar-error-bg': dark
+    ? 'var(--spectrum-red-50)'
+    : 'color-mix(in srgb, var(--spectrum-red-60) 82%, var(--unique-black))',
   '--ds-accent-status-error-text': 'var(--foreground-error)',
   '--ds-accent-status-success-text': 'var(--foreground-success)',
   '--ds-accent-status-warning-text': 'var(--foreground-warning)',
@@ -124,17 +137,28 @@ export const getPreviewPaletteTokens = (dark: boolean): Record<string, string> =
   '--ds-accent-status-success-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--ds-accent-status-error-solid-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--ds-accent-status-warning-solid-text': 'var(--unique-black)',
-  '--ds-accent-avatar-placeholder-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  '--ds-accent-input-border-color': 'var(--steel-60)',
+  '--avatar-placeholder-color': dark ? 'var(--unique-white)' : 'var(--steel-90)',
+  // Общие роли для вертикальной, горизонтальной и мобильной навигации.
+  '--ds-accent-sidebar-background': dark ? 'var(--steel-30)' : 'var(--brand-sapphire-60)',
+  '--ds-accent-sidebar-header': dark ? 'var(--steel-20)' : 'var(--mnemo-90)',
+  '--ds-accent-sidebar-hover': dark ? 'var(--steel-40)' : 'var(--brand-sapphire-50)',
+  '--ds-accent-sidebar-selected': dark ? 'var(--brand-sapphire-50)' : 'var(--brand-jeans-20)',
+  '--ds-accent-sidebar-selected-hover': dark ? 'var(--brand-sapphire-40)' : 'var(--brand-jeans-10)',
+  '--ds-accent-sidebar-disabled': dark ? 'var(--steel-60)' : 'var(--steel-50)',
+  '--ds-accent-sidebar-disabled-background': dark ? 'var(--steel-10)' : 'var(--mnemo-80)',
+  '--ds-accent-sidebar-focus': 'var(--unique-white)',
   '--ds-accent-sidebar-company-opacity': '0.75',
-  '--ds-accent-avatar-overlay-background': 'color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent)',
-  '--ds-accent-avatar-overlay-color': dark ? 'var(--unique-black)' : 'var(--unique-white)',
+  '--ds-accent-avatar-overlay-background': 'color-mix(in srgb, var(--unique-black) 52%, transparent)',
+  '--ds-accent-avatar-overlay-color': 'var(--unique-white)',
   '--ds-accent-badge-grey-text': dark ? 'var(--unique-white)' : 'var(--steel-90)',
   '--ds-accent-badge-warning-text': dark ? 'var(--unique-black)' : 'var(--steel-90)',
   '--ds-accent-tree-drop-color': 'var(--steel-90)',
+  '--table-warning-text': 'var(--steel-90)',
   '--ds-accent-table-warning-selected-background': dark
     ? 'color-mix(in srgb, var(--spectrum-yellow-30) 50%, var(--unique-black))'
     : 'var(--spectrum-yellow-60)',
-  '--ds-accent-table-warning-selected-hover-background': dark
+  '--table-warning-selected-hover-bg': dark
     ? 'color-mix(in srgb, var(--spectrum-yellow-20) 33%, var(--unique-black))'
     : 'var(--spectrum-yellow-40)',
   '--ds-accent-table-warning-cell-active-outline': dark ? 'var(--steel-90)' : 'var(--brand-sapphire-60)',

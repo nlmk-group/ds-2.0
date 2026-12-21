@@ -14,7 +14,7 @@ const Colors = () => {
   const accent = useExamplePalette();
   const activeTab = accent ? 1 : 0;
   return (
-    <div className={clsx(styles.wrapper, currentStyles.colors, accent && 'accent-palette')}>
+    <div className={clsx(styles.wrapper, currentStyles.colors)}>
       <div className={styles.intro}>
         <div className={styles.description}>
           <Typography variant="Heading1">Цветовая палитра</Typography>

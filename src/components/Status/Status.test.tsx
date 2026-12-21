@@ -24,6 +24,7 @@ describe('src/components/Status', () => {
   // Check Status label
   test('Проверка на наличие текста внутри компонента', () => {
     expect(status).toHaveTextContent(text);
+    expect(status).toHaveAttribute('title', text);
   });
 
   // Check Status icon

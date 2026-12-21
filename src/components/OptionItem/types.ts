@@ -15,6 +15,8 @@ export type TOptionItemSize = `${sizesMappingOptionItem}`;
 export interface IOptionItemProps {
   value: string | number;
   label: string;
+  /** Подсказка при наведении. По умолчанию используется label, пустая строка отключает подсказку. */
+  title?: string;
   children?: ReactNode;
   disabled?: boolean;
   className?: string;

@@ -121,7 +121,7 @@ export interface ISidebarProps extends PropsWithChildren {
    */
   manualExpansion?: boolean;
   /**
-   * Включает навигацию стрелками, активацию по Enter и закрытие по Esc.
+   * Включает навигацию стрелками, активацию по Enter или пробелу и закрытие по Esc.
    * @default false
    */
   keyboardNavigation?: boolean;
@@ -188,7 +188,7 @@ export interface IUserControlProps extends PropsWithChildren {
 
 export interface IMenuItemProps extends PropsWithChildren {
   /**
-   * Позиция элемента меню.
+   * Позиция элемента меню. По умолчанию top.
    */
   position?: `${ESidebarPositionMapping}`;
 
@@ -329,6 +329,9 @@ export interface ISubmenuProperties {
 }
 
 export interface ISubmenuProps extends PropsWithChildren {
+  /** Подпись кнопки возврата при показе подменю вместо основной панели. */
+  backLabel?: string;
+
   /**
    * Ориентация подменю.
    */
@@ -388,6 +391,9 @@ export interface ISubmenuItemProps extends PropsWithChildren {
 }
 
 export interface IAdaptiveMenuProps {
+  /** Основное меню перекрыто подменю на узком экране. */
+  covered?: boolean;
+
   /**
    * Кастомный логотип. Если не передан — стандартный.
    */

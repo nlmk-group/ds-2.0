@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 
 import { IHeaderProps } from './types';
 
+import typography from '../Typography/Typography.module.scss';
 import styles from './Header.module.scss';
 
 import {
@@ -97,7 +98,10 @@ const Header: FC<IHeaderProps> = ({
           >
             {showBack && <ButtonBack onClick={onBackClick} />}
             <div className={styles['title-container']}>
-              <h1 data-testid="HEADER_TITLE" className={styles.title}>
+              <h1
+                data-testid="HEADER_TITLE"
+                className={clsx(typography.typography, typography['typography--variant-Heading2'], styles.title)}
+              >
                 {title}
               </h1>
               {children}

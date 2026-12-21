@@ -1,16 +1,31 @@
+/// <reference types="vite/client" />
+
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 
 import 'sb-theme-switcher/preview';
+import { CURRENT_STORY_WAS_SET } from 'storybook/internal/core-events';
 import type { ArgTypesEnhancer } from 'storybook/internal/types';
+import { addons } from 'storybook/preview-api';
 
 import '../public/css/main.css';
 import { isStyleProp } from '../src/components/_storybook/ArgumentsTable/isStyleProp';
+import { useExamplePalette } from '../src/components/_storybook/ColorPalette/useExamplePalette';
 import PreviewSkeleton from '../src/components/_storybook/PreviewSkeleton';
 import { isDensity } from '../src/components/Density/context';
 import { devices } from './devices';
-import { withPalette } from './PalettePreview';
+import { PalettePreview, withPalette } from './PalettePreview';
+import { accentThemes } from './paletteThemes';
 import { storybookLightTheme } from './storybookTheme';
+
+// При переходе в меню iframe остаётся тем же, поэтому preview-head.html повторно не выполняется.
+const updateSkeleton = ({ storyId, viewMode }: { storyId: string; viewMode: string }) => {
+  document.documentElement.dataset.previewSkeleton =
+    viewMode === 'docs' ? 'docs' : storyId.startsWith('table-stories--') ? 'table' : 'component';
+};
+const channel = addons.getChannel();
+channel.on(CURRENT_STORY_WAS_SET, updateSkeleton);
+if (import.meta.hot) import.meta.hot.dispose(() => channel.off(CURRENT_STORY_WAS_SET, updateSkeleton));
 
 type DocsModule = typeof import('sb-theme-switcher/docs');
 const loadDocs = () => import('sb-theme-switcher/docs').then(module => ({ default: module.DocsContainer }));
@@ -33,18 +48,19 @@ export const argTypesEnhancers: ArgTypesEnhancer[] = [
     )
 ];
 
-export const args = { colorPalette: 'default' };
 export const globalTypes = {
-  colorPalette: { description: 'Палитра только для примеров компонентов' }
+  colorPalette: { description: 'Цветовая палитра Storybook' }
 };
-export const argTypes = {
-  colorPalette: {
-    name: 'Цветовая палитра',
-    description: 'Палитры со страницы «Цвета»: палитра для цехов и акцентная палитра со значениями из Figma.',
-    options: ['default', 'accent'],
-    control: false,
-    table: { disable: true }
-  }
+
+const DocsContainer = (props: React.ComponentProps<DocsModule['DocsContainer']>) => {
+  const accent = useExamplePalette();
+  return (
+    <PalettePreview accent={accent}>
+      <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
+        <LazyDocsContainer {...props} themes={accent ? accentThemes : undefined} />
+      </React.Suspense>
+    </PalettePreview>
+  );
 };
 
 export const parameters = {
@@ -69,12 +85,7 @@ export const parameters = {
     }
   },
   docs: {
-    // Темы берутся автоматически из опций аддона sb-theme-switcher (main.js)
-    container: (props: React.ComponentProps<DocsModule['DocsContainer']>) => (
-      <React.Suspense fallback={<PreviewSkeleton kind="docs" />}>
-        <LazyDocsContainer {...props} />
-      </React.Suspense>
-    ),
+    container: DocsContainer,
     source: { type: 'code' },
     theme: storybookLightTheme
   },
@@ -128,6 +139,7 @@ export const decorators = [
 export const tags = ['autodocs'];
 
 export const initialGlobals = {
+  colorPalette: 'accent',
   backgrounds: {
     value: 'default'
   },

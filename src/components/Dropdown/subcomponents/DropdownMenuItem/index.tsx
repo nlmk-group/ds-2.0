@@ -21,7 +21,14 @@ import styles from './DropdownMenuItem.module.scss';
  * @returns {ReactNode} Возвращает JSX элемент.
  */
 
-const DropdownMenuItem: FC<IDropdownMenuItemProps> = ({ children, onClick, value, disabled = false }) => {
+const DropdownMenuItem: FC<IDropdownMenuItemProps> = ({
+  children,
+  onClick,
+  value,
+  disabled = false,
+  hint,
+  className
+}) => {
   const { setIsOpen, size } = useContext(DropdownContext);
   /**
    * Обработчик клика на элемент меню, закрывающий меню и вызывающий обработчик клика.
@@ -38,9 +45,12 @@ const DropdownMenuItem: FC<IDropdownMenuItemProps> = ({ children, onClick, value
 
   return (
     <ListItem
+      role="menuitem"
+      tabIndex={-1}
+      title={hint ?? (typeof children === 'string' ? children : undefined)}
       aria-disabled={disabled || undefined}
       data-ui-dropdown-menu-item-container
-      className={clsx(styles.item, { [styles.disabled]: disabled })}
+      className={clsx(styles.item, className, { [styles.disabled]: disabled })}
       onClick={handleClick}
     >
       <Typography data-ui-dropdown-menu-item variant={size === EButtonSize.xs ? 'Body2-Medium' : 'Body1-Medium'}>

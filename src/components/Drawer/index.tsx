@@ -125,6 +125,7 @@ const Drawer: FC<IDrawerProps> = ({
           aria-labelledby={ariaLabelledBy}
           tabIndex={-1}
           className={clsx(styles.wrapper, styles[position], {
+            [styles['with-close']]: isViewCloseButton,
             [styles.slideOutLeft]: isClosing && position === EDrawerPosition.left,
             [styles.slideOutRight]: isClosing && position === EDrawerPosition.right,
             [styles.slideOutTop]: isClosing && position === EDrawerPosition.top,

@@ -13,7 +13,7 @@
   text-decoration: none;
 
   &:hover {
-    background: var(--brand-jeans-10);
+    background: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   &[tabindex="0"] {
@@ -21,23 +21,23 @@
   }
 
   &-active {
-    background: var(--brand-jeans-10);
+    background: var(--ds-accent-sidebar-selected, var(--brand-jeans-10));
 
     &:hover:not(.menu-disabled) {
-      background: var(--brand-sapphire-50);
+      background: var(--ds-accent-sidebar-selected-hover, var(--brand-sapphire-50));
 
       &[tabindex="0"]:focus-visible {
-        outline-color: var(--brand-sapphire-30);
+        outline-color: var(--ds-accent-sidebar-focus, var(--brand-sapphire-30));
       }
     }
   }
 
   &-disabled {
-    background: var(--brand-jeans-20);
+    background: var(--ds-accent-sidebar-disabled-background, var(--brand-jeans-20));
     cursor: default;
 
     &:hover {
-      background-color: var(--brand-jeans-20);
+      background-color: var(--ds-accent-sidebar-disabled-background, var(--brand-jeans-20));
     }
   }
 }
@@ -55,6 +55,8 @@
 .text {
   flex-shrink: 1;
   max-width: 190px;
+  min-width: 0;
+  overflow-wrap: break-word;
 
   &-horizontal {
     white-space: nowrap;
@@ -64,6 +66,7 @@
 }
 
 .icon {
+  flex-shrink: 0;
   transition: transform 0.3s ease-in-out;
 
   &-vertical {

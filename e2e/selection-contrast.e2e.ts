@@ -25,10 +25,9 @@ for (const theme of ['light-theme', 'dark-theme']) {
 
   for (const palette of ['default', 'accent']) {
     const accent = palette === 'accent';
-    const globals = accent ? '&globals=colorPalette:accent' : '';
+    const globals = '&globals=colorPalette:' + palette;
     test.describe(`Палитра ${palette}`, () => {
-      test.beforeEach(async ({ page }, testInfo) => {
-        test.skip(accent && testInfo.project.name === 'mobile-width', 'Акцентную палитру проверяем на desktop');
+      test.beforeEach(async ({ page }) => {
         await page.emulateMedia({ colorScheme: theme === 'dark-theme' ? 'dark' : 'light' });
       });
       test(`Checkbox, ${theme}: цветовые примеры в документации`, async ({ page }) => {
@@ -63,7 +62,7 @@ for (const theme of ['light-theme', 'dark-theme']) {
             const args = new URLSearchParams({
               id: 'components-checkbox-stories--checkbox-default',
               viewMode: 'story',
-              ...(accent ? { globals: 'colorPalette:accent' } : {}),
+              globals: 'colorPalette:' + palette,
               args: `color:${color};indeterminate:${mixed}`
             });
             await page.goto('/iframe.html?' + args);

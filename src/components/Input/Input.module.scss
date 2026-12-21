@@ -26,15 +26,15 @@
 
 @mixin input-color-states {
   &.error {
-    color: var(--ds-accent-status-error-text, var(--spectrum-red-60));
+    color: var(--ds-accent-status-error-text, var(--foreground-error));
   }
 
   &.warning {
-    color: var(--ds-accent-status-warning-text, var(--spectrum-yellow-60));
+    color: var(--ds-accent-status-warning-text, var(--foreground-warning));
   }
 
   &.success {
-    color: var(--ds-accent-status-success-text, var(--spectrum-green-60));
+    color: var(--ds-accent-status-success-text, var(--foreground-success));
   }
 }
 
@@ -360,7 +360,7 @@
   }
 }
 .required {
-  color: var(--ds-accent-status-error-text, var(--spectrum-red-60));
+  color: var(--ds-accent-status-error-text, var(--foreground-error));
 }
 
 @include touch {

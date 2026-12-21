@@ -4,6 +4,17 @@ import { composite, contrastRatio } from '../../_storybook/ColorPalette/contrast
 import { getPreviewPaletteTokens } from './accentPalette';
 
 const pairs = [
+  ...['background', 'header', 'hover', 'selected', 'selected-hover'].map(state => [
+    '--unique-white',
+    `--ds-accent-sidebar-${state}`
+  ]),
+  ['--ds-accent-sidebar-disabled', '--ds-accent-sidebar-disabled-background'],
+  ['--foreground-accent', '--steel-10'],
+  ['--foreground-accent', '--unique-background'],
+  ['--unique-white', '--calendar-selected-hover'],
+  ['--steel-90', '--segment-active-bg'],
+  ['--steel-90', '--segment-hover-bg'],
+  ['--table-warning-text', '--spectrum-yellow-20'],
   ...['error', 'warning', 'success'].flatMap(state => [
     [`--ds-accent-status-${state}-text`, '--steel-10'],
     [`--ds-accent-status-${state}-text`, '--unique-background']
@@ -28,12 +39,13 @@ const pairs = [
   ['--ds-accent-pagination-selected-color', '--steel-30'],
   ['--ds-accent-filter-tip-active-icon-color', '--spectrum-sky-20'],
   ['--ds-accent-filter-tip-active-icon-color', '--spectrum-sky-10'],
-  ['--ds-accent-avatar-placeholder-color', '--steel-50'],
-  ['--ds-accent-avatar-placeholder-color', '--steel-40'],
+  ['--avatar-placeholder-color', '--steel-50'],
+  ['--avatar-placeholder-color', '--steel-40'],
   ['--ds-accent-status-success-solid-text', '--ds-accent-status-success-solid-background'],
   ['--ds-accent-status-error-solid-text', '--spectrum-red-50'],
   ['--ds-accent-status-warning-solid-text', '--spectrum-yellow-50'],
   ['--ds-accent-snackbar-sky-text', '--spectrum-sky-50'],
+  ['--snackbar-success-text', '--snackbar-success-bg'],
   ['--ds-accent-badge-grey-text', '--steel-50'],
   ['--ds-accent-badge-warning-text', '--spectrum-yellow-40'],
   ['--ds-accent-tree-drop-color', '--brand-sapphire-20'],
@@ -55,6 +67,10 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
 
   it.each(pairs)('%s на %s', (text, background) => {
     expect(contrastRatio(color(text), color(background))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('сохраняет контраст границы Input на фоне поля', () => {
+    expect(contrastRatio(color('--ds-accent-input-border-color'), color('--steel-10'))).toBeGreaterThanOrEqual(3);
   });
 
   it('сохраняет контраст номеров и стрелок Pagination при наведении', () => {
@@ -88,11 +104,23 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     ).toBeGreaterThanOrEqual(3);
   });
 
+  it('отделяет шапку и меню Sidebar от фона страницы и поверхности карточки', () => {
+    const colors = [
+      '--unique-background',
+      '--steel-10',
+      '--ds-accent-sidebar-header',
+      '--ds-accent-sidebar-background'
+    ];
+    expect(new Set(colors.map(color)).size).toBe(colors.length);
+  });
+
   it('учитывает прозрачность названия компании в мобильном меню', () => {
     const alpha = Math.round(Number(tokens['--ds-accent-sidebar-company-opacity']) * 255)
       .toString(16)
       .padStart(2, '0');
-    expect(contrastRatio(color('--unique-white') + alpha, color('--brand-jeans-30'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(color('--unique-white') + alpha, color('--ds-accent-sidebar-header'))).toBeGreaterThanOrEqual(
+      4.5
+    );
   });
 
   it('учитывает прозрачность оверлея Avatar и контраст иконки на нём', () => {
@@ -104,7 +132,8 @@ describe.each(['light', 'dark'])('Контраст акцентной палит
     const alpha = Math.round((Number(percent) / 100) * 255)
       .toString(16)
       .padStart(2, '0');
-    const overlay = composite(color(baseToken) + alpha, color('--steel-40'));
+    // Белая фотография даёт минимальный контраст белой камеры.
+    const overlay = composite(color(baseToken) + alpha, color('--unique-white'));
     expect(contrastRatio(color('--ds-accent-avatar-overlay-color'), overlay)).toBeGreaterThanOrEqual(3);
   });
 

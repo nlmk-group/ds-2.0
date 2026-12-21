@@ -17,6 +17,11 @@ describe('src/components/InputSlider', () => {
     expect(getByDisplayValue('10')).toBeInTheDocument();
   });
 
+  test('метка задаёт доступное имя ползунка', () => {
+    const { getByRole } = render(<InputSlider {...defaultProps} label="Объём" />);
+    expect(getByRole('slider', { name: 'Объём' })).toBeInTheDocument();
+  });
+
   test('Changes value', () => {
     const { getByDisplayValue } = render(<InputSlider {...defaultProps} />);
     const input = getByDisplayValue('10');

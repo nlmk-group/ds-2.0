@@ -14,6 +14,16 @@ export const argsTypes = {
     options: Object.values(EAvatarSize),
     control: { type: 'select' }
   },
+  onEdit: {
+    description: 'Обработчик смены фотографии. Без него кнопка камеры скрыта. Доступен для размера 3xl.',
+    control: { type: false },
+    table: { type: { summary: '() => void' } }
+  },
+  editLabel: {
+    description: 'Доступное имя кнопки смены фотографии',
+    control: { type: 'text' },
+    table: { defaultValue: { summary: 'Изменить фотографию' } }
+  },
   imageSrc: {
     description: 'URL-адрес изображения пользователя',
     table: {

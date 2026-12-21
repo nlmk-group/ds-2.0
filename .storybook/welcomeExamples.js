@@ -27,7 +27,10 @@ import { Button, IconSearchOutlined24 } from '@nlmk/ds-2.0';
 import { Input } from '@nlmk/ds-2.0/Input';
 
 // Для Illustration используется путь Illustrations
-import { Illustration } from '@nlmk/ds-2.0/Illustrations';`;
+import { Illustration } from '@nlmk/ds-2.0/Illustrations';
+
+// Иконка напрямую по пути
+import IconCancelOutlined24 from '@nlmk/ds-2.0/lib/Icon/IconsDirectory/System/CancelOutlined/24';`;
 
 // Из тем редактора берём только цвета, нужные для статичных примеров TSX.
 function codeColors(theme, tokens) {

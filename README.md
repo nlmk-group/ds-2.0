@@ -27,7 +27,7 @@ yarn add @nlmk/ds-2.0
 
 Следуйте инструкциям в документации для [переключения тем](https://nlmk-group.github.io/ds-2.0/?path=/docs/introduction-theme--docs).
 
-## Точечный импорт (Tree-shaking / Subpath imports)
+## Подключение компонентов
 
 ### Импорт из корня
 
@@ -35,24 +35,27 @@ yarn add @nlmk/ds-2.0
 import { Button, Input } from '@nlmk/ds-2.0';
 ```
 
-CSS-токены (`@nlmk/ds-2.0/css/main.css`) подключаются автоматически. В production-сборке (Vite, Webpack 5) неиспользуемые компоненты вырезаются tree-shaking'ом, но в dev-режиме (например, Vite `optimizeDeps`) корневой импорт разбирает весь индекс библиотеки.
+Общие стили и CSS-токены подключаются автоматически.
 
-### Точечный импорт (subpath imports)
+### Импорт отдельных компонентов
+
+Этот способ может ускорить первоначальную обработку зависимостей в Vite, поскольку позволяет обойти общий индекс библиотеки.
 
 ```tsx
-// Один раз в точке входа приложения (например, main.tsx):
+// Один раз в точке входа приложения, например main.tsx:
 import '@nlmk/ds-2.0/css/main.css';
 
-// В компонентах приложения (работают и именованный, и default-импорт):
+// В компонентах приложения:
 import { Button } from '@nlmk/ds-2.0/Button';
-import Alert from '@nlmk/ds-2.0/Alert';
-// Исключение: подпуть Illustrations экспортирует компонент Illustration в единственном числе:
+import { Input } from '@nlmk/ds-2.0/Input';
+
+// Для Illustration используется путь Illustrations:
 import { Illustration } from '@nlmk/ds-2.0/Illustrations';
 ```
 
-Точечный импорт ускоряет запуск dev-сервера (Vite `optimizeDeps`), так как бандлеру не приходится разбирать весь корневой индекс и 1 800+ реэкспортов иконок. Если вы используете **только** точечные импорты, не забудьте один раз подключить `@nlmk/ds-2.0/css/main.css` в корне приложения.
+При использовании только отдельных импортов подключение `main.css` обязательно.
 
-> **Требования к окружению:** для subpath-экспортов (`package.json` `exports`) требуются современные сборщики (Vite, Webpack 5+, esbuild) и TypeScript с `moduleResolution: "bundler"`. Webpack 4 / CRA 4 и `moduleResolution: "node"` subpath-импорты не поддерживают. При SSR с бандлером стили компонентов инжектируются на клиенте (для Next.js Pages Router используйте subpath-импорты и подключайте `main.css` в `_app`).
+Для таких импортов нужен сборщик с поддержкой `package.json` → `exports`, например Vite или Webpack 5. В проектах на этих сборщиках рекомендуем TypeScript 5+ с `moduleResolution: "bundler"`.
 
 ## Почему стоит выбрать нашу дизайн-систему
 

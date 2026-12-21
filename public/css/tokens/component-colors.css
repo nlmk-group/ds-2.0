@@ -1,0 +1,19 @@
+/* Семантические цвета компонентов обычной палитры. */
+:root,
+.light-theme-wrapper {
+  --avatar-placeholder-color: var(--steel-90);
+  --segment-active-bg: var(--spectrum-sky-30);
+  --segment-hover-bg: var(--steel-50);
+  --table-warning-text: var(--unique-black);
+  --table-warning-selected-hover-bg: color-mix(in srgb, var(--spectrum-yellow-40) 45%, var(--steel-10));
+}
+
+:root[data-theme="dark-theme"],
+:root[data-ds-theme="dark"],
+.dark-theme-wrapper {
+  --avatar-placeholder-color: var(--unique-white);
+  --segment-active-bg: var(--spectrum-sky-20);
+  --segment-hover-bg: var(--steel-40);
+  --table-warning-text: #000000;
+  --table-warning-selected-hover-bg: var(--spectrum-yellow-40);
+}

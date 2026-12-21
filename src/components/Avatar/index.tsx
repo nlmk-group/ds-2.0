@@ -141,15 +141,12 @@ const Avatar: IAvatarComponent = ({
       {shouldShowIcon && (
         <div className={styles['user-icon']} data-testid="AVATAR_ICON">
           {size === EAvatarSize.xxxl ? (
-            <IconPersonFilled110
-              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
-              data-ui-avatar-icon-xxxl
-            />
+            <IconPersonFilled110 htmlColor="currentColor" data-ui-avatar-icon-xxxl />
           ) : (
             <StaticIcon
               glyph={IconPersonFilled32}
               containerSize={iconSize}
-              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
+              htmlColor="currentColor"
               data-ui-avatar-icon-default
             />
           )}

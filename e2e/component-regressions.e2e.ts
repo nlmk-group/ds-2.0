@@ -119,8 +119,26 @@ for (const theme of ['light', 'dark'] as const) {
       expect(background).not.toEqual(original);
       await expect(menu).toHaveCSS('background-color', background);
 
+      if (mobile) {
+        await page.evaluate(() => document.fonts.ready);
+        const link = menu.getByText('Производственные отчеты-ссылка', { exact: true });
+        const lines = await link.evaluate(element => {
+          const range = document.createRange();
+          range.setStart(element.firstChild!, 0);
+          range.setEnd(element.firstChild!, 'Производственные'.length);
+          return range.getClientRects().length;
+        });
+        expect(lines).toBe(1);
+      }
       const disabled = menu.locator('[data-ui-sidebar-menu-item][aria-disabled="true"]');
       const disabledColor = await tokenColor(menu, '--ds-accent-sidebar-disabled');
+      await expect(disabled).not.toHaveCSS('background-color', background);
+      expect(
+        contrast(
+          await luminance(disabled.locator('svg path').first(), 'fill'),
+          await luminance(disabled, 'backgroundColor')
+        )
+      ).toBeGreaterThanOrEqual(4.5);
       await expect(disabled.locator('svg path').first()).toHaveCSS('fill', disabledColor);
       if (variant !== 'default') {
         await expect(disabled.getByText('Отключенный раздел')).toHaveCSS('color', disabledColor);
@@ -233,6 +251,12 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto(story(id));
       const labels = page.locator(selector);
       await expect(labels.first()).toBeVisible();
+      if (id.includes('avatar')) {
+        const initials = await labels.first().evaluate(el => getComputedStyle(el).color);
+        const icons = page.getByTestId('AVATAR_ICON').locator('path');
+        await expect(icons.first()).toBeVisible();
+        for (const icon of await icons.all()) await expect(icon).toHaveCSS('fill', initials);
+      }
       for (const label of await labels.all()) {
         expect(contrast(await luminance(label, 'color'), await luminance(label, 'surface')), id).toBeGreaterThanOrEqual(
           4.5
@@ -251,6 +275,14 @@ for (const theme of ['light', 'dark'] as const) {
         contrast(await luminance(label, 'color'), await luminance(cell, 'backgroundColor')),
         state
       ).toBeGreaterThanOrEqual(4.5);
+      if (state === 'Выбрана') {
+        const original = await label.evaluate(el => getComputedStyle(el).color);
+        await cell.hover();
+        await expect(label).toHaveCSS('color', original);
+        expect(
+          contrast(await luminance(label, 'color'), await luminance(cell, 'backgroundColor'))
+        ).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 }
@@ -281,6 +313,73 @@ test('В узких полях и ячейках доступна полная �
       const text = (await label.innerText()).trim();
       expect(text).not.toBe('');
       await expect(label).toHaveAttribute('title', text);
+    }
+  }
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`Фон счётчика отличается от фона кнопки при выборе и наведении · ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const [url, selector] of [
+      [story('components-togglebuttongroup-stories--btn-group-icon-badge'), '[data-ui-toggle-button]'],
+      [
+        story('components-button-stories--button-default', 'variant:secondary;color:brand;endBadge:2'),
+        '[data-ui-button]'
+      ]
+    ]) {
+      await page.goto(url);
+      const button = page.locator(selector).first();
+      const badge = button.locator('[data-ui-badge]');
+      await expect(badge).toBeVisible();
+      for (const hover of [false, true]) {
+        if (hover) await button.hover();
+        await expect
+          .poll(
+            async () => (await luminance(badge, 'backgroundColor')) !== (await luminance(button, 'backgroundColor'))
+          )
+          .toBe(true);
+        expect(
+          contrast(
+            await luminance(badge.locator('[data-ui-badge-content]'), 'color'),
+            await luminance(badge, 'backgroundColor')
+          )
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}
+
+test.describe('Сенсорный экран Avatar', () => {
+  test.use({ hasTouch: true });
+
+  test('Кнопка камеры помещается в круг фотографии', async ({ page }) => {
+    await page.goto(story('components-avatar-stories--avatar-editable'));
+    const avatar = page.locator('[data-ui-avatar]').first();
+    const camera = avatar.locator('[data-ui-avatar-xxxl-overlay]');
+    await expect(camera).toBeVisible();
+    const photo = (await avatar.boundingBox())!;
+    const button = (await camera.boundingBox())!;
+    expect(button.width).toBe(44);
+    expect(button.height).toBe(44);
+    const dx = button.x + button.width / 2 - photo.x - photo.width / 2;
+    const dy = button.y + button.height / 2 - photo.y - photo.height / 2;
+    expect(Math.hypot(dx, dy) + button.width / 2).toBeLessThanOrEqual(photo.width / 2);
+  });
+});
+
+test('Образцы цвета целиком помещаются в карточку палитр на узком экране', async ({ page }) => {
+  await page.goto('/iframe.html?viewMode=docs&id=introduction-welcome--docs');
+  const card = page.getByRole('link', { name: /2 палитры/ });
+  const colors = card.locator('i');
+  await expect(colors).toHaveCount(7);
+  for (const width of [320, 390, 600]) {
+    await page.setViewportSize({ width, height: 720 });
+    const bounds = (await card.boundingBox())!;
+    for (const color of await colors.all()) {
+      const box = (await color.boundingBox())!;
+      expect(box.height).toBeGreaterThan(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+      expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
     }
   }
 });

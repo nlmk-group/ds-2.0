@@ -614,15 +614,24 @@
     grid-template-columns: repeat(3, 1fr);
     right: 10%;
     max-width: 124px;
+    height: 48%;
+    width: 80%;
 
     span:nth-child(n + 4) {
       display: none;
     }
   }
 
-  .glyphs,
   .swatches {
-    height: 48%;
-    width: 80%;
+    width: min(80%, 150px);
+    height: 48px;
+    right: 10%;
+    bottom: 18px;
+    transform: rotate(10deg);
+
+    i:nth-child(2n),
+    i:nth-child(3n) {
+      margin-top: 0;
+    }
   }
 }

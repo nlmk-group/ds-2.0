@@ -67,6 +67,30 @@ describe('src/components/Dropdown', () => {
     expect(screen.getByRole('menuitem', { name: 'Отмена' })).toHaveAttribute('title', '');
   });
 
+  test.each([false, true])('Tab между полями не закрывает Dropdown, withPortal=%s', withPortal => {
+    render(
+      <>
+        <Dropdown buttonChildren="Фильтры" withPortal={withPortal}>
+          <input tabIndex={-1} aria-label="Служебное поле" />
+          <input aria-label="От" />
+          <input aria-label="До" />
+        </Dropdown>
+        <button>Далее</button>
+      </>
+    );
+    const trigger = screen.getByRole('button', { name: 'Фильтры' });
+    fireEvent.click(trigger);
+    fireEvent.keyDown(trigger, { key: 'Tab' });
+    const first = screen.getByLabelText('От');
+    const last = screen.getByLabelText('До');
+    expect(first).toHaveFocus();
+    expect(fireEvent.keyDown(first, { key: 'Tab' })).toBe(true);
+    fireEvent.blur(first, { relatedTarget: last });
+    expect(last).toBeInTheDocument();
+    fireEvent.blur(last, { relatedTarget: screen.getByText('Далее') });
+    expect(last).not.toBeInTheDocument();
+  });
+
   test('should open and close menu on button click', () => {
     render(
       <Dropdown disabled={false} buttonChildren="Dropdown Button">

@@ -67,6 +67,7 @@ for (const theme of ['light', 'dark'] as const) {
     const alert = page.locator('[data-ui-alert-container]');
     const message = alert.getByText('Alert по умолчанию');
     await expect(message).toHaveCSS('color', await tokenColor(alert, '--foreground-error'));
+    await expect(alert.locator('[data-ui-alert-title] svg path').first()).toHaveCSS('fill', await tokenColor(alert, '--foreground-error'));
     expect(contrast(await luminance(message, 'color'), await luminance(alert, 'backgroundColor'))).toBeGreaterThanOrEqual(4.5);
 
     await page.goto(story('components-checkbox-stories--checkbox-default'));

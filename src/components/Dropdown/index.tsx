@@ -62,11 +62,28 @@ const Dropdown: FC<IDropdownProps> = ({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (!isOpen || event.defaultPrevented) return;
     const { key, target } = event;
+    const menu = document.getElementById(menuId);
     const items = Array.from(
-      document.getElementById(menuId)?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ??
-        []
+      menu?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? []
     );
     const index = items.findIndex(item => item === target);
+    // Внутри произвольного содержимого оставляем переход между полями браузеру.
+    if (key === 'Tab' && index === -1) {
+      if (target !== buttonRef.current) return;
+      if (!event.shiftKey && menu) {
+        const controls = menu.querySelectorAll<HTMLElement>(
+          'input, select, textarea, button, a[href], [tabindex], [contenteditable="true"]'
+        );
+        for (const control of Array.from(controls)) {
+          if (control.tabIndex < 0 || control.matches(':disabled')) continue;
+          control.focus();
+          if (document.activeElement === control) {
+            event.preventDefault();
+            return;
+          }
+        }
+      }
+    }
     if (key === 'Escape' || key === 'Tab') {
       if (key === 'Escape') {
         event.preventDefault();
@@ -87,6 +104,12 @@ const Dropdown: FC<IDropdownProps> = ({
       buttonRef.current?.focus();
       items[index].click();
     }
+  };
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (!isOpen || !(next instanceof Node)) return;
+    if (event.currentTarget.contains(next) || document.getElementById(menuId)?.contains(next)) return;
+    setIsOpen(false);
   };
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
 
@@ -135,7 +158,7 @@ const Dropdown: FC<IDropdownProps> = ({
 
   return (
     <DropdownContext.Provider value={{ isOpen, setIsOpen, disabled, buttonChildren, buttonRef, size, menuStyle }}>
-      <div className={styles.wrapper} onKeyDown={handleKeyDown}>
+      <div className={styles.wrapper} onKeyDown={handleKeyDown} onBlur={handleBlur}>
         <Button
           type="button"
           ref={buttonRef}

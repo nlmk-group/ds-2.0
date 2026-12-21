@@ -61,19 +61,15 @@
 );
 @include solid-snackbar(
   "green",
-  var(--ds-accent-status-success-solid-background, var(--spectrum-green-50)),
-  var(--ds-accent-status-success-solid-text, var(--unique-black))
+  var(--snackbar-success-bg, var(--spectrum-green-50)),
+  var(--snackbar-success-text, var(--unique-black))
 );
 @include solid-snackbar(
   "red",
-  var(--ds-accent-button-error-primary-background, color-mix(in srgb, var(--spectrum-red-50) 82%, var(--unique-black))),
-  var(--ds-accent-button-error-primary-color, var(--unique-white))
+  var(--snackbar-error-bg, color-mix(in srgb, var(--spectrum-red-50) 82%, var(--unique-black))),
+  var(--unique-white)
 );
-@include solid-snackbar(
-  "yellow",
-  var(--spectrum-yellow-50),
-  var(--ds-accent-status-warning-solid-text, var(--unique-black))
-);
+@include solid-snackbar("yellow", var(--spectrum-yellow-50), var(--unique-black));
 
 .snackbar-light-sky {
   @include content-helper(var(--spectrum-sky-10), var(--steel-90));

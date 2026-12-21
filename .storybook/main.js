@@ -17,7 +17,11 @@ let skeletonMarkup;
 export default {
   managerHead: head => {
     const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-    return withLoadingTheme(head) + `<meta name="ds-package" content="${name}" data-version="${version}">`;
+    // Счётчик нужен только в опубликованном Storybook, включая вариант без JavaScript.
+    const metrika = process.env.STORYBOOK_METRIKA === 'true'
+      ? readFileSync(new URL('./metrika.html', import.meta.url), 'utf8')
+      : '';
+    return withLoadingTheme(head) + metrika + `<meta name="ds-package" content="${name}" data-version="${version}">`;
   },
   previewHead: withLoadingTheme,
   previewBody: async body => {

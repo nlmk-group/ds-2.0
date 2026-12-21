@@ -33,11 +33,11 @@
   }
 
   &-disabled {
-    background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
+    background: var(--ds-accent-sidebar-disabled-background, var(--brand-jeans-20));
     cursor: default;
 
     &:hover {
-      background-color: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
+      background-color: var(--ds-accent-sidebar-disabled-background, var(--brand-jeans-20));
     }
   }
 }
@@ -56,7 +56,7 @@
   flex-shrink: 1;
   max-width: 190px;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 
   &-horizontal {
     white-space: nowrap;

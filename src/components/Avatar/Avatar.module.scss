@@ -12,7 +12,7 @@
   flex-shrink: 0;
   position: relative;
   background-color: var(--steel-50);
-  color: var(--ds-accent-avatar-placeholder-color, var(--unique-white));
+  color: var(--avatar-placeholder-color, var(--steel-90));
 
   &.circle {
     @include rounded;
@@ -101,9 +101,9 @@
 
   @media (hover: none) {
     opacity: 1;
-    inset: auto 8px 8px auto;
-    width: max(var(--ds-touch-target, 44px), var(--ds-control-height-m, 40px));
-    height: max(var(--ds-touch-target, 44px), var(--ds-control-height-m, 40px));
+    inset: auto 14% 14% auto;
+    width: max(var(--ds-touch-target, 44px), 44px);
+    height: max(var(--ds-touch-target, 44px), 44px);
 
     svg {
       width: 24px;
@@ -134,7 +134,6 @@
 }
 
 .letters {
-  color: var(--ds-accent-avatar-placeholder-color, var(--ac-avatar-placeholder-default-initials, var(--unique-white)));
   @include flex-center;
   cursor: default;
   width: 100%;

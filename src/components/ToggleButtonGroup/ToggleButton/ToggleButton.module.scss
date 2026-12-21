@@ -49,13 +49,17 @@
   margin: auto 0;
 }
 
-:global(.accent-palette) .button-wrapper .badge-wrapper {
-  background-color: var(--ds-accent-toggle-button-badge-background, var(--brand-sapphire-30));
+.button-wrapper .brand-badge {
+  background-color: var(--ds-accent-toggle-button-badge-background, var(--brand-sapphire-10));
   color: var(--ds-accent-toggle-button-badge-color, var(--steel-90));
 
   [data-ui-badge-content] {
     color: inherit;
   }
+}
+
+.button-default:not(.button-active-default):not(:active) .brand-badge {
+  background-color: var(--ds-accent-toggle-button-badge-background, var(--brand-sapphire-20));
 }
 
 .divider-wrapper {

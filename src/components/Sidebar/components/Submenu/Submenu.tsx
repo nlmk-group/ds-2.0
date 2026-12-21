@@ -1,9 +1,10 @@
-import React, { Children, FC, isValidElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Children, FC, isValidElement, useContext, useEffect, useMemo, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
 import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
 import { Switch, Typography } from '@components/index';
+import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
 import clsx from 'clsx';
 
 import styles from './Submenu.module.scss';
@@ -16,8 +17,6 @@ import { ISidebarProperties, ISubmenuProps } from '../../types';
 const SPACE_KEY = ' ';
 
 const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children, backLabel }) => {
-  const nodeRef = useRef<HTMLDivElement>(null);
-
   const { allowFavorites, onChangeFavorites, keyboardNavigation, closeSubmenu } =
     useContext<ISidebarProperties>(SidebarProperties);
   const { handleFavorites, checkIsFavorite, checkChildIsFavorite, favorites } = useFavorites();
@@ -27,6 +26,7 @@ const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children, back
   const isVertical = orientation === ESidebarOrientationMapping.vertical;
   const isKeyboardHidden = (keyboardNavigation || Boolean(backLabel)) && !isOpen;
 
+  const { nodeRef, ref } = useInertRef(isKeyboardHidden);
   const favoritesChildren = useMemo(
     () =>
       Children.toArray(children).filter(
@@ -89,10 +89,9 @@ const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children, back
         className={clsx(styles.submenu, backLabel ? styles['single-panel'] : styles[`submenu-${orientation}`], {
           [styles['submenu-fluid']]: !isVertical
         })}
-        ref={nodeRef}
+        ref={ref}
         data-ui-sidebar-submenu
         aria-hidden={isKeyboardHidden ? true : undefined}
-        inert={isKeyboardHidden ? true : undefined}
       >
         <div className={styles.top}>
           {backLabel && (

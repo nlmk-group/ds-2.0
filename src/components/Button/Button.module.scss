@@ -165,6 +165,10 @@
   &:hover:not(:disabled) {
     background: var(--ds-accent-button-brand-secondary-hover-background, var(--brand-sapphire-10));
     color: var(--ds-accent-button-brand-secondary-hover-color, var(--unique-bluewhite));
+    @include badgeStyles(
+      var(--ds-accent-button-brand-secondary-badge-background, var(--brand-sapphire-20)),
+      var(--ds-accent-button-brand-secondary-badge-color, var(--steel-90))
+    );
   }
 
   &:active:not(:disabled) {

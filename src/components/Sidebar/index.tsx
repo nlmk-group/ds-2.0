@@ -30,6 +30,7 @@ import { COLLAPSE_TEXTS, SIDEBAR_TWO_PANEL_WIDTH } from './constants';
 import { SidebarProperties } from './context';
 import { ESidebarOrientationMapping, ESidebarPositionMapping, ESidebarVariantMapping } from './enums';
 import { useIsAdaptive } from './hooks';
+import { useInertRef } from './hooks/useInertRef';
 import useKeyboardNavigation from './hooks/useKeyboardNavigation';
 
 /**
@@ -106,7 +107,7 @@ const Sidebar: FC<ISidebarProps> &
   const [isScrollingDueToClick, setIsScrollingDueToClick] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const collapseButtonRef = useRef<HTMLButtonElement>(null);
-  const adaptiveRootRef = useRef<HTMLDivElement>(null);
+  const { nodeRef: adaptiveRootRef, ref: setAdaptiveRoot } = useInertRef(keyboardNavigation && !isExpanded);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const { keyboardRootRef, pendingFocus, submenuParentRef, handleKeyDown } = useKeyboardNavigation({
     keyboardNavigation,
@@ -318,7 +319,7 @@ const Sidebar: FC<ISidebarProps> &
           }}
           unmountOnExit
         >
-          <div ref={adaptiveRootRef} className={styles.adaptiveRoot} inert={keyboardNavigation && !isExpanded}>
+          <div ref={setAdaptiveRoot} className={styles.adaptiveRoot}>
             <div className={styles.adaptiveScrim} data-ui-sidebar-adaptive-scrim />
             <ClickAwayListener
               onClickAway={collapseSidebar}

@@ -58,10 +58,10 @@
   }
 
   &.active {
-    background: var(--ac-segment-active-bg, var(--spectrum-sky-30));
+    background: var(--segment-active-bg, var(--spectrum-sky-30));
   }
   &:hover:not(:disabled):not(.active) {
-    background: var(--ac-segment-hover-bg, var(--steel-50));
+    background: var(--segment-hover-bg, var(--steel-50));
   }
 
   &:disabled {

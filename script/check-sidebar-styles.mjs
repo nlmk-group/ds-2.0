@@ -20,7 +20,9 @@ export async function checkSidebarStyles(directory) {
         createRoot(document.getElementById('root')).render(
           <div style={{ display: 'flex', minHeight: '100vh' }}>
             <Sidebar currentPath="/cargo" systemName="Система" defaultMenuOpen isShowUserControl={false}>
-              <Sidebar.MenuItem position="top" label="Грузы" path="/cargo" icon={<IconBox24 />} onClick={() => {}} />
+              <Sidebar.MenuItem position="top" label="Грузы" path="/cargo" icon={<IconBox24 />}>
+                <Sidebar.SubmenuItem label="Рейсы" path="/cargo/trips" />
+              </Sidebar.MenuItem>
             </Sidebar>
             {window.withHeader && <Header title="Грузы" />}
           </div>
@@ -53,12 +55,20 @@ export async function checkSidebarStyles(directory) {
         [item, 'Грузы'],
         [collapse, 'Свернуть']
       ]) {
-        const icon = await control.locator('svg').boundingBox();
+        const icon = await control.locator('svg').first().boundingBox();
         const label = await control.getByText(text, { exact: true }).boundingBox();
         expect(label.x - (icon.x + icon.width), `Отступ «${text}» в Sidebar (Header=${withHeader})`).toBe(16);
       }
       await expect(collapse.getByText('Свернуть')).toHaveCSS('color', 'rgb(255, 255, 255)');
       await expect(page.getByText('Система', { exact: true })).toHaveCSS('margin', '0px 4px');
+      // React 18 не устанавливает булевый inert через JSX. Проверяем DOM собранного пакета.
+      await page.setViewportSize({ width: 390, height: 640 });
+      await page.locator('[data-ui-sidebar-burger]').click();
+      const drawer = page.locator('[data-ui-sidebar-adaptive-menu]');
+      await item.click();
+      await expect(drawer).toHaveAttribute('inert', '');
+      await page.locator('[data-ui-sidebar-back]').click();
+      await expect(drawer).not.toHaveAttribute('inert');
       await page.close();
     }
   } finally {

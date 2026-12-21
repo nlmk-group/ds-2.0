@@ -1,0 +1,1 @@
+import{r as n,j as a,P as l}from"./iframe-DMzmfBmD.js";function m(f,u){let o;return function(){const[e,i]=n.useState(()=>o),[s,c]=n.useState();if(n.useEffect(()=>{if(e)return;let r=!0;return f().then(t=>{o=t.default,r&&i(()=>t.default)},t=>{r&&c(t)}),()=>{r=!1}},[e]),s)throw s;return e?a.jsx(e,{}):a.jsx(l,{kind:u})}}export{m as l};

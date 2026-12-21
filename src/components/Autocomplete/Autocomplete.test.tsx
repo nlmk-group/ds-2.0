@@ -37,6 +37,51 @@ describe('src/components/Autocomplete', () => {
     jest.clearAllMocks();
   });
 
+  it.each([false, true])('Tab закрывает список и сохраняет выбор (shift=%s)', async shift => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    setup({ onChange, selected: mockItems[0] });
+    const input = screen.getByRole('textbox');
+    await user.click(input);
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+    await user.tab({ shift });
+    expect(screen.queryByRole('option')).toBeNull();
+    expect(input).toHaveValue('Доменная печь');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('стрелки пропускают недоступные пункты, Enter не выбирает их', async () => {
+    const onChange = jest.fn();
+    const { rerender } = setup({ items: [mockItems[2]], onChange });
+    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(onChange).not.toHaveBeenCalled();
+    rerender(
+      <Autocomplete items={[mockItems[2], mockItems[1]]} nameGetter={item => item.label!} onChange={onChange} />
+    );
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledWith(mockItems[1]);
+  });
+
+  it('различает пункты по id, если у них нет value', async () => {
+    const items = [
+      { id: 1, label: 'Сталь' },
+      { id: 2, label: 'Медь' }
+    ];
+    const onChange = jest.fn();
+    setup({ items, selected: items[0], onChange });
+    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledWith(items[1]);
+  });
+
+  it('очищает старые варианты при получении null', async () => {
+    const { rerender } = setup();
+    await userEvent.click(screen.getByRole('textbox'));
+    rerender(<Autocomplete items={null} nameGetter={item => item.label!} onChange={jest.fn()} />);
+    expect(screen.queryByRole('option')).toBeNull();
+  });
+
   it('renders without crashing', () => {
     setup();
     expect(screen.getByRole('textbox')).toBeInTheDocument();

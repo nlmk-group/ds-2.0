@@ -16,6 +16,13 @@
   gap: 100px;
   justify-items: center;
   padding: 24px 32px;
+
+  @media (max-width: 480px) {
+    column-gap: 12px;
+    padding-inline: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
 }
 
 .behaviors {

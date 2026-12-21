@@ -14,30 +14,30 @@
 
   &-success {
     --alert-close-icon-color: var(--ds-accent-alert-success-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--ds-accent-alert-success-icon-color, var(--spectrum-green-60));
+    --alert-icon-color: var(--ds-accent-alert-success-icon-color, var(--foreground-success));
     background: var(--ds-accent-alert-success-background, var(--spectrum-green-10));
-    color: var(--ds-accent-alert-success-content-color, var(--spectrum-green-60));
+    color: var(--ds-accent-alert-success-content-color, var(--foreground-success));
   }
 
   &-error {
     --alert-close-icon-color: var(--ds-accent-alert-error-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--ds-accent-alert-error-icon-color, var(--spectrum-red-60));
+    --alert-icon-color: var(--ds-accent-alert-error-icon-color, var(--foreground-error));
     background: var(--ds-accent-alert-error-background, var(--spectrum-red-10));
-    color: var(--ds-accent-alert-error-content-color, var(--spectrum-red-60));
+    color: var(--ds-accent-alert-error-content-color, var(--foreground-error));
   }
 
   &-warning {
     --alert-close-icon-color: var(--ds-accent-alert-warning-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--ds-accent-alert-warning-icon-color, var(--spectrum-orange-60));
+    --alert-icon-color: var(--ds-accent-alert-warning-icon-color, var(--foreground-warning));
     background: var(--ds-accent-alert-warning-background, var(--spectrum-yellow-10));
-    color: var(--ds-accent-alert-warning-content-color, var(--spectrum-orange-60));
+    color: var(--ds-accent-alert-warning-content-color, var(--foreground-warning));
   }
 
   &-info {
     --alert-close-icon-color: var(--ds-accent-alert-info-close-icon-color, var(--steel-70));
-    --alert-action-icon-color: var(--ds-accent-alert-info-icon-color, var(--spectrum-sky-60));
+    --alert-icon-color: var(--ds-accent-alert-info-icon-color, var(--foreground-accent));
     background: var(--ds-accent-alert-info-background, var(--spectrum-sky-10));
-    color: var(--ds-accent-alert-info-content-color, var(--spectrum-sky-60));
+    color: var(--ds-accent-alert-info-content-color, var(--foreground-accent));
   }
 }
 
@@ -60,7 +60,7 @@
     margin-left: auto;
 
     :global(.accent-palette) & > button[data-ui-icon-button] svg path {
-      fill: var(--alert-action-icon-color);
+      fill: var(--alert-icon-color);
     }
 
     .close {

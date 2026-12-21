@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import path from 'path';
 import { mergeConfig } from 'vite';
 import { fileURLToPath, URL } from 'url';
+import { devIcons, iconCatalog, iconChunk } from './iconCatalog.js';
+import { welcomeExamples } from './welcomeExamples.js';
 import { renderPreviewSkeleton } from './previewSkeleton.js';
 import { storybookLightTheme, storybookDarkTheme } from './storybookTheme.js';
 
@@ -15,7 +17,11 @@ let skeletonMarkup;
 export default {
   managerHead: head => {
     const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-    return withLoadingTheme(head) + `<meta name="ds-package" content="${name}" data-version="${version}">`;
+    // Счётчик нужен только в опубликованном Storybook, включая вариант без JavaScript.
+    const metrika = process.env.STORYBOOK_METRIKA === 'true'
+      ? readFileSync(new URL('./metrika.html', import.meta.url), 'utf8')
+      : '';
+    return withLoadingTheme(head) + metrika + `<meta name="ds-package" content="${name}" data-version="${version}">`;
   },
   previewHead: withLoadingTheme,
   previewBody: async body => {
@@ -31,7 +37,7 @@ export default {
     }
     return mergeConfig(config, {
       base: './',
-      plugins: [{
+      plugins: [iconCatalog, devIcons, welcomeExamples, {
         name: 'storybook-test-results',
         enforce: 'pre',
         transform(source, id) {
@@ -57,9 +63,8 @@ export default {
             warn(warning);
           },
           output: {
-            manualChunks(id) {
-              if (id.includes('/src/components/Icon/IconsDirectory/')) return 'icons';
-            }
+            onlyExplicitManualChunks: true,
+            manualChunks: iconChunk
           }
         }
       },

@@ -54,8 +54,16 @@
   }
 }
 
-.cancel-button {
-  &[id="cancel-button"] {
+.action {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+  min-width: 0;
+}
+
+.container .cancel-button {
+  &[data-ui-filter-tip-cancel] {
     width: 24px;
     min-width: initial;
     height: 24px;

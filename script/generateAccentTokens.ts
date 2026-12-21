@@ -22,6 +22,8 @@ const css = [
       '.accent-palette .dark-theme-wrapper',
       '[data-theme="dark-theme"] .accent-palette',
       '[data-theme="dark-theme"].accent-palette',
+      // После оптимизации Vite базовая тёмная тема может оказаться ниже акцентной.
+      'html[data-theme="dark-theme"].accent-palette',
       '[data-ds-theme="dark"] .accent-palette',
       '[data-ds-theme="dark"].accent-palette'
     ],

@@ -14,6 +14,8 @@ import { AutocompleteContext } from './context';
 import { useDebounce, useScrollPagination } from './hooks';
 import { AutocompleteDropdown } from './subcomponents';
 
+const emptyItems: IAutocompleteValue[] = [];
+
 /**
  * Компонент Autocomplete предоставляет пользователю возможность ввода текста с поддержкой автозаполнения на основе предложенных элементов.
  *
@@ -57,7 +59,7 @@ import { AutocompleteDropdown } from './subcomponents';
 
 const Autocomplete = ({
   selected,
-  items = [],
+  items = emptyItems,
   isLoading = false,
   nameGetter,
   renderLabel,
@@ -122,8 +124,8 @@ const Autocomplete = ({
   }, [selected, nameGetter, isSearching]);
 
   useEffect(() => {
-    if (items && !isLoading) {
-      const dataValues = items.filter(
+    if (!isLoading) {
+      const dataValues = (items ?? []).filter(
         item => (item.id !== undefined && Number(item.id) >= 0) || Number.isNaN(Number(item.id))
       );
       setRealData(dataValues);
@@ -191,7 +193,17 @@ const Autocomplete = ({
     }
   };
 
+  const isUnavailable = (item: IAutocompleteValue) =>
+    !item.label ||
+    item.disabled ||
+    selectedItems.some(current => {
+      if (item.value !== undefined || current.value !== undefined) return item.value === current.value;
+      if (item.id !== undefined || current.id !== undefined) return item.id === current.id;
+      return item.label === current.label;
+    });
+
   const onSelectMenuItem = (item: IAutocompleteValue) => {
+    if (isLoading || isUnavailable(item)) return;
     const name = nameGetterInside(item);
     if (onFullItemSelect) {
       const fullItem = realData?.find((value: any) => value.id === item.value);
@@ -251,22 +263,24 @@ const Autocomplete = ({
     if (readOnly || disabled) return;
 
     switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          setHighlightedIndex(0);
-        } else {
-          setHighlightedIndex(prev => (prev < currentItems.length - 1 ? prev + 1 : prev));
-        }
-        break;
-
-      case 'ArrowUp':
-        e.preventDefault();
+      case 'Tab':
         if (isOpen) {
-          setHighlightedIndex(prev => (prev > 0 ? prev - 1 : prev));
+          setHighlightedIndex(-1);
+          handleClickAway();
         }
         break;
+      case 'ArrowDown':
+      case 'ArrowUp': {
+        const direction = e.key === 'ArrowDown' ? 1 : -1;
+        if (!isOpen && direction < 0) return;
+        e.preventDefault();
+        setIsOpen(true);
+        if (isLoading) return;
+        let next = (isOpen ? highlightedIndex : -1) + direction;
+        while (currentItems[next] && isUnavailable(currentItems[next])) next += direction;
+        if (currentItems[next]) setHighlightedIndex(next);
+        break;
+      }
 
       case 'Enter':
         e.preventDefault();
@@ -339,7 +353,7 @@ const Autocomplete = ({
         currentItems,
         inputValue: inputValue,
         highlightedIndex,
-        selectedItems,
+        isUnavailable,
         createItemText,
         onSelectMenuItem,
         noResultsText,

@@ -26,6 +26,8 @@ import { getSizingStyles } from './utils';
  * @param {object} props - Свойства компонента.
  * @param {EAvatarSize} [props.size=EAvatarSize.m] - Размер аватара.
  * @param {string} [props.imageSrc] - URL-адрес изображения аватара.
+ * @param {Function} [props.onEdit] - Действие смены фотографии для размера 3xl.
+ * @param {string} [props.editLabel] - Доступное имя кнопки смены фотографии.
  * @param {string} [props.userName] - Имя пользователя.
  * @param {string} [props.userSurname] - Фамилия пользователя.
  * @param {boolean} [props.online] - Статус пользователя онлайн.
@@ -39,6 +41,8 @@ import { getSizingStyles } from './utils';
 const Avatar: IAvatarComponent = ({
   size = EAvatarSize.m,
   imageSrc,
+  onEdit,
+  editLabel = 'Изменить фотографию',
   userName,
   userSurname,
   online,
@@ -107,20 +111,11 @@ const Avatar: IAvatarComponent = ({
 
   return (
     <div
-      className={clsx(styles.avatar, styles[size], styles.circle, className, {
-        [styles.xxxl]: size === EAvatarSize.xxxl
-      })}
+      className={clsx(styles.avatar, styles[size], styles.circle, className)}
       style={avatarStyles}
       data-ui-avatar
       data-testid="AVATAR"
     >
-      {size === EAvatarSize.xxxl && (
-        <div className={styles.overlay} data-ui-avatar-xxxl-overlay>
-          <div style={{ opacity: '100%' }}>
-            <IconCameraAvatar htmlColor="var(--ds-accent-avatar-overlay-color, var(--unique-white))" />
-          </div>
-        </div>
-      )}
       {imageIsAvailable && (
         <img
           key={imageSrc}
@@ -146,21 +141,29 @@ const Avatar: IAvatarComponent = ({
       {shouldShowIcon && (
         <div className={styles['user-icon']} data-testid="AVATAR_ICON">
           {size === EAvatarSize.xxxl ? (
-            <IconPersonFilled110
-              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
-              data-ui-avatar-icon-xxxl
-            />
+            <IconPersonFilled110 htmlColor="currentColor" data-ui-avatar-icon-xxxl />
           ) : (
             <StaticIcon
               glyph={IconPersonFilled32}
               containerSize={iconSize}
-              htmlColor="var(--ds-accent-avatar-placeholder-color, var(--unique-white))"
+              htmlColor="currentColor"
               data-ui-avatar-icon-default
             />
           )}
         </div>
       )}
 
+      {size === EAvatarSize.xxxl && onEdit && (
+        <button
+          type="button"
+          aria-label={editLabel}
+          className={styles.overlay}
+          data-ui-avatar-xxxl-overlay
+          onClick={onEdit}
+        >
+          <IconCameraAvatar />
+        </button>
+      )}
       {shouldShowOnlineIndicator && (
         <div
           className={clsx(styles['online-indicator'], styles[online ? 'online' : 'offline'])}

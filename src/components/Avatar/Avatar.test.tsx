@@ -13,8 +13,16 @@ const defaultProps = {
 describe('src/components/Avatar', () => {
   test('Avatar renders with default props', () => {
     render(<Avatar {...defaultProps} />);
-    expect(screen.getByTestId('AVATAR')).toBeInTheDocument();
+    const avatar = screen.getByTestId('AVATAR');
+    expect(avatar).toBeInTheDocument();
+    expect(avatar).toHaveStyle({ width: '40px', height: '40px' });
     expect(screen.getByTestId('AVATAR_ICON')).toBeInTheDocument();
+  });
+
+  test('Avatar applies explicit pixel sizes for small avatar and number indicator', () => {
+    render(<Avatar size={EAvatarSize.s} numberIndicator={8} />);
+    expect(screen.getByTestId('AVATAR')).toHaveStyle({ width: '32px', height: '32px' });
+    expect(screen.getByTestId('AVATAR_INDICATOR_NUMBER')).toHaveStyle({ minWidth: '16px', height: '16px' });
   });
 
   test("Avatar renders user's image", () => {
@@ -38,6 +46,17 @@ describe('src/components/Avatar', () => {
     render(<Avatar {...defaultProps} userName="Антон" userSurname="Валуев" />);
     expect(screen.getByTestId('AVATAR_LETTERS')).toBeInTheDocument();
     expect(screen.getByText('АВ')).toBeInTheDocument();
+  });
+
+  test('показывает кнопку смены фото только у редактируемого Avatar размера 3xl', () => {
+    const onEdit = jest.fn();
+    const { rerender } = render(<Avatar size={EAvatarSize.xxxl} imageSrc="photo.jpg" />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Avatar size="m" onEdit={onEdit} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Avatar size={EAvatarSize.xxxl} onEdit={onEdit} editLabel="Загрузить фото" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Загрузить фото' }));
+    expect(onEdit).toHaveBeenCalledTimes(1);
   });
 
   test('Avatar renders online indicator', () => {

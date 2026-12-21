@@ -10,13 +10,6 @@ import { IAlertIconProps } from './types';
 
 import { EAlertSeverity } from '../../enums';
 
-const severityStyles: Record<EAlertSeverity, string> = {
-  [EAlertSeverity.success]: 'var(--ds-accent-alert-success-icon-color, var(--spectrum-green-60))',
-  [EAlertSeverity.error]: 'var(--ds-accent-alert-error-icon-color, var(--spectrum-red-60))',
-  [EAlertSeverity.warning]: 'var(--ds-accent-alert-warning-icon-color, var(--spectrum-orange-60))',
-  [EAlertSeverity.info]: 'var(--ds-accent-alert-info-icon-color, var(--spectrum-sky-60))'
-};
-
 const severityIcons: Record<EAlertSeverity, TIconComponent> = {
   [EAlertSeverity.success]: IconSuccessOutlined24,
   [EAlertSeverity.error]: IconAttentionWarningAlertErrorOutlined24,
@@ -25,8 +18,9 @@ const severityIcons: Record<EAlertSeverity, TIconComponent> = {
 };
 
 const AlertIcon: FC<IAlertIconProps> = ({ severity = EAlertSeverity.success }) => {
-  const htmlColor = severityStyles[severity];
-  return <StaticIcon glyph={severityIcons[severity]} htmlColor={htmlColor} data-ui-alert-icon />;
+  return (
+    <StaticIcon glyph={severityIcons[severity]} htmlColor="var(--alert-icon-color, currentColor)" data-ui-alert-icon />
+  );
 };
 
 export default AlertIcon;

@@ -24,7 +24,6 @@ import { themes } from 'prism-react-renderer';
 
 import styles from '../Stories.module.scss';
 
-import { useExamplePalette } from '../../ColorPalette/useExamplePalette';
 import PreviewSkeleton from '../../PreviewSkeleton';
 import { usePreviewTheme } from '../usePreviewTheme';
 import CopyCodeButton from './CopyCodeButton';
@@ -85,7 +84,6 @@ const Editor: FC<{
   );
 
   const theme = usePreviewTheme();
-  const accent = useExamplePalette();
   const contentRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setNearViewport] = useState(false);
   const [editorCode, setEditorCode] = useState(code);
@@ -214,7 +212,6 @@ const Editor: FC<{
               <div
                 className={clsx(
                   'preview-container',
-                  accent && 'accent-palette',
                   styles['preview-pane'],
                   theme === Themes.DARK && 'dark-theme-wrapper'
                 )}
@@ -228,7 +225,7 @@ const Editor: FC<{
               <div className={styles['editor-pane']}>
                 <PreviewSkeleton kind="code" />
               </div>
-              <div className={clsx(styles['preview-pane'], accent && 'accent-palette')} data-theme={theme}>
+              <div className={styles['preview-pane']} data-theme={theme}>
                 <PreviewSkeleton kind="component" />
               </div>
             </>

@@ -13,6 +13,7 @@
   max-width: var(--collapse-button-max-width);
   display: flex;
   align-items: center;
+  gap: var(--collapse-button-padding);
   padding: 0 var(--collapse-button-padding);
   box-sizing: border-box;
   flex-shrink: 0;
@@ -22,14 +23,13 @@
   transition: background-color var(--collapse-button-transition);
 
   &:hover {
-    background-color: var(--brand-jeans-10);
+    background-color: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   @include focus-ring;
 
   &-text {
     color: var(--unique-white);
-    margin-left: var(--collapse-button-padding);
     user-select: none;
   }
 }

@@ -98,7 +98,7 @@ const App = () => (
         variant="secondary"
         iconButton={
           <IconDeleteBinOutlined24
-            htmlColor='var(--error-red-600)'
+            htmlColor='var(--spectrum-red-60)'
           />
         }
         onClick={() => confirm('Подтвердите удаление')}

@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   width: var(--submenu-width);
-  height: 100vh;
+  height: 100%;
 
   &-vertical,
   &-vertical-right {
@@ -89,6 +89,50 @@
     padding: 0 16px;
     box-sizing: border-box;
   }
+}
+
+.single-panel {
+  inset: 0;
+  width: 100%;
+
+  &[aria-hidden="true"] {
+    display: none;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 8px;
+    padding: 4px 12px 8px;
+    height: auto;
+  }
+
+  .title {
+    padding: 0;
+  }
+
+  .switch-position {
+    grid-column: 2;
+    justify-self: start;
+    top: 0;
+  }
+}
+
+.back {
+  width: var(--ds-control-height-m, 40px);
+  height: var(--ds-control-height-m, 40px);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--steel-30);
+  }
+
+  @include focus-ring(var(--brand-sapphire-60));
 }
 
 .favorites {

@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 
 import { Button } from 'storybook/internal/components';
-import { addons, types, useGlobals } from 'storybook/manager-api';
+import { addons, types, useGlobals, useStorybookApi, useStorybookState } from 'storybook/manager-api';
 
 import { ToolbarSegments } from '../src/components/_storybook/ToolbarSegments';
+import { managerTheme } from './paletteThemes';
 
 function FactoryIcon() {
   return (
@@ -45,10 +46,21 @@ const palettes = [
 
 function PaletteToolbar() {
   const [globals, updateGlobals] = useGlobals();
+  const api = useStorybookApi();
+  const { theme } = useStorybookState();
+  const selected = globals.colorPalette ?? (root.classList.contains('accent-palette') ? 'accent' : 'default');
+  const accent = selected === 'accent';
+  const paletteTheme = managerTheme(theme.base === 'dark', accent);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('accent-palette', accent);
+    api.setOptions({ theme: paletteTheme });
+  }, [api, accent, paletteTheme]);
+
   return (
     <ToolbarSegments role="group" aria-label="Цветовая палитра">
       {palettes.map(({ id, label, name, icon: Icon }) => {
-        const active = (globals.colorPalette ?? 'default') === id;
+        const active = selected === id;
         return (
           <Button
             key={id}
@@ -68,6 +80,10 @@ function PaletteToolbar() {
     </ToolbarSegments>
   );
 }
+
+// Первая отрисовка навигации происходит до монтирования панели инструментов.
+const root = document.documentElement;
+addons.setConfig({ theme: managerTheme(root.dataset.theme === 'dark-theme', root.classList.contains('accent-palette')) });
 
 addons.register('nlmk/palette', () => {
   addons.add('nlmk/color-palette', {

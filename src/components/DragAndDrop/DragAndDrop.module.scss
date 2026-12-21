@@ -28,6 +28,8 @@
 }
 
 .form-file-upload {
+  min-width: 0;
+  max-width: 100%;
   text-align: center;
   position: relative;
 }
@@ -68,6 +70,10 @@
   border-color: var(--steel-60);
   background-color: transparent;
   border-width: 1px;
+
+  @media (max-width: 480px) {
+    padding-inline: 12px;
+  }
 }
 
 .label-s-default {

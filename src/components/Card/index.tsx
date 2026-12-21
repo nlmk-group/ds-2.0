@@ -32,9 +32,11 @@ const Card: FC<ICard> = ({
       className={clsx(
         styles.wrapper,
         styles[`wrapper-${orientation}`],
-        styles[`indicator-${orientation}`],
-        indicatorStatus !== EIndicatorStatusMapping.default && styles[`indicator-${indicatorSize}`],
-        styles[`indicator-${indicatorStatus}`],
+        indicatorStatus !== EIndicatorStatusMapping.default && [
+          styles[`indicator-${orientation}`],
+          styles[`indicator-${indicatorSize}`],
+          styles[`indicator-${indicatorStatus}`]
+        ],
         styles[`card-${orientation}`],
         className
       )}

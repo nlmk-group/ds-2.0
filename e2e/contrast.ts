@@ -2,14 +2,23 @@ import type { Locator } from '@playwright/test';
 
 export async function luminance(
   locator: Locator,
-  property: 'backgroundColor' | 'borderInlineStartColor' | 'color' | 'fill' | 'stroke' | 'outlineColor',
+  property: 'surface' | 'backgroundColor' | 'borderInlineStartColor' | 'color' | 'fill' | 'stroke' | 'outlineColor',
   pseudo?: string
 ) {
   return locator.evaluate(
     (element, { property, pseudo }) => {
       // Canvas resolves both rgb() tokens and color-mix() to sRGB channels.
       const context = document.createElement('canvas').getContext('2d')!;
-      context.fillStyle = getComputedStyle(element, pseudo)[property];
+      if (property === 'surface') {
+        let surface: Element | null = element;
+        while (surface && getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') {
+          surface = surface.parentElement;
+        }
+        if (!surface) throw new Error('Отсутствует непрозрачный фон');
+        context.fillStyle = getComputedStyle(surface).backgroundColor;
+      } else {
+        context.fillStyle = getComputedStyle(element, pseudo)[property];
+      }
       context.fillRect(0, 0, 1, 1);
       const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
       if (a !== 255) throw new Error('Expected an opaque foreground or background');

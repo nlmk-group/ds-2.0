@@ -1,4 +1,4 @@
-import React, { FC, MouseEventHandler, useRef, useState } from 'react';
+import React, { FC, MouseEventHandler, useId, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
 import { EButtonSize, EButtonVariant } from '@components/Button/enums';
@@ -58,6 +58,59 @@ const Dropdown: FC<IDropdownProps> = ({
   const contextDensity = useDensityContext();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!isOpen || event.defaultPrevented) return;
+    const { key, target } = event;
+    const menu = document.getElementById(menuId);
+    const items = Array.from(
+      menu?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? []
+    );
+    const index = items.findIndex(item => item === target);
+    // Внутри произвольного содержимого оставляем переход между полями браузеру.
+    if (key === 'Tab' && index === -1) {
+      if (target !== buttonRef.current) return;
+      if (!event.shiftKey && menu) {
+        const controls = menu.querySelectorAll<HTMLElement>(
+          'input, select, textarea, button, a[href], [tabindex], [contenteditable="true"]'
+        );
+        for (const control of Array.from(controls)) {
+          if (control.tabIndex < 0 || control.matches(':disabled')) continue;
+          control.focus();
+          if (document.activeElement === control) {
+            event.preventDefault();
+            return;
+          }
+        }
+      }
+    }
+    if (key === 'Escape' || key === 'Tab') {
+      if (key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (index !== -1 || key === 'Escape') buttonRef.current?.focus();
+      setIsOpen(false);
+      return;
+    }
+    if (!items.length || (index === -1 && target !== buttonRef.current)) return;
+    if (key === 'ArrowDown' || key === 'ArrowUp') {
+      event.preventDefault();
+      const previous = index <= 0 ? items.length - 1 : index - 1;
+      const next = key === 'ArrowDown' ? (index + 1) % items.length : previous;
+      items[next].focus();
+    } else if (index !== -1 && (key === 'Enter' || key === ' ')) {
+      event.preventDefault();
+      buttonRef.current?.focus();
+      items[index].click();
+    }
+  };
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (!isOpen || !(next instanceof Node)) return;
+    if (event.currentTarget.contains(next) || document.getElementById(menuId)?.contains(next)) return;
+    setIsOpen(false);
+  };
   const portalContainer = document.getElementById(portalContainerId) as HTMLElement;
 
   /**
@@ -86,13 +139,15 @@ const Dropdown: FC<IDropdownProps> = ({
     const portalDensity = withPortal ? resolvePortalDensity(contextDensity, buttonRef.current) : undefined;
     const menu = withPortal ? (
       ReactDOM.createPortal(
-        <DropdownMenu data-density={portalDensity} data-ui-dropdown-menu-portal>
+        <DropdownMenu id={menuId} data-density={portalDensity} data-ui-dropdown-menu-portal>
           {children}
         </DropdownMenu>,
         portalContainer ?? document.body
       )
     ) : (
-      <DropdownMenu data-ui-dropdown-menu>{children}</DropdownMenu>
+      <DropdownMenu id={menuId} data-ui-dropdown-menu>
+        {children}
+      </DropdownMenu>
     );
 
     return isOpen ? menu : null;
@@ -103,7 +158,7 @@ const Dropdown: FC<IDropdownProps> = ({
 
   return (
     <DropdownContext.Provider value={{ isOpen, setIsOpen, disabled, buttonChildren, buttonRef, size, menuStyle }}>
-      <div className={styles.wrapper}>
+      <div className={styles.wrapper} onKeyDown={handleKeyDown} onBlur={handleBlur}>
         <Button
           type="button"
           ref={buttonRef}
@@ -118,6 +173,10 @@ const Dropdown: FC<IDropdownProps> = ({
           endBadge={endBadge}
           iconButton={resolvedIconButton}
           endIcon={resolvedEndIcon}
+          aria-label={buttonChildren ? undefined : 'Меню'}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? menuId : undefined}
+          aria-haspopup="menu"
           data-ui-dropdown-button
           {...buttonProps}
           style={buttonStyle}

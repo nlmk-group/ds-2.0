@@ -23,41 +23,20 @@
   > a,
   path {
     @include transition-effect;
-    color: var(--brand-sapphire-60);
-    text-decoration: none;
+    color: var(--foreground-accent);
   }
 
-  &:hover,
-  &:visited,
-  &:active {
-    > a,
-    path {
-      color: var(--brand-sapphire-60);
-      text-decoration: underline;
-      fill: var(--brand-sapphire-60);
-    }
+  path {
+    fill: currentColor;
   }
 
   > a {
-    text-decoration-skip-ink: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
-  &:hover > a,
-  &:hover path {
-    color: var(--brand-sapphire-60);
-    fill: var(--brand-sapphire-60);
-  }
-
-  &:visited > a,
-  &:visited path {
-    color: var(--brand-sapphire-60);
-    fill: var(--brand-sapphire-60);
-  }
-
-  &:active > a,
-  &:active path {
-    color: var(--brand-sapphire-60);
-    fill: var(--brand-sapphire-60);
+  &:hover > a {
+    text-decoration: none;
   }
 }
 

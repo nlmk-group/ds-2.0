@@ -1,7 +1,10 @@
-import React, { Children, FC, isValidElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Children, FC, isValidElement, useContext, useEffect, useMemo, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
+import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
 import { Switch, Typography } from '@components/index';
+import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
 import clsx from 'clsx';
 
 import styles from './Submenu.module.scss';
@@ -13,17 +16,17 @@ import { ISidebarProperties, ISubmenuProps } from '../../types';
 
 const SPACE_KEY = ' ';
 
-const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children }) => {
-  const nodeRef = useRef<HTMLDivElement>(null);
-
-  const { allowFavorites, onChangeFavorites, keyboardNavigation } = useContext<ISidebarProperties>(SidebarProperties);
+const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children, backLabel }) => {
+  const { allowFavorites, onChangeFavorites, keyboardNavigation, closeSubmenu } =
+    useContext<ISidebarProperties>(SidebarProperties);
   const { handleFavorites, checkIsFavorite, checkChildIsFavorite, favorites } = useFavorites();
   const [showFavorites, setShowFavorites] = useState(false);
   const [activeItem, setActiveItem] = useState<string | null>(null);
 
   const isVertical = orientation === ESidebarOrientationMapping.vertical;
-  const isKeyboardHidden = keyboardNavigation && !isOpen;
+  const isKeyboardHidden = (keyboardNavigation || Boolean(backLabel)) && !isOpen;
 
+  const { nodeRef, ref } = useInertRef(isKeyboardHidden);
   const favoritesChildren = useMemo(
     () =>
       Children.toArray(children).filter(
@@ -69,24 +72,41 @@ const Submenu: FC<ISubmenuProps> = ({ isOpen, title, orientation, children }) =>
     <CSSTransition
       in={isOpen}
       nodeRef={nodeRef}
-      timeout={300}
-      classNames={{
-        enter: styles[`submenu-${orientation}-enter`],
-        enterActive: styles[`submenu-${orientation}-enter-active`],
-        exit: styles[`submenu-${orientation}-exit`],
-        exitActive: styles[`submenu-${orientation}-exit-active`]
-      }}
+      timeout={backLabel ? 0 : 300}
+      classNames={
+        backLabel
+          ? {}
+          : {
+              enter: styles[`submenu-${orientation}-enter`],
+              enterActive: styles[`submenu-${orientation}-enter-active`],
+              exit: styles[`submenu-${orientation}-exit`],
+              exitActive: styles[`submenu-${orientation}-exit-active`]
+            }
+      }
       unmountOnExit
     >
       <div
-        className={clsx(styles.submenu, styles[`submenu-${orientation}`], { [styles['submenu-fluid']]: !isVertical })}
-        ref={nodeRef}
+        className={clsx(styles.submenu, backLabel ? styles['single-panel'] : styles[`submenu-${orientation}`], {
+          [styles['submenu-fluid']]: !isVertical
+        })}
+        ref={ref}
         data-ui-sidebar-submenu
         aria-hidden={isKeyboardHidden ? true : undefined}
-        inert={isKeyboardHidden ? true : undefined}
       >
         <div className={styles.top}>
-          <Typography variant="Body-Bold" color="var(--steel-90)" className={styles.title}>
+          {backLabel && (
+            <button
+              type="button"
+              className={styles.back}
+              onClick={closeSubmenu}
+              aria-label={backLabel}
+              title={backLabel}
+              data-ui-sidebar-back
+            >
+              <StaticIcon glyph={IconChevronArrowLeftOutlined24} containerSize={24} htmlColor="var(--steel-90)" />
+            </button>
+          )}
+          <Typography title={title} variant="Body-Bold" color="var(--steel-90)" className={styles.title}>
             {title}
           </Typography>
           {allowFavorites && (

@@ -1,9 +1,14 @@
 import React from 'react';
 
-import { CopyWrapper } from '@components/Colors/subcomponents/CopyWrapper';
-import { Divider, Icon, Link, Typography } from '@components/index';
+import Divider from '@components/Divider';
+import IconContentCopyOutlined24 from '@components/Icon/IconsDirectory/System/ContentCopyOutlined/24';
+import StaticIcon from '@components/Icon/StaticIcon';
+import Link from '@components/Link';
+import Typography from '@components/Typography';
 
 import styles from './Welcome.module.scss';
+
+import { CopyWrapper } from '../components/CopyWrapper';
 
 export const Contributing = () => {
   return (
@@ -117,7 +122,7 @@ export const Contributing = () => {
               <CopyWrapper copy={'git clone https://github.com/nlmk-group/ds-2.0.git'} placement="bottom">
                 <code className={styles.code}>
                   <div>git clone https://github.com/nlmk-group/ds-2.0.git</div>
-                  <Icon containerSize={16} name="IconContentCopyOutlined24" color="inherit" />
+                  <StaticIcon containerSize={16} glyph={IconContentCopyOutlined24} />
                 </code>
               </CopyWrapper>
             </li>
@@ -125,7 +130,7 @@ export const Contributing = () => {
               <CopyWrapper copy={'cd ds-2.0'} placement="bottom">
                 <code className={styles.code}>
                   <div>cd ds-2.0</div>
-                  <Icon containerSize={16} name="IconContentCopyOutlined24" color="inherit" />
+                  <StaticIcon containerSize={16} glyph={IconContentCopyOutlined24} />
                 </code>
               </CopyWrapper>
             </li>
@@ -133,7 +138,7 @@ export const Contributing = () => {
               <CopyWrapper copy={'git checkout -b feature/название-вашей-ветки'} placement="bottom">
                 <code className={styles.code}>
                   <div>git checkout -b feature/название-вашей-ветки</div>
-                  <Icon containerSize={16} name="IconContentCopyOutlined24" color="inherit" />
+                  <StaticIcon containerSize={16} glyph={IconContentCopyOutlined24} />
                 </code>
               </CopyWrapper>
             </li>
@@ -152,7 +157,7 @@ export const Contributing = () => {
               <CopyWrapper copy={'npm install'} placement="bottom">
                 <code className={styles.code}>
                   <div>npm install</div>
-                  <Icon containerSize={16} name="IconContentCopyOutlined24" color="inherit" />
+                  <StaticIcon containerSize={16} glyph={IconContentCopyOutlined24} />
                 </code>
               </CopyWrapper>
             </li>
@@ -161,7 +166,7 @@ export const Contributing = () => {
               <CopyWrapper copy={'yarn'} placement="bottom">
                 <code className={styles.code}>
                   <div>yarn</div>
-                  <Icon containerSize={16} name="IconContentCopyOutlined24" color="inherit" />
+                  <StaticIcon containerSize={16} glyph={IconContentCopyOutlined24} />
                 </code>
               </CopyWrapper>
             </li>

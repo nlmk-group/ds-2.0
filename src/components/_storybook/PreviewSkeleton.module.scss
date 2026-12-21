@@ -17,11 +17,6 @@
   }
 }
 
-:global([data-theme="dark-theme"]) .skeleton {
-  --steel-20: #505e6e;
-  --steel-40: #637284;
-}
-
 @keyframes reveal {
   from {
     visibility: hidden;

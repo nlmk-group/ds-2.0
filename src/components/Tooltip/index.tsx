@@ -154,4 +154,5 @@ const Tooltip: FC<ITooltipProps> = ({
   );
 };
 
+export { Tooltip };
 export default Tooltip;

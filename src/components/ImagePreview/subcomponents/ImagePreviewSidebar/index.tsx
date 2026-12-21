@@ -1,10 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import Box from '@components/Box';
+import Button from '@components/Button';
 import IconFactory32 from '@components/Icon/IconsDirectory/MES/Factory/32';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import IconChevronArrowUpOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowUpOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Button } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './ImagePreviewSidebar.module.scss';

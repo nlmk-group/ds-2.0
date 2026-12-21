@@ -1,8 +1,8 @@
 import React, { FC } from 'react';
 
-import { Typography } from '@components/.';
 import { locale } from '@components/DatePicker/helpers';
 import { useLocale } from '@components/DatePicker/utils';
+import Typography from '@components/Typography';
 
 import styles from './Weekdays.module.scss';
 

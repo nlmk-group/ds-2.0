@@ -1,8 +1,8 @@
 import React, { FC, SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
 
+import Button from '@components/Button';
 import { EButtonSize } from '@components/Button/enums';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
-import { Button } from '@components/index';
 import { useSheetThemeColor, useSwipeToClose } from '@components/utils/OverlaySheet';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
@@ -214,4 +214,5 @@ const Modal: FC<IModalProps> = ({
   );
 };
 
+export { Modal };
 export default Modal;

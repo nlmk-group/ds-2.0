@@ -1,6 +1,6 @@
 import React, { FC, useContext } from 'react';
 
-import { Tooltip } from '@components/index';
+import Tooltip from '@components/Tooltip';
 import { ITooltipProps } from '@components/Tooltip/types';
 import { clsx } from 'clsx';
 

@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
-import { Typography } from '@components/index';
 import { IProgressBarProps } from '@components/ProgressBar/types';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './ProgressBar.module.scss';
@@ -45,4 +45,5 @@ const ProgressBar: FC<IProgressBarProps> = ({ percentage = 0, label, className }
   );
 };
 
+export { ProgressBar };
 export default ProgressBar;

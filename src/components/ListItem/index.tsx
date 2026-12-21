@@ -18,4 +18,5 @@ const ListItem = forwardRef<HTMLDivElement, IListItemProps>(({ children, classNa
 
 ListItem.displayName = 'ListItem';
 
+export { ListItem };
 export default ListItem;

@@ -42,4 +42,5 @@ const ErrorPage: FC<ErrorPageProps> = memo(
 
 ErrorPage.displayName = 'ErrorPage';
 
+export { ErrorPage };
 export default ErrorPage;

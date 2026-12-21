@@ -50,4 +50,5 @@ const Grid = ({ children, container, size, gap, className, st, ...props }: IGrid
 Grid.Column = GridColumn;
 Grid.Row = GridRow;
 
+export { Grid };
 export default Grid;

@@ -1,8 +1,9 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import { sizesMapping } from '@components/declaration';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 
 import styles from '../DragAndDrop.module.scss';
 

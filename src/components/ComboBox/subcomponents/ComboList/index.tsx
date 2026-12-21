@@ -1,8 +1,11 @@
 import React, { useMemo } from 'react';
 
+import Box from '@components/Box';
+import Checkbox from '@components/Checkbox';
 import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Checkbox, Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IComboListProps } from './types';

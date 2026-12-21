@@ -104,4 +104,5 @@ const Switch: FC<ISwitchProps> = ({
   );
 };
 
+export { Switch };
 export default Switch;

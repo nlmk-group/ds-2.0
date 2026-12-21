@@ -3,7 +3,7 @@ import React, { ChangeEvent, KeyboardEvent, useCallback, useEffect, useRef, useS
 import { customInputColors } from '@components/declaration';
 import IconSearchOutlined24 from '@components/Icon/IconsDirectory/System/SearchOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Input } from '@components/index';
+import Input from '@components/Input';
 import clsx from 'clsx';
 
 import { IAutocompleteProps, IAutocompleteValue } from './types';
@@ -404,4 +404,5 @@ const Autocomplete = ({
   );
 };
 
+export { Autocomplete };
 export default Autocomplete;

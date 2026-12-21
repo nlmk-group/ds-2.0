@@ -1,6 +1,6 @@
 {
   "name": "@nlmk/ds-2.0",
-  "version": "2.36.0",
+  "version": "2.37.0",
   "author": "NLMK IT",
   "public": false,
   "type": "module",
@@ -11,7 +11,12 @@
   "files": [
     "lib"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./lib/css/**/*.css",
+    "./lib/index.js",
+    "./lib/**/*.module.scss.js",
+    "./lib/TreeList/subcomponents/TreeListV1/index.js"
+  ],
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -25,6 +30,7 @@
     "lint:staged": "lint-staged",
     "clean": "rimraf lib && rimraf cache",
     "build": "BUILD_MODE=lib vite build",
+    "check:treeshaking": "node script/check-treeshaking.mjs",
     "packing": "yarn build && npm publish",
     "packing:beta": "yarn build && npm publish --tag beta",
     "test": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand",
@@ -508,6 +514,7 @@
     "./css/pt-root-ui.css": "./lib/css/pt-root-ui.css",
     "./css/temp-variables.css": "./lib/css/temp-variables.css",
     "./css/tokens/accent-tokens.css": "./lib/css/tokens/accent-tokens.css",
+    "./css/tokens/component-colors.css": "./lib/css/tokens/component-colors.css",
     "./css/tokens/dark-tokens.css": "./lib/css/tokens/dark-tokens.css",
     "./css/tokens/density.css": "./lib/css/tokens/density.css",
     "./css/tokens/light-tokens.css": "./lib/css/tokens/light-tokens.css",

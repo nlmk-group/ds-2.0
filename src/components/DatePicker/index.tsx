@@ -1,11 +1,12 @@
 import React, { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
+import ClickAwayListener from '@components/ClickAwayListener';
 import { useUpdatedValues } from '@components/declaration';
 import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
-import { ClickAwayListener, PseudoInput } from '@components/index';
+import PseudoInput from '@components/PseudoInput';
 import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';

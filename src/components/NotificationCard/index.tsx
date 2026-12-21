@@ -1,8 +1,9 @@
 import React, { FC, TransitionEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
+import Button from '@components/Button';
 import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
 import IconChevronArrowUpOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowUpOutlined/16';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { ETypographyVariants } from '@components/Typography/enums';
 import clsx from 'clsx';
 
@@ -138,4 +139,5 @@ const NotificationCard: FC<INotificationCardProps> = ({
   );
 };
 
+export { NotificationCard };
 export default NotificationCard;

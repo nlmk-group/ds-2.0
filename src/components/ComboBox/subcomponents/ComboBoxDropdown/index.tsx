@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { ELocaleMapping } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
-import { Tooltip } from '@components/index';
+import Tooltip from '@components/Tooltip';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 

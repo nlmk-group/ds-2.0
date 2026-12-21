@@ -50,6 +50,31 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.37.0 - <span className={styles.date}>21.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title="Сборка и импорты">
+              <li>
+                Исправлен tree-shaking: сборщик исключает неиспользуемые компоненты и сохраняет стили используемых.
+              </li>
+              <li>
+                Именованные импорты из подпутей теперь доступны для всех компонентов, например{' '}
+                <code>import &#123; Alert &#125; from &apos;@nlmk/ds-2.0/Alert&apos;</code>. Экспорты по умолчанию
+                сохранены. Для <code>Illustration</code> используется путь <code>@nlmk/ds-2.0/Illustrations</code>. При
+                использовании только отдельных импортов нужно подключить <code>@nlmk/ds-2.0/css/main.css</code> в точке
+                входа приложения.
+              </li>
+              <li>
+                Добавлен прямой импорт цветовых токенов компонентов:{' '}
+                <code>@nlmk/ds-2.0/css/tokens/component-colors.css</code>.
+              </li>
+              <li>
+                Из пакета убраны карты исходников типов (<code>.d.ts.map</code>). Декларации TypeScript (
+                <code>.d.ts</code>) сохранены.
+              </li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.36.0 - <span className={styles.date}>21.12.26</span>
           </Typography>
           <Badge variant="outline" color="warning">

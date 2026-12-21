@@ -1,6 +1,6 @@
 import React, { FC, MouseEvent } from 'react';
 
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IMeasureUnitProps } from './types';

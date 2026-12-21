@@ -1,8 +1,11 @@
 import React, { FC, useCallback } from 'react';
 
+import Button from '@components/Button';
 import IconChevronArrowLeftOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/16';
 import IconChevronArrowRightOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/16';
-import { Button, OptionItem, SimpleSelect, Typography } from '@components/index';
+import OptionItem from '@components/OptionItem';
+import SimpleSelect from '@components/SimpleSelect';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IPaginationProps } from './types';
@@ -172,4 +175,5 @@ const Pagination: FC<IPaginationProps> = ({
   );
 };
 
+export { Pagination };
 export default Pagination;

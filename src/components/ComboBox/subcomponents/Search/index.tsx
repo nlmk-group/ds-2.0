@@ -3,7 +3,7 @@ import React, { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { ELocaleMapping } from '@components/declaration';
 import IconSearchOutlined24 from '@components/Icon/IconsDirectory/System/SearchOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Input } from '@components/index';
+import Input from '@components/Input';
 
 import styles from './Search.module.scss';
 

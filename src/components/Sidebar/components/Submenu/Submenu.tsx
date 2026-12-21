@@ -3,8 +3,9 @@ import { CSSTransition } from 'react-transition-group';
 
 import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Switch, Typography } from '@components/index';
 import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
+import Switch from '@components/Switch';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './Submenu.module.scss';

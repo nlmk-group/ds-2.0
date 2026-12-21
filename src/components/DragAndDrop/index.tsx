@@ -223,4 +223,5 @@ const DragAndDrop: FC<IDragAndDropProps> = ({
   );
 };
 
+export { DragAndDrop };
 export default DragAndDrop;

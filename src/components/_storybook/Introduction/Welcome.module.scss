@@ -195,6 +195,10 @@
       gap: 12px;
       min-width: 0;
       width: 100%;
+
+      code:not(.code) {
+        overflow-wrap: break-word;
+      }
     }
   }
 

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
+import Button from '@components/Button';
 import { ICommentFormData } from '@components/Comments/types';
-import { Button, Grid, Input } from '@components/index';
+import Grid from '@components/Grid';
+import Input from '@components/Input';
 import clsx from 'clsx';
 
 import styles from './CardEdit.module.scss';

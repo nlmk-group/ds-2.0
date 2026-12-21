@@ -199,4 +199,5 @@ const Avatar: IAvatarComponent = ({
 
 Avatar.componentType = 'Avatar';
 
+export { Avatar };
 export default Avatar;

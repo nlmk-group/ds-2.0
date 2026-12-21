@@ -2,7 +2,7 @@ import React from 'react';
 
 import { formatDate } from '@components/Comments/helpers';
 import { useCommentContext } from '@components/Comments/hooks';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 
 export const Meta = () => {
   const {

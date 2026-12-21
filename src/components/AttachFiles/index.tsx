@@ -33,4 +33,5 @@ const AttachFiles: FC<IAttachFilesProps> = ({ title, children, className }) => {
   );
 };
 
+export { AttachFiles };
 export default AttachFiles;

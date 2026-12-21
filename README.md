@@ -40,6 +40,36 @@ import '@nlmk/ds-2.0/css/pt-root-ui.css';
 
 Следуйте инструкциям в документации для [переключения тем](https://nlmk-group.github.io/ds-2.0/?path=/docs/introduction-theme--docs).
 
+## Подключение компонентов
+
+### Импорт из корня
+
+```tsx
+import { Button, Input } from '@nlmk/ds-2.0';
+```
+
+Общие стили и CSS-токены подключаются автоматически.
+
+### Импорт отдельных компонентов
+
+Этот способ может ускорить первоначальную обработку зависимостей в Vite, поскольку позволяет обойти общий индекс библиотеки.
+
+```tsx
+// Один раз в точке входа приложения, например main.tsx:
+import '@nlmk/ds-2.0/css/main.css';
+
+// В компонентах приложения:
+import { Button } from '@nlmk/ds-2.0/Button';
+import { Input } from '@nlmk/ds-2.0/Input';
+
+// Для Illustration используется путь Illustrations:
+import { Illustration } from '@nlmk/ds-2.0/Illustrations';
+```
+
+При использовании только отдельных импортов подключение `main.css` обязательно.
+
+Для таких импортов нужен сборщик с поддержкой `package.json` → `exports`, например Vite или Webpack 5. В проектах на этих сборщиках рекомендуем TypeScript 5+ с `moduleResolution: "bundler"`.
+
 ### Иконки
 
 Если иконка известна заранее, импортируйте её по имени. Сборщик с поддержкой tree shaking исключит неиспользуемые иконки.

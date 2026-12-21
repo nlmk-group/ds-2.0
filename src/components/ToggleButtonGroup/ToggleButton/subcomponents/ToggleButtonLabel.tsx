@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 
 import styles from '../ToggleButton.module.scss';
 

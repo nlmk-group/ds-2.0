@@ -50,4 +50,5 @@ const Stepper: FC<IStepperProps> = ({
   );
 };
 
+export { Stepper };
 export default Stepper;

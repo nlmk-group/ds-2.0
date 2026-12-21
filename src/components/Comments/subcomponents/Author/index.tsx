@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { useCommentContext } from '@components/Comments/hooks';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 
 export const Author = () => {
   const {

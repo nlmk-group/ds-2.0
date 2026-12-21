@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { DateTime } from '@components/index';
+import DateTime from '@components/DateTime';
 import { clsx } from 'clsx';
 
 import { IHeaderProps } from './types';
@@ -114,4 +114,5 @@ const Header: FC<IHeaderProps> = ({
   );
 };
 
+export { Header };
 export default Header;

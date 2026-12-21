@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import IconChevronArrowUpOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowUpOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Input } from '@components/index';
+import Input from '@components/Input';
 import clsx from 'clsx';
 
 import styles from '../../ComboBox.module.scss';

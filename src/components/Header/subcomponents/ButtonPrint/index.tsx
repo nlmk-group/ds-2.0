@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import IconPrintOutlined24 from '@components/Icon/IconsDirectory/System/PrintOutlined/24';
-import { Button } from '@components/index';
 
 import { IButtonPrintProps } from './types';
 

@@ -1,7 +1,7 @@
 import React, { FC, MouseEventHandler, PropsWithChildren } from 'react';
 
-import { Typography } from '@components/.';
 import { IDayProps } from '@components/DatePicker/subcomponents/Day/types';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 import { format } from 'date-fns';
 

@@ -56,4 +56,5 @@ const DateTime = ({ locale = ELocaleMapping.ru }: IDateTimeProps): React.JSX.Ele
   );
 };
 
+export { DateTime };
 export default DateTime;

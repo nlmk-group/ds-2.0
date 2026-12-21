@@ -3,10 +3,11 @@ import React, { forwardRef, useId, useState } from 'react';
 import { locale } from '@components/DatePicker/helpers';
 import { Footer, PeriodPicker, ShiftSelector } from '@components/DatePicker/subcomponents';
 import { useLocale } from '@components/DatePicker/utils';
+import Divider from '@components/Divider';
 import IconCalendarOutlined24 from '@components/Icon/IconsDirectory/System/CalendarOutlined/24';
 import IconScheduleTimeWatchOutlined24 from '@components/Icon/IconsDirectory/System/ScheduleTimeWatchOutlined/24';
-import { Divider, Typography } from '@components/index';
 import Tabs from '@components/Tabs';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { ICommonCalendarProps } from './types';

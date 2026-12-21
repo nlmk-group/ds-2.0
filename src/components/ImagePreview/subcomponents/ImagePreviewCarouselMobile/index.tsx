@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
+import Box from '@components/Box';
 import IconFactory32 from '@components/Icon/IconsDirectory/MES/Factory/32';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box } from '@components/index';
 import clsx from 'clsx';
 
 import styles from './ImagePreviewCarouselMobile.module.scss';

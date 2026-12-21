@@ -48,7 +48,7 @@ import {
 import { useLocale } from '@components/DatePicker/utils';
 import { customInputColors, sizesMappingInput } from '@components/declaration';
 import { CalendarSvgIcon } from '@components/Icon/IconsInternal';
-import { Input } from '@components/index';
+import Input from '@components/Input';
 import clsx from 'clsx';
 import { format, isValid, parse, set } from 'date-fns';
 

@@ -1,4 +1,4 @@
-import icons from '@components/Icon/IconsDirectory';
+import { iconLoaders } from '@components/Icon/IconsDirectory/loaders';
 import { EStatusColor, EStatusFill, EStatusSize } from '@components/Status/enums';
 import type { ArgTypes } from '@storybook/react';
 
@@ -20,7 +20,7 @@ export const argsTypes = {
         summary: 'string'
       }
     },
-    options: Object.values(icons).flatMap(group => Object.keys(group)),
+    options: Object.keys(iconLoaders),
     control: { type: 'select' }
   },
   size: {

@@ -53,7 +53,12 @@ export const Status: FC<IStatusProps> = ({
     styles[`size-${size}`]
   );
   return (
-    <div className={classes} data-ui-status data-ui-status-solid-color={fill === EStatusFill.solid ? color : undefined}>
+    <div
+      className={classes}
+      title={typeof children === 'string' ? children : undefined}
+      data-ui-status
+      data-ui-status-solid-color={fill === EStatusFill.solid ? color : undefined}
+    >
       {typeof icon === 'string' ? (
         <Icon
           name={icon}

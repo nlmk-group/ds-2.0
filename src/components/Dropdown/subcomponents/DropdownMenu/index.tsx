@@ -66,6 +66,7 @@ const DropdownMenu: FC<IDropdownMenuProps> = ({ children, ...props }) => {
   const menu = (
     <ClickAwayListener onClickAway={handleClickAway} excludeRef={buttonRef || undefined}>
       <List
+        role="menu"
         ref={el => {
           setPopperElement(el);
         }}

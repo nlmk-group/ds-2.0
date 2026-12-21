@@ -7,6 +7,14 @@ const FILE_NAME = 'Название файла.pdf';
 const FILES_DESCRIPTION = 'File с описанием';
 
 describe('src/components/AttachFiles', () => {
+  test('полное имя файла доступно в подсказке и названиях действий', () => {
+    render(<File label={FILE_NAME} saved commented removed />);
+    expect(screen.getByTestId('FILE_TITLE')).toHaveAttribute('title', FILE_NAME);
+    for (const action of ['Комментарий', 'Скачать', 'Удалить']) {
+      expect(screen.getByRole('button', { name: `${action} «${FILE_NAME}»` })).toBeInTheDocument();
+    }
+  });
+
   // Check render AttachFiles at DOM
   test('It should render a File', () => {
     const { container } = render(<File label={'aloha'} />);

@@ -10,6 +10,7 @@ import styles from './OptionItem.module.scss';
 
 const OptionItem: FC<IOptionItemProps> = ({
   label,
+  title = label,
   children,
   disabled = false,
   className,
@@ -54,7 +55,7 @@ const OptionItem: FC<IOptionItemProps> = ({
       ref={itemRef}
       role="option"
       aria-selected={isSelected}
-      title=""
+      title={title}
       aria-disabled={disabled || undefined}
       className={clsx(
         styles.item,

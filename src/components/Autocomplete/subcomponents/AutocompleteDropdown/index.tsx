@@ -33,7 +33,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
     currentItems,
     inputValue,
     highlightedIndex,
-    selectedItems = [],
+    isUnavailable,
     createItemText,
     onSelectMenuItem,
     noResultsText,
@@ -65,7 +65,7 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
     const menuItems = wrapperRef.current?.querySelectorAll(`.${styles['menu-item']}`);
 
     if (menuItems && menuItems[highlightedIndex]) {
-      menuItems[highlightedIndex].scrollIntoView({ block: 'nearest' });
+      menuItems[highlightedIndex].scrollIntoView?.({ block: 'nearest' });
     }
   }, [highlightedIndex]);
 
@@ -137,13 +137,10 @@ const AutocompleteDropdown: FC<IAutocompleteDropdownProps> = ({ className, style
                     ? boldReactElement(renderLabel(item), trimmedSubstr)
                     : boldString(item.label || '', trimmedSubstr);
 
-                  const isDisabled =
-                    item.disabled || Boolean(selectedItems?.some(selectedItem => selectedItem.value === item.value));
-
                   return (
                     <AutocompleteItem
                       key={item.id}
-                      disabled={isDisabled}
+                      disabled={isUnavailable(item)}
                       className={styles['menu-item']}
                       onClick={() => onSelectMenuItem?.(item)}
                       value={item.name || ''}

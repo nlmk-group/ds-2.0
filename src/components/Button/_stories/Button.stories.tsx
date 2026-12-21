@@ -45,7 +45,7 @@ ButtonDefault.parameters = {
 };
 
 const exampleParameters = (source: string) => ({
-  docs: { source: { code: source.replace("'@components/index'", "'@nlmk/ds-2.0'") } },
+  docs: { source: { code: source.replace("'./exampleComponents'", "'@nlmk/ds-2.0'") } },
   controls: { disable: true }
 });
 

@@ -173,6 +173,7 @@ const Snackbar: FC<ISnackbarProps> = ({
               type === ESnackbarTypes.indication && styles['close-indication']
             )}
             iconButton={<IconCloseOutlined24 />}
+            aria-label="Закрыть"
             data-ui-snackbar-close
           />
         )}

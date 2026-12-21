@@ -14,6 +14,8 @@ const ButtonFavorite: FC<IButtonFavoriteProps> = ({ onClick, isFavorite = false 
     <div data-ui-header-button-favorite className={styles['button-padding-unset']}>
       <Button
         type="button"
+        aria-label="Избранное"
+        aria-pressed={isFavorite}
         data-testid="HEADER_FAVORITE"
         onClick={onClick}
         disabled={!onClick}

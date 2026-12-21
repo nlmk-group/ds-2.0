@@ -8,6 +8,7 @@ import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutli
 import { LogoSvgIcon } from '@components/Icon/IconsInternal';
 import StaticIcon from '@components/Icon/StaticIcon';
 import Scrollbar from '@components/Scrollbar';
+import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 
@@ -28,6 +29,7 @@ import { IAdaptiveMenuProps, ISidebarProperties } from '../../types';
  * @returns {JSX.Element} - Адаптивный drawer.
  */
 const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
+  covered,
   logo,
   systemName,
   locale = ELocaleMapping.ru,
@@ -41,6 +43,7 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
 }) => {
   const { collapseSidebar } = useContext<ISidebarProperties>(SidebarProperties);
 
+  const { ref } = useInertRef(covered);
   const actionProps = isLoggedIn
     ? {
         glyph: IconExitOutlined24,
@@ -54,7 +57,7 @@ const AdaptiveMenu: FC<IAdaptiveMenuProps> = ({
       };
 
   return (
-    <div className={styles.drawer} data-ui-sidebar-adaptive-menu>
+    <div className={styles.drawer} ref={ref} data-ui-sidebar-adaptive-menu>
       <button type="button" className={styles.collapseRow} onClick={collapseSidebar} data-ui-sidebar-collapse-button>
         <span className={styles.collapseIcon}>
           <StaticIcon glyph={IconChevronArrowLeftOutlined24} containerSize={24} htmlColor="var(--unique-white)" />

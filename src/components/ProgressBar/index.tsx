@@ -11,7 +11,7 @@ import styles from './ProgressBar.module.scss';
  *
  * @param {object} props - Свойства компонента.
  * @param {number} props.percentage - Процент заполнения полосы прогресса.
- * @param {string} [props.label] - Метка, отображаемая внутри полосы прогресса.
+ * @param {string} [props.label] - Подпись под полосой прогресса и доступное имя индикатора.
  * @param {string} [props.className] - Дополнительный CSS-класс.
  * @returns {JSX.Element} - Компонент ProgressBar.
  */
@@ -27,19 +27,20 @@ const ProgressBar: FC<IProgressBarProps> = ({ percentage = 0, label, className }
         aria-valuenow={validPercentage}
         aria-valuemin={0}
         aria-valuemax={100}
-        role="progressBar"
+        role="progressbar"
+        aria-label={label || 'Прогресс'}
         data-ui-progress
       >
         <div className={styles['progress-fill']} style={{ width: `${validPercentage}%` }} data-ui-progress-bar-fill />
-        {label && (
-          <Typography className={styles['progress-label']} variant="Body1-Medium">
-            {label}
-          </Typography>
-        )}
       </div>
       <Typography variant="Subheading3-Medium" className={styles['progress-percentage']}>
         {validPercentage}%
       </Typography>
+      {label && (
+        <Typography className={styles['progress-label']} variant="Body1-Medium">
+          {label}
+        </Typography>
+      )}
     </div>
   );
 };

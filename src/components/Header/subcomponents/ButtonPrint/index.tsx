@@ -11,6 +11,7 @@ const ButtonPrint: FC<IButtonPrintProps> = ({ onClick }) => {
   return (
     <Button
       type="button"
+      aria-label="Печать"
       data-testid="HEADER_PRINT"
       onClick={onClick}
       disabled={!onClick}

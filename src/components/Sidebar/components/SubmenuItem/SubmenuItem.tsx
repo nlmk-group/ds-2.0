@@ -7,7 +7,6 @@ import React, {
   ReactNode,
   useContext,
   useEffect,
-  useRef,
   useState
 } from 'react';
 import { CSSTransition } from 'react-transition-group';
@@ -21,6 +20,7 @@ import StaticIcon from '@components/Icon/StaticIcon';
 import ImagePicture from '@components/ImagePicture';
 import { SidebarProperties, SubmenuProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
+import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
 import { ISidebarProperties, ISubmenuItemProps, ISubmenuProperties } from '@components/Sidebar/types';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
@@ -61,8 +61,6 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
     setSubmenuItems
   } = useContext<ISubmenuProperties>(SubmenuProperties);
 
-  const nodeRef = useRef(null);
-
   const submenu = Children.map(
     children as ReactElement<ISubmenuItemProps>,
     (child: ReactElement<ISubmenuItemProps>, index) => {
@@ -84,6 +82,7 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
   const isVertical = orientation === ESidebarOrientationMapping.vertical;
   const hasChildren = Children.count(children) > 0;
   const isChildrenExpanded = isVertical ? isSubmenuVisible : !(keyboardNavigation && isHorizontalCollapsed);
+  const { nodeRef, ref } = useInertRef(keyboardNavigation && !isChildrenExpanded);
 
   const childrenIds = Children.toArray(submenu)
     .filter(
@@ -175,6 +174,8 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
               color="ghost"
               variant="secondary"
               size={EButtonSize.s}
+              aria-label={`Избранное · ${label}`}
+              aria-pressed={isFavorite}
               onClick={() => handleFavorites(id, childrenIds)}
               disabled={disabled}
               iconButton={
@@ -190,6 +191,7 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
             className={styles.title}
             onClick={handleClick}
             data-ui-sidebar-submenu-item
+            aria-current={path === currentPath ? 'page' : undefined}
             tabIndex={keyboardNavigation && !disabled ? 0 : undefined}
             role={keyboardNavigation ? 'button' : undefined}
             aria-disabled={keyboardNavigation ? Boolean(disabled) : undefined}
@@ -234,8 +236,7 @@ const SubmenuItem: FC<ISubmenuItemProps> = ({
       >
         <div
           className={clsx(styles.submenu, { [styles['submenu-hidden']]: isVertical })}
-          ref={nodeRef}
-          inert={keyboardNavigation && !isChildrenExpanded ? true : undefined}
+          ref={ref}
           aria-hidden={keyboardNavigation && !isChildrenExpanded ? true : undefined}
         >
           {showFavorites ? favoritesChildren : submenu}

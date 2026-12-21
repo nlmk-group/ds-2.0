@@ -1,14 +1,12 @@
 import React, { FC, useEffect, useState } from 'react';
 
-import {
-  Button,
-  IconContentCopyOutlined16,
-  IconContentCopyOutlined24,
-  IconDoneCheckOutlined16,
-  IconDoneCheckOutlined24,
-  Tooltip,
-  Typography
-} from '@components/index';
+import Button from '@components/Button';
+import IconContentCopyOutlined16 from '@components/Icon/IconsDirectory/System/ContentCopyOutlined/16';
+import IconContentCopyOutlined24 from '@components/Icon/IconsDirectory/System/ContentCopyOutlined/24';
+import IconDoneCheckOutlined16 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/16';
+import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
+import Tooltip from '@components/Tooltip';
+import Typography from '@components/Typography';
 import { copyToClipboard as copyUtils } from '@components/utils/copyToClipboard';
 
 const CopyCodeButton: FC<{ code: string; label?: string; copiedLabel?: string; children?: React.ReactNode }> = ({

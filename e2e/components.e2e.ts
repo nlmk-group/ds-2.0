@@ -39,6 +39,25 @@ test('Tabs поддерживает стрелки и переходы Home и E
   await expect(tabs.first()).toBeFocused();
 });
 
+test('Стрелки Tabs остаются внутри панели и исчезают, когда все вкладки помещаются', async ({ page }) => {
+  await story(page, 'components-tabs-stories--tabs-scrollable');
+  const list = page.locator('[data-ui-tabs]');
+  const panel = list.locator('..');
+  await panel.evaluate(element => { element.style.width = '260px'; });
+  const right = panel.getByRole('button', { name: 'Прокрутить вкладки вправо' });
+  const left = panel.getByRole('button', { name: 'Прокрутить вкладки влево' });
+  await expect(right).toBeEnabled();
+  const bounds = (await panel.boundingBox())!;
+  const arrow = (await right.boundingBox())!;
+  expect(arrow.x + arrow.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+  expect((await left.boundingBox())!.x).toBeGreaterThanOrEqual(bounds.x);
+  await right.click();
+  await expect(left).toBeEnabled();
+  await panel.evaluate(element => { element.style.width = element.querySelector('[role="tablist"]')!.scrollWidth + 'px'; });
+  await expect(right).toHaveCount(0);
+  await expect(left).toHaveCount(0);
+});
+
 test('Сводка ошибок переводит фокус на соответствующее обязательное поле', async ({ page }) => {
   await story(page, 'components-input-stories--form-validation');
   const submit = page.getByRole('button', { name: 'Отправить заявку' });
@@ -119,8 +138,8 @@ for (const id of ['simpleselect-stories--select-default', 'multiselect-stories--
     await expect(arrow).toHaveAttribute('aria-expanded', 'false');
     await input.press('ArrowDown');
     await expect(arrow).toHaveAttribute('aria-expanded', 'true');
-    await input.press('Escape');
     await page.keyboard.press('Tab');
+    await expect(arrow).toHaveAttribute('aria-expanded', 'false');
     await expect(arrow).not.toBeFocused();
     await arrow.click();
     await expect(arrow).toHaveAttribute('aria-expanded', 'true');
@@ -329,6 +348,10 @@ test('Справка DragAndDrop показывает значения по ум
 
 test('Каталог Icon позволяет найти точный размер и скопировать JSX', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const formula: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('/glyph-Formula44-')) formula.push(request.url());
+  });
   await page.goto('/iframe.html?id=components-icon-info--docs&viewMode=docs');
   const catalog = page.getByRole('region', { name: 'Каталог иконок' });
   const search = catalog.getByRole('textbox', { name: 'Поиск иконок' });
@@ -370,7 +393,10 @@ test('Каталог Icon позволяет найти точный разме�
   await expect(catalog.getByText('Подходящих иконок нет.')).toBeVisible();
   await catalog.getByRole('button', { name: 'Сбросить фильтры' }).click();
   await catalog.getByLabel('Размер', { exact: true }).click();
+  expect(formula).toHaveLength(0);
   await page.getByText('44 px', { exact: true }).first().click();
+  await expect(detail.locator('svg[viewBox="0 0 44 44"]')).toBeVisible();
+  expect(formula).toHaveLength(1);
   await expect(detail.locator('code').filter({ hasText: /^IconFormula44$/ })).toBeVisible();
   await page.getByRole('button', { name: 'Свойства компонента' }).click();
   const dialog = page.getByRole('dialog');
@@ -391,7 +417,7 @@ test('Welcome центрирует содержимое и сохраняет п
     const block = node.closest('.sb-unstyled')!.firstElementChild!.getBoundingClientRect();
     return { top: block.top, bottom: innerHeight - block.bottom, left: block.left, right: innerWidth - block.right };
   });
-  for (const name of ['NPM', 'GitHub', 'ДС', 'UI-Kit']) {
+  for (const name of ['NPM', 'GitHub', 'Сайт дизайн-системы', 'Figma']) {
     const link = page.getByRole('link', { name, exact: true });
     const foreground = await link.locator('svg').evaluate(svg => getComputedStyle(svg.parentElement!).color);
     await expect(link.locator('svg path').first()).toHaveCSS('fill', foreground);
@@ -461,7 +487,8 @@ test('Длинная опция MultiSelect помещается в строку
   const [line, content, next] = await Promise.all([steel.boundingBox(), label.boundingBox(), aluminum.boundingBox()]);
   expect(content!.y).toBeGreaterThanOrEqual(line!.y);
   expect(content!.y + content!.height).toBeLessThanOrEqual(next!.y);
-  await expect(aluminum).toHaveAttribute('title', '');
+  await expect(steel).toHaveAttribute('title', 'Высокопрочная низколегированная сталь');
+  await expect(aluminum).toHaveAttribute('title', 'Алюминий');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(steel.getByRole('checkbox')).toBeChecked();
@@ -542,9 +569,20 @@ test('Команды подключения показывают галочку 
   await page.goto('/iframe.html?id=introduction-welcome--docs&viewMode=docs');
   await expect(page.locator('[data-ui-card]')).toHaveCount(3);
   await expect(page.locator('a button')).toHaveCount(0);
+  const example = page.locator('code').filter({ hasText: 'export default function App' });
+  const keyword = example.locator('[data-token="keyword"]').first();
+  const moduleName = example.locator('[data-token="string"]').first();
+  await expect(keyword).toHaveText('import');
+  await expect(moduleName).not.toHaveCSS('color', await keyword.evaluate(node => getComputedStyle(node).color));
+  await page.getByRole('button', { name: 'Копировать пример', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(await example.textContent());
+  await page.getByRole('button', { name: 'Копировать импорты', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "import '@nlmk/ds-2.0/css/main.css';\nimport '@nlmk/ds-2.0/css/pt-root-ui.css';"
+  );
   for (const theme of ['dark-theme', 'light-theme']) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
-    for (const command of ['npm install @nlmk/ds-2.0', 'yarn add @nlmk/ds-2.0']) {
+    for (const command of ['npm install @nlmk/ds-2.0', 'yarn add @nlmk/ds-2.0', 'pnpm add @nlmk/ds-2.0']) {
       const button = page.getByRole('button', { name: 'Копировать команду: ' + command, exact: true });
       const copied = page.getByRole('button', { name: 'Скопировано: ' + command, exact: true });
       const copyPath = await button.locator('svg path').first().getAttribute('d');
@@ -678,12 +716,17 @@ test('Accordion меняет направление во время раскры
     transition.pause();
     transition.currentTime = Number(transition.effect!.getTiming().duration) / 2;
     const halfway = panel.getBoundingClientRect().height;
-    const full = panel.querySelector('[data-ui-accordion-content]')!.getBoundingClientRect().height;
+    const content = panel.querySelector('[data-ui-accordion-content]')!;
+    const full = content.getBoundingClientRect().height;
+    const background = getComputedStyle(panel).backgroundColor;
+    const contentBackground = getComputedStyle(content).backgroundColor;
     button.click();
-    return { halfway, full };
+    return { halfway, full, background, contentBackground };
   });
   expect(heights.halfway).toBeGreaterThan(0);
   expect(heights.halfway).toBeLessThan(heights.full);
+  expect(heights.background).toBe(heights.contentBackground);
+  expect(heights.background).not.toBe('rgba(0, 0, 0, 0)');
   const panel = header.locator('..').locator('[data-ui-accordion-content-container]');
   await expect.poll(async () => (await panel.boundingBox())?.height ?? 0).toBe(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -823,7 +866,7 @@ for (const [cellSize, height] of [
 }
 
 test('Цвета ячеек предупреждения совпадают с макетом в обеих темах', async ({ page }) => {
-  await story(page, 'table-stories--cell-states', 'size:xs');
+  await page.goto('/iframe.html?id=table-stories--cell-states&viewMode=story&args=size:xs&globals=colorPalette:default');
   const table = page.getByRole('table', { name: 'Состояния ячеек' });
   const warning = (state: string) =>
     table.getByRole('row').filter({ has: page.getByText(state, { exact: true }) }).getByRole('cell').nth(3);

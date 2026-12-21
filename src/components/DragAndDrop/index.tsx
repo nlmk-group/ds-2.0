@@ -80,11 +80,11 @@ const DragAndDrop: FC<IDragAndDropProps> = ({
       setRejection('Выберите один файл.');
       return;
     }
-    const patterns = acceptedTypes
-      .toLowerCase()
+    const formats = acceptedTypes
       .split(',')
       .map(value => value.trim())
       .filter(Boolean);
+    const patterns = formats.map(value => value.toLowerCase());
     const rejected = Array.from(files).find(
       file =>
         !patterns.some(pattern => {
@@ -95,7 +95,7 @@ const DragAndDrop: FC<IDragAndDropProps> = ({
         })
     );
     if (rejected) {
-      setRejection(`Файл «${rejected.name}» имеет неподходящий формат. Допустимые форматы: ${acceptedTypes}.`);
+      setRejection(`Файл «${rejected.name}» имеет неподходящий формат. Допустимые форматы: ${formats.join(', ')}.`);
       return;
     }
     setRejection('');
@@ -183,6 +183,8 @@ const DragAndDrop: FC<IDragAndDropProps> = ({
         )}
         {children === null && smallIcon && !smallText && (
           <SmallIcon
+            disabled={disabled}
+            onButtonClick={onButtonClick}
             loading={loading}
             percentUpload={percentUpload}
             statusColor={statusColor}

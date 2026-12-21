@@ -261,9 +261,11 @@ const SimpleSelect: FC<ISelectProps> = ({
         }
         event.preventDefault();
         break;
+      case 'Tab':
+        if (!isSheet) closeMenu();
+        break;
       case 'Escape':
-        setIsOpen(false);
-        setFocusedIndex(-1);
+        closeMenu();
         event.preventDefault();
         break;
     }

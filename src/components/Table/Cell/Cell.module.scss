@@ -39,8 +39,14 @@
   }
 
   &.warning {
+    --cell-text: var(--table-warning-text);
+
+    &:not(.disableHover, .active, .disabled, .selected):hover {
+      --cell-text: var(--steel-90);
+    }
+
     --cell-selected-hover: var(
-      --ds-accent-table-warning-selected-hover-background,
+      --table-warning-selected-hover-bg,
       color-mix(in srgb, var(--spectrum-yellow-40) 45%, var(--steel-10))
     );
     --cell-active-outline: var(--ds-accent-table-warning-cell-active-outline, var(--brand-sapphire-60));

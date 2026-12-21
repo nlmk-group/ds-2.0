@@ -22,45 +22,20 @@ import { ISmallIconProps } from '../types';
  * @returns {JSX.Element} - Компонент SmallIcon.
  */
 
-const SmallIcon: FC<ISmallIconProps> = ({ loading, percentUpload, statusColor, customIcon }) => {
-  const iconHelper = () => {
-    switch (statusColor) {
-      case EDnDStatusColor.error:
-        return (
-          <Button
-            type="button"
-            variant="secondary"
-            size="m"
-            color="ghost"
-            iconButton={<IconAttentionWarningAlertErrorOutlined24 htmlColor={'var(--spectrum-red-60)'} />}
-            data-ui-dnd-small-icon
-          />
-        );
-      case EDnDStatusColor.info:
-        return (
-          <Button
-            type="button"
-            size="m"
-            color="ghost"
-            variant="secondary"
-            iconButton={<IconAddPlusOutlined24 />}
-            data-ui-dnd-small-icon
-          />
-        );
-      default:
-        return (
-          <Button
-            type="button"
-            className={styles['small-default-icon']}
-            size="m"
-            color="ghost"
-            variant="secondary"
-            iconButton={<IconAddPlusOutlined24 />}
-            data-ui-dnd-small-icon
-          />
-        );
-    }
-  };
+const SmallIcon: FC<ISmallIconProps> = ({
+  loading,
+  percentUpload,
+  statusColor,
+  customIcon,
+  disabled,
+  onButtonClick
+}) => {
+  const icon =
+    statusColor === EDnDStatusColor.error ? (
+      <IconAttentionWarningAlertErrorOutlined24 htmlColor="var(--spectrum-red-60)" />
+    ) : (
+      <IconAddPlusOutlined24 />
+    );
 
   return (
     <div
@@ -70,7 +45,20 @@ const SmallIcon: FC<ISmallIconProps> = ({ loading, percentUpload, statusColor, c
       {loading ? (
         <UploadIcon smallIcon showSpinner={false} size={EDnDSizes.S} percentUpload={percentUpload} />
       ) : (
-        customIcon || iconHelper()
+        customIcon || (
+          <Button
+            type="button"
+            aria-label="Выбрать файл"
+            onClick={onButtonClick}
+            disabled={disabled}
+            className={clsx(statusColor === EDnDStatusColor.default && styles['small-default-icon'])}
+            size="m"
+            color="ghost"
+            variant="secondary"
+            iconButton={icon}
+            data-ui-dnd-small-icon
+          />
+        )
       )}
     </div>
   );

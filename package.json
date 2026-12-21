@@ -514,6 +514,7 @@
     "./css/pt-root-ui.css": "./lib/css/pt-root-ui.css",
     "./css/temp-variables.css": "./lib/css/temp-variables.css",
     "./css/tokens/accent-tokens.css": "./lib/css/tokens/accent-tokens.css",
+    "./css/tokens/component-colors.css": "./lib/css/tokens/component-colors.css",
     "./css/tokens/dark-tokens.css": "./lib/css/tokens/dark-tokens.css",
     "./css/tokens/density.css": "./lib/css/tokens/density.css",
     "./css/tokens/light-tokens.css": "./lib/css/tokens/light-tokens.css",

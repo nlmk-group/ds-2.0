@@ -67,6 +67,7 @@ const InputRange: FC<IInputRangeProps> = ({
     <Slider.Wrapper>
       <Slider.InputWrapper>
         <Slider.Input
+          aria-label="Минимум"
           value={minValue}
           min={min}
           max={max}
@@ -76,6 +77,7 @@ const InputRange: FC<IInputRangeProps> = ({
           setHover={setLeftControlHover}
         />
         <Slider.Input
+          aria-label="Максимум"
           value={maxValue}
           min={min}
           max={max}
@@ -89,7 +91,7 @@ const InputRange: FC<IInputRangeProps> = ({
         <Slider.Control
           thumbValuePosition={thumbValuePosition}
           position={minRangePos}
-          value={value.min}
+          value={minValue}
           disabled={disabled}
           hover={leftControlHover}
         />
@@ -97,7 +99,7 @@ const InputRange: FC<IInputRangeProps> = ({
         <Slider.Control
           thumbValuePosition={thumbValuePosition}
           position={maxRangePos}
-          value={value.max}
+          value={maxValue}
           disabled={disabled}
           hover={rightControlHover}
         />

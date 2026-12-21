@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { IconArticleOutlined16, IconArticleOutlined24, IconArticleOutlined32 } from '@components/index';
+import IconArticleOutlined16 from '@components/Icon/IconsDirectory/System/ArticleOutlined/16';
+import IconArticleOutlined24 from '@components/Icon/IconsDirectory/System/ArticleOutlined/24';
+import IconArticleOutlined32 from '@components/Icon/IconsDirectory/System/ArticleOutlined/32';
 
 import { EButtonColor, EButtonSize, EButtonVariant } from '../enums';
 

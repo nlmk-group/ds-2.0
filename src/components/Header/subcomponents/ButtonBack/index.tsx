@@ -11,6 +11,7 @@ const ButtonBack: FC<IButtonBackProps> = ({ onClick }) => {
   return (
     <Button
       type="button"
+      aria-label="Назад"
       data-testid="HEADER_BACK"
       onClick={onClick}
       disabled={!onClick}

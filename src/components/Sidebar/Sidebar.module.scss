@@ -44,7 +44,7 @@
 .menu {
   position: relative;
   z-index: calc(var(--z-sidebar) + 1);
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
   flex-shrink: 0;
   justify-content: space-between;
 
@@ -65,14 +65,14 @@
   justify-content: center;
   padding: 0;
   border: none;
-  background: var(--brand-jeans-20);
+  background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
 
   &:hover {
-    background: var(--brand-jeans-10);
+    background: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
   }
 
   &-expanded {
-    background: var(--brand-jeans-20);
+    background: var(--ds-accent-sidebar-background, var(--brand-jeans-20));
   }
 
   @include focus-ring;
@@ -88,7 +88,7 @@
     margin: 0 8px;
 
     &:hover {
-      background-color: var(--brand-jeans-10);
+      background-color: var(--ds-accent-sidebar-hover, var(--brand-jeans-10));
     }
   }
 }
@@ -98,10 +98,11 @@
   cursor: initial;
   justify-content: space-between;
   align-items: center;
-  background: var(--brand-jeans-30);
+  background: var(--ds-accent-sidebar-header, var(--brand-jeans-30));
   transition: padding-left 0.3s ease-in-out;
 
   &-left {
+    min-width: 0;
     display: flex;
     align-items: center;
     flex-grow: 1;
@@ -114,6 +115,7 @@
 
 .logo {
   display: flex;
+  color: var(--unique-white);
   align-items: center;
   justify-content: center;
   width: 64px;
@@ -126,6 +128,11 @@
 }
 
 .company {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
   margin: 0 4px;
   opacity: 0.8;
 }
@@ -242,8 +249,13 @@
 
 .adaptiveContent {
   position: relative;
+  max-width: 100%;
   width: fit-content;
   height: 100%;
+}
+
+.single-panel {
+  width: min(100%, var(--submenu-width));
 }
 
 @include down($bp-md) {

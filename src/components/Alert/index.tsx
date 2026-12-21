@@ -60,6 +60,7 @@ const Alert: FC<IAlertProps> = ({
               className={styles.close}
               size="m"
               iconButton={<IconCloseOutlined24 htmlColor="var(--alert-close-icon-color, var(--steel-70))" />}
+              aria-label="Закрыть"
               data-ui-alert-close-button
             />
           )}

@@ -2,6 +2,7 @@ import React from 'react';
 
 import styles from '../examples/Example.module.scss';
 
+import { loadExample } from '../../_storybook/loadExample';
 import PreviewSkeleton from '../../_storybook/PreviewSkeleton';
 import Scrollbar from '../../Scrollbar';
 import Typography from '../../Typography';
@@ -15,42 +16,44 @@ import TableComponentsExample from '../examples/TableComponents';
 import TableWithTanStackExample from '../examples/TableDefault';
 import Table from '../Table';
 
-const CrossTableCellTransferExample = React.lazy(() => import('../examples/CrossTableCellTransferExample'));
-const DraggableColumnsIndicatorDndKitExample = React.lazy(
+const loadTable = (load: () => Promise<{ default: React.ComponentType }>) => loadExample(load, 'table');
+
+const CrossTableCellTransferExample = loadTable(() => import('../examples/CrossTableCellTransferExample'));
+const DraggableColumnsIndicatorDndKitExample = loadTable(
   () => import('../examples/DraggableColumnsIndicatorDndKitExample')
 );
-const DraggableColumnsIndicatorRDndExample = React.lazy(
+const DraggableColumnsIndicatorRDndExample = loadTable(
   () => import('../examples/DraggableColumnsIndicatorRDndExample')
 );
-const DraggableRowsIndicatorDndKitExample = React.lazy(() => import('../examples/DraggableRowsIndicatorDndKitExample'));
-const DraggableRowsIndicatorRDndExample = React.lazy(() => import('../examples/DraggableRowsIndicatorRDndExample'));
-const EditableCellsTableExample = React.lazy(() => import('../examples/EditableCellsTableExample'));
-const ExpandableTableExample = React.lazy(() => import('../examples/ExpandableTable'));
-const FillCellTableExample = React.lazy(() => import('../examples/FillCellTableExample'));
-const FilterableMultiselectTableExample = React.lazy(() => import('../examples/FilterableMultiselectTable'));
-const FilterableTableExample = React.lazy(() => import('../examples/FilteringTable'));
-const GroupHeaderTableWithResizeExample = React.lazy(() => import('../examples/GroupHeaderTableWithResize'));
-const GroupingHeaderTableExample = React.lazy(() => import('../examples/GroupingHeaderTable'));
-const LocalStorageTableExample = React.lazy(() => import('../examples/LocalStorageTableExample'));
-const PinnedColumnsTableExample = React.lazy(() => import('../examples/PinnedColumnsTableExample'));
-const RowHighlightExamples = React.lazy(() => import('../examples/RowHighlightExamples'));
-const SelectableTableExample = React.lazy(() => import('../examples/SelectableTable'));
-const SelectableTableWithGroupingHeaderExample = React.lazy(
+const DraggableRowsIndicatorDndKitExample = loadTable(() => import('../examples/DraggableRowsIndicatorDndKitExample'));
+const DraggableRowsIndicatorRDndExample = loadTable(() => import('../examples/DraggableRowsIndicatorRDndExample'));
+const EditableCellsTableExample = loadTable(() => import('../examples/EditableCellsTableExample'));
+const ExpandableTableExample = loadTable(() => import('../examples/ExpandableTable'));
+const FillCellTableExample = loadTable(() => import('../examples/FillCellTableExample'));
+const FilterableMultiselectTableExample = loadTable(() => import('../examples/FilterableMultiselectTable'));
+const FilterableTableExample = loadTable(() => import('../examples/FilteringTable'));
+const GroupHeaderTableWithResizeExample = loadTable(() => import('../examples/GroupHeaderTableWithResize'));
+const GroupingHeaderTableExample = loadTable(() => import('../examples/GroupingHeaderTable'));
+const LocalStorageTableExample = loadTable(() => import('../examples/LocalStorageTableExample'));
+const PinnedColumnsTableExample = loadTable(() => import('../examples/PinnedColumnsTableExample'));
+const RowHighlightExamples = loadTable(() => import('../examples/RowHighlightExamples'));
+const SelectableTableExample = loadTable(() => import('../examples/SelectableTable'));
+const SelectableTableWithGroupingHeaderExample = loadTable(
   () => import('../examples/SelectableTableWithGroupingHeader')
 );
-const SelectableTableWithPaginationExample = React.lazy(() => import('../examples/SelectableTableWithPagination'));
-const SelectableTableWithVirtualizationExample = React.lazy(
+const SelectableTableWithPaginationExample = loadTable(() => import('../examples/SelectableTableWithPagination'));
+const SelectableTableWithVirtualizationExample = loadTable(
   () => import('../examples/SelectableTableWithVirtualization')
 );
-const SettingsTableExample = React.lazy(() => import('../examples/SettingsTableExample'));
-const SortableTableExample = React.lazy(() => import('../examples/SortingTable'));
-const SortingPaginationExample = React.lazy(() => import('../examples/CommonTableExample'));
-const SwapCellsTableExample = React.lazy(() => import('../examples/SwapCellsTableExample'));
-const TableWithStickyHeader = React.lazy(() => import('../examples/TableWithStickyHeader'));
-const VirtualizedTableWithDynamicRowHeightExample = React.lazy(
+const SettingsTableExample = loadTable(() => import('../examples/SettingsTableExample'));
+const SortableTableExample = loadTable(() => import('../examples/SortingTable'));
+const SortingPaginationExample = loadTable(() => import('../examples/CommonTableExample'));
+const SwapCellsTableExample = loadTable(() => import('../examples/SwapCellsTableExample'));
+const TableWithStickyHeader = loadTable(() => import('../examples/TableWithStickyHeader'));
+const VirtualizedTableWithDynamicRowHeightExample = loadTable(
   () => import('../examples/VirtualizedTableWithDynamicRowHeight')
 );
-const VirtualizedTableWithHorizontalVirtualizationExample = React.lazy(
+const VirtualizedTableWithHorizontalVirtualizationExample = loadTable(
   () => import('../examples/VirtualizedTableColumns')
 );
 

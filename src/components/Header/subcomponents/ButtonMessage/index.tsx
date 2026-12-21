@@ -11,6 +11,7 @@ const ButtonMessage: FC<IButtonMessageProps> = ({ onClick }) => {
   return (
     <Button
       type="button"
+      aria-label="Сообщения"
       onClick={onClick}
       disabled={!onClick}
       className={styles['button-message']}

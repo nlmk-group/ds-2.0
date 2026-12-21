@@ -149,6 +149,16 @@
   --ds-accent-button-success-primary-background: var(--spectrum-green-60);
   --ds-accent-button-success-primary-active-background: var(--spectrum-green-60);
   --ds-accent-button-success-primary-badge-background: var(--spectrum-green-40);
+  --foreground-accent: var(--brand-sapphire-60);
+  --foreground-error: #8A312B;
+  --foreground-success: #2C4F2C;
+  --foreground-warning: #695700;
+  --calendar-selected-hover: var(--brand-sapphire-60);
+  --segment-active-bg: var(--brand-sapphire-20);
+  --segment-hover-bg: var(--steel-30);
+  --snackbar-success-bg: var(--spectrum-green-50);
+  --snackbar-success-text: var(--steel-90);
+  --snackbar-error-bg: color-mix(in srgb, var(--spectrum-red-60) 82%, var(--unique-black));
   --ds-accent-status-error-text: var(--foreground-error);
   --ds-accent-status-success-text: var(--foreground-success);
   --ds-accent-status-warning-text: var(--foreground-warning);
@@ -160,15 +170,25 @@
   --ds-accent-status-success-solid-text: var(--steel-90);
   --ds-accent-status-error-solid-text: var(--steel-90);
   --ds-accent-status-warning-solid-text: var(--unique-black);
-  --ds-accent-avatar-placeholder-color: var(--steel-90);
+  --ds-accent-input-border-color: var(--steel-60);
+  --avatar-placeholder-color: var(--steel-90);
+  --ds-accent-sidebar-background: var(--brand-sapphire-60);
+  --ds-accent-sidebar-header: var(--mnemo-90);
+  --ds-accent-sidebar-hover: var(--brand-sapphire-50);
+  --ds-accent-sidebar-selected: var(--brand-jeans-20);
+  --ds-accent-sidebar-selected-hover: var(--brand-jeans-10);
+  --ds-accent-sidebar-disabled: var(--steel-50);
+  --ds-accent-sidebar-disabled-background: var(--mnemo-80);
+  --ds-accent-sidebar-focus: var(--unique-white);
   --ds-accent-sidebar-company-opacity: 0.75;
-  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
+  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--unique-black) 52%, transparent);
   --ds-accent-avatar-overlay-color: var(--unique-white);
   --ds-accent-badge-grey-text: var(--steel-90);
   --ds-accent-badge-warning-text: var(--steel-90);
   --ds-accent-tree-drop-color: var(--steel-90);
+  --table-warning-text: var(--steel-90);
   --ds-accent-table-warning-selected-background: var(--spectrum-yellow-60);
-  --ds-accent-table-warning-selected-hover-background: var(--spectrum-yellow-40);
+  --table-warning-selected-hover-bg: var(--spectrum-yellow-40);
   --ds-accent-table-warning-cell-active-outline: var(--brand-sapphire-60);
   --ds-accent-table-editable-delete-icon: var(--foreground-error);
   --ds-accent-checkbox-brand-border: var(--steel-70);
@@ -219,6 +239,7 @@
 .accent-palette .dark-theme-wrapper,
 [data-theme="dark-theme"] .accent-palette,
 [data-theme="dark-theme"].accent-palette,
+html[data-theme="dark-theme"].accent-palette,
 [data-ds-theme="dark"] .accent-palette,
 [data-ds-theme="dark"].accent-palette {
   --spectrum-red-10: #532622;
@@ -368,6 +389,16 @@
   --ds-accent-button-success-primary-background: var(--spectrum-green-40);
   --ds-accent-button-success-primary-active-background: var(--spectrum-green-30);
   --ds-accent-button-success-primary-badge-background: var(--spectrum-green-30);
+  --foreground-accent: #AAC6F6;
+  --foreground-error: #FEBDB5;
+  --foreground-success: #B9DFB8;
+  --foreground-warning: #FFEB92;
+  --calendar-selected-hover: var(--brand-sapphire-40);
+  --segment-active-bg: var(--brand-sapphire-30);
+  --segment-hover-bg: var(--steel-30);
+  --snackbar-success-bg: var(--spectrum-green-60);
+  --snackbar-success-text: var(--unique-black);
+  --snackbar-error-bg: var(--spectrum-red-50);
   --ds-accent-status-error-text: var(--foreground-error);
   --ds-accent-status-success-text: var(--foreground-success);
   --ds-accent-status-warning-text: var(--foreground-warning);
@@ -379,15 +410,25 @@
   --ds-accent-status-success-solid-text: var(--unique-white);
   --ds-accent-status-error-solid-text: var(--unique-white);
   --ds-accent-status-warning-solid-text: var(--unique-black);
-  --ds-accent-avatar-placeholder-color: var(--unique-white);
+  --ds-accent-input-border-color: var(--steel-60);
+  --avatar-placeholder-color: var(--unique-white);
+  --ds-accent-sidebar-background: var(--steel-30);
+  --ds-accent-sidebar-header: var(--steel-20);
+  --ds-accent-sidebar-hover: var(--steel-40);
+  --ds-accent-sidebar-selected: var(--brand-sapphire-50);
+  --ds-accent-sidebar-selected-hover: var(--brand-sapphire-40);
+  --ds-accent-sidebar-disabled: var(--steel-60);
+  --ds-accent-sidebar-disabled-background: var(--steel-10);
+  --ds-accent-sidebar-focus: var(--unique-white);
   --ds-accent-sidebar-company-opacity: 0.75;
-  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--brand-sapphire-60) 70%, transparent);
-  --ds-accent-avatar-overlay-color: var(--unique-black);
+  --ds-accent-avatar-overlay-background: color-mix(in srgb, var(--unique-black) 52%, transparent);
+  --ds-accent-avatar-overlay-color: var(--unique-white);
   --ds-accent-badge-grey-text: var(--unique-white);
   --ds-accent-badge-warning-text: var(--unique-black);
   --ds-accent-tree-drop-color: var(--steel-90);
+  --table-warning-text: var(--steel-90);
   --ds-accent-table-warning-selected-background: color-mix(in srgb, var(--spectrum-yellow-30) 50%, var(--unique-black));
-  --ds-accent-table-warning-selected-hover-background: color-mix(in srgb, var(--spectrum-yellow-20) 33%, var(--unique-black));
+  --table-warning-selected-hover-bg: color-mix(in srgb, var(--spectrum-yellow-20) 33%, var(--unique-black));
   --ds-accent-table-warning-cell-active-outline: var(--steel-90);
   --ds-accent-table-editable-delete-icon: var(--foreground-error);
   --ds-accent-checkbox-brand-border: var(--steel-70);

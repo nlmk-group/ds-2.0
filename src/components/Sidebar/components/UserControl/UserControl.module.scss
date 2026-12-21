@@ -8,7 +8,7 @@
   transition: background-color var(--user-control-transition);
 
   &:hover {
-    background-color: var(--brand-jeans-10) !important;
+    background-color: var(--ds-accent-sidebar-hover, var(--brand-jeans-10)) !important;
   }
 }
 
@@ -69,7 +69,7 @@
   border-radius: 0;
 
   &:focus-visible {
-    outline: 2px solid var(--brand-jeans-10);
+    outline: 2px solid var(--ds-accent-sidebar-focus, var(--brand-jeans-10));
     outline-offset: -2px;
   }
 }

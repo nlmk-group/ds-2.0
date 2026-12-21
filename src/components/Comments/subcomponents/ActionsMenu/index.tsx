@@ -31,6 +31,7 @@ export const ActionsMenu = ({
 
   return (
     <Dropdown
+      aria-label="Действия с комментарием"
       iconButton={<StaticIcon glyph={IconMoreVertDotsFilled24} />}
       menuStyle={{ minWidth: '160px' }}
       variant="secondary"

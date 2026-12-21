@@ -22,8 +22,12 @@ const ToggleButtonBadge: FC<IBadgeProps> = props => {
 
   return (
     <Badge
-      className={clsx(styles['badge-wrapper'])}
       {...newProps}
+      className={clsx(
+        styles['badge-wrapper'],
+        newProps.variant === 'solid' && newProps.color === 'brand' && styles['brand-badge'],
+        props.className
+      )}
       size={sizesMapping[defaultProps.size === EToggleButtonGroupSizeMapping.s ? 's' : 'm']}
     />
   );

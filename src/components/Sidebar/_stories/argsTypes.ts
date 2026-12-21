@@ -95,7 +95,7 @@ export const argsTypes = {
 
   keyboardNavigation: {
     description:
-      'Навигация стрелками по доступным пунктам, активация по Enter, сворачивание по Esc с возвратом фокуса на кнопку открытия',
+      'Навигация стрелками по доступным пунктам, активация по Enter или пробелу, сворачивание по Esc с возвратом фокуса на кнопку открытия',
     table: {
       defaultValue: { summary: 'false' },
       type: { summary: 'boolean' }
@@ -118,7 +118,8 @@ export const argsTypes = {
   },
 
   logo: {
-    description: 'Кастомный логотип для отображения',
+    description:
+      'Пользовательский логотип. Для одноцветного SVG используйте fill="currentColor", чтобы наследовать цвет текста в шапке.',
     table: {
       type: {
         summary: 'ReactNode'
@@ -166,7 +167,7 @@ export const argsTypes = {
 
 export const menuItemArgsTypes = {
   position: {
-    description: `Расположение элемента меню – <b>${Object.values(ESidebarPositionMapping).join(' | ')}</b>.`,
+    description: `Расположение элемента меню – <b>${Object.values(ESidebarPositionMapping).join(' | ')}</b>. По умолчанию top.`,
     table: {
       type: {
         summary: 'string'

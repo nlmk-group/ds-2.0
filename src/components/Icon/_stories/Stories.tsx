@@ -161,10 +161,10 @@ const Stories = (): JSX.Element => {
         title={COMPONENT_NAME}
         description={
           <span className={exampleStyles.iconIntro}>
-            Для кнопки поиска импортируйте <code>IconSearchOutlined24</code> и используйте{' '}
-            <code>{'<IconSearchOutlined24 />'}</code>. Если название иконки хранится в переменной <code>iconName</code>,
-            передайте его так: <code>{'<Icon name={iconName} />'}</code>. В примере с кнопкой поиска прямой импорт
-            уменьшил размер JS-файла после сжатия с <code>482&nbsp;кБ</code> до <code>77&nbsp;кБ</code>.
+            Если иконка известна заранее, импортируйте её по имени, например <code>IconSearchOutlined24</code>. Для
+            выбора из небольшого набора используйте <code>createIconSet</code>. Если с сервера может прийти любое имя из
+            каталога, используйте <code>{'<Icon name={iconName} />'}</code>. В этом случае в стартовый JS попадает
+            список загрузчиков, а сами иконки подгружаются по мере использования при разделении сборки на чанки.
           </span>
         }
         isStable

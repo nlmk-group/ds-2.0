@@ -1,8 +1,12 @@
 import React from 'react';
 
-import { Badge, Button, Link, Typography } from '@components/index';
+import Badge from '@components/Badge';
+import Link from '@components/Link';
+import Typography from '@components/Typography';
+import clsx from 'clsx';
 
 import styles from './Welcome.module.scss';
+import buttonStyles from '@components/Button/Button.module.scss';
 
 function ReleaseItem({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -20,8 +24,9 @@ function ComponentLink({
   name: string;
   page?: string;
 }) {
+  const mode = page.endsWith('--docs') ? 'docs' : 'story';
   return (
-    <Link href={'./?path=/docs/' + page} target="blank" className={styles['link-changelog']}>
+    <Link href={`./?path=/${mode}/${page}`} target="blank" className={styles['link-changelog']}>
       {name}
     </Link>
   );
@@ -34,19 +39,18 @@ export const Changelog = () => {
         <div className={styles.description}>
           <Typography variant="Heading1">История изменений</Typography>
           <br />
-          <Link
+          <a
             href="https://www.npmjs.com/package/@nlmk/ds-2.0?activeTab=versions"
-            target="blank"
-            className={styles.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={clsx(buttonStyles.button, buttonStyles['grey-secondary'], styles['npm-button'])}
           >
-            <Button color="grey" type="button" variant="secondary">
-              NPM
-            </Button>
-          </Link>
+            NPM
+          </a>
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
-            v2.36.0 - <span className={styles.date}>18.12.26</span>
+            v2.36.0 - <span className={styles.date}>21.12.26</span>
           </Typography>
           <Badge variant="outline" color="warning">
             Breaking Changes
@@ -54,9 +58,191 @@ export const Changelog = () => {
           <ul className={styles.list}>
             <ReleaseItem title="Токены">
               <li>Удалены устаревшие CSS-файлы и legacy-токены — изменение нарушает обратную совместимость.</li>
+              <li>
+                Цвета Avatar, SegmentButtonGroup и предупреждений Table вынесены в{' '}
+                <code>tokens/component-colors.css</code>. Файл подключается через <code>css/main.css</code> и
+                сохраняется при генерации палитр.
+              </li>
             </ReleaseItem>
             <ReleaseItem title={<ComponentLink name="Sidebar" />}>
+              <li>
+                В акцентной палитре шапка и меню отличаются по цвету от фона страницы. Обновлены цвета наведения, фокуса
+                и выбранного раздела. Недоступные пункты отличаются цветом текста, иконки и фона. Изменения действуют в
+                вертикальном, горизонтальном и мобильном меню.
+              </li>
+              <li>
+                Горизонтальное меню без кнопки раскрытия остаётся доступным после выбора раздела и клика за его
+                пределами.
+              </li>
+              <li>
+                Логотипы с <code>fill=&quot;currentColor&quot;</code> наследуют белый цвет текста шапки. Обновлены
+                пример с пользовательским логотипом и названия историй.
+              </li>
+              <li>
+                На экранах уже 603 px подменю открывается вместо списка разделов. Кнопка «Назад» возвращает к списку.
+                Пункты без <code>position</code> попадают в верхнюю группу. Длинные названия не перекрывают кнопки. В
+                React 18 и 19 фокус не попадает в перекрытое меню.
+              </li>
+              <li>
+                При включённой клавиатурной навигации пункты можно активировать пробелом. Текущая страница отмечена для
+                экранных дикторов. Кнопки избранного доступны с клавиатуры и на сенсорных экранах.
+              </li>
+              <li>Если выход из профиля не задан, кнопка «Выйти» больше не вызывает вход.</li>
               <li>Исправлен отступ между иконкой и текстом у пунктов меню и кнопки сворачивания.</li>
+            </ReleaseItem>
+            <ReleaseItem title="Storybook">
+              <li>
+                Яндекс Метрика подключается только при публикации Storybook. Локальная сборка и браузерные тесты больше
+                не загружают счётчик.
+              </li>
+              <li>
+                По умолчанию выбрана акцентная палитра. Переключатель меняет цвета навигации, документации и примеров. В
+                приложениях палитра по умолчанию осталась прежней.
+              </li>
+              <li>
+                В новом баннере на главной странице можно открыть палитры и каталог иконок. В примерах подключения
+                добавлены номера строк и подсветка кода, как в редакторе компонентов. На узких экранах видны все семь
+                образцов цвета.
+              </li>
+              <li>
+                На главной странице добавлены команда для pnpm, импорты стилей и шрифта, пример с{' '}
+                <ComponentLink name="Button" />. Уточнено, когда можно использовать уже подключённый PT Root UI.
+              </li>
+              <li>
+                При переходах между историями и документацией экран загрузки сохраняет выбранную палитру и показывает
+                скелетон открываемой страницы.
+              </li>
+              <li>В редакторе примеров код и результат разделены линией, в том числе на узких экранах.</li>
+              <li>
+                В документации <ComponentLink name="Button" /> можно сохранить сменный отчёт и увидеть{' '}
+                <ComponentLink name="Spinner" /> до завершения запроса.
+              </li>
+              <li>В истории изменений повышен контраст текста и ссылок, у кнопки NPM убрано подчёркивание.</li>
+              <li>
+                Примеры <ComponentLink name="Table" page="table-stories--docs" /> появляются сразу после загрузки
+                модуля. Истории, документация и редактор примеров запрашивают иконки по мере использования. Редактор
+                резервирует место под иконку до загрузки SVG. В каталоге{' '}
+                <ComponentLink name="Icon" page="components-icon-stories--all-icons" /> загружаются иконки текущей
+                страницы.
+              </li>
+              <li>
+                В документации <ComponentLink name="Icon" /> уточнено, как подключить только нужные иконки.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Установка и сборка">
+              <li>Исправлена загрузка иконок при запуске сервера разработки Vite 8.</li>
+              <li>Проверка npm-пакета загружает PT Root UI в браузере для всех трёх начертаний.</li>
+              <li>Тёмная акцентная палитра на html сохраняет цвета при подключении базовой тёмной темы после неё.</li>
+              <li>
+                Стили <ComponentLink name="Header" /> больше не сбрасывают отступы и цвет подписей в{' '}
+                <ComponentLink name="Sidebar" />.
+              </li>
+            </ReleaseItem>
+            <ReleaseItem title="Компоненты">
+              <li>
+                Акцентная палитра задаёт цвета ссылок <ComponentLink name="Link" />, текста статусов, границ{' '}
+                <ComponentLink name="Input" />, выбранных дат при наведении в <ComponentLink name="DatePicker" /> и
+                состояний <ComponentLink name="SegmentButtonGroup" />.
+              </li>
+              <li>
+                В тёмной теме <ComponentLink name="Table" page="table-stories--docs" /> восстановлен контраст текста в
+                ячейках с предупреждением. У выбранной ячейки цвет текста сохраняется при наведении.
+              </li>
+              <li>
+                В <ComponentLink name="Avatar" /> размера <code>3xl</code> кнопка смены фотографии появляется при
+                передаче <code>onEdit</code>. Свойство <code>editLabel</code> задаёт её доступное имя. На сенсорном
+                экране кнопка целиком помещается внутри фотографии.
+              </li>
+              <li>
+                <ComponentLink name="OptionItem" page="components-simpleselect-info--docs" /> показывает подсказку из{' '}
+                <code>label</code>. Свойство <code>title</code> заменяет текст, а пустая строка отключает подсказку.
+              </li>
+              <li>
+                Полный текст подписи <ComponentLink name="Input" /> и содержимого <ComponentLink name="Status" />{' '}
+                доступен при наведении, в том числе в узких полях выбора и ячейках таблицы.
+              </li>
+              <li>
+                При открытии и закрытии <ComponentLink name="Accordion" /> между пунктами больше не просвечивает фон
+                страницы.
+              </li>
+              <li>
+                <ComponentLink name="SimpleSelect" />, <ComponentLink name="MultiSelect" /> и{' '}
+                <ComponentLink name="Autocomplete" /> закрывают выпадающий список по Tab и Shift+Tab.
+              </li>
+              <li>
+                В <ComponentLink name="Autocomplete" /> клавиатура пропускает недоступные пункты. Варианты без value
+                различаются по id или подписи. При передаче null в items список очищается.
+              </li>
+              <li>
+                <ComponentLink name="Dropdown" /> поддерживает выбор стрелками и Enter, закрытие меню команд по Escape и
+                Tab, подсказку hint у пункта. Если внутри есть поля ввода, Tab переводит фокус между ними. При переходе
+                к другому элементу страницы список закрывается.
+              </li>
+              <li>
+                В <ComponentLink name="Drawer" /> кнопка закрытия остаётся на экране. В примерах{' '}
+                <ComponentLink name="Table" page="table-stories--docs" />, <ComponentLink name="Tooltip" /> и при
+                загрузке <ComponentLink name="DragAndDrop" /> исправлена прокрутка страницы по горизонтали на узких
+                экранах.
+              </li>
+              <li>
+                В <ComponentLink name="FilterTip" /> выбор и удаление доступны с клавиатуры по отдельности. У кнопок
+                закрытия <ComponentLink name="Alert" /> и <ComponentLink name="Snackbar" /> появились доступные имена.
+              </li>
+              <li>
+                <ComponentLink name="InputRange" /> обновляет обе подписи при изменении значений без onChange. У
+                ползунков InputRange и <ComponentLink name="InputSlider" /> появились доступные имена.
+              </li>
+              <li>
+                Кнопка <ComponentLink name="DragAndDrop" /> в режиме smallIcon открывает выбор файла. В{' '}
+                <ComponentLink name="File" page="components-attachfiles-stories--attach-files-description" /> полное имя
+                доступно при наведении.
+              </li>
+              <li>
+                Кнопки с иконками в <ComponentLink name="Header" />,{' '}
+                <ComponentLink name="File" page="components-attachfiles-stories--attach-files-control" />,{' '}
+                <ComponentLink name="Comments" />, <ComponentLink name="Dropdown" /> и{' '}
+                <ComponentLink name="NotificationGroup" /> получили доступные имена.
+              </li>
+              <li>
+                <ComponentLink name="DragAndDrop" /> разделяет допустимые форматы запятой и пробелом в сообщении об
+                ошибке.
+              </li>
+              <li>
+                Стрелки прокрутки <ComponentLink name="Tabs" /> остаются в пределах панели. У{' '}
+                <ComponentLink name="Card" /> без статуса убрана белая полоса.
+              </li>
+              <li>
+                Подпись <ComponentLink name="ProgressBar" /> занимает отдельную строку. Индикатор получил роль
+                progressbar и доступное имя.
+              </li>
+              <li>
+                В обычной палитре улучшен контраст инициалов <ComponentLink name="Avatar" />, счётчиков{' '}
+                <ComponentLink name="Button" />, текста{' '}
+                <ComponentLink name="IconUnit" page="components-icon-stories--icon-unit-component" />, заголовка{' '}
+                <ComponentLink name="SlideToggle" /> и предупреждений в{' '}
+                <ComponentLink name="Table" page="table-stories--docs" />. В примерах Table и{' '}
+                <ComponentLink name="Theme" page="introduction-theme--docs" /> текст учитывает тему. В примере
+                SlideToggle озвучивается состояние избранного, в <ComponentLink name="Splitter" /> декоративная иконка
+                убрана из порядка фокуса.
+              </li>
+              <li>
+                Улучшена читаемость подписей <ComponentLink name="Input" /> и <ComponentLink name="PseudoInput" />,
+                текста <ComponentLink name="Accordion" />, кнопок ghost secondary,{' '}
+                <ComponentLink name="ToggleButtonGroup" /> и выбранного сегмента{' '}
+                <ComponentLink name="SegmentButtonGroup" />. В историях <ComponentLink name="Radio" /> заголовки групп
+                учитывают тему.
+              </li>
+              <li>
+                У Avatar инициалы и силуэт используют один цвет. Счётчики Button и ToggleButtonGroup видны на фоне
+                кнопки при выборе и наведении. В Alert с ошибкой цвет иконки совпадает с текстом. В обеих палитрах у
+                зелёного Snackbar тёмные надписи.
+              </li>
+              <li>
+                Повышен контраст текста в <ComponentLink name="Alert" />, <ComponentLink name="Link" />,{' '}
+                <ComponentLink name="Badge" />, <ComponentLink name="Status" />, <ComponentLink name="Snackbar" /> и
+                основных кнопках <ComponentLink name="Button" />. При наведении подчёркивание ссылки исчезает, а после
+                ухода указателя возвращается.
+              </li>
             </ReleaseItem>
           </ul>
           <Typography variant="Subheading3-Medium">

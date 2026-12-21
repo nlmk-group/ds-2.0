@@ -18,6 +18,14 @@ describe('src/components/InputRange', () => {
     expect(getByDisplayValue('90')).toBeInTheDocument();
   });
 
+  test('подписи следуют за обоими ползунками без onChange', () => {
+    const { getByRole, getByText } = render(<InputRange {...defaultProps} onChange={undefined} />);
+    fireEvent.change(getByRole('slider', { name: 'Минимум' }), { target: { value: '11' } });
+    fireEvent.change(getByRole('slider', { name: 'Максимум' }), { target: { value: '88' } });
+    expect(getByText('11%')).toBeInTheDocument();
+    expect(getByText('88%')).toBeInTheDocument();
+  });
+
   test('Changes min value', () => {
     const { getByDisplayValue } = render(<InputRange {...defaultProps} />);
     const input = getByDisplayValue('10');

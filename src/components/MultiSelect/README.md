@@ -19,11 +19,13 @@ import { MultiSelect, OptionItem } from '@nlmk/ds-2.0';
   style={{ marginTop: '20px' }}
   inputStyle={{ backgroundColor: '#f0f0f0' }}
 >
-  <OptionItem value="option1">Option 1</OptionItem>
-  <OptionItem value="option2">Option 2</OptionItem>
-  <OptionItem value="option3">Option 3</OptionItem>
+  <OptionItem value="option1" label="Сталь" />
+  <OptionItem value="option2" label="Медь" title="Медь марки М1" />
+  <OptionItem value="option3" label="Никель" title="" />
 </MultiSelect>;
 ```
+
+При наведении на `OptionItem` браузер показывает `label`. Свойство `title` задаёт свою подсказку, а `title=""` отключает её.
 
 ## Props
 

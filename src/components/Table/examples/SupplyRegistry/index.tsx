@@ -30,7 +30,7 @@ export default function SupplyRegistry({ initialState = 'ready' }: { initialStat
   }
 
   return (
-    <section aria-label="Реестр поставок">
+    <section aria-label="Реестр поставок" style={{ color: 'var(--steel-90)' }}>
       <h2>Реестр поставок</h2>
       <Box flexDirection="column" gap="12px">
         <Input

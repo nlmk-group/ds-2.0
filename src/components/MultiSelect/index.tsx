@@ -276,6 +276,9 @@ const MultiSelect: FC<IMultiSelectProps> = ({
         }
         event.preventDefault();
         break;
+      case 'Tab':
+        if (!isSheet) closeMenu();
+        break;
       case 'Escape':
         setIsOpen(false);
         setFocusedIndex(-1);

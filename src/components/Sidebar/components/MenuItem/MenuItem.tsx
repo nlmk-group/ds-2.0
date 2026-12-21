@@ -40,6 +40,7 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
     keyboardNavigation
   } = useContext<ISidebarProperties>(SidebarProperties);
   const targetRef = useRef<HTMLDivElement>(null);
+  const color = disabled ? 'var(--ds-accent-sidebar-disabled, var(--steel-60))' : 'var(--unique-white)';
   const isActive = activeItem === label;
   const hasChildren = Children.count(children) > 0;
 
@@ -107,25 +108,20 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
       ref={targetRef}
       title={label}
       data-ui-sidebar-menu-item
+      aria-current={path === currentPath ? 'page' : undefined}
       tabIndex={keyboardNavigation && !disabled ? 0 : undefined}
       role={keyboardNavigation ? 'button' : undefined}
       aria-disabled={disabled || undefined}
       aria-expanded={keyboardNavigation && hasChildren ? isActive : undefined}
       data-sidebar-current={path === currentPath || hasActiveDescendant ? true : undefined}
     >
-      {typeof icon === 'string' && (
-        <Icon
-          name={icon as TIconName}
-          containerSize={32}
-          htmlColor={!disabled ? 'var(--unique-white)' : 'var(--steel-60)'}
-        />
-      )}
+      {typeof icon === 'string' && <Icon name={icon as TIconName} containerSize={32} htmlColor={color} />}
       {isValidElement(icon) && icon}
       {isExpanded && (
         <div className={styles.expanded}>
           <Typography
             variant="Body1-Medium"
-            color={disabled ? 'var(--steel-60)' : 'var(--unique-white)'}
+            color={color}
             className={clsx(
               orientation === ESidebarOrientationMapping.horizontal && styles['text-horizontal'],
               styles.text
@@ -139,7 +135,7 @@ const MenuItem: IMenuItemComponent = ({ label, content, children, path, icon, on
                 [styles[`icon-${orientation}-rotated`]]: isActive
               })}
             >
-              <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={24} htmlColor="var(--unique-white)" />
+              <StaticIcon glyph={IconChevronArrowRightOutlined24} containerSize={24} htmlColor={color} />
             </div>
           )}
         </div>

@@ -88,6 +88,12 @@ const FilterTip: FC<IFilterTipProps> = ({
   // Цвет текста внутри Typography
   const typographyColor = isActive ? 'var(--unique-bluewhite)' : 'var(--steel-90)';
 
+  const label = (
+    <Typography color={typographyColor} variant="Body1-Bold" className="filter-tip-text">
+      {text ?? ''}
+    </Typography>
+  );
+
   return (
     <div
       className={className}
@@ -96,13 +102,17 @@ const FilterTip: FC<IFilterTipProps> = ({
       data-ui-filter-tip
       data-testid={`${id}_filter_tip`}
     >
-      <Typography color={typographyColor} variant="Body1-Bold" className="filter-tip-text">
-        {text ?? ''}
-      </Typography>
+      {onClick ? (
+        <button type="button" className={styles.action} aria-pressed={Boolean(isActive)} disabled={isDisabled}>
+          {label}
+        </button>
+      ) : (
+        label
+      )}
       {isWithoutCancelIcon ? null : (
         <Button
           type="button"
-          id="cancel-button"
+          aria-label={text ? `Удалить фильтр «${text}»` : 'Удалить фильтр'}
           className={clsx(styles['cancel-button'], 'filter-tip-cancel-button')}
           color="grey"
           variant="primary"

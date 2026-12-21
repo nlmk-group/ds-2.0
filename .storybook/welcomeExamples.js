@@ -20,6 +20,15 @@ export default function App() {
   );
 }`;
 
+const components = `// Из корня пакета
+import { Button } from '@nlmk/ds-2.0';
+
+// По пути компонента
+import { Input } from '@nlmk/ds-2.0/Input';
+
+// Для Illustration используется путь Illustrations
+import { Illustration } from '@nlmk/ds-2.0/Illustrations';`;
+
 // Из тем редактора берём только цвета, нужные для статичных примеров TSX.
 function codeColors(theme, tokens) {
   const colors = { background: theme.plain.backgroundColor, plain: theme.plain.color };
@@ -58,11 +67,13 @@ export const welcomeExamples = {
     const count = new Set(Array.from(names, match => match[1])).size;
     const styleImports = tokenize(imports);
     const firstExample = tokenize(example);
-    const tokens = [...styleImports, ...firstExample];
+    const componentImports = tokenize(components);
+    const tokens = [...styleImports, ...firstExample, ...componentImports];
     const colors = { light: codeColors(lightCodeTheme, tokens), dark: codeColors(themes.vsDark, tokens) };
     return `export const colors = ${JSON.stringify(colors)};
       export const iconCount = ${count};
       export const styleImports = ${JSON.stringify(styleImports)};
-      export const firstExample = ${JSON.stringify(firstExample)};`;
+      export const firstExample = ${JSON.stringify(firstExample)};
+      export const componentImports = ${JSON.stringify(componentImports)};`;
   }
 };

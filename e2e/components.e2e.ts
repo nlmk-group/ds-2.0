@@ -580,6 +580,13 @@ test('Команды подключения показывают галочку 
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(
     "import '@nlmk/ds-2.0/css/main.css';\nimport '@nlmk/ds-2.0/css/pt-root-ui.css';"
   );
+  const componentExample = page.locator('code').filter({ hasText: "@nlmk/ds-2.0/Illustrations" });
+  const comment = componentExample.locator('[data-token="comment"]').first();
+  await expect(comment).toContainText('Из корня пакета');
+  await page.getByRole('button', { name: 'Копировать импорт компонентов', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(
+    await componentExample.textContent()
+  );
   for (const theme of ['dark-theme', 'light-theme']) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     for (const command of ['npm install @nlmk/ds-2.0', 'yarn add @nlmk/ds-2.0', 'pnpm add @nlmk/ds-2.0']) {

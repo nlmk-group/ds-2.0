@@ -1,8 +1,9 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import { locale } from '@components/DatePicker/helpers';
 import { useLocale } from '@components/DatePicker/utils';
-import { Button, Divider } from '@components/index';
+import Divider from '@components/Divider';
 import clsx from 'clsx';
 
 import { IFooterProps } from './types';

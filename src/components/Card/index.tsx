@@ -48,4 +48,5 @@ const Card: FC<ICard> = ({
   );
 };
 
+export { Card };
 export default Card;

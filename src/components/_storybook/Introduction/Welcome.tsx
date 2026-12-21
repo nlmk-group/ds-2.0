@@ -22,7 +22,7 @@ import Typography from '@components/Typography';
 import { version } from '@root/package.json';
 import { navigate } from '@storybook/addon-links';
 import clsx from 'clsx';
-import { colors, firstExample, iconCount, styleImports } from 'virtual:nlmk-welcome';
+import { colors, componentImports, firstExample, iconCount, styleImports } from 'virtual:nlmk-welcome';
 
 import styles from './Welcome.module.scss';
 import buttonStyles from '@components/Button/Button.module.scss';
@@ -128,6 +128,19 @@ export const Footer: FC = () => {
           <Link href="./?path=/docs/components-button-info--docs" target="_blank">
             Примеры и свойства Button
           </Link>
+        </div>
+        <div className={styles.example}>
+          <Typography className={styles['footer-header']} variant="Heading4">
+            4. Импортируйте компоненты
+          </Typography>
+          <Typography variant="Body1">
+            Начните с импорта из <code>@nlmk/ds-2.0</code>, как в примере выше. Компоненты также можно импортировать по
+            отдельным путям. Оба способа можно сочетать.
+          </Typography>
+          <CodeSample tokens={componentImports} label="Копировать импорт компонентов" />
+          <Typography variant="Body1">
+            Если используете только отдельные пути, <code>main.css</code> из шага 2 обязателен.
+          </Typography>
         </div>
       </Card>
       <FooterSection

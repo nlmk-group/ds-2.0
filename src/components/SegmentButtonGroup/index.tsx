@@ -1,6 +1,6 @@
 import React, { Children, cloneElement, FC, isValidElement, ReactNode, useEffect, useMemo, useState } from 'react';
 
-import { Box } from '@components/index';
+import Box from '@components/Box';
 import clsx from 'clsx';
 
 import type { ISegmentButtonGroupProps, ISegmentButtonProps } from './types';
@@ -100,4 +100,5 @@ const SegmentButtonGroup: FC<ISegmentButtonGroupProps> = ({
   );
 };
 
+export { SegmentButtonGroup };
 export default SegmentButtonGroup;

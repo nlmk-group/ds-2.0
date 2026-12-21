@@ -115,4 +115,5 @@ const Box: FC<IBox> = ({
   );
 };
 
+export { Box };
 export default Box;

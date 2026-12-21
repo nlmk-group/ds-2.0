@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
 import { shifts } from '@components/DatePicker/helpers';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IShiftSelectorProps } from './types';

@@ -27,4 +27,5 @@ const ThemeSwitcher: FC<{ storage?: ThemeStorage }> = ({ storage = 'session' }) 
   );
 };
 
+export { ThemeSwitcher };
 export default ThemeSwitcher;

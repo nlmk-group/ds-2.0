@@ -1,13 +1,15 @@
 import React, { FC, useContext } from 'react';
 
+import Button from '@components/Button';
 import { ELocaleMapping } from '@components/declaration';
 import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
 import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
 import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
 import { LogoSvgIcon } from '@components/Icon/IconsInternal';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Button, Scrollbar, Typography } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
 import { useInertRef } from '@components/Sidebar/hooks/useInertRef';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './AdaptiveMenu.module.scss';

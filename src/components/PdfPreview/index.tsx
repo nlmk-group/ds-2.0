@@ -93,4 +93,5 @@ const PdfPreview: FC<TPdfPreviewProps> = ({
   );
 };
 
+export { PdfPreview };
 export default PdfPreview;

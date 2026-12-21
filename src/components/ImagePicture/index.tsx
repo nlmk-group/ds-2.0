@@ -76,4 +76,5 @@ const ImagePicture: FC<IImagePicture> = ({
   );
 };
 
+export { ImagePicture };
 export default ImagePicture;

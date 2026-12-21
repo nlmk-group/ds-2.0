@@ -1,5 +1,7 @@
 import React from 'react';
 
+import Box from '@components/Box';
+import Button from '@components/Button';
 import { useComments } from '@components/Comments/hooks';
 import { ActionsSlot, Author, CardEdit, Comment, Content, Meta } from '@components/Comments/subcomponents';
 import {
@@ -13,7 +15,8 @@ import {
 import IconAutoRenewReloadOutlined24 from '@components/Icon/IconsDirectory/System/AutoRenewReloadOutlined/24';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Button, Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import s from './Comments.module.scss';

@@ -1,9 +1,11 @@
 import React, { Children, FC } from 'react';
 
+import Avatar from '@components/Avatar';
+import Button from '@components/Button';
 import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
 import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Avatar, Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 
 import styles from './UserControl.module.scss';
 

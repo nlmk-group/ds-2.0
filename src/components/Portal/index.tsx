@@ -10,4 +10,5 @@ const Portal: React.FC<PortalProps> = ({ children, node }) => {
   return node ? ReactDOM.createPortal(children, node) : null;
 };
 
+export { Portal };
 export default Portal;

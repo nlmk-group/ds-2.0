@@ -1,5 +1,6 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import { ELocaleMapping } from '@components/declaration';
 import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
 import IconDragIndicatorDotsFilled24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsFilled/24';
@@ -9,7 +10,7 @@ import IconPushPinFilled24 from '@components/Icon/IconsDirectory/System/PushPinF
 import IconPushPinOutlined24 from '@components/Icon/IconsDirectory/System/PushPinOutlined/24';
 import IconRightColumnArrowFilled24 from '@components/Icon/IconsDirectory/System/RightColumnArrowFilled/24';
 import IconRightColumnArrowOutlined24 from '@components/Icon/IconsDirectory/System/RightColumnArrowOutlined/24';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IColumnSettingProps } from './types';

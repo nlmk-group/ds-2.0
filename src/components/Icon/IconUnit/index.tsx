@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
 
 import { IIconUnitProps } from '@components/Icon/IconUnit/types';
-import { IconContainer, Typography } from '@components/index';
+import IconContainer from '@components/Icon/subcomponent/IconContainer';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './IconUnit.module.scss';

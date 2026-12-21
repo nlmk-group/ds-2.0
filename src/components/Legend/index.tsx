@@ -37,4 +37,5 @@ const Legend: FC<ILegendProps> = ({ type = ELegendType.VIEW, label, tooltipText 
   );
 };
 
+export { Legend };
 export default Legend;

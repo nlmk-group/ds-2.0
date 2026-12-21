@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { ETypographyVariants } from '@components/Typography/enums';
 
 import styles from '../Pagination.module.scss';

@@ -235,4 +235,5 @@ Tabs.Tab = Tab;
 Tabs.Tooltip = Tooltip;
 Tabs.Icon = Icon;
 
+export { Tabs };
 export default Tabs;

@@ -4,13 +4,12 @@ import { generateUUID } from '@components/declaration';
 import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import { ESizeMapping } from '@components/SlideToggle/enum';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { TSlideToggleProps } from './types';
 
 import styles from './SlideToggle.module.scss';
-
-import { Typography } from '..';
 
 /**
  * Компонент SlideToggle используется для отображения развертывающегося контента с заголовком и дополнительными элементами.
@@ -128,4 +127,5 @@ const SlideToggle: FC<TSlideToggleProps> = ({
   );
 };
 
+export { SlideToggle };
 export default SlideToggle;

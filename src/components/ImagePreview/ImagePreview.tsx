@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
+import Box from '@components/Box';
 import { ImageItem, ImagePreviewModal } from '@components/ImagePreview/subcomponents';
 import { clamp, getItemKey, hasPreviewSrc } from '@components/ImagePreview/utils';
-import { Box } from '@components/index';
 
 import type { IImagePreviewProps } from './types';
 

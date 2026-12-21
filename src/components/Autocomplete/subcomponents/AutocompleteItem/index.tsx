@@ -1,6 +1,8 @@
 import React, { FC, MouseEvent } from 'react';
 
-import { Box, ListItem, Tooltip } from '@components/index';
+import Box from '@components/Box';
+import ListItem from '@components/ListItem';
+import Tooltip from '@components/Tooltip';
 import clsx from 'clsx';
 
 import { IAutocompleteItemProps } from './types';

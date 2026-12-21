@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IRadioProps } from './types';

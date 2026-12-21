@@ -3,7 +3,7 @@ import React, { FC, KeyboardEvent, useCallback, useEffect, useId, useMemo, useSt
 import { hours, minutes, seconds } from '@components/DatePicker/helpers';
 import { Day, InfiniteContainer } from '@components/DatePicker/subcomponents';
 import { useLocale } from '@components/DatePicker/utils';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { set } from 'date-fns';
 
 import { ITimeSelectorProps } from './types';

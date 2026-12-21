@@ -1,6 +1,6 @@
 import React, { createContext, MouseEvent, useContext, useState } from 'react';
 
-import { Divider } from '@components/index';
+import Divider from '@components/Divider';
 import { clsx } from 'clsx';
 
 import styles from './ToggleButton.module.scss';

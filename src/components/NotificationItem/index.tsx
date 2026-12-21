@@ -1,7 +1,8 @@
 import React, { FC, KeyboardEvent, useCallback } from 'react';
 
+import Badge from '@components/Badge';
 import { EBadgeColors, EBadgeSizes } from '@components/Badge/enums';
-import { Badge, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { ETypographyVariants } from '@components/Typography/enums';
 import clsx from 'clsx';
 
@@ -68,4 +69,5 @@ const NotificationItem: FC<INotificationItemProps> = ({
   );
 };
 
+export { NotificationItem };
 export default NotificationItem;

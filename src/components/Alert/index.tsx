@@ -1,7 +1,8 @@
 import React, { FC, ReactElement, ReactNode } from 'react';
 
+import Button from '@components/Button';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { clsx } from 'clsx';
 
 import { IAlertProps } from './types';
@@ -74,4 +75,5 @@ const Alert: FC<IAlertProps> = ({
   );
 };
 
+export { Alert };
 export default Alert;

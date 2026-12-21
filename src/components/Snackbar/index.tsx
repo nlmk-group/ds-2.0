@@ -1,9 +1,10 @@
 import React, { FC, useEffect, useState } from 'react';
 
+import Button from '@components/Button';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
 import IconDoneCheckOutlined24 from '@components/Icon/IconsDirectory/System/DoneCheckOutlined/24';
 import IconInfoOutlined24 from '@components/Icon/IconsDirectory/System/InfoOutlined/24';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { clsx } from 'clsx';
 
 import { ISnackbarProps } from './types';
@@ -181,4 +182,5 @@ const Snackbar: FC<ISnackbarProps> = ({
   );
 };
 
+export { Snackbar };
 export default Snackbar;

@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import IconChevronArrowLeftOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowLeftOutlined/24';
-import { Button } from '@components/index';
 
 import { IButtonBackProps } from './types';
 

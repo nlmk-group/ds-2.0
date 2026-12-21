@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
+import Button from '@components/Button';
+import Checkbox from '@components/Checkbox';
 import IconStackCollapsed24 from '@components/Icon/IconsDirectory/System/StackCollapsed/24';
 import IconStackExpandedTriangleDown24 from '@components/Icon/IconsDirectory/System/StackExpandedTriangleDown/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Button, Checkbox, Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IComboTreeListProps } from './types';

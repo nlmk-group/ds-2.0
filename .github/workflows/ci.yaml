@@ -34,6 +34,9 @@ jobs:
       - name: Build library
         run: yarn build
 
+      - name: Check tree-shaking and subpath exports
+        run: yarn check:treeshaking
+
       - name: Install Chromium for browser tests
         run: yarn playwright install --with-deps chromium
 

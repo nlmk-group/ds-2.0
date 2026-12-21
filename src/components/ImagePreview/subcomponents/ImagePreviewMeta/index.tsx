@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { Box, Button, Typography } from '@components/index';
+import Box from '@components/Box';
+import Button from '@components/Button';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './ImagePreviewMeta.module.scss';

@@ -1,8 +1,8 @@
 import React, { forwardRef, RefObject, useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { TimeType } from '@components/declaration/enums';
-import { Typography } from '@components/index';
 import { TIME_UNITS } from '@components/TimePicker/helpers';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 import { set } from 'date-fns';
 

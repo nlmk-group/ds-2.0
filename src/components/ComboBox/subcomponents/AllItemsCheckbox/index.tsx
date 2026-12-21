@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { Checkbox, findManyParentsIds } from '@components/index';
+import Checkbox from '@components/Checkbox';
 
 import { IAllItemsCheckboxProps } from './types';
 
@@ -8,6 +8,7 @@ import styles from './AllItemsCheckbox.module.scss';
 
 import { useComboBoxValue, useSetComboBoxValue } from '../../context';
 import { IComboBoxOption } from '../../types';
+import { findManyParentsIds } from '../../utils';
 
 const AllItemsCheckbox = <T extends IComboBoxOption>({ items, onChange, treeOptions }: IAllItemsCheckboxProps<T>) => {
   const comboBoxValue = useComboBoxValue();

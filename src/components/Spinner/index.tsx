@@ -112,4 +112,5 @@ const Spinner: FC<ISpinnerProps> = ({
   );
 };
 
+export { Spinner };
 export default Spinner;

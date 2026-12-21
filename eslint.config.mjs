@@ -119,5 +119,68 @@ export default [
   {
     files: ['src/components/DatePicker/subcomponents/DatePickerInput/**/*.{ts,tsx}'],
     rules: { '@typescript-eslint/no-explicit-any': 'error' }
-  }
+  },
+  ...(() => {
+    const barrelMessage =
+      'Импортируйте компоненты напрямую из @components/<Component>, чтобы не ломать tree-shaking и subpath exports.';
+    const relativeBarrelMessage =
+      'Не импортируйте из корневого барреля src/components/index.ts — используйте прямой путь @components/<Component>.';
+    const basePaths = [
+      { name: '@components/index', message: barrelMessage },
+      { name: '@components', message: barrelMessage },
+      { name: '@components/.', message: barrelMessage }
+    ];
+    const basePatterns = [
+      {
+        group: ['@components/index.*', '@root/src/components', '@root/src/components/index*'],
+        message: barrelMessage
+      }
+    ];
+    const ignores = [
+      'src/components/**/_stories/**',
+      'src/components/_storybook/**',
+      'src/components/**/*.stories.*',
+      'src/components/**/*.test.*',
+      'src/components/**/examples/**',
+      'src/components/**/example/**',
+      'src/components/**/mock/**',
+      'src/components/**/_mock/**',
+      'src/components/VideoWindow/VideoWindowExample/**'
+    ];
+
+    // Глубина 1..4 от src/components/ — на каждой глубине запрещаем относительный выход на src/components/index.ts
+    const depthRules = [1, 2, 3, 4].map(depth => {
+      const ups = Array(depth).fill('..').join('/');
+      const glob = `src/components/${Array(depth).fill('*').join('/')}/*.{ts,tsx}`;
+      return {
+        files: [glob],
+        ignores,
+        rules: {
+          'no-restricted-imports': [
+            'error',
+            {
+              paths: [
+                ...basePaths,
+                { name: ups, message: relativeBarrelMessage },
+                { name: `${ups}/`, message: relativeBarrelMessage },
+                { name: `${ups}/index`, message: relativeBarrelMessage }
+              ],
+              patterns: basePatterns
+            }
+          ]
+        }
+      };
+    });
+
+    return [
+      {
+        files: ['src/components/**/*.{ts,tsx}'],
+        ignores,
+        rules: {
+          'no-restricted-imports': ['error', { paths: basePaths, patterns: basePatterns }]
+        }
+      },
+      ...depthRules
+    ];
+  })()
 ];

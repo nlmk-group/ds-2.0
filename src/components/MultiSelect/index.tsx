@@ -11,8 +11,9 @@ import React, {
   useState
 } from 'react';
 
+import ArrowButton from '@components/ArrowButton';
 import { customInputColors, generateUUID, sizesMappingInput } from '@components/declaration';
-import { ArrowButton, Input } from '@components/index';
+import Input from '@components/Input';
 import { IOptionItemProps } from '@components/OptionItem/types';
 import { useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import clsx from 'clsx';
@@ -408,4 +409,5 @@ const MultiSelect: FC<IMultiSelectProps> = ({
   );
 };
 
+export { MultiSelect };
 export default MultiSelect;

@@ -137,4 +137,5 @@ const VideoWindow = ({
   );
 };
 
+export { VideoWindow };
 export default VideoWindow;

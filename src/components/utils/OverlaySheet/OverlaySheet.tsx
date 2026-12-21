@@ -1,10 +1,10 @@
 import React, { FC, ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import Button from '@components/Button';
 import { EButtonSize } from '@components/Button/enums';
 import { TDensity } from '@components/Density';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
-import { Button } from '@components/index';
 import { useDialogFocus } from '@components/utils/useDialogFocus';
 import { FloatingFocusManager } from '@floating-ui/react';
 import clsx from 'clsx';

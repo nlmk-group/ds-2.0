@@ -44,4 +44,5 @@ const SkeletonLoader: FC<ISkeletonLoadingProps> = ({
   );
 };
 
+export { SkeletonLoader };
 export default SkeletonLoader;

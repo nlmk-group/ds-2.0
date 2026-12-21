@@ -86,4 +86,5 @@ const Breadcrumbs: FC<IBreadcrumbsProps> & {
 
 Breadcrumbs.Crumb = Crumb;
 
+export { Breadcrumbs };
 export default Breadcrumbs;

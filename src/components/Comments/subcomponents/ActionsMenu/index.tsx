@@ -1,9 +1,10 @@
 import React from 'react';
 
 import { IComment, ICommentActionProps } from '@components/Comments/types';
+import Dropdown from '@components/Dropdown';
+import DropdownMenuItem from '@components/Dropdown/subcomponents/DropdownMenuItem';
 import IconMoreVertDotsFilled24 from '@components/Icon/IconsDirectory/System/MoreVertDotsFilled/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Dropdown, DropdownMenuItem } from '@components/index';
 
 interface ActionsMenuProps {
   comment: IComment;

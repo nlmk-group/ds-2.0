@@ -1,8 +1,8 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import { IconColor } from '@components/Icon/types';
-import { Button } from '@components/index';
 import clsx from 'clsx';
 
 import { IArrowButtonProps } from './types';
@@ -56,4 +56,5 @@ const ArrowButton: FC<IArrowButtonProps> = ({
   );
 };
 
+export { ArrowButton };
 export default ArrowButton;

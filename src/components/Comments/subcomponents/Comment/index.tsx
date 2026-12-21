@@ -1,5 +1,6 @@
 import React from 'react';
 
+import Box from '@components/Box';
 import { Comments } from '@components/Comments';
 import { CommentProvider } from '@components/Comments/hooks';
 import { CardEdit } from '@components/Comments/subcomponents';
@@ -12,7 +13,7 @@ import {
   ICommentHeaderProps,
   ICommentProps
 } from '@components/Comments/types';
-import { Box, Link } from '@components/index';
+import Link from '@components/Link';
 import clsx from 'clsx';
 
 import styles from './Comment.module.scss';

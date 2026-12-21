@@ -88,4 +88,5 @@ const Splitter: FC<ISplitterProps> = props => {
   );
 };
 
+export { Splitter };
 export default Splitter;

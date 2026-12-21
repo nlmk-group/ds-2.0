@@ -35,4 +35,5 @@ const Scrollbar = forwardRef<HTMLDivElement, IScrollbarProps>(
 
 Scrollbar.displayName = 'Scrollbar';
 
+export { Scrollbar };
 export default Scrollbar;

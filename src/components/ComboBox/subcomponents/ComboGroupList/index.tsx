@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 
-import { Checkbox, Spinner, Typography } from '@components/index';
+import Checkbox from '@components/Checkbox';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import type { IComboGroupListProps } from './types';

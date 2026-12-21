@@ -56,4 +56,5 @@ const Divider: FC<IDividerProps> = ({
   );
 };
 
+export { Divider };
 export default Divider;

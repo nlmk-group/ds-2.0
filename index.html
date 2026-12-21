@@ -66,7 +66,18 @@
     } catch {
       // Embedded previews may have no storage access.
     }
-    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    const root = document.documentElement;
+    root.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    // До запуска React учитываем как прямую ссылку на iframe, так и палитру родительской страницы.
+    let globals = new URLSearchParams(location.search).get('globals') || '';
+    try {
+      if (window.parent !== window && !globals.includes('colorPalette:')) {
+        globals = new URLSearchParams(window.parent.location.search).get('globals') || '';
+      }
+    } catch {
+      // При встраивании с другого домена доступны только параметры самого iframe.
+    }
+    root.classList.toggle('accent-palette', !globals.split(';').includes('colorPalette:default'));
   })();
 </script>
 <link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -86,11 +97,17 @@
     --brand-sapphire-60: #619eff;
     --steel-40: #5e6d7e;
   }
+
+  :root.accent-palette[data-theme] {
+    --sb-loading-bg: var(--steel-10);
+  }
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
 <link rel="shortcut icon" href="img/favicon.ico" />
+
+<link rel="stylesheet" href="css/tokens/accent-tokens.css" />
 
 <style>
     #storybook-preview-wrapper [data-dragging][data-scale] {
@@ -125,6 +142,10 @@
 
     .dark {
         --border-bar-color: #6C7581;
+    }
+
+    html.accent-palette[data-theme] {
+        --border-bar-color: var(--steel-40);
     }
 
     .sidebar-header>div>a {
@@ -201,7 +222,7 @@
 
 </style>
 
-<!-- Yandex.Metrika counter -->
+<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Тёмная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#455161","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"{theme} тема"},"placement":"right"};</script><!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function (m, e, t, r, i, k, a) {
         m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
@@ -222,9 +243,7 @@
     <div><img src="https://mc.yandex.ru/watch/96439319" style="position:absolute; left:-9999px;" alt="" /></div>
 </noscript>
 <!-- /Yandex.Metrika counter -->
-
-
-<script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Тёмная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#455161","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"{theme} тема"},"placement":"right"};</script><meta name="ds-package" content="@nlmk/ds-2.0" data-version="2.35.1"> 
+<meta name="ds-package" content="@nlmk/ds-2.0" data-version="2.36.0"> 
 
     <style>
       #storybook-root[hidden] {

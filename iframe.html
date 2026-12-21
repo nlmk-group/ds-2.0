@@ -68,7 +68,18 @@
     } catch {
       // Embedded previews may have no storage access.
     }
-    document.documentElement.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    const root = document.documentElement;
+    root.dataset.theme = dark ? 'dark-theme' : 'light-theme';
+    // До запуска React учитываем как прямую ссылку на iframe, так и палитру родительской страницы.
+    let globals = new URLSearchParams(location.search).get('globals') || '';
+    try {
+      if (window.parent !== window && !globals.includes('colorPalette:')) {
+        globals = new URLSearchParams(window.parent.location.search).get('globals') || '';
+      }
+    } catch {
+      // При встраивании с другого домена доступны только параметры самого iframe.
+    }
+    root.classList.toggle('accent-palette', !globals.split(';').includes('colorPalette:default'));
   })();
 </script>
 <link rel="preload" href="fonts/PT_Root_Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -87,6 +98,10 @@
     --sb-loading-bg: #455161;
     --brand-sapphire-60: #619eff;
     --steel-40: #5e6d7e;
+  }
+
+  :root.accent-palette[data-theme] {
+    --sb-loading-bg: var(--steel-10);
   }
 </style>
 <base target="_parent" />
@@ -593,6 +608,7 @@
         : previewParams.get('id')?.startsWith('table-stories--') ? 'table' : 'component';
 </script>
 <link href="css/dark-theme-storybook.css" rel="stylesheet" />
+<link href="css/tokens/accent-tokens.css" rel="stylesheet" />
 <style type="text/css">
     :root {
         --sb-example-surface: var(--unique-background);
@@ -622,10 +638,8 @@
         background-color: var(--sb-canvas-background) !important;
     }
 
-    .docs-story,
-    .accent-palette {
+    .docs-story {
         --sb-example-surface: var(--unique-background);
-        --background-default: var(--unique-background);
     }
 
     body #storybook-docs .docs-story {
@@ -637,15 +651,16 @@
         font-family: inherit;
     }
 
+    /* Встроенные экраны Storybook перекрывают наш скелетон даже без содержимого. */
     .sb-preparing-story.sb-wrapper,
     .sb-preparing-docs.sb-wrapper {
-        background: var(--sb-loading-bg);
+        display: none;
     }
 
-    .sb-preparing-docs > *, .sb-preparing-story > .sb-loader { display: none; }
     #preview-loading {
         display: none;
         pointer-events: none;
+        background-color: var(--sb-loading-bg);
     }
 
 
@@ -750,11 +765,11 @@
     #stories,
     .sb-anchor h3,
     .docblock-argstable-head span {
-        color: var(--text-grey-900) !important;
+        color: var(--steel-90) !important;
     }
 
     body {
-        background-color: var(--background-default, var(--sb-loading-bg));
+        background-color: var(--unique-background, var(--sb-loading-bg));
     }
 
     body.sb-show-main {
@@ -805,10 +820,9 @@
 </script>
 
 <script>window.__SB_THEME_SWITCHER_OPTIONS__ = {"themes":[{"id":"light","title":"Светлая","class":"light-theme","storybookTheme":{"base":"light","colorPrimary":"#167FFB","colorSecondary":"#167FFB","appBg":"#FFFFFF","appContentBg":"#EDEEEF","appHoverBg":"#DBECFF","appPreviewBg":"#FFFFFF","appBorderColor":"#D6DADD","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#001739","textInverseColor":"#FFFFFF","textMutedColor":"#5C6570","barTextColor":"#40515E","barHoverColor":"#005CC7","barSelectedColor":"#167FFB","barBg":"#EDEEEF","buttonBg":"#F6F9FC","buttonBorder":"#D9E5F2","booleanBg":"#ECF2F9","booleanSelectedBg":"#FFFFFF","inputBg":"#FFFFFF","inputBorder":"#CCD1D4","inputTextColor":"#909090","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}},{"id":"dark","title":"Тёмная","class":"dark-theme","storybookTheme":{"base":"dark","colorPrimary":"#2A8CFF","colorSecondary":"#2A8CFF","appBg":"#455161","appContentBg":"#455161ff","appHoverBg":"#233952","appPreviewBg":"#455161","appBorderColor":"#6C7581","appBorderRadius":4,"fontBase":"\"PT Root UI\", sans-serif","fontCode":"monospace","textColor":"#FFFFFF","textInverseColor":"#001739","textMutedColor":"#95999D","barTextColor":"#FFFFFF","barHoverColor":"#70B3FF","barSelectedColor":"#2A8CFF","barBg":"#455161","buttonBg":"#1B1C1D","buttonBorder":"hsl(0 0% 100% / 0.1)","booleanBg":"#1B1C1D","booleanSelectedBg":"#292B2E","inputBg":"#455161ff","inputBorder":"#7A879B","inputTextColor":"#FFFFFF","inputBorderRadius":4,"brandTitle":"Дизайн Система NLMK","brandUrl":"https://nlmk-group.github.io/ds-2.0","brandImage":"img/logo.svg","brandTarget":"_self"}}],"storageKey":"nlmk-storybook-theme","labels":{"switchTheme":"Переключить тему","selectTheme":"Выбрать тему","switchToTheme":"{theme} тема"},"placement":"right"};</script>
-    <script type="module" crossorigin src="./assets/iframe-CKMXUIBj.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/icons-CTa7H593.js">
-    <link rel="stylesheet" crossorigin href="./assets/icons-B08v37m8.css">
-    <link rel="stylesheet" crossorigin href="./assets/iframe-CoK-fQGj.css">
+    <script type="module" crossorigin src="./assets/iframe-BYykZ_dh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+    <link rel="stylesheet" crossorigin href="./assets/iframe-B4-b-8UY.css">
   </head>
 
   <body>
@@ -974,29 +988,24 @@
   ._loading-wrapper_8kig6_17 {
     animation: none;
   }
-}._skeleton_r24oq_1 {
+}._skeleton_1cccq_1 {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  animation: _reveal_r24oq_1 140ms step-end both;
+  animation: _reveal_1cccq_1 140ms step-end both;
 }
-._skeleton_r24oq_1 [data-ui-skeleton],
-._skeleton_r24oq_1 [data-ui-skeleton-item] {
+._skeleton_1cccq_1 [data-ui-skeleton],
+._skeleton_1cccq_1 [data-ui-skeleton-item] {
   display: block;
   max-width: 100%;
   margin: 0;
 }
-._skeleton_r24oq_1 [data-ui-skeleton-item] {
+._skeleton_1cccq_1 [data-ui-skeleton-item] {
   background-color: var(--steel-20, #eef0f2);
   background-image: linear-gradient(90deg, transparent, var(--steel-40, #e4e6e8), transparent);
 }
 
-[data-theme="dark-theme"] ._skeleton_r24oq_1 {
-  --steel-20: #505e6e;
-  --steel-40: #637284;
-}
-
-@keyframes _reveal_r24oq_1 {
+@keyframes _reveal_1cccq_1 {
   from {
     visibility: hidden;
   }
@@ -1004,59 +1013,59 @@
     visibility: visible;
   }
 }
-._component_r24oq_31,
-._code_r24oq_32,
-._docs_r24oq_33 {
+._component_1cccq_26,
+._code_1cccq_27,
+._docs_1cccq_28 {
   box-sizing: border-box;
   display: grid;
   align-content: start;
   gap: 12px;
 }
 
-._component_r24oq_31 {
+._component_1cccq_26 {
   width: min(100%, 440px);
   padding: 20px;
 }
 
-._code_r24oq_32 {
+._code_1cccq_27 {
   width: 100%;
   padding: 20px;
   gap: 14px;
 }
-._code_r24oq_32 > :nth-child(3) {
+._code_1cccq_27 > :nth-child(3) {
   margin-top: 12px;
 }
-._code_r24oq_32 > :nth-child(n+4) {
+._code_1cccq_27 > :nth-child(n+4) {
   margin-left: 16px;
 }
 
-._docs_r24oq_33 {
+._docs_1cccq_28 {
   width: min(100%, 1200px);
   margin-inline: auto;
   padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px);
 }
-._docs_r24oq_33 > :first-child {
+._docs_1cccq_28 > :first-child {
   margin-bottom: 10px;
 }
 
-._example_r24oq_66,
-._table_r24oq_67 {
+._example_1cccq_61,
+._table_1cccq_62 {
   overflow: hidden;
   border: 1px solid var(--unique-divider, var(--steel-40));
   border-radius: 6px;
 }
 
-._example_r24oq_66 {
+._example_1cccq_61 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 20px;
   min-height: 200px;
 }
-._example_r24oq_66 > ._code_r24oq_32 {
+._example_1cccq_61 > ._code_1cccq_27 {
   border-right: 1px solid var(--unique-divider, var(--steel-40));
 }
 
-._row_r24oq_83 {
+._row_1cccq_78 {
   display: grid;
   grid-template-columns: 1fr 3fr 2fr 2fr;
   align-items: center;
@@ -1064,84 +1073,84 @@
   height: 56px;
   padding-inline: 12px;
 }
-._row_r24oq_83 + ._row_r24oq_83 {
+._row_1cccq_78 + ._row_1cccq_78 {
   border-top: 1px solid var(--unique-divider, var(--steel-40));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ._skeleton_r24oq_1 [data-ui-skeleton-item] {
+  ._skeleton_1cccq_1 [data-ui-skeleton-item] {
     animation: none;
     background-image: none;
   }
 }
-._fields_r24oq_101,
-._fields_r24oq_101 > div,
-._tableLayout_r24oq_103 {
+._fields_1cccq_96,
+._fields_1cccq_96 > div,
+._tableLayout_1cccq_98 {
   display: grid;
   gap: 8px;
   min-width: 0;
 }
 
-._fields_r24oq_101 {
+._fields_1cccq_96 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-._tools_r24oq_114,
-._tabs_r24oq_115,
-._toolbar_r24oq_116 {
+._tools_1cccq_109,
+._tabs_1cccq_110,
+._toolbar_1cccq_111 {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-._tools_r24oq_114 > [data-ui-skeleton],
-._toolbar_r24oq_116 > [data-ui-skeleton],
-._tabs_r24oq_115 > [data-ui-skeleton] {
+._tools_1cccq_109 > [data-ui-skeleton],
+._toolbar_1cccq_111 > [data-ui-skeleton],
+._tabs_1cccq_110 > [data-ui-skeleton] {
   flex: 0 1 auto;
   min-width: 0;
 }
 
-._tools_r24oq_114 > :first-child,
-._toolbar_r24oq_116 > :first-child {
+._tools_1cccq_109 > :first-child,
+._toolbar_1cccq_111 > :first-child {
   flex: 1;
 }
 
-._tabs_r24oq_115 {
+._tabs_1cccq_110 {
   margin-block: 8px;
   padding-block: 12px;
   border-bottom: 1px solid var(--unique-divider, #c9cfd4);
 }
 
-._toolbar_r24oq_116 {
+._toolbar_1cccq_111 {
   justify-content: space-between;
 }
 
-._example_r24oq_66 > ._toolbar_r24oq_116 {
+._example_1cccq_61 > ._toolbar_1cccq_111 {
   grid-column: 1/-1;
   padding: 8px 12px;
   border-bottom: 1px solid var(--unique-divider, #c9cfd4);
 }
 
-._row_r24oq_83:first-child {
+._row_1cccq_78:first-child {
   background: var(--steel-20, #eef0f2);
 }
-._row_r24oq_83:first-child [data-ui-skeleton-item] {
+._row_1cccq_78:first-child [data-ui-skeleton-item] {
   background-color: var(--steel-40, #dbe0e4);
 }
 
 @media (max-width: 760px) {
-  ._example_r24oq_66 {
+  ._example_1cccq_61 {
     grid-template-columns: minmax(0, 1fr);
   }
-  ._example_r24oq_66 ._component_r24oq_31 {
+  ._example_1cccq_61 ._component_1cccq_26 {
     grid-row: 2;
   }
-  ._example_r24oq_66 ._code_r24oq_32 {
+  ._example_1cccq_61 ._code_1cccq_27 {
     border-right: 0;
     border-top: 1px solid var(--unique-divider, #c9cfd4);
   }
-}</style><div id="preview-loading"><div class="_skeleton_r24oq_1" data-sb-skeleton="component" role="status" aria-label="Загрузка компонента"><div class="_component_r24oq_31"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_r24oq_101"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_skeleton_r24oq_1" data-sb-skeleton="docs" role="status" aria-label="Загрузка документации"><div class="_docs_r24oq_33"><div class="_tools_r24oq_114"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(52%, 320px);height:36px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:74px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(88%, 680px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(66%, 460px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_tools_r24oq_114"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_tabs_r24oq_115"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(68%, 380px);height:18px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_example_r24oq_66"><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:24px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_code_r24oq_32"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:76%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:44%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:52%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:71%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:22%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_component_r24oq_31"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_r24oq_101"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div><div class="_skeleton_r24oq_1" data-sb-skeleton="table" role="status" aria-label="Загрузка таблицы"><div class="_tableLayout_r24oq_103"><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(42%, 260px);height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_table_r24oq_67"><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_r24oq_83"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_toolbar_r24oq_116"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div>
+}</style><div id="preview-loading"><div class="_skeleton_1cccq_1" data-sb-skeleton="component" role="status" aria-label="Загрузка компонента"><div class="_component_1cccq_26"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_1cccq_96"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_skeleton_1cccq_1" data-sb-skeleton="docs" role="status" aria-label="Загрузка документации"><div class="_docs_1cccq_28"><div class="_tools_1cccq_109"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(52%, 320px);height:36px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:74px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(88%, 680px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(66%, 460px);height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_tools_1cccq_109"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_tabs_1cccq_110"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84px;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(68%, 380px);height:18px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_example_1cccq_61"><div class="_toolbar_1cccq_111"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:24px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100px;height:24px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_code_1cccq_27"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:76%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:44%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:52%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:71%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:22%;height:10px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_component_1cccq_26"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:48%;height:16px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><div class="_fields_1cccq_96"><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:54%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:68%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:100%;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:96px;height:28px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div><div class="_skeleton_1cccq_1" data-sb-skeleton="table" role="status" aria-label="Загрузка таблицы"><div class="_tableLayout_1cccq_98"><div class="_toolbar_1cccq_111"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:min(42%, 260px);height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:32px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_table_1cccq_62"><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:58%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:46%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:72%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:60%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:84%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div><div class="_row_1cccq_78"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:36%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:56%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:65%;height:12px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div><div class="_toolbar_1cccq_111"><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:88px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span><span class="skeleton-loading" data-ui-skeleton="true"><span class="_loading-wrapper_8kig6_17 _loading-wrapper-wave_8kig6_30" style="width:112px;height:22px" data-ui-skeleton-item="true" aria-hidden="true"></span></span></div></div></div></div>
     <div id="storybook-root"></div>
     <div id="storybook-docs"></div>
     <script>

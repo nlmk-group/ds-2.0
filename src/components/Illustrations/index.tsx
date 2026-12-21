@@ -27,4 +27,5 @@ const Illustration: FC<IIllustrationProps> = ({ name, size = EPictureSizes.Small
   );
 };
 
+export { Illustration };
 export default Illustration;

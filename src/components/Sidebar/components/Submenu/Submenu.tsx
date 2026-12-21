@@ -1,7 +1,8 @@
 import React, { Children, FC, isValidElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
-import { Switch, Typography } from '@components/index';
+import Switch from '@components/Switch';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './Submenu.module.scss';

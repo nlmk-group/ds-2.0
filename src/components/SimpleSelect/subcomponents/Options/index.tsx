@@ -1,12 +1,17 @@
 import React, { Children, cloneElement, CSSProperties, FC, isValidElement, RefObject, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import Box from '@components/Box';
+import ClickAwayListener from '@components/ClickAwayListener';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, ClickAwayListener, Input, List, Spinner, Typography } from '@components/index';
+import Input from '@components/Input';
+import List from '@components/List';
 import { IOptionItemProps } from '@components/OptionItem/types';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 

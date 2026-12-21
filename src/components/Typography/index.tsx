@@ -48,4 +48,5 @@ const Typography: FC<ITypographyProps> = ({
   );
 };
 
+export { Typography };
 export default Typography;

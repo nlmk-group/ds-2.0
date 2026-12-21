@@ -117,4 +117,5 @@ const FilterTip: FC<IFilterTipProps> = ({
   );
 };
 
+export { FilterTip };
 export default FilterTip;

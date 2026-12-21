@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Spinner } from '@components/index';
+import Spinner from '@components/Spinner';
 
 import styles from '../ComboBox.module.scss';
 

@@ -11,7 +11,12 @@
   "files": [
     "lib"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./lib/css/**/*.css",
+    "./lib/index.js",
+    "./lib/**/*.module.scss.js",
+    "./lib/TreeList/subcomponents/TreeListV1/index.js"
+  ],
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -25,6 +30,7 @@
     "lint:staged": "lint-staged",
     "clean": "rimraf lib && rimraf cache",
     "build": "BUILD_MODE=lib vite build",
+    "check:treeshaking": "node script/check-treeshaking.mjs",
     "packing": "yarn build && npm publish",
     "packing:beta": "yarn build && npm publish --tag beta",
     "test": "node --max-old-space-size=512 ./node_modules/jest/bin/jest.js --runInBand",

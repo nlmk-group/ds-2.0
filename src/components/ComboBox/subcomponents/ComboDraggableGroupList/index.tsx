@@ -4,9 +4,12 @@ import { useDrag, useDrop } from 'react-dnd';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
+import Box from '@components/Box';
+import Checkbox from '@components/Checkbox';
 import IconDragIndicatorDotsOutlined24 from '@components/Icon/IconsDirectory/System/DragIndicatorDotsOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, Checkbox, Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IComboDraggableGroupListProps } from './types';

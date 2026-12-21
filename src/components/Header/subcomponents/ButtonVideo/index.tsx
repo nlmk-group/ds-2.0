@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import IconVideoCameraOffOutlined24 from '@components/Icon/IconsDirectory/System/VideoCameraOffOutlined/24';
-import { Button } from '@components/index';
 
 import { IButtonVideoProps } from './types';
 

@@ -1,6 +1,7 @@
 import React, { FC, useContext, useRef } from 'react';
 
-import { ClickAwayListener, Typography } from '@components/index';
+import ClickAwayListener from '@components/ClickAwayListener';
+import Typography from '@components/Typography';
 
 import { IDropdownLegendProps } from './types';
 

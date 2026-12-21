@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
 
+import Icon from '@components/Icon';
 import { TContainerSize } from '@components/Icon/types';
-import { Icon, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { ETypographyVariants } from '@components/Typography/enums';
 import clsx from 'clsx';
 

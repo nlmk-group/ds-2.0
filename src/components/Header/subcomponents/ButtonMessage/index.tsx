@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
 import IconHelperMailOutlined24 from '@components/Icon/IconsDirectory/System/HelperMailOutlined/24';
-import { Button } from '@components/index';
 
 import { IButtonMessageProps } from './types';
 

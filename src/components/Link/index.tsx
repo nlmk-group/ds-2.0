@@ -79,4 +79,5 @@ const Link: FC<ILink> = ({
   );
 };
 
+export { Link };
 export default Link;

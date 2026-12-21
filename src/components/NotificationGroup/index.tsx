@@ -1,8 +1,8 @@
 import React, { Children, FC, TransitionEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import Button from '@components/Button';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import IconChevronArrowUpOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowUpOutlined/24';
-import { Button } from '@components/index';
 import clsx from 'clsx';
 
 import { INotificationGroupProps } from './types';
@@ -132,4 +132,5 @@ const NotificationGroup: FC<INotificationGroupProps> = ({
   );
 };
 
+export { NotificationGroup };
 export default NotificationGroup;

@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { Badge, Button, Typography } from '@components/index';
+import Badge from '@components/Badge';
+import Button from '@components/Button';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IStepProps } from './types';

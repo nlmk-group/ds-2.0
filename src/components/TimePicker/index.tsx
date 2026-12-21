@@ -1,10 +1,12 @@
 import React, { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
+import Button from '@components/Button';
+import ClickAwayListener from '@components/ClickAwayListener';
 import { generateUUID, TWO_DIGIT_FORMAT, useUpdatedValues } from '@components/declaration';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
-import { Button, ClickAwayListener, PseudoInput } from '@components/index';
+import PseudoInput from '@components/PseudoInput';
 import { OverlaySheet, useIsSheetPresentation } from '@components/utils/OverlaySheet';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
@@ -559,4 +561,5 @@ const TimePicker: FC<TTimePickerType> = ({
   return renderTimepicker();
 };
 
+export { TimePicker };
 export default TimePicker;

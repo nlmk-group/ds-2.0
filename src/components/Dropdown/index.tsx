@@ -1,11 +1,11 @@
 import React, { FC, MouseEventHandler, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 
+import Button from '@components/Button';
 import { EButtonSize, EButtonVariant } from '@components/Button/enums';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconChevronArrowDownOutlined16 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/16';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
-import { Button } from '@components/index';
 import clsx from 'clsx';
 
 import { IDropdownProps } from './types';
@@ -130,4 +130,5 @@ const Dropdown: FC<IDropdownProps> = ({
   );
 };
 
+export { Dropdown };
 export default Dropdown;

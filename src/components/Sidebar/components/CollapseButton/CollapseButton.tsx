@@ -3,8 +3,8 @@ import React, { forwardRef } from 'react';
 import { ELocaleMapping } from '@components/declaration';
 import IconChevronArrowRightOutlined32 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/32';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Typography } from '@components/index';
 import { ICollapseButtonProps } from '@components/Sidebar/types';
+import Typography from '@components/Typography';
 
 import styles from './CollapseButton.module.scss';
 

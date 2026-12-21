@@ -1,6 +1,6 @@
 import React, { cloneElement, FC, isValidElement, MouseEvent, useEffect, useRef } from 'react';
 
-import { ListItem } from '@components/index';
+import ListItem from '@components/ListItem';
 import Typography from '@components/Typography';
 import clsx from 'clsx';
 
@@ -78,4 +78,5 @@ const OptionItem: FC<IOptionItemProps> = ({
   );
 };
 
+export { OptionItem };
 export default OptionItem;

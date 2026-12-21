@@ -69,4 +69,5 @@ const ToggleButtonGroup = ({
 
 ToggleButtonGroup.Button = ToggleButton;
 
+export { ToggleButtonGroup };
 export default ToggleButtonGroup;

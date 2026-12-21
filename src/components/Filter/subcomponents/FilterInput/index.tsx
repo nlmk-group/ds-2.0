@@ -3,7 +3,7 @@ import React, { FC, useMemo, useRef } from 'react';
 import { generateUUID } from '@components/declaration';
 import IconCloseOutlined16 from '@components/Icon/IconsDirectory/System/CloseOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IFilterInputProps } from './types';

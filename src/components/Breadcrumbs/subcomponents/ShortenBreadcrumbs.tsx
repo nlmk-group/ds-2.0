@@ -1,8 +1,10 @@
 import React, { cloneElement, FC, ReactElement, useCallback, useMemo, useState } from 'react';
 
+import ClickAwayListener from '@components/ClickAwayListener';
 import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { ClickAwayListener, List, ListItem } from '@components/index';
+import List from '@components/List';
+import ListItem from '@components/ListItem';
 import clsx from 'clsx';
 
 import styles from '../Breadcrumbs.module.scss';

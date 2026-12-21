@@ -2,7 +2,8 @@ import React, { FC, MouseEvent, useContext } from 'react';
 
 import { EButtonSize } from '@components/Button/enums';
 import { DropdownContext } from '@components/Dropdown/context';
-import { ListItem, Typography } from '@components/index';
+import ListItem from '@components/ListItem';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IDropdownMenuItemProps } from './types';

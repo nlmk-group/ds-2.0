@@ -106,4 +106,5 @@ const InputRange: FC<IInputRangeProps> = ({
   );
 };
 
+export { InputRange };
 export default InputRange;

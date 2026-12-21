@@ -10,12 +10,14 @@ import React, {
   useRef
 } from 'react';
 
+import Icon from '@components/Icon';
 import IconChevronArrowRightOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowRightOutlined/24';
+import { TIconName } from '@components/Icon/IconsDirectory/unionType';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Icon, TIconName, Typography } from '@components/index';
 import { SidebarProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
 import { IMenuItemProps, ISidebarProperties, ISubmenuItemProps } from '@components/Sidebar/types';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './MenuItem.module.scss';

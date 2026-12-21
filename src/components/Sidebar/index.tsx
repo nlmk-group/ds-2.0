@@ -11,14 +11,18 @@ import React, {
 } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
+import Avatar from '@components/Avatar';
 import { IAvatarProps } from '@components/Avatar/types';
+import Button from '@components/Button';
+import ClickAwayListener from '@components/ClickAwayListener';
 import { ELocaleMapping } from '@components/declaration';
 import IconEnterOutlined24 from '@components/Icon/IconsDirectory/System/EnterOutlined/24';
 import IconExitOutlined24 from '@components/Icon/IconsDirectory/System/ExitOutlined/24';
 import IconMenuBurgerOutlined32 from '@components/Icon/IconsDirectory/System/MenuBurgerOutlined/32';
 import { LogoSvgIcon } from '@components/Icon/IconsInternal';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Avatar, Button, ClickAwayListener, Scrollbar, Typography } from '@components/index';
+import Scrollbar from '@components/Scrollbar';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import { IComponentWithType, IMenuItemProps, ISidebarProps, ISubmenuItemProps } from './types';
@@ -507,4 +511,5 @@ Sidebar.Avatar = Avatar;
 Sidebar.MenuItem = MenuItem;
 Sidebar.SubmenuItem = SubmenuItem;
 
+export { Sidebar };
 export default Sidebar;

@@ -1,12 +1,13 @@
 import React, { FC } from 'react';
 
+import Button from '@components/Button';
+import Checkbox from '@components/Checkbox';
 import IconCloseOutlined24 from '@components/Icon/IconsDirectory/System/CloseOutlined/24';
 import IconCommentChatBubbleFullOutlined24 from '@components/Icon/IconsDirectory/System/CommentChatBubbleFullOutlined/24';
 import IconDownloadOutlined24 from '@components/Icon/IconsDirectory/System/DownloadOutlined/24';
 import IconInsertDriveFileOutlined32 from '@components/Icon/IconsDirectory/System/InsertDriveFileOutlined/32';
 import IconTaskOutlined32 from '@components/Icon/IconsDirectory/System/TaskOutlined/32';
-import { Button, Checkbox } from '@components/index';
-import { Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { clsx } from 'clsx';
 
 import { IFileProps } from './types';

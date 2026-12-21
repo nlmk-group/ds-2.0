@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 
+import Box from '@components/Box';
+import Checkbox from '@components/Checkbox';
 import IconFileNoType32 from '@components/Icon/IconsDirectory/System/FileNoType/32';
 import IconZoomInOutlined24 from '@components/Icon/IconsDirectory/System/ZoomInOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
 import type { IImageItem } from '@components/ImagePreview/types';
 import { hasPreviewSrc } from '@components/ImagePreview/utils';
-import { Box, Checkbox, Tooltip, Typography } from '@components/index';
+import Tooltip from '@components/Tooltip';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './ImageItem.module.scss';

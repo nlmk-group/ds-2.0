@@ -52,4 +52,5 @@ const ClickAwayListener: FC<IClickAwayListenerProps> = ({
   );
 };
 
+export { ClickAwayListener };
 export default ClickAwayListener;

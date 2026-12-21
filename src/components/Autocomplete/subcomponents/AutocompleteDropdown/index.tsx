@@ -1,11 +1,14 @@
 import React, { CSSProperties, FC, RefObject, useContext, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import Box from '@components/Box';
+import ClickAwayListener from '@components/ClickAwayListener';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { resolvePortalDensity, useDensityContext } from '@components/Density';
 import IconCancelOutlined16 from '@components/Icon/IconsDirectory/System/CancelOutlined/16';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Box, ClickAwayListener, Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 

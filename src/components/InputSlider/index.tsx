@@ -93,4 +93,5 @@ const InputSlider: FC<IInputSliderProps> = ({
   );
 };
 
+export { InputSlider };
 export default InputSlider;

@@ -68,7 +68,10 @@ const buildPostProcessPlugin = () => ({
 
     const publicCssDir = resolve(__dirname, 'public/css');
     if (fs.existsSync(publicCssDir)) {
-      fs.cpSync(publicCssDir, cssDir, { recursive: true });
+      fs.cpSync(publicCssDir, cssDir, {
+        recursive: true,
+        filter: src => !src.endsWith('.DS_Store')
+      });
       console.log('✅ Скопированы CSS токены и main.css');
     }
 
@@ -80,21 +83,24 @@ const buildPostProcessPlugin = () => ({
       fs.copyFileSync(resolve(__dirname, 'public/fonts', filename), resolve(fontsDir, filename));
     }
 
+    if (!Array.isArray(packageMetadata.sideEffects)) {
+      throw new Error('Ожидается массив package.json#sideEffects с путями относительно ./lib/');
+    }
+    const libSideEffects = packageMetadata.sideEffects.map(pattern => {
+      if (!pattern.startsWith('./lib/')) {
+        throw new Error(`Неподдерживаемый паттерн sideEffects в package.json: "${pattern}" (ожидается префикс "./lib/")`);
+      }
+      return pattern.replace(/^\.\/lib\//, './');
+    });
+
     const packageJson = {
       type: 'module',
-      sideEffects: ['./css/**/*.css', './index.js'],
+      sideEffects: libSideEffects,
       imports: {
         '#nlmk-icon-resolver': {
           'nlmk-single-file': './Icon/getIconSingleFile.js',
           default: './Icon/getIcon.js'
         }
-      },
-      exports: {
-        '.': {
-          import: './index.js',
-          types: './index.d.ts'
-        },
-        './css/*': './css/*'
       }
     };
 
@@ -288,7 +294,7 @@ export default defineConfig({
             rollupTypes: false,
             logLevel: 'error',
             compilerOptions: {
-              declarationMap: true,
+              declarationMap: false,
               skipLibCheck: true,
               emitDeclarationOnly: true
             }

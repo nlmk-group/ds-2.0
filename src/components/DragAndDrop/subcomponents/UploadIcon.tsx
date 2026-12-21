@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 
-import { Spinner, Typography } from '@components/index';
+import Spinner from '@components/Spinner';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from '../DragAndDrop.module.scss';

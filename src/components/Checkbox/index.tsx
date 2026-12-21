@@ -99,4 +99,5 @@ const Checkbox: FC<ICheckboxProps> = ({
   );
 };
 
+export { Checkbox };
 export default Checkbox;

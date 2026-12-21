@@ -1,8 +1,9 @@
 import React, { forwardRef } from 'react';
 
+import Badge from '@components/Badge';
 import { EBadgeSizes } from '@components/Badge/enums';
 import { customInputColors } from '@components/declaration';
-import { Badge, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import type { IPseudoInputProps } from './types';

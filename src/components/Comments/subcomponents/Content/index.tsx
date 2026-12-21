@@ -1,10 +1,12 @@
 import React from 'react';
 
+import Button from '@components/Button';
 import { pluralizeReplies } from '@components/Comments/helpers';
 import { useCommentContext } from '@components/Comments/hooks';
+import Grid from '@components/Grid';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Button, Grid, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './Content.module.scss';

@@ -89,6 +89,13 @@ function generateExports(components) {
   return exports;
 }
 
+const DEFAULT_SIDE_EFFECTS = [
+  './lib/css/**/*.css',
+  './lib/index.js',
+  './lib/**/*.module.scss.js',
+  './lib/TreeList/subcomponents/TreeListV1/index.js'
+];
+
 /**
  * Обновляет package.json с новыми exports
  */
@@ -101,8 +108,8 @@ function updatePackageJson(exports) {
     packageJson.type = 'module';
   }
 
-  if (packageJson.sideEffects === undefined) {
-    packageJson.sideEffects = false;
+  if (!Array.isArray(packageJson.sideEffects) || packageJson.sideEffects.length === 0) {
+    packageJson.sideEffects = DEFAULT_SIDE_EFFECTS;
   }
 
   if (!packageJson.module) {

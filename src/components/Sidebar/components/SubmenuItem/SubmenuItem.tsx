@@ -12,15 +12,17 @@ import React, {
 } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
+import Button from '@components/Button';
 import { EButtonSize } from '@components/Button/enums';
 import IconChevronArrowDownOutlined24 from '@components/Icon/IconsDirectory/System/ChevronArrowDownOutlined/24';
 import IconStarFilled32 from '@components/Icon/IconsDirectory/System/StarFilled/32';
 import IconStarOutlined32 from '@components/Icon/IconsDirectory/System/StarOutlined/32';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Button, ImagePicture, Typography } from '@components/index';
+import ImagePicture from '@components/ImagePicture';
 import { SidebarProperties, SubmenuProperties } from '@components/Sidebar/context';
 import { ESidebarOrientationMapping } from '@components/Sidebar/enums';
 import { ISidebarProperties, ISubmenuItemProps, ISubmenuProperties } from '@components/Sidebar/types';
+import Typography from '@components/Typography';
 import clsx from 'clsx';
 
 import styles from './SubmenuItem.module.scss';

@@ -1,11 +1,12 @@
 import React, { FC } from 'react';
 import * as ReactIs from 'react-is';
 
+import Button from '@components/Button';
 import IconUploadFile32 from '@components/Icon/IconsDirectory/Custom/UploadFile/32';
 import IconUploadImage32 from '@components/Icon/IconsDirectory/Custom/UploadImage/32';
 import IconUploadVideo32 from '@components/Icon/IconsDirectory/Custom/UploadVideo/32';
 import StaticIcon from '@components/Icon/StaticIcon';
-import { Button, Typography } from '@components/index';
+import Typography from '@components/Typography';
 import { clsx } from 'clsx';
 
 import styles from '../DragAndDrop.module.scss';

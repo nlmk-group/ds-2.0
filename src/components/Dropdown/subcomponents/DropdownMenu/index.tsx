@@ -1,8 +1,9 @@
 import React, { CSSProperties, FC, useContext, useState } from 'react';
 
+import ClickAwayListener from '@components/ClickAwayListener';
 import { useFloatingReferenceSync } from '@components/declaration/hooks';
 import { DropdownContext } from '@components/Dropdown/context';
-import { ClickAwayListener, List } from '@components/index';
+import List from '@components/List';
 import { autoUpdate, flip, limitShift, offset, shift, useFloating } from '@floating-ui/react';
 import clsx from 'clsx';
 

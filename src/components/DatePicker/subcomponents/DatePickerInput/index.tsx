@@ -272,11 +272,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       return isHideYear ? dateMaskWithoutYear : dateMask;
     }, [focused, level, shiftLength, showTime, valueFrom, valueTo, withPeriod, withSeconds, withShift]);
 
-    const {
-      ref: maskRef,
-      value: maskedValue,
-      setValue: setMaskedValue
-    } = useIMask<HTMLInputElement>(
+    const { ref: maskRef, maskRef: imaskRef } = useIMask<HTMLInputElement>(
       withPeriod
         ? {
             mask: '',
@@ -289,13 +285,12 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
               '3': /[0-3]/,
               '2': /[0-2]/
             },
-            lazy: false
+            lazy: !innerMaskedValue
           },
       {
-        onAccept: value => {
+        onAccept: (value, _mask, event) => {
           if (!withPeriod) {
-            setInnerMaskedValue(value);
-            prevValueRef.current = value;
+            setInnerMaskedValue(current => (event || current === innerMaskedValue ? value : current));
           }
         }
       }
@@ -313,10 +308,18 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
     }, [ref, maskRef]);
 
     useEffect(() => {
-      if (!withPeriod && maskedValue !== innerMaskedValue) {
-        setMaskedValue(innerMaskedValue);
+      const imask = imaskRef.current;
+      if (withPeriod || !imask) return;
+
+      if (imask.value !== innerMaskedValue) {
+        imask.value = innerMaskedValue;
+        setInnerMaskedValue(current => (current === innerMaskedValue ? imask.value : current));
       }
-    }, [innerMaskedValue, maskedValue, setMaskedValue, withPeriod]);
+
+      if (focused && !imask.unmaskedValue) {
+        imask.alignCursorFriendly();
+      }
+    }, [focused, innerMaskedValue, imaskRef, mask, withPeriod]);
 
     const isValueMatchesTheMask = (mask: string, value: string) => mask.replace(/9/gi, '_') === value;
 
@@ -602,9 +605,13 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             return;
           }
 
+          if (!withPeriod && !value && !imaskRef.current?.unmaskedValue) {
+            setInnerMaskedValue('');
+          }
+
           if (!disableChangesOnBlur) {
             if (!withPeriod) {
-              if (!value) {
+              if (!value && !applyIfEnabled(...computeNewDate())[0]) {
                 setInnerMaskedValue('');
               }
             } else {
@@ -777,6 +784,9 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
             const computedDate = computeNewDate();
             const appliedDate = applyIfEnabled(...computedDate);
+            if (!withPeriod && !value && !appliedDate[0]) {
+              setInnerMaskedValue('');
+            }
             onEnterKeyDown(...appliedDate);
           }
         }}

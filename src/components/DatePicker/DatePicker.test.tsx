@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -25,6 +25,29 @@ const inputWithoutKeydown = (input: HTMLInputElement, from: number, to: number, 
   setValue?.call(input, input.value.slice(0, from) + text + input.value.slice(to));
   input.setSelectionRange(from + text.length, from + text.length);
   fireEvent.input(input);
+};
+
+interface IDatePickerHostProps {
+  onChange: (date?: Date) => void;
+  initialDate?: Date;
+  enabledTo?: Date;
+}
+
+const DatePickerHost = ({ onChange, initialDate, enabledTo }: IDatePickerHostProps) => {
+  const [value, setValue] = useState<Date>();
+
+  useEffect(() => setValue(initialDate), [initialDate]);
+
+  return (
+    <DatePicker
+      value={value}
+      enabledTo={enabledTo}
+      onChange={date => {
+        onChange(date);
+        setValue(date);
+      }}
+    />
+  );
 };
 
 describe('src/components/DatePicker', () => {
@@ -303,6 +326,19 @@ describe('src/components/DatePicker', () => {
       });
     });
 
+    it.each([false, true])('скрывает пустую маску вне фокуса, disableChangesOnBlur=%s', async disableChangesOnBlur => {
+      render(<DatePicker value={undefined} onChange={jest.fn()} disableChangesOnBlur={disableChangesOnBlur} />);
+
+      const input = screen.getByRole('textbox') as HTMLInputElement;
+      expect(input).toHaveValue('');
+
+      await user.click(input);
+      expect(input).toHaveValue('__.__.____');
+
+      await user.click(document.body);
+      expect(input).toHaveValue('');
+    });
+
     it('показывает пустую маску для периода при фокусе', async () => {
       const mockOnPeriodChange = jest.fn();
       render(
@@ -316,6 +352,50 @@ describe('src/components/DatePicker', () => {
       await waitFor(() => {
         expect(input.value).toBe('__.__.____ — __.__.____');
       });
+    });
+  });
+
+  describe('Дата в поле совпадает с value', () => {
+    const initialDate = new Date(2026, 1, 12);
+
+    it('показывает дату, которая пришла после первого рендера', async () => {
+      const handleChange = jest.fn();
+      render(<DatePickerHost onChange={handleChange} initialDate={initialDate} />);
+
+      const input = screen.getByRole('textbox') as HTMLInputElement;
+      expect(input).toHaveValue('12.02.2026');
+
+      await user.click(input);
+      await user.click(document.body);
+
+      expect(input).toHaveValue('12.02.2026');
+      expect(handleChange).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['по клику', () => user.click(screen.getByRole('textbox'))],
+      ['по Tab', () => user.tab()]
+    ])('сохраняет дату, введённую в пустое поле после входа %s', async (_name, focusInput) => {
+      const handleChange = jest.fn();
+      render(<DatePickerHost onChange={handleChange} />);
+
+      await focusInput();
+      await user.keyboard('05032026');
+      await user.click(document.body);
+
+      expect(screen.getByRole('textbox')).toHaveValue('05.03.2026');
+      expect(handleChange).toHaveBeenLastCalledWith(new Date(2026, 2, 5));
+    });
+
+    it.each(['{Enter}', '{Tab}'])('очищает пустое поле, если введена недоступная дата и нажат %s', async key => {
+      render(<DatePickerHost onChange={jest.fn()} enabledTo={new Date(2026, 1, 28)} />);
+
+      const input = screen.getByRole('textbox') as HTMLInputElement;
+      await user.click(input);
+      await user.keyboard('05032026');
+      await user.keyboard(key);
+
+      expect(input).toHaveValue('');
     });
   });
 
@@ -1199,7 +1279,7 @@ describe('src/components/DatePicker', () => {
     it('корректно работает с undefined value', () => {
       render(<DatePicker value={undefined} />);
       const input = screen.getByRole('textbox') as HTMLInputElement;
-      expect(input).toHaveValue('__.__.____');
+      expect(input).toHaveValue('');
     });
 
     it('открывает панель календаря при фокусе с isOpenOnFocus', async () => {

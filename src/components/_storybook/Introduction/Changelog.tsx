@@ -50,7 +50,7 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
-            v2.37.1 - <span className={styles.date}>29.12.26</span>
+            v2.37.1 - <span className={styles.date}>30.12.26</span>
           </Typography>
           <ul className={styles.list}>
             <ReleaseItem title={<ComponentLink name="DatePicker" />}>

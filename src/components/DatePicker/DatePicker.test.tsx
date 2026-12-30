@@ -1039,6 +1039,49 @@ describe('src/components/DatePicker', () => {
       expect(input.value).toBe(expected);
     });
 
+    it.each(['{Tab}', '{Enter}'])(
+      'при одинаковых датах вне фокуса показывает одну, в фокусе обе и сохраняет их после %s',
+      async key => {
+        const mockOnPeriodChange = jest.fn();
+        const date = new Date(2026, 1, 12);
+        render(<DatePicker type="period" valueFrom={date} valueTo={date} onPeriodChange={mockOnPeriodChange} />);
+
+        const input = screen.getByRole('textbox') as HTMLInputElement;
+        expect(input).toHaveValue('12.02.2026');
+
+        await user.click(input);
+        expect(input).toHaveValue('12.02.2026 — 12.02.2026');
+
+        await user.keyboard(key);
+        await user.click(document.body);
+
+        mockOnPeriodChange.mock.calls.forEach(([from, to]) => {
+          expect(from).toEqual(date);
+          expect(to).toEqual(date);
+        });
+        expect(input).toHaveValue('12.02.2026');
+      }
+    );
+
+    it('при одинаковых датах после входа по Tab ввод заменяет весь период', async () => {
+      const mockOnPeriodChange = jest.fn();
+      const date = new Date(2026, 1, 12);
+      render(<DatePicker type="period" valueFrom={date} valueTo={date} onPeriodChange={mockOnPeriodChange} />);
+
+      const input = screen.getByRole('textbox') as HTMLInputElement;
+      await user.tab();
+      expect(input.selectionStart).toBe(0);
+      expect(input.selectionEnd).toBe('12.02.2026 — 12.02.2026'.length);
+
+      await user.keyboard('0503202610032026');
+      expect(input).toHaveValue('05.03.2026 — 10.03.2026');
+
+      await user.click(document.body);
+      const [from, to] = mockOnPeriodChange.mock.calls[mockOnPeriodChange.mock.calls.length - 1];
+      expect(from).toEqual(new Date(2026, 2, 5));
+      expect(to).toEqual(new Date(2026, 2, 10));
+    });
+
     it('при одинаковых датах вводит без нажатия клавиши во вторую позицию дня', async () => {
       render(
         <DatePicker
@@ -1052,12 +1095,12 @@ describe('src/components/DatePicker', () => {
       const input = screen.getByRole('textbox') as HTMLInputElement;
       await user.click(input);
       await waitFor(() => {
-        expect(input.value).toBe('15.01.2024 — __.__.____');
+        expect(input.value).toBe('15.01.2024 — 15.01.2024');
       });
 
       inputWithoutKeydown(input, 1, 1, '6');
 
-      expect(input.value).toBe('16.01.2024 — __.__.____');
+      expect(input.value).toBe('16.01.2024 — 15.01.2024');
     });
 
     it('не меняет поле readOnly при вставке', async () => {

@@ -6,6 +6,7 @@ import React, {
   RefObject,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState
@@ -114,6 +115,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
     const _inputRef = useRef<HTMLInputElement>(null);
     const prevValueRef = useRef<string>('');
     const isEnterPressedRef = useRef<boolean>(false);
+    const isFullySelectedRef = useRef<boolean>(false);
 
     const getEmptyMaskForLevel = useCallback(() => {
       if (level === LEVEL_MAPPING_ENUM.quarter) {
@@ -143,7 +145,23 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       return `${emptyDate}${PERIOD_SEPARATOR}${emptyDate}`;
     }, [getEmptyMask, withShift]);
 
+    const singleDateValue = useMemo(() => {
+      if (!withPeriod || withShift || !valueFrom || !valueTo || !isEqualDatesAfterLevel(level, valueFrom, valueTo)) {
+        return '';
+      }
+
+      return level === LEVEL_MAPPING_ENUM.quarter
+        ? quarterFormatInput(valueFrom)
+        : format(valueFrom, dateFormatByLevel[level]);
+    }, [level, valueFrom, valueTo, withPeriod, withShift]);
+
+    const equalDatesValue = singleDateValue && `${singleDateValue}${PERIOD_SEPARATOR}${singleDateValue}`;
+
     const onInputFocus = () => {
+      const input = maskRef.current;
+      isFullySelectedRef.current = Boolean(
+        equalDatesValue && input && input.selectionStart === 0 && input.selectionEnd === input.value.length
+      );
       setFocused(true);
 
       if (!withPeriod && !value && !innerMaskedValue) {
@@ -198,6 +216,8 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
         if (!valueFromFormatted && !valueToFormatted) {
           newValue = '';
+        } else if (singleDateValue) {
+          newValue = singleDateValue;
         } else {
           const shiftFromValue = valueFromFormatted ? (shiftFrom ?? '_') : '_';
           const shiftToValue = valueToFormatted ? (shiftTo ?? '_') : '_';
@@ -221,18 +241,21 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
       setInnerMaskedValue(newValue);
       prevValueRef.current = newValue;
-    }, [level, shiftFrom, shiftTo, showTime, value, valueFrom, valueTo, withPeriod, withSeconds, withShift]);
+    }, [
+      level,
+      shiftFrom,
+      shiftTo,
+      showTime,
+      singleDateValue,
+      value,
+      valueFrom,
+      valueTo,
+      withPeriod,
+      withSeconds,
+      withShift
+    ]);
 
     const mask = useMemo(() => {
-      let valueFromFormatted = '';
-
-      if (valueFrom) {
-        valueFromFormatted =
-          level === LEVEL_MAPPING_ENUM.quarter
-            ? quarterFormatInput(valueFrom)
-            : format(valueFrom, dateFormatByLevel[level]);
-      }
-
       const oneDateMask = periodMaskByLeveWithOneDate(locale[language].quarterTranslation)[level];
       const periodMask = periodMaskByLevel(locale[language].quarterTranslation)[level];
 
@@ -242,8 +265,6 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       const periodWithShiftsMaskDefaultValue =
         shiftLength === defaultShiftLength ? periodWithShiftsMaskDefault : periodWithShiftsMaskCustom;
 
-      const periodInnerMask = periodInnerMaskByLevel(locale[language].quarterTranslation)[level];
-
       if (level !== LEVEL_MAPPING_ENUM.day && !withPeriod) {
         return oneDateMask;
       }
@@ -251,11 +272,10 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
         if (withShift) {
           return periodWithShiftsMaskDefaultValue;
         }
-        if (!focused && valueFrom && valueTo && isEqualDatesAfterLevel(level, valueFrom, valueTo)) {
+        if (!focused && equalDatesValue) {
           return oneDateMask;
         }
-        if (focused && valueFrom && valueTo && isEqualDatesAfterLevel(level, valueFrom, valueTo)) {
-          const equalDatesValue = `${valueFromFormatted} — ${periodInnerMask}`;
+        if (focused && equalDatesValue) {
           setInnerMaskedValue(equalDatesValue);
           prevValueRef.current = equalDatesValue;
           return periodMask;
@@ -270,7 +290,18 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
         return dateTimeMaskValue;
       }
       return isHideYear ? dateMaskWithoutYear : dateMask;
-    }, [focused, level, shiftLength, showTime, valueFrom, valueTo, withPeriod, withSeconds, withShift]);
+    }, [
+      equalDatesValue,
+      focused,
+      level,
+      shiftLength,
+      showTime,
+      valueFrom,
+      valueTo,
+      withPeriod,
+      withSeconds,
+      withShift
+    ]);
 
     const { ref: maskRef, maskRef: imaskRef } = useIMask<HTMLInputElement>(
       withPeriod
@@ -306,6 +337,12 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
       (ref as RefObject<HTMLInputElement | null>).current = maskRef.current as HTMLInputElement | null;
     }, [ref, maskRef]);
+
+    useLayoutEffect(() => {
+      if (focused && isFullySelectedRef.current) {
+        maskRef.current?.select();
+      }
+    }, [focused, maskRef]);
 
     useEffect(() => {
       const imask = imaskRef.current;
@@ -412,6 +449,9 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
             return [value === undefined || value === null ? null : value, undefined, undefined, undefined];
           }
         } else {
+          if (equalDatesValue && innerMaskedValue === equalDatesValue) {
+            return [valueFrom ?? null, valueTo ?? null, undefined, undefined];
+          }
           return parsePeriodInput(innerMaskedValue, level, withShift, valueFrom, valueTo);
         }
       } catch {
@@ -419,6 +459,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
       }
       return [null, null, undefined, undefined];
     }, [
+      equalDatesValue,
       innerMaskedValue,
       isHideYear,
       language,
@@ -441,7 +482,9 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
         const periodSeparator = ' — ';
         let newValue = '';
 
-        if (withShift) {
+        if (singleDateValue) {
+          newValue = singleDateValue;
+        } else if (withShift) {
           const shiftFromValue = valueFromFormatted ? (shiftFrom ?? '_') : '_';
           const shiftToValue = valueToFormatted ? (shiftTo ?? '_') : '_';
           newValue = `${valueFromFormatted || emptyMask}/${shiftFromValue}${periodSeparator}${
@@ -461,7 +504,7 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
         setInnerMaskedValue('');
         prevValueRef.current = '';
       }
-    }, [valueFrom, valueTo, level, withShift, shiftFrom, shiftTo, getEmptyMask]);
+    }, [valueFrom, valueTo, level, withShift, shiftFrom, shiftTo, getEmptyMask, singleDateValue]);
 
     const isPartFullyEmpty = useCallback((part: string): boolean => {
       if (!part) return true;
@@ -607,6 +650,10 @@ export const DatePickerInput = forwardRef<HTMLInputElement | null, IDatePickerIn
 
           if (!withPeriod && !value && !imaskRef.current?.unmaskedValue) {
             setInnerMaskedValue('');
+          }
+
+          if (equalDatesValue && innerMaskedValue === equalDatesValue) {
+            setInnerMaskedValue(singleDateValue);
           }
 
           if (!disableChangesOnBlur) {

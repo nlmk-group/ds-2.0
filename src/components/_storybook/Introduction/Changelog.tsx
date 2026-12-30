@@ -50,6 +50,15 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.37.1 - <span className={styles.date}>30.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="DatePicker" />}>
+              <li>Дата больше не пропадает из поля после ручного ввода и при изменении value снаружи.</li>
+              <li>Пустое поле снова показывает только подпись. Маска __.__.____ появляется при фокусе.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.37.0 - <span className={styles.date}>21.12.26</span>
           </Typography>
           <ul className={styles.list}>

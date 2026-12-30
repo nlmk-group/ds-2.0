@@ -50,6 +50,15 @@ export const Changelog = () => {
         </div>
         <div className={styles.history}>
           <Typography variant="Subheading3-Medium">
+            v2.37.2 - <span className={styles.date}>30.12.26</span>
+          </Typography>
+          <ul className={styles.list}>
+            <ReleaseItem title={<ComponentLink name="DatePicker" />}>
+              <li>Период за один день больше не теряет конец, если войти в поле и уйти.</li>
+              <li>Такой период снова показывается одной датой, а при фокусе в поле видны обе.</li>
+            </ReleaseItem>
+          </ul>
+          <Typography variant="Subheading3-Medium">
             v2.37.1 - <span className={styles.date}>30.12.26</span>
           </Typography>
           <ul className={styles.list}>
